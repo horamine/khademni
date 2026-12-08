@@ -23,7 +23,10 @@ Angular (4200)  →  API Gateway (8080)  →  user-service (8081)
 docker-compose up --build
 ```
 
+This starts everything: PostgreSQL, the 3 Spring services and the Angular frontend.
 Then open `http://localhost:4200` in your browser.
+
+On Windows you can also just double-click `start.bat` (and `stop.bat` to stop).
 
 To stop:
 
