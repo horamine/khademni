@@ -1,7 +1,7 @@
 {
   "APP": {
     "TITLE": "خدمني",
-    "TAGLINE": "منصة العمل الحر في المغرب"
+    "TAGLINE": "منصة العمل الحر في تونس"
   },
   "NAV": {
     "HOME": "الرئيسية",
@@ -34,7 +34,7 @@
   },
   "LANDING": {
     "HERO_TITLE": "ابحث عن الموهبة المثالية لمشروعك",
-    "HERO_SUBTITLE": "خدمني يربط العملاء الطموحين بأفضل المستقلين في المغرب. انشر مشروعك، واستقبل العروض، وتعاون بثقة.",
+    "HERO_SUBTITLE": "خدمني يربط العملاء الطموحين بأفضل المستقلين في تونس. انشر مشروعك، واستقبل العروض، وتعاون بثقة.",
     "CTA_REGISTER": "ابدأ مجاناً",
     "CTA_BROWSE": "تصفح المشاريع",
     "STATS_PROJECTS": "مشروع منشور",
@@ -176,7 +176,10 @@
     "CHART_GROWTH": "نمو المنصة",
     "DEMO_DATA": "بيانات تجريبية",
     "TREND_UP": "في ازدياد",
-    "TREND_DOWN": "في انخفاض"
+    "TREND_DOWN": "في انخفاض",
+    "LAST_6_MONTHS": "آخر 6 أشهر",
+    "CHART_APPLICATIONS_TIME": "الطلبات عبر الزمن",
+    "APPLICATIONS_TOTAL": "طلبات في المجموع"
   },
   "PROJECTS": {
     "TITLE": "المشاريع",
@@ -230,7 +233,9 @@
     "SAVE": "حفظ",
     "CANCEL": "إلغاء",
     "ADD_SKILL": "إضافة مهارة",
-    "SKILL_PLACEHOLDER": "مثال: Angular, React..."
+    "SKILL_PLACEHOLDER": "مثال: Angular, React...",
+    "AVERAGE_RATING": "متوسط التقييم",
+    "NO_RATINGS": "لا توجد تقييمات بعد"
   },
   "USERS": {
     "TITLE": "إدارة المستخدمين",
@@ -418,9 +423,5 @@
     "SKILLS": "المهارات",
     "EXPERIENCE": "الخبرة",
     "AVAILABILITY": "التوفر"
-  },
-  "PROFILE": {
-    "AVERAGE_RATING": "متوسط التقييم",
-    "NO_RATINGS": "لا توجد تقييمات بعد"
   }
 }

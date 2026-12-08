@@ -3,7 +3,9 @@ package com.example.userservice.controller;
 import com.example.userservice.entity.Client;
 import com.example.userservice.service.ClientService;
 import lombok.RequiredArgsConstructor;
+import com.example.userservice.security.OwnershipGuard;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -14,6 +16,7 @@ import java.util.List;
 public class ClientController {
 
     private final ClientService clientService;
+    private final OwnershipGuard ownershipGuard;
 
     @GetMapping
     public ResponseEntity<List<Client>> getAllClients() {
@@ -26,7 +29,9 @@ public class ClientController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Client> updateClient(@PathVariable Long id, @RequestBody Client client) {
+    public ResponseEntity<Client> updateClient(@PathVariable Long id, @RequestBody Client client,
+                                       Authentication authentication) {
+        ownershipGuard.checkSelfOrAdmin(id, authentication);
         return ResponseEntity.ok(clientService.updateClient(id, client));
     }
 }

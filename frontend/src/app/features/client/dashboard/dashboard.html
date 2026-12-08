@@ -62,7 +62,7 @@
     <div class="charts-grid">
       <div class="chart-card">
         <div class="chart-title">{{ 'DASHBOARD.CHART_PROJECTS_TIME' | translate }}</div>
-        <div class="chart-subtitle">{{ 'DASHBOARD.DEMO_DATA' | translate }}</div>
+        <div class="chart-subtitle">{{ 'DASHBOARD.LAST_6_MONTHS' | translate }}</div>
         <div style="height:200px">
           <canvas baseChart
             [data]="lineChartData"
@@ -107,7 +107,7 @@
               <div class="project-item">
                 <div class="project-main">
                   <div class="project-title">{{ project.title }}</div>
-                  <div class="project-budget">{{ project.budget | currency:'MAD ':'code' }}</div>
+                  <div class="project-budget">{{ project.budget | number:'1.0-0' }} DT</div>
                 </div>
                 <div class="project-meta">
                   <span class="status-pill" [style.background]="getStatusColor(project.status)">

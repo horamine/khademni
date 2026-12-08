@@ -1,7 +1,7 @@
 {
   "APP": {
     "TITLE": "Khademni",
-    "TAGLINE": "La plateforme freelance du Maroc"
+    "TAGLINE": "La plateforme freelance de Tunisie"
   },
   "NAV": {
     "HOME": "Accueil",
@@ -34,7 +34,7 @@
   },
   "LANDING": {
     "HERO_TITLE": "Trouvez le talent parfait pour votre projet",
-    "HERO_SUBTITLE": "Khademni connecte les clients ambitieux avec les meilleurs freelancers du Maroc. Postez votre projet, recevez des candidatures et collaborez en toute confiance.",
+    "HERO_SUBTITLE": "Khademni connecte les clients ambitieux avec les meilleurs freelancers de Tunisie. Postez votre projet, recevez des candidatures et collaborez en toute confiance.",
     "CTA_REGISTER": "Commencer gratuitement",
     "CTA_BROWSE": "Parcourir les projets",
     "STATS_PROJECTS": "Projets publiés",
@@ -176,7 +176,10 @@
     "CHART_GROWTH": "Croissance de la plateforme",
     "DEMO_DATA": "Données démo",
     "TREND_UP": "En hausse",
-    "TREND_DOWN": "En baisse"
+    "TREND_DOWN": "En baisse",
+    "LAST_6_MONTHS": "6 derniers mois",
+    "CHART_APPLICATIONS_TIME": "Candidatures dans le temps",
+    "APPLICATIONS_TOTAL": "candidatures au total"
   },
   "PROJECTS": {
     "TITLE": "Projets",
@@ -230,7 +233,9 @@
     "SAVE": "Enregistrer",
     "CANCEL": "Annuler",
     "ADD_SKILL": "Ajouter une compétence",
-    "SKILL_PLACEHOLDER": "Ex: Angular, React..."
+    "SKILL_PLACEHOLDER": "Ex: Angular, React...",
+    "AVERAGE_RATING": "Note moyenne",
+    "NO_RATINGS": "Aucune évaluation pour l'instant"
   },
   "USERS": {
     "TITLE": "Gestion des utilisateurs",
@@ -280,7 +285,6 @@
     "BACK": "Retour",
     "NEXT": "Suivant",
     "SUBMIT": "Valider",
-    "CANCEL": "Annuler",
     "OR": "ou",
     "AND": "et",
     "OF": "de",
@@ -419,9 +423,5 @@
     "SKILLS": "Compétences",
     "EXPERIENCE": "Expérience",
     "AVAILABILITY": "Disponibilité"
-  },
-  "PROFILE": {
-    "AVERAGE_RATING": "Note moyenne",
-    "NO_RATINGS": "Aucune évaluation pour l'instant"
   }
 }

@@ -3,7 +3,9 @@ package com.example.userservice.controller;
 import com.example.userservice.entity.Freelancer;
 import com.example.userservice.service.FreelancerService;
 import lombok.RequiredArgsConstructor;
+import com.example.userservice.security.OwnershipGuard;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -14,6 +16,7 @@ import java.util.List;
 public class FreelancerController {
 
     private final FreelancerService freelancerService;
+    private final OwnershipGuard ownershipGuard;
 
     @GetMapping
     public ResponseEntity<List<Freelancer>> getAllFreelancers() {
@@ -26,7 +29,9 @@ public class FreelancerController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Freelancer> updateFreelancer(@PathVariable Long id, @RequestBody Freelancer freelancer) {
+    public ResponseEntity<Freelancer> updateFreelancer(@PathVariable Long id, @RequestBody Freelancer freelancer,
+                                       Authentication authentication) {
+        ownershipGuard.checkSelfOrAdmin(id, authentication);
         return ResponseEntity.ok(freelancerService.updateFreelancer(id, freelancer));
     }
 

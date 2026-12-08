@@ -36,7 +36,7 @@ import { Application } from '../../../core/models/application.model';
           <mat-datepicker #endPicker></mat-datepicker>
         </mat-form-field>
         <mat-form-field appearance="outline" class="full-width">
-          <mat-label>{{ 'CONTRACTS.PAYMENT' | translate }} (MAD)</mat-label>
+          <mat-label>{{ 'CONTRACTS.PAYMENT' | translate }} (DT)</mat-label>
           <mat-icon matPrefix>monetization_on</mat-icon>
           <input matInput type="number" formControlName="payment" min="1" />
         </mat-form-field>

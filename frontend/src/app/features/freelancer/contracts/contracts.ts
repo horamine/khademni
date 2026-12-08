@@ -45,7 +45,7 @@ export class FreelancerContractsComponent implements OnInit {
         this.contracts.update(list => list.map(c => c.id === updated.id ? updated : c));
         this.toastr.success('Contrat accepté !');
       },
-      error: () => this.toastr.error('Erreur lors de l\'acceptation.')
+      error: () => {} // message shown by errorInterceptor
     });
   }
 
@@ -56,7 +56,7 @@ export class FreelancerContractsComponent implements OnInit {
         this.contracts.update(list => list.map(c => c.id === updated.id ? updated : c));
         this.toastr.info('Contrat rejeté.');
       },
-      error: () => this.toastr.error('Erreur lors du rejet.')
+      error: () => {} // message shown by errorInterceptor
     });
   }
 
@@ -67,7 +67,7 @@ export class FreelancerContractsComponent implements OnInit {
         this.contracts.update(list => list.map(c => c.id === updated.id ? updated : c));
         this.toastr.info('Contrat annulé.');
       },
-      error: () => this.toastr.error('Erreur lors de l\'annulation.')
+      error: () => {} // message shown by errorInterceptor
     });
   }
 

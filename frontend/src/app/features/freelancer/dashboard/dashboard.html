@@ -61,8 +61,8 @@
     <!-- Charts -->
     <div class="charts-grid">
       <div class="chart-card">
-        <div class="chart-title">{{ 'DASHBOARD.CHART_PROJECTS_TIME' | translate }}</div>
-        <div class="chart-subtitle">{{ 'DASHBOARD.DEMO_DATA' | translate }}</div>
+        <div class="chart-title">{{ 'DASHBOARD.CHART_APPLICATIONS_TIME' | translate }}</div>
+        <div class="chart-subtitle">{{ 'DASHBOARD.LAST_6_MONTHS' | translate }}</div>
         <div style="height:200px">
           <canvas baseChart
             [data]="lineChartData"
@@ -74,7 +74,7 @@
 
       <div class="chart-card">
         <div class="chart-title">{{ 'DASHBOARD.CHART_APP_STATUS' | translate }}</div>
-        <div class="chart-subtitle">{{ 'DASHBOARD.DEMO_DATA' | translate }}</div>
+        <div class="chart-subtitle">{{ totalApplications }} {{ 'DASHBOARD.APPLICATIONS_TOTAL' | translate }}</div>
         <div style="height:200px">
           <canvas baseChart
             [data]="barChartData"
@@ -166,7 +166,7 @@
                   <app-match-score-badge [score]="rec.matchScore"></app-match-score-badge>
                 </div>
                 <div class="rec-budget">
-                  <mat-icon>monetization_on</mat-icon> {{ rec.budget | number }} MAD
+                  <mat-icon>monetization_on</mat-icon> {{ rec.budget | number:'1.0-0' }} DT
                 </div>
                 @if (rec.requiredSkills?.length) {
                   <div class="rec-skills">

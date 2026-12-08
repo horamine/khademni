@@ -10,7 +10,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import com.example.userservice.entity.User;
 import com.example.userservice.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @RequiredArgsConstructor
@@ -23,10 +25,14 @@ public class AuthService {
     public AuthResponse register(RegisterRequest request) {
 
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Email déjà utilisé !");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Cet email est déjà utilisé.");
         }
 
         Role role = Role.valueOf(request.getRole().toUpperCase());
+        if (role == Role.ADMIN) {
+            // Defense in depth: the DTO already rejects ADMIN
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Impossible de créer un compte administrateur.");
+        }
         User saved;
 
         if (role == Role.FREELANCER) {
@@ -66,10 +72,10 @@ public class AuthService {
     public AuthResponse login(LoginRequest request) {
 
         User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé !"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Email ou mot de passe incorrect."));
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-            throw new RuntimeException("Mot de passe incorrect !");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Email ou mot de passe incorrect.");
         }
 
         String token = jwtService.generateToken(user.getEmail(), user.getRole().name(), user.getId(), user.getName());

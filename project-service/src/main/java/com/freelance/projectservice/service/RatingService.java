@@ -9,7 +9,9 @@ import com.freelance.projectservice.entity.Rating;
 import com.freelance.projectservice.repository.ContractRepository;
 import com.freelance.projectservice.repository.RatingRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -23,19 +25,19 @@ public class RatingService {
 
     public RatingDto createRating(CreateRatingRequest req, Long clientId) {
         Contract contract = contractRepository.findById(req.getContractId())
-                .orElseThrow(() -> new RuntimeException("Contrat introuvable."));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Contrat introuvable."));
 
         if (contract.getStatus() != ContractStatus.COMPLETED) {
-            throw new RuntimeException("Le contrat doit être complété pour soumettre une évaluation.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le contrat doit être complété pour soumettre une évaluation.");
         }
         if (!contract.getClientId().equals(clientId)) {
-            throw new RuntimeException("Seul le client du contrat peut évaluer.");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Seul le client du contrat peut évaluer.");
         }
         if (ratingRepository.findByContractId(req.getContractId()).isPresent()) {
-            throw new RuntimeException("Une évaluation existe déjà pour ce contrat.");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Une évaluation existe déjà pour ce contrat.");
         }
         if (req.getScore() == null || req.getScore() < 1 || req.getScore() > 5) {
-            throw new RuntimeException("Le score doit être entre 1 et 5.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le score doit être entre 1 et 5.");
         }
 
         Rating rating = new Rating();

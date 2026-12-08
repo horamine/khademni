@@ -11,7 +11,9 @@ import com.freelance.projectservice.repository.ApplicationRepository;
 import com.freelance.projectservice.repository.ContractRepository;
 import com.freelance.projectservice.repository.ProjectRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -25,19 +27,27 @@ public class ContractService {
     private final ApplicationRepository applicationRepository;
     private final ProjectRepository projectRepository;
 
-    public ContractDto createContract(CreateContractRequest req, Long clientId) {
+    public ContractDto createContract(CreateContractRequest req, Long clientId, String clientEmail) {
         Application application = applicationRepository.findById(req.getApplicationId())
-                .orElseThrow(() -> new RuntimeException("Candidature introuvable."));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Candidature introuvable."));
 
         if (!"ACCEPTED".equals(application.getStatus())) {
-            throw new RuntimeException("La candidature doit être acceptée avant de créer un contrat.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La candidature doit être acceptée avant de créer un contrat.");
         }
 
         Project project = projectRepository.findById(application.getProjectId())
-                .orElseThrow(() -> new RuntimeException("Projet introuvable."));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Projet introuvable."));
 
-        // Verify the client owns the project (clientId stored as email, so compare by contract clientId)
-        // We use the numeric clientId from the JWT
+        // Only the client who owns the project can create the contract
+        if (project.getClientId() == null || !project.getClientId().equalsIgnoreCase(clientEmail)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Ce projet ne vous appartient pas.");
+        }
+        if (contractRepository.findByApplicationId(req.getApplicationId()).isPresent()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Un contrat existe déjà pour cette candidature.");
+        }
+        if (req.getStartDate() != null && req.getEndDate() != null && req.getEndDate().isBefore(req.getStartDate())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La date de fin doit être après la date de début.");
+        }
 
         Contract contract = new Contract();
         contract.setApplicationId(req.getApplicationId());
@@ -62,10 +72,10 @@ public class ContractService {
     public ContractDto acceptContract(Long id, Long freelancerId) {
         Contract contract = getContractEntityById(id);
         if (!contract.getFreelancerId().equals(freelancerId)) {
-            throw new RuntimeException("Accès refusé.");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Ce contrat ne vous concerne pas.");
         }
         if (contract.getStatus() != ContractStatus.PENDING) {
-            throw new RuntimeException("Le contrat n'est pas en attente.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le contrat n'est pas en attente.");
         }
         contract.setStatus(ContractStatus.ACTIVE);
         contract.setUpdatedAt(LocalDateTime.now());
@@ -75,10 +85,10 @@ public class ContractService {
     public ContractDto rejectContract(Long id, Long freelancerId) {
         Contract contract = getContractEntityById(id);
         if (!contract.getFreelancerId().equals(freelancerId)) {
-            throw new RuntimeException("Accès refusé.");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Ce contrat ne vous concerne pas.");
         }
         if (contract.getStatus() != ContractStatus.PENDING) {
-            throw new RuntimeException("Le contrat n'est pas en attente.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le contrat n'est pas en attente.");
         }
         contract.setStatus(ContractStatus.REJECTED);
         contract.setUpdatedAt(LocalDateTime.now());
@@ -88,10 +98,10 @@ public class ContractService {
     public ContractDto completeContract(Long id, Long clientId) {
         Contract contract = getContractEntityById(id);
         if (!contract.getClientId().equals(clientId)) {
-            throw new RuntimeException("Accès refusé.");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Ce contrat ne vous concerne pas.");
         }
         if (contract.getStatus() != ContractStatus.ACTIVE) {
-            throw new RuntimeException("Le contrat doit être actif pour être complété.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le contrat doit être actif pour être complété.");
         }
         contract.setStatus(ContractStatus.COMPLETED);
         contract.setUpdatedAt(LocalDateTime.now());
@@ -108,10 +118,10 @@ public class ContractService {
     public ContractDto cancelContract(Long id, Long userId) {
         Contract contract = getContractEntityById(id);
         if (!contract.getClientId().equals(userId) && !contract.getFreelancerId().equals(userId)) {
-            throw new RuntimeException("Accès refusé.");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Ce contrat ne vous concerne pas.");
         }
         if (contract.getStatus() != ContractStatus.PENDING && contract.getStatus() != ContractStatus.ACTIVE) {
-            throw new RuntimeException("Seuls les contrats en attente ou actifs peuvent être annulés.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Seuls les contrats en attente ou actifs peuvent être annulés.");
         }
         contract.setStatus(ContractStatus.CANCELLED);
         contract.setUpdatedAt(LocalDateTime.now());
@@ -166,7 +176,7 @@ public class ContractService {
 
     private Contract getContractEntityById(Long id) {
         return contractRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Contrat introuvable."));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Contrat introuvable."));
     }
 
     private String getProjectTitle(Long projectId) {

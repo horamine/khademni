@@ -80,7 +80,6 @@ export class AdminProjectsComponent implements OnInit {
       },
       error: () => {
         this.deletingId.set(null);
-        this.toastr.error('Erreur lors de la suppression.');
       }
     });
   }

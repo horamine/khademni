@@ -62,7 +62,7 @@
             <p class="project-description">{{ project.description | slice:0:120 }}{{ (project.description?.length ?? 0) > 120 ? '...' : '' }}</p>
             <div class="project-budget">
               <mat-icon>monetization_on</mat-icon>
-              <strong>{{ project.budget | currency:'MAD ':'code' }}</strong>
+              <strong>{{ project.budget | number:'1.0-0' }} DT</strong>
             </div>
             @if (project.requiredSkills?.length) {
               <div class="skills-row">
