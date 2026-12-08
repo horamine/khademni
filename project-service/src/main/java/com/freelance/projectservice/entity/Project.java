@@ -1,6 +1,10 @@
 package com.freelance.projectservice.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -14,7 +18,13 @@ public class Project {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Le titre est obligatoire.")
+    @Size(min = 5, max = 150, message = "Le titre doit contenir entre 5 et 150 caractères.")
+    @Column(length = 150)
     private String title;
+    @NotBlank(message = "La description est obligatoire.")
+    @Size(min = 20, max = 5000, message = "La description doit contenir entre 20 et 5000 caractères.")
+    @Column(length = 5000)
     private String description;
 
     @ElementCollection
@@ -23,6 +33,8 @@ public class Project {
     @Column(name = "skill")
     private List<String> requiredSkills;
 
+    @NotNull(message = "Le budget est obligatoire.")
+    @Positive(message = "Le budget doit être positif.")
     private Double budget;
 
     @Enumerated(EnumType.STRING)

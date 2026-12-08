@@ -5,6 +5,7 @@ import com.freelance.projectservice.dto.FreelancerRatingSummary;
 import com.freelance.projectservice.dto.RatingDto;
 import com.freelance.projectservice.service.RatingService;
 import lombok.RequiredArgsConstructor;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -22,7 +23,7 @@ public class RatingController {
 
     @PostMapping
     @PreAuthorize("hasRole('CLIENT')")
-    public ResponseEntity<RatingDto> createRating(@RequestBody CreateRatingRequest req,
+    public ResponseEntity<RatingDto> createRating(@Valid @RequestBody CreateRatingRequest req,
                                                     Authentication authentication) {
         Long clientId = getUserId(authentication);
         return ResponseEntity.ok(ratingService.createRating(req, clientId));

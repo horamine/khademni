@@ -80,7 +80,6 @@ export class ClientProjectsComponent implements OnInit {
       },
       error: () => {
         this.deleting.set(null);
-        this.toastr.error('Erreur lors de la suppression.');
       }
     });
   }

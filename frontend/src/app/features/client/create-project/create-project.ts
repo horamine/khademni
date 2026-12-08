@@ -89,7 +89,6 @@ export class CreateProjectComponent implements OnInit {
       },
       error: () => {
         this.loading.set(false);
-        this.toastr.error('Erreur. Veuillez réessayer.');
       }
     });
   }

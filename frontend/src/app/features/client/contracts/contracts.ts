@@ -78,7 +78,7 @@ export class ClientContractsComponent implements OnInit {
         this.contracts.update(list => list.map(c => c.id === updated.id ? updated : c));
         this.toastr.success('Contrat terminé !');
       },
-      error: () => this.toastr.error('Erreur lors de la complétion.')
+      error: () => {} // message shown by errorInterceptor
     });
   }
 
@@ -89,7 +89,7 @@ export class ClientContractsComponent implements OnInit {
         this.contracts.update(list => list.map(c => c.id === updated.id ? updated : c));
         this.toastr.info('Contrat annulé.');
       },
-      error: () => this.toastr.error('Erreur lors de l\'annulation.')
+      error: () => {} // message shown by errorInterceptor
     });
   }
 
@@ -109,7 +109,7 @@ export class ClientContractsComponent implements OnInit {
             });
             this.toastr.success('Évaluation envoyée !');
           },
-          error: (err) => this.toastr.error(err?.error?.message || 'Erreur lors de l\'évaluation.')
+          error: () => {} // message shown by errorInterceptor
         });
       }
     });

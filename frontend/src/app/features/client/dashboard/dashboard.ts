@@ -11,6 +11,7 @@ import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartData } from 'chart.js';
+import { countByMonth } from '../../../core/utils/chart-utils';
 
 @Component({
   selector: 'app-client-dashboard',
@@ -32,11 +33,11 @@ export class ClientDashboardComponent implements OnInit {
   get inProgressProjects(): number { return this.projects().filter(p => p.status === ProjectStatus.IN_PROGRESS).length; }
   get closedProjects(): number { return this.projects().filter(p => p.status === ProjectStatus.CLOSED || p.status === ProjectStatus.COMPLETED).length; }
 
-  // Line chart — projects over time (mock months)
+  // Line chart — projects created per month (last 6 months, real data)
   lineChartData: ChartConfiguration<'line'>['data'] = {
-    labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jun'],
+    labels: countByMonth([]).labels,
     datasets: [{
-      data: [1, 2, 2, 3, 4, 5],
+      data: countByMonth([]).data,
       label: 'Projets',
       borderColor: '#FF6B35',
       backgroundColor: 'rgba(255,107,53,0.1)',
@@ -75,6 +76,11 @@ export class ClientDashboardComponent implements OnInit {
   }
 
   private updateCharts(projects: Project[]): void {
+    const perMonth = countByMonth(projects.map(p => p.createdAt));
+    this.lineChartData = {
+      labels: perMonth.labels,
+      datasets: [{ ...this.lineChartData.datasets[0], data: perMonth.data }]
+    };
     const open = projects.filter(p => p.status === ProjectStatus.OPEN).length;
     const inProgress = projects.filter(p => p.status === ProjectStatus.IN_PROGRESS).length;
     const done = projects.filter(p => p.status === ProjectStatus.CLOSED || p.status === ProjectStatus.COMPLETED).length;

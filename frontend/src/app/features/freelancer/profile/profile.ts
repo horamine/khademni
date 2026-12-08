@@ -98,7 +98,6 @@ export class FreelancerProfileComponent implements OnInit {
       },
       error: () => {
         this.saving.set(false);
-        this.toastr.error('Erreur lors de la sauvegarde.');
       }
     });
   }

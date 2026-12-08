@@ -61,7 +61,6 @@ export class ClientProjectDetailComponent implements OnInit {
       },
       error: () => {
         this.loading.set(false);
-        this.toastr.error('Projet introuvable.');
         this.router.navigate(['/client/projects']);
       }
     });
@@ -98,7 +97,6 @@ export class ClientProjectDetailComponent implements OnInit {
       },
       error: () => {
         this.processingId.set(null);
-        this.toastr.error('Erreur lors de l\'acceptation.');
       }
     });
   }
@@ -114,7 +112,6 @@ export class ClientProjectDetailComponent implements OnInit {
       },
       error: () => {
         this.processingId.set(null);
-        this.toastr.error('Erreur lors du rejet.');
       }
     });
   }
@@ -133,7 +130,7 @@ export class ClientProjectDetailComponent implements OnInit {
           payment: result.payment
         }).subscribe({
           next: () => this.toastr.success('Contrat créé !'),
-          error: (err) => this.toastr.error(err?.error?.message || 'Erreur lors de la création du contrat.')
+          error: () => {} // message shown by errorInterceptor
         });
       }
     });
@@ -146,7 +143,7 @@ export class ClientProjectDetailComponent implements OnInit {
         this.toastr.success('Projet supprimé.');
         this.router.navigate(['/client/projects']);
       },
-      error: () => this.toastr.error('Erreur lors de la suppression.')
+      error: () => {} // message shown by errorInterceptor
     });
   }
 

@@ -8,6 +8,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslateModule } from '@ngx-translate/core';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartData } from 'chart.js';
+import { countByMonth } from '../../../core/utils/chart-utils';
 import { UserService } from '../../../core/services/user.service';
 import { ProjectService } from '../../../core/services/project.service';
 import { ContractService } from '../../../core/services/contract.service';
@@ -52,12 +53,12 @@ export class AdminDashboardComponent implements OnInit {
     scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
   };
 
-  // Line chart — platform growth (mock)
+  // Line chart — new users and projects per month (last 6 months, real data)
   growthLineData: ChartConfiguration<'line'>['data'] = {
-    labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jun'],
+    labels: countByMonth([]).labels,
     datasets: [
       {
-        data: [2, 5, 8, 12, 18, 25],
+        data: countByMonth([]).data,
         label: 'Utilisateurs',
         borderColor: '#FF6B35',
         backgroundColor: 'rgba(255,107,53,0.1)',
@@ -65,7 +66,7 @@ export class AdminDashboardComponent implements OnInit {
         tension: 0.4,
       },
       {
-        data: [1, 3, 5, 7, 11, 15],
+        data: countByMonth([]).data,
         label: 'Projets',
         borderColor: '#004E89',
         backgroundColor: 'rgba(0,78,137,0.1)',
@@ -112,6 +113,7 @@ export class AdminDashboardComponent implements OnInit {
         const fl = users.filter(u => u.role === Role.FREELANCER).length;
         const cl = users.filter(u => u.role === Role.CLIENT).length;
         const ad = users.filter(u => u.role === Role.ADMIN).length;
+        this.updateGrowth(0, countByMonth(users.map(u => u.createdAt)));
         this.usersBarData = {
           ...this.usersBarData,
           datasets: [{ ...this.usersBarData.datasets[0], data: [fl, cl, ad] }]
@@ -127,6 +129,7 @@ export class AdminDashboardComponent implements OnInit {
         const open = projects.filter(p => p.status === ProjectStatus.OPEN).length;
         const inProg = projects.filter(p => p.status === ProjectStatus.IN_PROGRESS).length;
         const done2 = projects.filter(p => p.status === ProjectStatus.CLOSED || p.status === ProjectStatus.COMPLETED).length;
+        this.updateGrowth(1, countByMonth(projects.map(p => p.createdAt)));
         this.projectsDonutData = {
           ...this.projectsDonutData,
           datasets: [{ ...this.projectsDonutData.datasets[0], data: [open, inProg, done2] }]
@@ -151,5 +154,9 @@ export class AdminDashboardComponent implements OnInit {
       error: done
     });
   }
-}
 
+  private updateGrowth(datasetIndex: number, perMonth: { labels: string[]; data: number[] }): void {
+    const datasets = this.growthLineData.datasets.map((d, i) => i === datasetIndex ? { ...d, data: perMonth.data } : d);
+    this.growthLineData = { labels: perMonth.labels, datasets };
+  }
+}

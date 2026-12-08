@@ -9,6 +9,7 @@ import { MatChipsModule } from '@angular/material/chips';
 import { TranslateModule } from '@ngx-translate/core';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartData } from 'chart.js';
+import { countByMonth } from '../../../core/utils/chart-utils';
 import { ApplicationService } from '../../../core/services/application.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { MatchService } from '../../../core/services/match.service';
@@ -38,11 +39,11 @@ export class FreelancerDashboardComponent implements OnInit {
   get pendingApplications(): number { return this.applications().filter(a => a.status === ApplicationStatus.PENDING).length; }
   get rejectedApplications(): number { return this.applications().filter(a => a.status === ApplicationStatus.REJECTED).length; }
 
-  // Line chart — applications over time
+  // Line chart — applications sent per month (last 6 months, real data)
   lineChartData: ChartConfiguration<'line'>['data'] = {
-    labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jun'],
+    labels: countByMonth([]).labels,
     datasets: [{
-      data: [0, 1, 1, 2, 3, 4],
+      data: countByMonth([]).data,
       label: 'Candidatures',
       borderColor: '#004E89',
       backgroundColor: 'rgba(0,78,137,0.1)',
@@ -57,15 +58,15 @@ export class FreelancerDashboardComponent implements OnInit {
     scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
   };
 
-  // Bar chart — success rate vs peers (mock)
+  // Bar chart — applications by status (real data)
   barChartData: ChartData<'bar'> = {
-    labels: ['Toi', 'Pair 1', 'Pair 2', 'Pair 3', 'Pair 4'],
-    datasets: [{ data: [0, 45, 38, 52, 41], label: '% Accepté', backgroundColor: ['#FF6B35', '#004E8980', '#004E8980', '#004E8980', '#004E8980'] }]
+    labels: ['Acceptées', 'En attente', 'Refusées'],
+    datasets: [{ data: [0, 0, 0], label: 'Candidatures', backgroundColor: ['#00B894', '#FDCB6E', '#E74C3C'] }]
   };
   barChartOptions: ChartConfiguration<'bar'>['options'] = {
     responsive: true, maintainAspectRatio: false,
     plugins: { legend: { display: false } },
-    scales: { y: { beginAtZero: true, max: 100 } }
+    scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
   };
 
   ngOnInit(): void {
@@ -97,12 +98,17 @@ export class FreelancerDashboardComponent implements OnInit {
   }
 
   private updateCharts(apps: Application[]): void {
-    const total = apps.length;
-    const accepted = apps.filter(a => a.status === ApplicationStatus.ACCEPTED).length;
-    const rate = total > 0 ? Math.round((accepted / total) * 100) : 0;
+    const perMonth = countByMonth(apps.map(a => a.appliedAt));
+    this.lineChartData = {
+      labels: perMonth.labels,
+      datasets: [{ ...this.lineChartData.datasets[0], data: perMonth.data }]
+    };
     this.barChartData = {
       ...this.barChartData,
-      datasets: [{ ...this.barChartData.datasets[0], data: [rate, 45, 38, 52, 41] }]
+      datasets: [{
+        ...this.barChartData.datasets[0],
+        data: [this.acceptedApplications, this.pendingApplications, this.rejectedApplications]
+      }]
     };
   }
 

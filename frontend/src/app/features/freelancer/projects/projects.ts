@@ -131,7 +131,6 @@ export class FreelancerProjectsComponent implements OnInit {
       },
       error: () => {
         this.applyingTo.set(null);
-        this.toastr.error('Erreur lors de l\'envoi de la candidature.');
       }
     });
   }

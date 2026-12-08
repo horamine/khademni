@@ -28,6 +28,22 @@ Then open `http://localhost:4200` in your browser.
 
 On Windows you can also just double-click `start.bat` (and `stop.bat` to stop).
 
+To reset the database (deletes all data):
+
+```bash
+docker compose down -v
+```
+
+Default admin account: `admin@khademni.com` / `Admin@123` (change it with the `DEFAULT_ADMIN_EMAIL` / `DEFAULT_ADMIN_PASSWORD` env vars). Public registration only allows `CLIENT` and `FREELANCER` accounts.
+
+## Error format
+
+Every API error returns the same JSON body, which the frontend displays as-is:
+
+```json
+{ "status": 403, "message": "Ce projet ne vous appartient pas.", "timestamp": "..." }
+```
+
 To stop:
 
 ```bash

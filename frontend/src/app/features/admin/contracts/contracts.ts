@@ -71,7 +71,7 @@ export class AdminContractsComponent implements OnInit {
         this.toastr.success('Contrat annulé.');
         this.loadContracts();
       },
-      error: () => this.toastr.error('Erreur lors de l\'annulation.')
+      error: () => {} // message shown by errorInterceptor
     });
   }
 

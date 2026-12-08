@@ -51,7 +51,7 @@
               <mat-icon color="primary">monetization_on</mat-icon>
               <div>
                 <div class="detail-label">Budget</div>
-                <div class="detail-value">{{ project()!.budget | currency:'MAD ':'code' }}</div>
+                <div class="detail-value">{{ project()!.budget | number:'1.0-0' }} DT</div>
               </div>
             </div>
             @if (project()!.deadline) {
@@ -124,7 +124,7 @@
                   @if (app.proposedBudget) {
                     <div class="proposed-budget">
                       <mat-icon>monetization_on</mat-icon>
-                      Budget proposé: <strong>{{ app.proposedBudget | currency:'MAD ':'code' }}</strong>
+                      Budget proposé: <strong>{{ app.proposedBudget | number:'1.0-0' }} DT</strong>
                     </div>
                   }
 

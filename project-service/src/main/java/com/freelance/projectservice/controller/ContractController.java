@@ -4,6 +4,8 @@ import com.freelance.projectservice.dto.ContractDto;
 import com.freelance.projectservice.dto.CreateContractRequest;
 import com.freelance.projectservice.service.ContractService;
 import lombok.RequiredArgsConstructor;
+import com.freelance.projectservice.security.CurrentUser;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -21,10 +23,10 @@ public class ContractController {
 
     @PostMapping
     @PreAuthorize("hasRole('CLIENT')")
-    public ResponseEntity<ContractDto> createContract(@RequestBody CreateContractRequest req,
+    public ResponseEntity<ContractDto> createContract(@Valid @RequestBody CreateContractRequest req,
                                                        Authentication authentication) {
         Long clientId = getUserId(authentication);
-        return ResponseEntity.ok(contractService.createContract(req, clientId));
+        return ResponseEntity.ok(contractService.createContract(req, clientId, authentication.getName()));
     }
 
     @GetMapping("/mine")
@@ -88,12 +90,16 @@ public class ContractController {
     }
 
     @GetMapping("/freelancer/{freelancerId}")
-    public ResponseEntity<List<ContractDto>> getContractsByFreelancer(@PathVariable Long freelancerId) {
+    public ResponseEntity<List<ContractDto>> getContractsByFreelancer(@PathVariable Long freelancerId,
+                                                                      Authentication authentication) {
+        checkSelfOrAdmin(freelancerId, authentication);
         return ResponseEntity.ok(contractService.getContractsForFreelancer(freelancerId));
     }
 
     @GetMapping("/client/{clientId}")
-    public ResponseEntity<List<ContractDto>> getContractsByClient(@PathVariable Long clientId) {
+    public ResponseEntity<List<ContractDto>> getContractsByClient(@PathVariable Long clientId,
+                                                                  Authentication authentication) {
+        checkSelfOrAdmin(clientId, authentication);
         return ResponseEntity.ok(contractService.getContractsForClient(clientId));
     }
 
@@ -110,6 +116,12 @@ public class ContractController {
             return ResponseEntity.ok(contractService.getContract(id));
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    private void checkSelfOrAdmin(Long userId, Authentication authentication) {
+        if (!CurrentUser.isAdmin(authentication) && !userId.equals(CurrentUser.id(authentication))) {
+            throw CurrentUser.forbidden("Vous ne pouvez voir que vos propres contrats.");
         }
     }
 

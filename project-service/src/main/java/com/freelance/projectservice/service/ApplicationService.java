@@ -1,27 +1,44 @@
 package com.freelance.projectservice.service;
 
 import com.freelance.projectservice.entity.Application;
+import com.freelance.projectservice.entity.Project;
+import com.freelance.projectservice.entity.ProjectStatus;
 import com.freelance.projectservice.repository.ApplicationRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
 public class ApplicationService {
 
-    private final ApplicationRepository applicationRepository;
+    private static final Set<String> ALLOWED_STATUSES = Set.of("PENDING", "ACCEPTED", "REJECTED");
 
-    public Application applyToProject(Application application) {
-        if (applicationRepository.existsByProjectIdAndFreelancerId(
-                application.getProjectId(), application.getFreelancerId())) {
-            throw new RuntimeException("Vous avez déjà postulé à ce projet !");
+    private final ApplicationRepository applicationRepository;
+    private final ProjectService projectService;
+
+    /** The freelancer id always comes from the JWT, never from the request body. */
+    public Application applyToProject(Application application, Long freelancerId) {
+        Project project = projectService.getProjectById(application.getProjectId());
+        if (project.getStatus() != ProjectStatus.OPEN) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Ce projet n'accepte plus de candidatures.");
         }
+        if (applicationRepository.existsByProjectIdAndFreelancerId(project.getId(), freelancerId)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Vous avez déjà postulé à ce projet.");
+        }
+        application.setId(null);
+        application.setFreelancerId(freelancerId);
+        application.setStatus("PENDING");
         return applicationRepository.save(application);
     }
 
-    public List<Application> getApplicationsByProject(Long projectId) {
+    /** Only the owner of the project (or an admin) can see its applications. */
+    public List<Application> getApplicationsByProject(Long projectId, String email, boolean admin) {
+        projectService.checkOwner(projectService.getProjectById(projectId), email, admin);
         return applicationRepository.findByProjectId(projectId);
     }
 
@@ -29,15 +46,21 @@ public class ApplicationService {
         return applicationRepository.findByFreelancerId(freelancerId);
     }
 
-    public Application updateApplicationStatus(Long id, String status) {
+    /** Only the owner of the project (or an admin) can accept or reject an application. */
+    public Application updateApplicationStatus(Long id, String status, String email, boolean admin) {
+        String newStatus = status.trim().toUpperCase();
+        if (!ALLOWED_STATUSES.contains(newStatus)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Statut invalide. Valeurs possibles : PENDING, ACCEPTED, REJECTED.");
+        }
         Application application = getApplicationById(id);
-        application.setStatus(status);
+        projectService.checkOwner(projectService.getProjectById(application.getProjectId()), email, admin);
+        application.setStatus(newStatus);
         return applicationRepository.save(application);
     }
 
     public Application getApplicationById(Long id) {
         return applicationRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Application non trouvée !"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Candidature introuvable."));
     }
 
     public List<Application> getAllApplications() {
