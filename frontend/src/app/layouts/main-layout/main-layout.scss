@@ -151,20 +151,7 @@
     color: var(--text);
     margin-inline-start: 8px;
 
-    .brand-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-arabic);
-      font-weight: 800;
-      font-size: 1rem;
-      color: white;
-    }
-
+    
     .brand-text {
       font-weight: 700;
       font-size: 1.1rem;
