@@ -10,6 +10,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslateModule } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '../../../core/services/auth.service';
+import { LogoComponent } from '../../../shared/components/logo/logo';
 import { Role } from '../../../core/models/user.model';
 
 @Component({
@@ -24,7 +25,8 @@ import { Role } from '../../../core/models/user.model';
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
-    TranslateModule
+    TranslateModule,
+    LogoComponent
   ],
   templateUrl: './register.html',
   styleUrl: './register.scss'

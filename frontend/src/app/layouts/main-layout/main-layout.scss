@@ -24,32 +24,15 @@
     .brand-link {
       display: flex;
       align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: white;
+      min-height: 32px;
+      color: var(--k-creme);
       overflow: hidden;
 
-      .brand-logo {
-        width: 36px;
-        height: 36px;
-        border-radius: 8px;
-        background: var(--primary);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-arabic);
-        font-weight: 800;
-        font-size: 1.2rem;
-        flex-shrink: 0;
-        color: white;
-      }
-
-      .brand-name {
-        font-weight: 700;
-        font-size: 1.2rem;
-        letter-spacing: 0.5px;
-        white-space: nowrap;
-        font-family: var(--font-heading);
+      .brand-mini {
+        font-size: 26px;
+        color: var(--k-creme);
+        text-decoration: none;
+        padding-inline-start: 6px;
       }
     }
   }

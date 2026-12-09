@@ -6,11 +6,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from '../../core/services/auth.service';
 import { Router } from '@angular/router';
+import { LogoComponent } from '../../shared/components/logo/logo';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, CommonModule, MatButtonModule, MatIconModule, TranslateModule],
+  imports: [RouterLink, CommonModule, MatButtonModule, MatIconModule, TranslateModule, LogoComponent],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })

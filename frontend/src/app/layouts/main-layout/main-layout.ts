@@ -13,6 +13,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from '../../core/services/auth.service';
 import { ThemeService } from '../../core/services/theme.service';
 import { Role } from '../../core/models/user.model';
+import { LogoComponent } from '../../shared/components/logo/logo';
 
 @Component({
   selector: 'app-main-layout',
@@ -21,7 +22,8 @@ import { Role } from '../../core/models/user.model';
     CommonModule, RouterOutlet, RouterLink, RouterLinkActive,
     MatToolbarModule, MatButtonModule, MatIconModule, MatMenuModule,
     MatSidenavModule, MatListModule, MatDividerModule, MatTooltipModule,
-    TranslateModule
+    TranslateModule,
+    LogoComponent
   ],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss'

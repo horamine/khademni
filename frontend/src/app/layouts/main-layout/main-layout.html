@@ -8,12 +8,13 @@
       class="app-sidenav">
 
       <div class="sidenav-header">
-  <a routerLink="/" class="brand-link">
-    <img src="darkerr-blue-logo.png" alt="Khademni Logo" class="brand-logo" style="height: 45px;px; max-height:40px; width:auto; border:none; border-radius:0; background:transparent;" />
-    @if (!sidenavCollapsed()) {
-      <span class="brand-name">Khademni</span>
+  <div class="brand-link">
+    @if (sidenavCollapsed()) {
+      <a routerLink="/" class="k-wordmark brand-mini" aria-label="Khademni">k<span class="k-dot">.</span></a>
+    } @else {
+      <app-logo [size]="22" />
     }
-  </a>
+  </div>
 </div>
 
       @if (!sidenavCollapsed()) {
@@ -69,10 +70,7 @@
       </button>
 
       @if (!authService.isAuthenticated()) {
-        <a routerLink="/" class="toolbar-brand">
-           <img src="logo.png" alt="Khademni Logo" class="brand-logo" style="height:45px; max-height:50px; width:auto;" />
-          <span class="brand-text">Khademni</span>
-        </a>
+        <app-logo class="toolbar-brand" [size]="24" />
       }
 
       <span class="spacer"></span>

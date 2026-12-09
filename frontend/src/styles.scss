@@ -234,6 +234,9 @@ button:focus-visible {
   letter-spacing: -0.05em;
   color: inherit;
   white-space: nowrap;
+  // Mot latin : en arabe, le point final reste à droite
+  direction: ltr;
+  unicode-bidi: isolate;
 
   .k-dot { color: var(--k-safran); }
 }
