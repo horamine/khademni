@@ -294,6 +294,12 @@
     "FRENCH": "Français",
     "ARABIC": "العربية"
   },
+  "RATING": {
+    "LABEL": "Note sur 5",
+    "STAR_ONE": "1 étoile sur 5",
+    "STAR_MANY": "{{n}} étoiles sur 5",
+    "SUMMARY": "Note : {{score}} sur 5"
+  },
   "STATUS": {
     "OPEN": "Ouvert",
     "IN_PROGRESS": "En cours",
