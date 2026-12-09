@@ -32,7 +32,7 @@ public class ProjectClientIdSchemaMigration {
                 "SELECT data_type FROM information_schema.columns "
                         + "WHERE table_schema = current_schema() AND table_name = 'projects' AND column_name = 'client_id'",
                 String.class);
-        if (types.isEmpty() || !"character varying".equals(types.get(0))) {
+        if (types.isEmpty() || !"character varying".equalsIgnoreCase(types.get(0))) {
             return;
         }
         log.info("Migrating projects.client_id from email to numeric user id (schema)");

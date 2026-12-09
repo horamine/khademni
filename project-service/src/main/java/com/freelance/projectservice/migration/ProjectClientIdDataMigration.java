@@ -80,7 +80,8 @@ public class ProjectClientIdDataMigration implements ApplicationRunner {
         }
     }
 
-    private void migrate() {
+    /** One pass of the migration; package-private for the tests. */
+    void migrate() {
         List<String> emails = pendingEmails();
         if (emails.isEmpty()) {
             return;
