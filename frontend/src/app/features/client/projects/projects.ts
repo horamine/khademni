@@ -12,6 +12,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { FormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
 import { ProjectService } from '../../../core/services/project.service';
 import { Project, ProjectStatus } from '../../../core/models/project.model';
 
@@ -21,7 +22,7 @@ import { Project, ProjectStatus } from '../../../core/models/project.model';
   imports: [
     CommonModule, RouterLink,
     MatCardModule, MatButtonModule, MatIconModule, MatChipsModule,
-    MatProgressSpinnerModule, MatFormFieldModule, MatInputModule, MatSelectModule, FormsModule
+    MatProgressSpinnerModule, MatFormFieldModule, MatInputModule, MatSelectModule, FormsModule, TranslateModule
   ],
   templateUrl: './projects.html',
   styleUrl: './projects.scss'

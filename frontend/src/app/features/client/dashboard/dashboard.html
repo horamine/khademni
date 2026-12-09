@@ -111,7 +111,7 @@
                 </div>
                 <div class="project-meta">
                   <span class="status-pill" [style.background]="getStatusColor(project.status)">
-                    {{ project.status }}
+                    {{ 'STATUS.' + project.status | translate }}
                   </span>
                   <span class="project-date">{{ project.createdAt | date:'dd/MM/yyyy' }}</span>
                 </div>

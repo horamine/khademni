@@ -23,7 +23,7 @@
           <mat-label>Statut</mat-label>
           <mat-select [(ngModel)]="statusFilter" (ngModelChange)="applyFilters()">
             @for (s of statuses; track s) {
-              <mat-option [value]="s">{{ s || 'Tous les statuts' }}</mat-option>
+              <mat-option [value]="s">{{ (s ? 'STATUS.' + s : 'PROJECTS.ALL_STATUSES') | translate }}</mat-option>
             }
           </mat-select>
         </mat-form-field>
@@ -53,7 +53,7 @@
             </mat-card-subtitle>
             <div class="card-badge">
               <span class="status-pill" [style.background]="getStatusColor(project.status)">
-                {{ project.status }}
+                {{ 'STATUS.' + project.status | translate }}
               </span>
             </div>
           </mat-card-header>

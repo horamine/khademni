@@ -14,7 +14,7 @@
           <h1 class="page-title">{{ project()!.title }}</h1>
           <div class="header-meta">
             <span class="status-pill" [style.background]="getStatusColor(project()!.status)">
-              {{ project()!.status }}
+              {{ 'STATUS.' + project()!.status | translate }}
             </span>
             <span class="meta-info">Créé le {{ project()!.createdAt | date:'dd/MM/yyyy' }}</span>
           </div>
@@ -110,7 +110,7 @@
                       <div class="applicant-date">Postulé le {{ app.appliedAt | date:'dd/MM/yyyy HH:mm' }}</div>
                     </div>
                     <span class="status-pill" [style.background]="getStatusColor(app.status)">
-                      {{ app.status }}
+                      {{ 'APPLICATIONS.' + app.status | translate }}
                     </span>
                   </div>
 

@@ -97,7 +97,7 @@
           }
 
           <span class="status-pill" [style.background]="getStatusColor(app.status)">
-            {{ app.status }}
+            {{ 'APPLICATIONS.' + app.status | translate }}
           </span>
         </div>
       }
