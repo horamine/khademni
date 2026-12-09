@@ -4,6 +4,7 @@ import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/materia
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
@@ -16,7 +17,7 @@ import { toLocalIsoDate } from '../../../core/adapters/dd-mm-yyyy-date-adapter';
   standalone: true,
   imports: [
     CommonModule, ReactiveFormsModule,
-    MatDialogModule, MatButtonModule, MatFormFieldModule, MatInputModule,
+    MatDialogModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatIconModule,
     MatDatepickerModule, TranslateModule
   ],
   template: `

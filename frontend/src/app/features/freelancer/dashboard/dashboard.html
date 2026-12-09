@@ -111,7 +111,7 @@
                   <div class="app-date">{{ app.appliedAt | date:'dd/MM/yyyy' }}</div>
                 </div>
                 <span class="status-pill" [style.background]="getStatusColor(app.status)">
-                  {{ app.status }}
+                  {{ 'APPLICATIONS.' + app.status | translate }}
                 </span>
               </div>
             }
@@ -166,7 +166,7 @@
                   <app-match-score-badge [score]="rec.matchScore"></app-match-score-badge>
                 </div>
                 <div class="rec-budget">
-                  <mat-icon>monetization_on</mat-icon> {{ rec.budget | number:'1.0-0' }} DT
+                  <mat-icon>monetization_on</mat-icon> {{ rec.budget | amount }} DT
                 </div>
                 @if (rec.requiredSkills?.length) {
                   <div class="rec-skills">
