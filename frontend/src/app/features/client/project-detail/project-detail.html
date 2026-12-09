@@ -106,7 +106,7 @@
                       <mat-icon>person</mat-icon>
                     </div>
                     <div class="applicant-details">
-                      <div class="applicant-name">Freelancer #{{ app.freelancerId }}</div>
+                      <div class="applicant-name">{{ app.freelancerName || ('Freelancer #' + app.freelancerId) }}</div>
                       <div class="applicant-date">Postulé le {{ app.appliedAt | date:'dd/MM/yyyy HH:mm' }}</div>
                     </div>
                     <span class="status-pill" [style.background]="getStatusColor(app.status)">

@@ -28,7 +28,7 @@
               {{ contract.projectTitle || ('CONTRACTS.CONTRACT_ID' | translate) + contract.id }}
             </mat-card-title>
             <mat-card-subtitle>
-              Freelancer #{{ contract.freelancerId }}
+              {{ contract.freelancerName || ('Freelancer #' + contract.freelancerId) }}
             </mat-card-subtitle>
           </mat-card-header>
           <mat-card-content>
