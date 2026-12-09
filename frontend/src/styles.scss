@@ -156,6 +156,11 @@ html {
     outlined-container-shape: 18px,
     filled-container-shape: 18px,
   ));
+
+  // Champs de saisie aux coins doux
+  @include mat.form-field-overrides((
+    outlined-container-shape: 14px,
+  ));
 }
 
 html[data-theme="dark"] {
