@@ -1,6 +1,6 @@
 # État des lieux de Khademni (9 décembre 2026)
 
-Branche : `corrections-etat-des-lieux`. Sections 1 à 5 : premier passage. Section 6 : corrections et nouveau passage complet.
+Branches : `corrections-etat-des-lieux`, puis `corrections-points-ouverts`. Sections 1 à 5 : premier passage. Section 6 : corrections et nouveau passage complet. Section 6.9 : correction des derniers points ouverts.
 
 ## Résumé
 
@@ -9,7 +9,8 @@ Branche : `corrections-etat-des-lieux`. Sections 1 à 5 : premier passage. Secti
 - **Parcours complet** : il marche de bout en bout, de l'inscription à la notation. La note est bien enregistrée côté serveur.
 - **Bugs trouvés** : 1 bug de données (les dates de contrat sont décalées d'un jour), 1 problème de format de date, et plusieurs défauts d'affichage. Aucun ne bloque le parcours.
 - **Corrigés sur cette branche** : les deux bugs de date (section 5), puis les points 2 à 6 et 8 et 11 de la liste ci-dessous, la gateway en Spring Boot 4.0.5 et la suppression d'application-service (section 6). Le parcours rejoué après corrections fonctionne de bout en bout.
-- **Encore ouverts** : statuts en anglais, format des montants, accessibilité des étoiles, icône manquante dans le dialogue de contrat, endpoints actuator exposés (section 6.9).
+- **Corrigés ensuite** (branche `corrections-points-ouverts`, section 6.9) : endpoints actuator exposés, icône manquante dans le dialogue de contrat, statuts en anglais, format des montants, accessibilité des étoiles.
+- **Encore ouvert** : la suppression de la colonne `projects.legacy_client_email` (section 6.10).
 
 ## 1. Compilation
 
@@ -71,10 +72,10 @@ Aucune erreur JavaScript dans la console. Seul un avertissement revient : ngx-tr
 
 5. ✅ *Corrigé (6.3).* Des identifiants s'affichent à la place des noms : « Projet #2 » dans les candidatures du freelancer, « Freelancer #5 » et « Client #4 » dans les candidatures et les contrats. Pour les contrats, l'API renvoie `clientName` et `freelancerName` à `null` : c'est le backend qui ne remplit pas les noms.
 6. ✅ *Corrigé (6.3).* Après l'acceptation ou la fin d'un contrat, son titre passe de « Site vitrine Angular… » à « Contrat #2 ».
-7. Certains statuts restent en anglais : `OPEN`, `IN_PROGRESS`, `PENDING`, `ACCEPTED` sur la page détail du projet et dans les candidatures. Les contrats, eux, sont bien traduits (« En attente », « Actif », « Terminé »).
+7. ✅ *Corrigé (6.9).* Certains statuts restent en anglais : `OPEN`, `IN_PROGRESS`, `PENDING`, `ACCEPTED` sur la page détail du projet et dans les candidatures. Les contrats, eux, sont bien traduits (« En attente », « Actif », « Terminé »).
 8. ✅ *Corrigé (6.4).* Le paiement du contrat est pré-rempli avec le budget du projet (1500 DT) au lieu du montant proposé par le freelancer (1400 DT).
-9. Les montants suivent le format anglais (`1,400 DT`) au lieu du format français (`1 400 DT`).
-10. Les étoiles de la notation sont des icônes `aria-hidden` : elles sont inutilisables au clavier ou avec un lecteur d'écran.
+9. ✅ *Corrigé (6.9).* Les montants suivent le format anglais (`1,400 DT`) au lieu du format français (`1 400 DT`).
+10. ✅ *Corrigé (6.9).* Les étoiles de la notation sont des icônes `aria-hidden` : elles sont inutilisables au clavier ou avec un lecteur d'écran.
 
 ### Cohérence des données
 
@@ -172,11 +173,20 @@ Aucune erreur dans la console du navigateur.
 
 Les tests automatiques des services (`contextLoads`) n'ont pas été lancés. Les Dockerfiles compilent avec `-DskipTests`, et ces tests ont besoin d'une base PostgreSQL.
 
-### 6.9 Encore ouvert
+### 6.9 Derniers points corrigés
 
-- Statuts en anglais sur la page détail du projet et dans les candidatures (point 7).
-- Montants au format anglais (`2,600 DT`, point 9).
-- Étoiles de notation inutilisables au clavier (point 10).
-- **Dialogue de création de contrat** : le texte `monetization_on` s'affiche en toutes lettres dans le champ paiement, parce que `MatIconModule` n'est pas importé dans le dialogue (visible sur [v2-05](captures/v2-05-contrat-montant-propose.png)).
-- **Sécurité** : la gateway expose tous les endpoints actuator (`management.endpoints.web.exposure.include: "*"`), et `/actuator/env` répond 200 sans authentification. C'est à restreindre à `health` avant une mise en ligne.
+Branche `corrections-points-ouverts`, un commit par point. Vérifié avec `docker compose up --build -d`, `ng build --configuration production,docker` et un passage Playwright avec les comptes `client2.test` et `freelancer2.test` (projet n°5, contrat n°5).
+
+| Point | Correction | Vérification | Capture |
+|---|---|---|---|
+| Actuator de la gateway | `management.endpoints.web.exposure.include: health` | `/actuator/health` → 200 ; `/actuator/env`, `beans`, `mappings`, `configprops` → 404 | — |
+| Icône du dialogue de contrat | `MatIconModule` importé dans `create-contract-dialog.ts` | L'icône s'affiche devant le montant, plus de texte `monetization_on` | [v3-03](captures/v3-03-dialogue-contrat-icone.png) |
+| Statuts en anglais | Les statuts passent par ngx-translate : `STATUS.*` pour les projets, `APPLICATIONS.*` pour les candidatures (accordé au féminin). Pages : détail et liste des projets, tableau de bord client, candidatures et tableau de bord freelancer. Le filtre de statut de « Mes projets » est traduit aussi. | « Ouvert », « En attente », puis « En cours » et « Acceptée » ; « مقبول » en arabe | [v3-01](captures/v3-01-detail-projet-statuts-montants.png), [v3-02](captures/v3-02-candidature-acceptee.png), [v3-05](captures/v3-05-candidatures-freelancer.png) |
+| Format des montants | Nouveau pipe `amount` (`shared/pipes/amount.pipe.ts`, basé sur `Intl.NumberFormat`) qui suit la langue active. Il remplace `number:'1.0-0'` sur les 10 pages qui affichent des DT. | `4 800 DT`, `4 350 DT` en français ; `4.350 DT` en arabe | [v3-01](captures/v3-01-detail-projet-statuts-montants.png), [v3-06](captures/v3-06-candidatures-arabe.png) |
+| Étoiles de notation | En mode éditable, chaque étoile est un `<button>` avec `aria-label` (« 4 étoiles sur 5 ») et `aria-pressed`, dans un groupe « Note sur 5 ». La note affichée est annoncée à chaque changement (`aria-live`). En lecture seule (profil), les étoiles forment une seule image « Note : 4,5 sur 5 ». Libellés en français et en arabe. | Au clavier seul : Tab puis Entrée donne 4/5, Tab puis Espace donne 5/5, `aria-pressed` suit la note, le focus est visible. La note 5 est enregistrée (`averageScore 4.5` sur 2 notes). | [v3-04](captures/v3-04-notation-clavier.png) |
+
+Aucune erreur dans la console du navigateur. L'avertissement de ngx-translate sur `defaultLanguage` est toujours là.
+
+### 6.10 Encore ouvert
+
 - La colonne `projects.legacy_client_email` peut être supprimée une fois la migration confirmée en production.
