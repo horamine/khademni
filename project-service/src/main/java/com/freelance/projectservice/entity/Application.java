@@ -1,5 +1,6 @@
 package com.freelance.projectservice.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -29,6 +30,15 @@ public class Application {
 
     private LocalDateTime appliedAt;
     private String status; // PENDING, ACCEPTED, REJECTED
+
+    /** Filled on read (not stored): title of the project and name of the freelancer. */
+    @Transient
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String projectTitle;
+
+    @Transient
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String freelancerName;
 
     @PrePersist
     public void prePersist() {

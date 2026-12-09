@@ -24,7 +24,7 @@ import { Contract } from '../../../core/models/application.model';
         <p>{{ 'CLIENT.CONTRACTS.RATE_DESC' | translate }}</p>
         <div class="stars-wrapper">
           <app-rating-stars [score]="score()" [readonly]="false" (scoreChange)="score.set($event)"></app-rating-stars>
-          <span class="score-label">{{ score() }}/5</span>
+          <span class="score-label" aria-live="polite">{{ score() }}/5</span>
         </div>
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>{{ 'CLIENT.CONTRACTS.COMMENT' | translate }}</mat-label>

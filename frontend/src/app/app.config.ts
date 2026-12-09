@@ -6,7 +6,8 @@ import { provideToastr } from 'ngx-toastr';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
-import { provideNativeDateAdapter } from '@angular/material/core';
+import { DateAdapter, provideNativeDateAdapter } from '@angular/material/core';
+import { DD_MM_YYYY_DATE_FORMATS, DdMmYyyyDateAdapter } from './core/adapters/dd-mm-yyyy-date-adapter';
 
 import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
@@ -19,7 +20,9 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors([authInterceptor, errorInterceptor])),
     provideAnimationsAsync(),
     // Needed by mat-datepicker (contract dialog) - fixes "No provider for DateAdapter"
-    provideNativeDateAdapter(),
+    // Dates are typed and shown as DD/MM/YYYY (the native adapter expects MM/DD/YYYY).
+    provideNativeDateAdapter(DD_MM_YYYY_DATE_FORMATS),
+    { provide: DateAdapter, useClass: DdMmYyyyDateAdapter },
     provideToastr({
       timeOut: 4000,
       positionClass: 'toast-top-right',

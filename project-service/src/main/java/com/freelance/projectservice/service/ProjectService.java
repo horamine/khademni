@@ -22,10 +22,10 @@ public class ProjectService {
     private final ProjectRepository projectRepository;
     private final ContractRepository contractRepository;
 
-    public Project createProject(Project project, String clientEmail) {
+    public Project createProject(Project project, Long clientId) {
         project.setId(null);
         project.setStatus(ProjectStatus.OPEN);
-        project.setClientId(clientEmail);
+        project.setClientId(clientId);
         return projectRepository.save(project);
     }
 
@@ -42,13 +42,13 @@ public class ProjectService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Projet introuvable."));
     }
 
-    public List<Project> getProjectsByClientEmail(String clientEmail) {
-        return projectRepository.findByClientId(clientEmail);
+    public List<Project> getProjectsByClient(Long clientId) {
+        return projectRepository.findByClientId(clientId);
     }
 
-    public Project updateProject(Long id, Project updated, String email, boolean admin) {
+    public Project updateProject(Long id, Project updated, Long userId, boolean admin) {
         Project existing = getProjectById(id);
-        checkOwner(existing, email, admin);
+        checkOwner(existing, userId, admin);
         existing.setTitle(updated.getTitle());
         existing.setDescription(updated.getDescription());
         existing.setRequiredSkills(updated.getRequiredSkills());
@@ -56,16 +56,16 @@ public class ProjectService {
         return projectRepository.save(existing);
     }
 
-    public void deleteProject(Long id, String email, boolean admin) {
+    public void deleteProject(Long id, Long userId, boolean admin) {
         Project existing = getProjectById(id);
-        checkOwner(existing, email, admin);
+        checkOwner(existing, userId, admin);
         projectRepository.delete(existing);
     }
 
     @Transactional
-    public Project updateProjectStatus(Long id, String status, String email, boolean admin) {
+    public Project updateProjectStatus(Long id, String status, Long userId, boolean admin) {
         Project project = getProjectById(id);
-        checkOwner(project, email, admin);
+        checkOwner(project, userId, admin);
         ProjectStatus newStatus = ProjectStatus.valueOf(status.trim().toUpperCase());
         project.setStatus(newStatus);
 
@@ -84,11 +84,11 @@ public class ProjectService {
     }
 
     /** Only the client who created the project (or an admin) can change it. */
-    public void checkOwner(Project project, String email, boolean admin) {
+    public void checkOwner(Project project, Long userId, boolean admin) {
         if (admin) {
             return;
         }
-        if (project.getClientId() == null || !project.getClientId().equalsIgnoreCase(email)) {
+        if (project.getClientId() == null || !project.getClientId().equals(userId)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Ce projet ne vous appartient pas.");
         }
     }

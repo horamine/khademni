@@ -40,7 +40,8 @@ public class Project {
     @Enumerated(EnumType.STRING)
     private ProjectStatus status;
 
-    private String clientId; // référence au client dans user-service
+    /** Id of the client in user-service (same numeric id as in contracts and ratings). */
+    private Long clientId;
 
     private LocalDateTime createdAt;
 

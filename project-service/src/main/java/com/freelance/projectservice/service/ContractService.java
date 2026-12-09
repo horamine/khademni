@@ -16,7 +16,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -26,8 +31,9 @@ public class ContractService {
     private final ContractRepository contractRepository;
     private final ApplicationRepository applicationRepository;
     private final ProjectRepository projectRepository;
+    private final UserNameClient userNameClient;
 
-    public ContractDto createContract(CreateContractRequest req, Long clientId, String clientEmail) {
+    public ContractDto createContract(CreateContractRequest req, Long clientId) {
         Application application = applicationRepository.findById(req.getApplicationId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Candidature introuvable."));
 
@@ -39,7 +45,7 @@ public class ContractService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Projet introuvable."));
 
         // Only the client who owns the project can create the contract
-        if (project.getClientId() == null || !project.getClientId().equalsIgnoreCase(clientEmail)) {
+        if (project.getClientId() == null || !project.getClientId().equals(clientId)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Ce projet ne vous appartient pas.");
         }
         if (contractRepository.findByApplicationId(req.getApplicationId()).isPresent()) {
@@ -56,7 +62,12 @@ public class ContractService {
         contract.setFreelancerId(application.getFreelancerId());
         contract.setStartDate(req.getStartDate());
         contract.setEndDate(req.getEndDate());
-        contract.setPayment(req.getPayment() != null ? req.getPayment() : project.getBudget());
+        // Without an explicit amount: what the freelancer proposed, then the project budget
+        Double payment = req.getPayment();
+        if (payment == null) {
+            payment = application.getProposedBudget() != null ? application.getProposedBudget() : project.getBudget();
+        }
+        contract.setPayment(payment);
         contract.setStatus(ContractStatus.PENDING);
 
         // Set project to IN_PROGRESS if currently OPEN
@@ -66,7 +77,7 @@ public class ContractService {
         }
 
         Contract saved = contractRepository.save(contract);
-        return toDto(saved, project.getTitle(), null, null);
+        return toDto(saved);
     }
 
     public ContractDto acceptContract(Long id, Long freelancerId) {
@@ -79,7 +90,7 @@ public class ContractService {
         }
         contract.setStatus(ContractStatus.ACTIVE);
         contract.setUpdatedAt(LocalDateTime.now());
-        return toDto(contractRepository.save(contract), null, null, null);
+        return toDto(contractRepository.save(contract));
     }
 
     public ContractDto rejectContract(Long id, Long freelancerId) {
@@ -92,7 +103,7 @@ public class ContractService {
         }
         contract.setStatus(ContractStatus.REJECTED);
         contract.setUpdatedAt(LocalDateTime.now());
-        return toDto(contractRepository.save(contract), null, null, null);
+        return toDto(contractRepository.save(contract));
     }
 
     public ContractDto completeContract(Long id, Long clientId) {
@@ -112,7 +123,7 @@ public class ContractService {
             projectRepository.save(project);
         });
 
-        return toDto(contractRepository.save(contract), null, null, null);
+        return toDto(contractRepository.save(contract));
     }
 
     public ContractDto cancelContract(Long id, Long userId) {
@@ -125,30 +136,24 @@ public class ContractService {
         }
         contract.setStatus(ContractStatus.CANCELLED);
         contract.setUpdatedAt(LocalDateTime.now());
-        return toDto(contractRepository.save(contract), null, null, null);
+        return toDto(contractRepository.save(contract));
     }
 
     public List<ContractDto> getContractsForClient(Long clientId) {
-        return contractRepository.findByClientId(clientId).stream()
-                .map(c -> toDto(c, getProjectTitle(c.getProjectId()), null, null))
-                .collect(Collectors.toList());
+        return toDtos(contractRepository.findByClientId(clientId));
     }
 
     public List<ContractDto> getContractsForFreelancer(Long freelancerId) {
-        return contractRepository.findByFreelancerId(freelancerId).stream()
-                .map(c -> toDto(c, getProjectTitle(c.getProjectId()), null, null))
-                .collect(Collectors.toList());
+        return toDtos(contractRepository.findByFreelancerId(freelancerId));
     }
 
     public List<ContractDto> getAllContracts() {
-        return contractRepository.findAll().stream()
-                .map(c -> toDto(c, getProjectTitle(c.getProjectId()), null, null))
-                .collect(Collectors.toList());
+        return toDtos(contractRepository.findAll());
     }
 
     public ContractDto getContract(Long id) {
         Contract contract = getContractEntityById(id);
-        return toDto(contract, getProjectTitle(contract.getProjectId()), null, null);
+        return toDto(contract);
     }
 
     // Legacy methods kept for backward compatibility
@@ -179,11 +184,28 @@ public class ContractService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Contrat introuvable."));
     }
 
-    private String getProjectTitle(Long projectId) {
-        if (projectId == null) return null;
-        return projectRepository.findById(projectId)
-                .map(Project::getTitle)
-                .orElse(null);
+    private ContractDto toDto(Contract contract) {
+        return toDtos(List.of(contract)).get(0);
+    }
+
+    /** Adds the project title and both user names, with one query and one user-service call per list. */
+    private List<ContractDto> toDtos(List<Contract> contracts) {
+        Map<Long, String> titles = new HashMap<>();
+        projectRepository.findAllById(contracts.stream().map(Contract::getProjectId)
+                        .filter(Objects::nonNull).collect(Collectors.toSet()))
+                .forEach(p -> titles.put(p.getId(), p.getTitle()));
+
+        Set<Long> userIds = new HashSet<>();
+        contracts.forEach(c -> {
+            userIds.add(c.getClientId());
+            userIds.add(c.getFreelancerId());
+        });
+        Map<Long, String> names = userNameClient.namesOf(userIds);
+
+        return contracts.stream()
+                .map(c -> toDto(c, titles.get(c.getProjectId()),
+                        names.get(c.getClientId()), names.get(c.getFreelancerId())))
+                .collect(Collectors.toList());
     }
 
     private ContractDto toDto(Contract c, String projectTitle, String clientName, String freelancerName) {

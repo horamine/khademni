@@ -33,7 +33,7 @@ public class ApplicationController {
     public ResponseEntity<List<Application>> getApplicationsByProject(@PathVariable Long projectId,
                                                                       Authentication authentication) {
         return ResponseEntity.ok(applicationService.getApplicationsByProject(projectId,
-                CurrentUser.email(authentication), CurrentUser.isAdmin(authentication)));
+                CurrentUser.id(authentication), CurrentUser.isAdmin(authentication)));
     }
 
     @GetMapping("/freelancer/{freelancerId}")
@@ -55,7 +55,7 @@ public class ApplicationController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le statut est obligatoire.");
         }
         return ResponseEntity.ok(applicationService.updateApplicationStatus(id, status,
-                CurrentUser.email(authentication), CurrentUser.isAdmin(authentication)));
+                CurrentUser.id(authentication), CurrentUser.isAdmin(authentication)));
     }
 
     @GetMapping("/admin/all")

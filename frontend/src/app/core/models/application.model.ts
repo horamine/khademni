@@ -20,6 +20,9 @@ export interface Application {
   proposedBudget?: number;
   appliedAt?: string;
   status?: ApplicationStatus;
+  /** Filled by the backend on read. */
+  projectTitle?: string;
+  freelancerName?: string;
 }
 
 export interface Contract {

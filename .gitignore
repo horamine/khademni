@@ -16,3 +16,6 @@ target/
 node_modules/
 dist/
 .angular/
+
+# Playwright MCP (captures locales)
+.playwright-mcp/

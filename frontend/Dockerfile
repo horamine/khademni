@@ -4,8 +4,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-# Config "development" : l'API pointe vers http://localhost:8080 (la gateway)
-RUN npx ng build --configuration development
+# Build de production (code optimisé, noms de fichiers uniques à chaque version).
+# La config "docker" fait seulement pointer l'API vers http://localhost:8080 (la gateway).
+RUN npx ng build --configuration production,docker
 
 # Étape 2 : servir les fichiers compilés avec Nginx
 FROM nginx:alpine

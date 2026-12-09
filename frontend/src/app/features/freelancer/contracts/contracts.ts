@@ -8,12 +8,13 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ContractService } from '../../../core/services/contract.service';
 import { Contract, ContractStatus } from '../../../core/models/application.model';
+import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 
 @Component({
   selector: 'app-freelancer-contracts',
   standalone: true,
   imports: [
-    CommonModule,
+    AmountPipe, CommonModule,
     MatCardModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule,
     TranslateModule
   ],

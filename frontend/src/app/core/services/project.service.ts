@@ -25,8 +25,8 @@ export class ProjectService {
     return this.http.get<Project[]>(`${this.apiUrl}/api/projects/my`);
   }
 
-  getByClient(clientEmail: string): Observable<Project[]> {
-    return this.http.get<Project[]>(`${this.apiUrl}/api/projects/client/${clientEmail}`);
+  getByClient(clientId: number): Observable<Project[]> {
+    return this.http.get<Project[]>(`${this.apiUrl}/api/projects/client/${clientId}`);
   }
 
   create(project: Partial<Project>): Observable<Project> {

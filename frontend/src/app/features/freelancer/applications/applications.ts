@@ -7,17 +7,19 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { RouterLink } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { ApplicationService } from '../../../core/services/application.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { Application, ApplicationStatus } from '../../../core/models/application.model';
+import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 
 @Component({
   selector: 'app-freelancer-applications',
   standalone: true,
   imports: [
-    CommonModule, RouterLink,
+    AmountPipe, CommonModule, RouterLink,
     MatCardModule, MatTableModule, MatTabsModule,
-    MatIconModule, MatButtonModule, MatProgressSpinnerModule
+    MatIconModule, MatButtonModule, MatProgressSpinnerModule, TranslateModule
   ],
   templateUrl: './applications.html',
   styleUrl: './applications.scss'

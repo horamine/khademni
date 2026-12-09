@@ -26,7 +26,7 @@ public class ContractController {
     public ResponseEntity<ContractDto> createContract(@Valid @RequestBody CreateContractRequest req,
                                                        Authentication authentication) {
         Long clientId = getUserId(authentication);
-        return ResponseEntity.ok(contractService.createContract(req, clientId, authentication.getName()));
+        return ResponseEntity.ok(contractService.createContract(req, clientId));
     }
 
     @GetMapping("/mine")
