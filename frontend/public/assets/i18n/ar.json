@@ -4,17 +4,15 @@
     "TAGLINE": "منصة العمل الحر في تونس"
   },
   "NAV": {
-    "HOME": "الرئيسية",
-    "FEATURES": "المميزات",
-    "HOW_IT_WORKS": "كيف يعمل",
-    "TESTIMONIALS": "شهادات",
-    "FAQ": "أسئلة شائعة",
     "LOGIN": "تسجيل الدخول",
-    "REGISTER": "إنشاء حساب",
     "DASHBOARD": "لوحة التحكم",
     "LOGOUT": "تسجيل الخروج",
-    "PROFILE": "ملفي الشخصي",
-    "SETTINGS": "الإعدادات"
+    "MAIN": "التنقّل الرئيسي",
+    "STANDARD": "المعيار",
+    "MEMBERS": "الأعضاء",
+    "COMPANIES": "الشركات",
+    "APPLY": "ترشّح",
+    "MENU": "القائمة"
   },
   "SIDEBAR": {
     "DASHBOARD": "لوحة التحكم",

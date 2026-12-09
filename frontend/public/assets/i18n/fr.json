@@ -4,17 +4,15 @@
     "TAGLINE": "La plateforme freelance de Tunisie"
   },
   "NAV": {
-    "HOME": "Accueil",
-    "FEATURES": "Fonctionnalités",
-    "HOW_IT_WORKS": "Comment ça marche",
-    "TESTIMONIALS": "Témoignages",
-    "FAQ": "FAQ",
-    "LOGIN": "Connexion",
-    "REGISTER": "S'inscrire",
+    "LOGIN": "Se connecter",
     "DASHBOARD": "Tableau de bord",
     "LOGOUT": "Se déconnecter",
-    "PROFILE": "Mon profil",
-    "SETTINGS": "Paramètres"
+    "MAIN": "Navigation principale",
+    "STANDARD": "Le standard",
+    "MEMBERS": "Les membres",
+    "COMPANIES": "Entreprises",
+    "APPLY": "Candidater",
+    "MENU": "Menu"
   },
   "SIDEBAR": {
     "DASHBOARD": "Tableau de bord",

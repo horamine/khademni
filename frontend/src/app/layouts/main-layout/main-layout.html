@@ -1,6 +1,6 @@
-<mat-sidenav-container class="sidenav-container">
-  <!-- Sidebar (only when authenticated) -->
-  @if (authService.isAuthenticated()) {
+@if (authService.isAuthenticated()) {
+  <!-- ═══════════ Espace connecté : barre latérale encre ═══════════ -->
+  <mat-sidenav-container class="sidenav-container">
     <mat-sidenav
       [opened]="true"
       mode="side"
@@ -8,14 +8,14 @@
       class="app-sidenav">
 
       <div class="sidenav-header">
-  <div class="brand-link">
-    @if (sidenavCollapsed()) {
-      <a routerLink="/" class="k-wordmark brand-mini" aria-label="Khademni">k<span class="k-dot">.</span></a>
-    } @else {
-      <app-logo [size]="22" />
-    }
-  </div>
-</div>
+        <div class="brand-link">
+          @if (sidenavCollapsed()) {
+            <a routerLink="/" class="k-wordmark brand-mini" aria-label="Khademni">k<span class="k-dot">.</span></a>
+          } @else {
+            <app-logo [size]="22" />
+          }
+        </div>
+      </div>
 
       @if (!sidenavCollapsed()) {
         <div class="user-info">
@@ -28,8 +28,6 @@
           </div>
         </div>
       }
-
-      <mat-divider></mat-divider>
 
       <mat-nav-list class="nav-list">
         @for (item of currentNavItems; track item.route) {
@@ -47,9 +45,7 @@
         }
       </mat-nav-list>
 
-      <mat-divider></mat-divider>
-
-      <mat-nav-list>
+      <mat-nav-list class="nav-list nav-bottom">
         <a mat-list-item (click)="logout()" class="nav-item logout-item"
           [matTooltip]="sidenavCollapsed() ? ('SIDEBAR.LOGOUT' | translate) : ''"
           matTooltipPosition="right">
@@ -60,49 +56,32 @@
         </a>
       </mat-nav-list>
     </mat-sidenav>
-  }
 
-  <mat-sidenav-content class="sidenav-content">
-    <!-- Toolbar -->
-    <mat-toolbar class="app-toolbar">
-      <button mat-icon-button (click)="toggleSidenav()" class="menu-btn">
-        <mat-icon>{{ authService.isAuthenticated() ? (sidenavCollapsed() ? 'menu_open' : 'menu') : 'menu' }}</mat-icon>
-      </button>
+    <mat-sidenav-content class="sidenav-content">
+      <header class="app-topbar">
+        <button mat-icon-button (click)="toggleSidenav()" class="menu-btn" [attr.aria-label]="'NAV.MENU' | translate">
+          <mat-icon>{{ sidenavCollapsed() ? 'menu_open' : 'menu' }}</mat-icon>
+        </button>
 
-      @if (!authService.isAuthenticated()) {
-        <app-logo class="toolbar-brand" [size]="24" />
-      }
+        <span class="spacer"></span>
 
-      <span class="spacer"></span>
+        <button type="button" class="lang-link" (click)="themeService.toggleLang()"
+          [attr.lang]="themeService.lang() === 'fr' ? 'ar' : 'fr'">
+          {{ themeService.lang() === 'fr' ? 'العربية' : 'Français' }}
+        </button>
 
-      <!-- Language Toggle -->
-      <button mat-icon-button class="icon-btn" (click)="themeService.toggleLang()"
-        [matTooltip]="themeService.lang() === 'fr' ? 'العربية' : 'Français'">
-        <span class="lang-flag">{{ themeService.lang() === 'fr' ? '🇫🇷' : '🇸🇦' }}</span>
-      </button>
+        <button mat-icon-button class="icon-btn" (click)="themeService.toggleTheme()"
+          [attr.aria-label]="themeService.theme() === 'dark' ? ('COMMON.LIGHT_MODE' | translate) : ('COMMON.DARK_MODE' | translate)"
+          [matTooltip]="themeService.theme() === 'dark' ? ('COMMON.LIGHT_MODE' | translate) : ('COMMON.DARK_MODE' | translate)">
+          <mat-icon>{{ themeService.theme() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+        </button>
 
-      <!-- Theme Toggle -->
-      <button mat-icon-button class="icon-btn" (click)="themeService.toggleTheme()"
-        [matTooltip]="themeService.theme() === 'dark' ? ('COMMON.LIGHT_MODE' | translate) : ('COMMON.DARK_MODE' | translate)">
-        <mat-icon>{{ themeService.theme() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
-      </button>
-
-      @if (!authService.isAuthenticated()) {
-        <a mat-button routerLink="/login" class="nav-btn">
-          <mat-icon>login</mat-icon>
-          {{ 'NAV.LOGIN' | translate }}
-        </a>
-        <a mat-flat-button routerLink="/register" class="register-btn">
-          <mat-icon>person_add</mat-icon>
-          {{ 'NAV.REGISTER' | translate }}
-        </a>
-      } @else {
         <button mat-button [matMenuTriggerFor]="userMenu" class="user-menu-btn">
-          <div class="toolbar-avatar">
+          <span class="toolbar-avatar">
             {{ (authService.currentUser()?.name ?? 'U').charAt(0).toUpperCase() }}
-          </div>
+          </span>
           <span class="user-name-text">{{ authService.currentUser()?.name }}</span>
-          <mat-icon>arrow_drop_down</mat-icon>
+          <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
         </button>
         <mat-menu #userMenu="matMenu">
           <a mat-menu-item [routerLink]="getDashboardRoute()">
@@ -115,13 +94,58 @@
             {{ 'NAV.LOGOUT' | translate }}
           </button>
         </mat-menu>
-      }
-    </mat-toolbar>
+      </header>
 
-    <!-- Page content -->
-    <main class="page-content">
+      <main class="page-content">
+        <router-outlet />
+      </main>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+} @else {
+  <!-- ═══════════ Site public : barre de navigation de la référence ═══════════ -->
+  <div class="public-shell">
+    <header class="k-nav">
+      <nav class="k-nav-inner" [attr.aria-label]="'NAV.MAIN' | translate">
+        <app-logo [size]="24" />
+
+        <div class="k-nav-links">
+          <a routerLink="/" fragment="standard">{{ 'NAV.STANDARD' | translate }}</a>
+          <a routerLink="/" fragment="membres">{{ 'NAV.MEMBERS' | translate }}</a>
+          <a routerLink="/" fragment="entreprises">{{ 'NAV.COMPANIES' | translate }}</a>
+        </div>
+
+        <div class="k-nav-actions">
+          <button type="button" class="lang-link" (click)="themeService.toggleLang()"
+            [attr.lang]="themeService.lang() === 'fr' ? 'ar' : 'fr'">
+            {{ themeService.lang() === 'fr' ? 'العربية' : 'Français' }}
+          </button>
+
+          <button type="button" class="theme-link" (click)="themeService.toggleTheme()"
+            [attr.aria-label]="themeService.theme() === 'dark' ? ('COMMON.LIGHT_MODE' | translate) : ('COMMON.DARK_MODE' | translate)"
+            [matTooltip]="themeService.theme() === 'dark' ? ('COMMON.LIGHT_MODE' | translate) : ('COMMON.DARK_MODE' | translate)">
+            <mat-icon>{{ themeService.theme() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+          </button>
+
+          <a routerLink="/login" routerLinkActive="current" class="k-nav-signin">{{ 'NAV.LOGIN' | translate }}</a>
+          <a routerLink="/register" class="k-btn k-btn-primary k-btn-sm">{{ 'NAV.APPLY' | translate }}</a>
+
+          <button type="button" class="k-nav-burger" [matMenuTriggerFor]="publicMenu"
+            [attr.aria-label]="'NAV.MENU' | translate">
+            <mat-icon>menu</mat-icon>
+          </button>
+          <mat-menu #publicMenu="matMenu">
+            <a mat-menu-item routerLink="/" fragment="standard">{{ 'NAV.STANDARD' | translate }}</a>
+            <a mat-menu-item routerLink="/" fragment="membres">{{ 'NAV.MEMBERS' | translate }}</a>
+            <a mat-menu-item routerLink="/" fragment="entreprises">{{ 'NAV.COMPANIES' | translate }}</a>
+            <mat-divider></mat-divider>
+            <a mat-menu-item routerLink="/login">{{ 'NAV.LOGIN' | translate }}</a>
+          </mat-menu>
+        </div>
+      </nav>
+    </header>
+
+    <main class="public-content">
       <router-outlet />
     </main>
-  </mat-sidenav-content>
-</mat-sidenav-container>
-
+  </div>
+}
