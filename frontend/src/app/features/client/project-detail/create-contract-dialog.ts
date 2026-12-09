@@ -70,7 +70,8 @@ export class CreateContractDialogComponent {
 
   constructor(@Inject(MAT_DIALOG_DATA) data: { application: Application; project: Project | null }) {
     this.data = data;
-    this.form.patchValue({ payment: data.project?.budget ?? 0 });
+    // The amount the freelancer proposed in the accepted application; the project budget otherwise.
+    this.form.patchValue({ payment: data.application.proposedBudget ?? data.project?.budget ?? 0 });
   }
 
   submit(): void {

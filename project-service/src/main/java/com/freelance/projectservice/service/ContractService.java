@@ -62,7 +62,12 @@ public class ContractService {
         contract.setFreelancerId(application.getFreelancerId());
         contract.setStartDate(req.getStartDate());
         contract.setEndDate(req.getEndDate());
-        contract.setPayment(req.getPayment() != null ? req.getPayment() : project.getBudget());
+        // Without an explicit amount: what the freelancer proposed, then the project budget
+        Double payment = req.getPayment();
+        if (payment == null) {
+            payment = application.getProposedBudget() != null ? application.getProposedBudget() : project.getBudget();
+        }
+        contract.setPayment(payment);
         contract.setStatus(ContractStatus.PENDING);
 
         // Set project to IN_PROGRESS if currently OPEN
