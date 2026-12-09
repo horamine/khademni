@@ -5,11 +5,11 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { Project } from '../../../core/models/project.model';
 import { Application } from '../../../core/models/application.model';
+import { toLocalIsoDate } from '../../../core/adapters/dd-mm-yyyy-date-adapter';
 
 @Component({
   selector: 'app-create-contract-dialog',
@@ -17,7 +17,7 @@ import { Application } from '../../../core/models/application.model';
   imports: [
     CommonModule, ReactiveFormsModule,
     MatDialogModule, MatButtonModule, MatFormFieldModule, MatInputModule,
-    MatDatepickerModule, MatNativeDateModule, TranslateModule
+    MatDatepickerModule, TranslateModule
   ],
   template: `
     <h2 mat-dialog-title>{{ 'CLIENT.CONTRACTS.CREATE_TITLE' | translate }}</h2>
@@ -76,7 +76,7 @@ export class CreateContractDialogComponent {
   submit(): void {
     if (this.form.valid) {
       const raw = this.form.getRawValue();
-      const toISODate = (d: Date | null) => d ? d.toISOString().split('T')[0] : '';
+      const toISODate = (d: Date | null) => d ? toLocalIsoDate(d) : '';
       this.dialogRef.close({
         startDate: toISODate(raw.startDate),
         endDate: toISODate(raw.endDate),
