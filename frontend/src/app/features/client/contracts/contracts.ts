@@ -13,12 +13,13 @@ import { RatingService } from '../../../core/services/rating.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { Contract, ContractStatus } from '../../../core/models/application.model';
 import { RatingDialogComponent } from './rating-dialog';
+import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 
 @Component({
   selector: 'app-client-contracts',
   standalone: true,
   imports: [
-    CommonModule,
+    AmountPipe, CommonModule,
     MatCardModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule,
     MatDialogModule, MatChipsModule, TranslateModule
   ],

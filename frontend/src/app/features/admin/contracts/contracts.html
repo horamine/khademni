@@ -62,7 +62,7 @@
 
             <ng-container matColumnDef="payment">
               <th mat-header-cell *matHeaderCellDef>{{ 'ADMIN.CONTRACTS.PAYMENT' | translate }}</th>
-              <td mat-cell *matCellDef="let c">{{ c.payment | number:'1.0-0' }} DT</td>
+              <td mat-cell *matCellDef="let c">{{ c.payment | amount }} DT</td>
             </ng-container>
 
             <ng-container matColumnDef="status">

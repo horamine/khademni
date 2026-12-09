@@ -38,7 +38,7 @@
             </mat-card-subtitle>
             <div class="budget-badge">
               <mat-icon>monetization_on</mat-icon>
-              {{ project.budget | number:'1.0-0' }} DT
+              {{ project.budget | amount }} DT
             </div>
             @if (getRecommendation(project.id!)) {
               <div class="match-badge-corner">

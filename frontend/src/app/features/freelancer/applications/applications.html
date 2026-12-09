@@ -92,7 +92,7 @@
           @if (app.proposedBudget) {
             <div class="proposed-budget">
               <mat-icon>monetization_on</mat-icon>
-              {{ app.proposedBudget | number:'1.0-0' }} DT
+              {{ app.proposedBudget | amount }} DT
             </div>
           }
 

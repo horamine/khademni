@@ -15,12 +15,13 @@ import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { ProjectService } from '../../../core/services/project.service';
 import { Project, ProjectStatus } from '../../../core/models/project.model';
+import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 
 @Component({
   selector: 'app-client-projects',
   standalone: true,
   imports: [
-    CommonModule, RouterLink,
+    AmountPipe, CommonModule, RouterLink,
     MatCardModule, MatButtonModule, MatIconModule, MatChipsModule,
     MatProgressSpinnerModule, MatFormFieldModule, MatInputModule, MatSelectModule, FormsModule, TranslateModule
   ],

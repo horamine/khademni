@@ -74,7 +74,7 @@
 
             <ng-container matColumnDef="budget">
               <th mat-header-cell *matHeaderCellDef>{{ 'ADMIN.PROJECTS.BUDGET' | translate }}</th>
-              <td mat-cell *matCellDef="let p">{{ p.budget | number:'1.0-0' }} DT</td>
+              <td mat-cell *matCellDef="let p">{{ p.budget | amount }} DT</td>
             </ng-container>
 
             <ng-container matColumnDef="createdAt">

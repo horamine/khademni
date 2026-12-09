@@ -21,12 +21,13 @@ import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { MatInputModule as MatInput } from '@angular/material/input';
 import { MatchScoreBadgeComponent } from '../../../shared/components/match-score-badge/match-score-badge';
+import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 
 @Component({
   selector: 'app-freelancer-projects',
   standalone: true,
   imports: [
-    CommonModule, RouterLink, FormsModule, ReactiveFormsModule,
+    AmountPipe, CommonModule, RouterLink, FormsModule, ReactiveFormsModule,
     MatCardModule, MatButtonModule, MatIconModule, MatChipsModule,
     MatProgressSpinnerModule, MatFormFieldModule, MatInputModule, MatDialogModule,
     MatchScoreBadgeComponent

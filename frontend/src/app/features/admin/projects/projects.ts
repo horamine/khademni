@@ -16,12 +16,13 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { ProjectService } from '../../../core/services/project.service';
 import { Project, ProjectStatus } from '../../../core/models/project.model';
+import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 
 @Component({
   selector: 'app-admin-projects',
   standalone: true,
   imports: [
-    CommonModule, FormsModule, RouterLink,
+    AmountPipe, CommonModule, FormsModule, RouterLink,
     MatCardModule, MatTableModule, MatButtonModule, MatIconModule,
     MatFormFieldModule, MatInputModule, MatSelectModule, MatChipsModule,
     MatProgressSpinnerModule, MatTooltipModule, TranslateModule

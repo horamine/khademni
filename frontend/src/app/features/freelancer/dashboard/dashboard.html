@@ -166,7 +166,7 @@
                   <app-match-score-badge [score]="rec.matchScore"></app-match-score-badge>
                 </div>
                 <div class="rec-budget">
-                  <mat-icon>monetization_on</mat-icon> {{ rec.budget | number:'1.0-0' }} DT
+                  <mat-icon>monetization_on</mat-icon> {{ rec.budget | amount }} DT
                 </div>
                 @if (rec.requiredSkills?.length) {
                   <div class="rec-skills">

@@ -107,7 +107,7 @@
               <div class="project-item">
                 <div class="project-main">
                   <div class="project-title">{{ project.title }}</div>
-                  <div class="project-budget">{{ project.budget | number:'1.0-0' }} DT</div>
+                  <div class="project-budget">{{ project.budget | amount }} DT</div>
                 </div>
                 <div class="project-meta">
                   <span class="status-pill" [style.background]="getStatusColor(project.status)">
