@@ -32,7 +32,7 @@ export const appConfig: ApplicationConfig = {
     }),
     provideCharts(withDefaultRegisterables()),
     provideTranslateService({
-      defaultLanguage: 'fr',
+      fallbackLang: 'fr',
     }),
     provideTranslateHttpLoader({
       prefix: './assets/i18n/',

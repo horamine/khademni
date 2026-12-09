@@ -1,5 +1,7 @@
 # Khademni — Freelance Marketplace (Microservices)
 
+[![CI](https://github.com/horamine/khademni/actions/workflows/ci.yml/badge.svg)](https://github.com/horamine/khademni/actions/workflows/ci.yml)
+
 ## Architecture
 
 ```
@@ -35,6 +37,44 @@ docker compose down -v
 ```
 
 Default admin account: `admin@khademni.com` / `Admin@123` (change it with the `DEFAULT_ADMIN_EMAIL` / `DEFAULT_ADMIN_PASSWORD` env vars). Public registration only allows `CLIENT` and `FREELANCER` accounts.
+
+## API documentation (Swagger)
+
+Once the stack is running, each service documents its own endpoints:
+
+| Service         | Swagger UI                                   | OpenAPI JSON                          |
+|-----------------|----------------------------------------------|---------------------------------------|
+| user-service    | http://localhost:8081/swagger-ui.html        | http://localhost:8081/v3/api-docs     |
+| project-service | http://localhost:8082/swagger-ui.html        | http://localhost:8082/v3/api-docs     |
+
+The pages are public. To call a protected endpoint, log in with `POST /api/auth/login`, click **Authorize** and paste the returned `token`.
+
+## Running the tests
+
+No PostgreSQL is needed: the service tests run on an in-memory H2 database (Spring profile `test`).
+
+With Java 17 and Maven installed, from a service folder:
+
+```bash
+cd project-service   # or user-service, api-gateway
+mvn test
+```
+
+Without Java on the machine, run Maven in Docker (PowerShell, from the repository root):
+
+```powershell
+docker run --rm -v "${PWD}/project-service:/app" -w /app maven:3.9-eclipse-temurin-17 mvn -B test
+```
+
+Frontend (Vitest):
+
+```bash
+cd frontend
+npm ci
+npx ng test --watch=false
+```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs the same tests on every push and pull request: `mvn verify` for the 3 services, then `ng test` and the production build for the frontend.
 
 ## Error format
 

@@ -27,7 +27,7 @@ export class ThemeService {
     });
 
     // initialize translate
-    this.translate.setDefaultLang('fr');
+    this.translate.setFallbackLang('fr');
     this.translate.use(this.lang());
   }
 
