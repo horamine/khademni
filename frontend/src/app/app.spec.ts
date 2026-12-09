@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
+import { TranslateService, provideTranslateService } from '@ngx-translate/core';
 import { App } from './app';
 
 describe('App', () => {
@@ -24,5 +24,10 @@ describe('App', () => {
     expect(compiled.querySelector('router-outlet')).not.toBeNull();
     expect(document.documentElement.lang).toBe('fr');
     expect(document.documentElement.dir).toBe('ltr');
+  });
+
+  it('uses French as the fallback language (fallbackLang, not the deprecated defaultLang)', () => {
+    TestBed.createComponent(App);
+    expect(TestBed.inject(TranslateService).getFallbackLang()).toBe('fr');
   });
 });
