@@ -1,48 +1,68 @@
 @use '@angular/material' as mat;
 
-/* ─── Google Fonts are loaded via index.html ─── */
+/* ─── Polices : chargées dans index.html (Google Fonts) ─── */
 
-/* ─── Sahara Sunset Design System ─── */
+/* ─── Identité Khademni (docs/design/DESIGN.md) ─── */
 
 :root {
-  /* Brand colors */
-  --primary: #FF6B35;
-  --primary-dark: #e05a2a;
-  --primary-light: #ff8a5c;
-  --secondary: #004E89;
-  --secondary-dark: #003a6b;
-  --secondary-light: #1565c0;
-  --accent: #F7C59F;
+  /* Palette de la marque : valeurs fixes, identiques en clair et en sombre */
+  --k-encre: #0E1530;
+  --k-cobalt: #2340A8;
+  --k-safran: #E8A320;
+  --k-creme: #FAF6EF;
+  --k-blanc: #FFFFFF;
+  --k-papier: #E6DDCD;
+  --k-brun: #9A5B12;
+  --k-texte-2: #4E5468;
+  --k-bordure: #D3C6B0;
+  --k-safran-clair: #F6D07A;
 
-  /* Semantic colors */
-  --success: #00B894;
-  --warning: #FDCB6E;
-  --error: #E74C3C;
-  --info: #0984e3;
+  /* Polices */
+  --font-logo: 'Unbounded', sans-serif;      /* le mot « khademni. », toujours en latin */
+  --font-display: 'Unbounded', sans-serif;   /* titres, phrases de l'échange */
+  --font-body: 'Onest', sans-serif;          /* interface et texte courant */
+  --font-hand: 'Caveat', cursive;            /* notes manuscrites, rares */
+  --font-arabic: 'Readex Pro', sans-serif;
+  --font-heading: var(--font-display);
+  /* Multiplicateur de l'interlettrage serré des titres (0 en arabe) */
+  --k-track: 1;
 
-  /* Light theme */
-  --bg: #FAFAFA;
-  --surface: #FFFFFF;
-  --surface-2: #F5F5F5;
-  --text: #0F1419;
-  --text-muted: #636E72;
-  --border: #E2E8F0;
-  --shadow: rgba(0, 0, 0, 0.08);
-  --shadow-md: rgba(0, 0, 0, 0.14);
-  --shadow-lg: rgba(0, 0, 0, 0.22);
+  /* Rôles de couleur utilisés par toute l'application */
+  --primary: var(--k-cobalt);
+  --primary-dark: #1A3088;
+  --primary-light: #4A63C4;
+  --secondary: var(--k-encre);
+  --secondary-dark: #070B1C;
+  --secondary-light: #1E2A55;
+  --accent: var(--k-safran);
 
-  /* Border radius */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  /* Couleurs sémantiques */
+  --success: #2E7D5B;
+  --warning: var(--k-safran);
+  --error: #C0392B;
+  --info: var(--k-cobalt);
+
+  /* Thème clair */
+  --bg: var(--k-creme);
+  --surface: var(--k-blanc);
+  --surface-2: #F3EDE2;
+  --text: var(--k-encre);
+  --text-soft: #2F3650;
+  --text-muted: var(--k-texte-2);
+  --border: var(--k-bordure);
+  --shadow: rgba(14, 21, 48, 0.08);
+  --shadow-md: rgba(14, 21, 48, 0.16);
+  --shadow-lg: rgba(14, 21, 48, 0.3);
+  --shadow-card: 0 18px 40px -22px rgba(14, 21, 48, 0.55);
+
+  /* Rayons : pilule pour les boutons, 16 à 22 px pour les cartes */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
   --radius-xl: 28px;
+  --radius-pill: 999px;
 
-  /* Typography */
-  --font-heading: 'Poppins', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-arabic: 'Cairo', sans-serif;
-
-  /* Sidebar */
+  /* Barre latérale */
   --sidebar-width: 256px;
   --sidebar-collapsed: 68px;
 
@@ -51,44 +71,130 @@
   --transition-slow: all 0.35s ease;
 }
 
+/* Unbounded, Onest et Caveat ne couvrent pas l'arabe : tout passe en Readex Pro. */
+[dir="rtl"] {
+  --font-display: var(--font-arabic);
+  --font-body: var(--font-arabic);
+  --font-hand: var(--font-arabic);
+  --k-track: 0;
+}
+
 [data-theme="dark"] {
-  --bg: #0F1419;
-  --surface: #1A2028;
-  --surface-2: #232b36;
-  --text: #F5F5F5;
-  --text-muted: #9ba3af;
-  --border: #2d3748;
+  --primary: #8FA6F0;
+  --primary-dark: #7189E0;
+  --primary-light: #B3C3F6;
+  --bg: #0B1126;
+  --surface: #141C3A;
+  --surface-2: #1B2448;
+  --text: var(--k-creme);
+  --text-soft: #D9D3C7;
+  --text-muted: #A9AEC0;
+  --border: #2A3460;
   --shadow: rgba(0, 0, 0, 0.3);
   --shadow-md: rgba(0, 0, 0, 0.5);
   --shadow-lg: rgba(0, 0, 0, 0.7);
+  --shadow-card: 0 18px 40px -22px rgba(0, 0, 0, 0.8);
 }
 
-/* ─── Material Theme ─── */
+/* ─── Thème Angular Material aligné sur l'identité ─── */
 html {
   height: 100%;
 
   @include mat.theme((
     color: (
-      primary: mat.$orange-palette,
-      tertiary: mat.$blue-palette,
+      primary: mat.$blue-palette,
+      tertiary: mat.$orange-palette,
+      theme-type: light,
     ),
-    typography: Inter,
+    typography: (
+      plain-family: var(--font-body),
+      brand-family: var(--font-display),
+    ),
     density: 0,
+  ));
+
+  // Couleurs de la marque à la place des palettes générées
+  @include mat.theme-overrides((
+    primary: #0E1530,
+    on-primary: #FAF6EF,
+    primary-container: #E6DDCD,
+    on-primary-container: #0E1530,
+    secondary: #2340A8,
+    on-secondary: #FFFFFF,
+    tertiary: #E8A320,
+    on-tertiary: #0E1530,
+    surface: #FAF6EF,
+    on-surface: #0E1530,
+    on-surface-variant: #4E5468,
+    surface-container-lowest: #FFFFFF,
+    surface-container-low: #FFFFFF,
+    surface-container: #FFFFFF,
+    surface-container-high: #F3EDE2,
+    surface-container-highest: #EDE5D7,
+    outline: #9C8B70,
+    outline-variant: #D3C6B0,
+    error: #C0392B,
+  ));
+
+  // Boutons en pilule
+  @include mat.button-overrides((
+    filled-container-shape: 999px,
+    outlined-container-shape: 999px,
+    protected-container-shape: 999px,
+    text-container-shape: 999px,
+    tonal-container-shape: 999px,
+    outlined-outline-color: #0E1530,
+    filled-label-text-weight: 600,
+    outlined-label-text-weight: 600,
+    protected-label-text-weight: 600,
+    text-label-text-weight: 600,
+  ));
+
+  // Cartes arrondies, fond blanc
+  @include mat.card-overrides((
+    elevated-container-shape: 18px,
+    outlined-container-shape: 18px,
+    filled-container-shape: 18px,
   ));
 }
 
-/* ─── Base Reset ─── */
+html[data-theme="dark"] {
+  @include mat.theme-overrides((
+    primary: #FAF6EF,
+    on-primary: #0E1530,
+    primary-container: #1E2A55,
+    on-primary-container: #FAF6EF,
+    secondary: #8FA6F0,
+    on-secondary: #0E1530,
+    surface: #0B1126,
+    on-surface: #FAF6EF,
+    on-surface-variant: #A9AEC0,
+    surface-container-lowest: #0B1126,
+    surface-container-low: #141C3A,
+    surface-container: #141C3A,
+    surface-container-high: #1B2448,
+    surface-container-highest: #222C55,
+    outline: #4A5683,
+    outline-variant: #2A3460,
+  ));
+
+  @include mat.button-overrides((
+    outlined-outline-color: #FAF6EF,
+  ));
+}
+
+/* ─── Base ─── */
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  height: 100%;
+  min-height: 100%;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.6;
   color-scheme: light;
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -98,24 +204,12 @@ body {
   color-scheme: dark;
 }
 
-[dir="rtl"] body {
-  font-family: var(--font-arabic);
-}
-
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.2;
+  letter-spacing: calc(-0.03em * var(--k-track));
   margin: 0;
-}
-
-[dir="rtl"] h1,
-[dir="rtl"] h2,
-[dir="rtl"] h3,
-[dir="rtl"] h4,
-[dir="rtl"] h5,
-[dir="rtl"] h6 {
-  font-family: var(--font-arabic);
 }
 
 a {
@@ -124,6 +218,134 @@ a {
   transition: color 0.2s;
   &:hover { color: var(--primary-dark); }
 }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--k-safran);
+  outline-offset: 3px;
+}
+
+/* ─── Briques de l'identité ─── */
+
+/* Le mot « khademni. » : Unbounded 800, lettres serrées, point safran */
+.k-wordmark {
+  font-family: var(--font-logo);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: inherit;
+  white-space: nowrap;
+
+  .k-dot { color: var(--k-safran); }
+}
+
+/* Nom en arabe : Readex Pro 700, cobalt */
+.k-arabic-name {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+  color: var(--k-cobalt);
+}
+
+[data-theme="dark"] .k-arabic-name { color: #8FA6F0; }
+
+/* Note manuscrite : uniquement pour légender une illustration */
+.k-hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  color: var(--k-brun);
+}
+
+[dir="rtl"] .k-hand { font-weight: 500; }
+[data-theme="dark"] .k-hand { color: var(--k-safran-clair); }
+
+/* Boutons pilule hors Material (liens d'action) */
+.k-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-pill);
+  padding: 17px 28px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+
+  &:hover { transform: translateY(-1px); }
+
+  &.k-btn-sm { padding: 12px 22px; font-size: 15px; }
+}
+
+.k-btn-primary {
+  background: var(--k-encre);
+  color: var(--k-creme);
+  &:hover { color: var(--k-creme); background: var(--secondary-light); }
+}
+
+.k-btn-outline {
+  background: transparent;
+  color: var(--text);
+  border-color: currentColor;
+  padding: 16px 26px;
+  &:hover { color: var(--text); background: rgba(14, 21, 48, 0.05); }
+  &.k-btn-sm { padding: 11px 21px; }
+}
+
+.k-btn-safran {
+  background: var(--k-safran);
+  color: var(--k-encre);
+  font-weight: 700;
+  &:hover { color: var(--k-encre); background: #F0B440; }
+}
+
+[data-theme="dark"] .k-btn-primary {
+  background: var(--k-creme);
+  color: var(--k-encre);
+  &:hover { background: #FFFFFF; color: var(--k-encre); }
+}
+
+/* Échange « Toi » / « Khademni » */
+.k-exchange {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 18px;
+  background: var(--bg);
+  border-radius: var(--radius-md);
+
+  .k-line {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+    text-align: start;
+  }
+
+  .k-who {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .k-said {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: calc(-0.025em * var(--k-track));
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .k-line.k-voice .k-who,
+  .k-line.k-voice .k-said { color: var(--k-cobalt); }
+}
+
+[data-theme="dark"] .k-exchange .k-line.k-voice .k-who,
+[data-theme="dark"] .k-exchange .k-line.k-voice .k-said { color: #8FA6F0; }
 
 /* ─── Utility Classes ─── */
 
@@ -140,7 +362,7 @@ a {
 }
 
 .gradient-sahara {
-  background: linear-gradient(135deg, var(--primary) 0%, #FF8A5C 50%, var(--secondary) 100%);
+  background: var(--k-encre);
 }
 
 .card-hover {
@@ -238,7 +460,7 @@ a[mat-flat-button]:active {
   text-transform: uppercase;
 
   &.open    { background: rgba(0, 184, 148, 0.15); color: #00B894; }
-  &.in_progress { background: rgba(255, 107, 53, 0.15); color: #FF6B35; }
+  &.in_progress { background: rgba(232, 163, 32, 0.18); color: var(--k-brun); }
   &.closed,
   &.completed { background: rgba(99, 110, 114, 0.15); color: #636E72; }
   &.cancelled { background: rgba(231, 76, 60, 0.12); color: #E74C3C; }
@@ -255,13 +477,13 @@ a[mat-flat-button]:active {
   border-radius: 20px;
   font-size: 12px;
   font-weight: 500;
-  background: rgba(255, 107, 53, 0.1);
+  background: rgba(35, 64, 168, 0.08);
   color: var(--primary);
-  border: 1px solid rgba(255, 107, 53, 0.2);
+  border: 1px solid rgba(35, 64, 168, 0.2);
   margin: 2px;
   transition: var(--transition);
 
-  &:hover { background: rgba(255, 107, 53, 0.2); }
+  &:hover { background: rgba(35, 64, 168, 0.16); }
 }
 
 /* ─── KPI Card ─── */
@@ -506,10 +728,10 @@ a[mat-flat-button]:active {
     border: none !important;
     opacity: 1 !important;
   }
-  .toast-success { background: #00B894 !important; }
-  .toast-error   { background: #E74C3C !important; }
-  .toast-info    { background: #0984e3 !important; }
-  .toast-warning { background: #FDCB6E !important; color: #333 !important; }
+  .toast-success { background: var(--success) !important; }
+  .toast-error   { background: var(--error) !important; }
+  .toast-info    { background: var(--k-cobalt) !important; }
+  .toast-warning { background: var(--k-safran) !important; color: var(--k-encre) !important; }
 }
 
 /* ─── Responsive ─── */
