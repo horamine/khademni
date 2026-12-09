@@ -25,7 +25,7 @@ public class ProjectController {
     @PostMapping
     @PreAuthorize("hasRole('CLIENT')")
     public ResponseEntity<Project> createProject(@Valid @RequestBody Project project, Authentication authentication) {
-        return ResponseEntity.ok(projectService.createProject(project, CurrentUser.email(authentication)));
+        return ResponseEntity.ok(projectService.createProject(project, CurrentUser.id(authentication)));
     }
 
     @GetMapping
@@ -45,12 +45,12 @@ public class ProjectController {
 
     @GetMapping("/my")
     public ResponseEntity<List<Project>> getMyProjects(Authentication authentication) {
-        return ResponseEntity.ok(projectService.getProjectsByClientEmail(CurrentUser.email(authentication)));
+        return ResponseEntity.ok(projectService.getProjectsByClient(CurrentUser.id(authentication)));
     }
 
-    @GetMapping("/client/{clientEmail}")
-    public ResponseEntity<List<Project>> getProjectsByClient(@PathVariable String clientEmail) {
-        return ResponseEntity.ok(projectService.getProjectsByClientEmail(clientEmail));
+    @GetMapping("/client/{clientId}")
+    public ResponseEntity<List<Project>> getProjectsByClient(@PathVariable Long clientId) {
+        return ResponseEntity.ok(projectService.getProjectsByClient(clientId));
     }
 
     @PutMapping("/{id}")
@@ -59,13 +59,13 @@ public class ProjectController {
                                                  @Valid @RequestBody Project project,
                                                  Authentication authentication) {
         return ResponseEntity.ok(projectService.updateProject(id, project,
-                CurrentUser.email(authentication), CurrentUser.isAdmin(authentication)));
+                CurrentUser.id(authentication), CurrentUser.isAdmin(authentication)));
     }
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('CLIENT') or hasRole('ADMIN')")
     public ResponseEntity<Void> deleteProject(@PathVariable Long id, Authentication authentication) {
-        projectService.deleteProject(id, CurrentUser.email(authentication), CurrentUser.isAdmin(authentication));
+        projectService.deleteProject(id, CurrentUser.id(authentication), CurrentUser.isAdmin(authentication));
         return ResponseEntity.noContent().build();
     }
 
@@ -80,7 +80,7 @@ public class ProjectController {
         }
         try {
             return ResponseEntity.ok(projectService.updateProjectStatus(id, status,
-                    CurrentUser.email(authentication), CurrentUser.isAdmin(authentication)));
+                    CurrentUser.id(authentication), CurrentUser.isAdmin(authentication)));
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "Statut invalide. Valeurs possibles : OPEN, IN_PROGRESS, COMPLETED, CANCELLED, CLOSED.");

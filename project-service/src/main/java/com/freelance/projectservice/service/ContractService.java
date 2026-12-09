@@ -33,7 +33,7 @@ public class ContractService {
     private final ProjectRepository projectRepository;
     private final UserNameClient userNameClient;
 
-    public ContractDto createContract(CreateContractRequest req, Long clientId, String clientEmail) {
+    public ContractDto createContract(CreateContractRequest req, Long clientId) {
         Application application = applicationRepository.findById(req.getApplicationId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Candidature introuvable."));
 
@@ -45,7 +45,7 @@ public class ContractService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Projet introuvable."));
 
         // Only the client who owns the project can create the contract
-        if (project.getClientId() == null || !project.getClientId().equalsIgnoreCase(clientEmail)) {
+        if (project.getClientId() == null || !project.getClientId().equals(clientId)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Ce projet ne vous appartient pas.");
         }
         if (contractRepository.findByApplicationId(req.getApplicationId()).isPresent()) {

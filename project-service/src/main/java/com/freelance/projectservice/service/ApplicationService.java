@@ -44,8 +44,8 @@ public class ApplicationService {
     }
 
     /** Only the owner of the project (or an admin) can see its applications. */
-    public List<Application> getApplicationsByProject(Long projectId, String email, boolean admin) {
-        projectService.checkOwner(projectService.getProjectById(projectId), email, admin);
+    public List<Application> getApplicationsByProject(Long projectId, Long userId, boolean admin) {
+        projectService.checkOwner(projectService.getProjectById(projectId), userId, admin);
         return withNames(applicationRepository.findByProjectId(projectId));
     }
 
@@ -54,13 +54,13 @@ public class ApplicationService {
     }
 
     /** Only the owner of the project (or an admin) can accept or reject an application. */
-    public Application updateApplicationStatus(Long id, String status, String email, boolean admin) {
+    public Application updateApplicationStatus(Long id, String status, Long userId, boolean admin) {
         String newStatus = status.trim().toUpperCase();
         if (!ALLOWED_STATUSES.contains(newStatus)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Statut invalide. Valeurs possibles : PENDING, ACCEPTED, REJECTED.");
         }
         Application application = getApplicationById(id);
-        projectService.checkOwner(projectService.getProjectById(application.getProjectId()), email, admin);
+        projectService.checkOwner(projectService.getProjectById(application.getProjectId()), userId, admin);
         application.setStatus(newStatus);
         return withNames(applicationRepository.save(application));
     }

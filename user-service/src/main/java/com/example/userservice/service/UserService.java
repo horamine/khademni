@@ -39,6 +39,20 @@ public class UserService {
         return names;
     }
 
+    /** Ids of the users with these emails (email in lower case -> id); unknown emails are left out. */
+    public Map<String, Long> getIdsByEmail(Collection<String> emails) {
+        Map<String, Long> ids = new HashMap<>();
+        for (String email : emails) {
+            if (email == null || email.isBlank()) {
+                continue;
+            }
+            userRepository.findByEmail(email.trim())
+                    .or(() -> userRepository.findByEmailIgnoreCase(email.trim()))
+                    .ifPresent(user -> ids.put(email.trim().toLowerCase(), user.getId()));
+        }
+        return ids;
+    }
+
     public User updateUser(Long id, User updated) {
         User user = getUserById(id);
         user.setName(updated.getName());

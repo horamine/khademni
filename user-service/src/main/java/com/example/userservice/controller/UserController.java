@@ -40,6 +40,20 @@ public class UserController {
         return ResponseEntity.ok(userService.getNames(ids));
     }
 
+    /**
+     * Ids of users from their emails: {"sami@x.tn": 4}. Unknown emails are left out.
+     * Reserved to internal calls (role SERVICE, token signed with the shared JWT secret):
+     * project-service uses it once to migrate projects that stored the client email.
+     */
+    @PostMapping("/ids-by-email")
+    @PreAuthorize("hasRole('SERVICE')")
+    public ResponseEntity<Map<String, Long>> getIdsByEmail(@RequestBody List<String> emails) {
+        if (emails.size() > 500) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "500 emails au maximum.");
+        }
+        return ResponseEntity.ok(userService.getIdsByEmail(emails));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<User> getUserById(@PathVariable Long id) {
         return ResponseEntity.ok(userService.getUserById(id));

@@ -14,6 +14,7 @@ export interface Project {
   budget: number;
   deadline?: string;
   status?: ProjectStatus;
-  clientId?: string;
+  /** Numeric id of the client in user-service. */
+  clientId?: number;
   createdAt?: string;
 }
