@@ -121,7 +121,7 @@ public class ContractController {
 
     private void checkSelfOrAdmin(Long userId, Authentication authentication) {
         if (!CurrentUser.isAdmin(authentication) && !userId.equals(CurrentUser.id(authentication))) {
-            throw CurrentUser.forbidden("Vous ne pouvez voir que vos propres contrats.");
+            throw CurrentUser.forbidden(ErrorCode.CONTRACTS_NOT_YOURS);
         }
     }
 

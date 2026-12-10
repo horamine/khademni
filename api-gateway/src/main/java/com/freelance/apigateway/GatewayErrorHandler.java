@@ -23,7 +23,8 @@ import java.util.concurrent.TimeoutException;
 
 /**
  * Errors raised by the gateway itself, in the same JSON format as the services:
- * { "status": 503, "message": "...", "timestamp": "..." }.
+ * { "status": 503, "code": "SERVICE_UNAVAILABLE", "message": "...", "timestamp": "..." }.
+ * "code" is stable: the frontend shows its translation (ERRORS.<CODE>).
  *
  * - a service that does not answer (stopped, starting, crashed): 503 instead of 500
  * - a URL that matches no route: 404 with a JSON body instead of an empty one
@@ -44,17 +45,21 @@ public class GatewayErrorHandler implements WebExceptionHandler {
         }
 
         HttpStatusCode status;
+        String code;
         String message;
         if (isServiceUnavailable(ex)) {
             status = HttpStatus.SERVICE_UNAVAILABLE;
+            code = "SERVICE_UNAVAILABLE";
             message = "Service momentanément indisponible. Veuillez réessayer dans quelques instants.";
             log.warn("Service unavailable for {} {}: {}",
                     exchange.getRequest().getMethod(), exchange.getRequest().getPath(), ex.toString());
         } else if (ex instanceof ResponseStatusException rse) {
             status = rse.getStatusCode();
+            code = codeFor(status.value());
             message = status.value() == 404 ? "Ressource introuvable." : messageFor(rse);
         } else {
             status = HttpStatus.INTERNAL_SERVER_ERROR;
+            code = "SERVER_ERROR";
             message = "Erreur serveur. Veuillez réessayer.";
             log.error("Unexpected gateway error", ex);
         }
@@ -62,6 +67,7 @@ public class GatewayErrorHandler implements WebExceptionHandler {
         response.setStatusCode(status);
         response.getHeaders().setContentType(MediaType.APPLICATION_JSON);
         String body = "{\"status\":" + status.value()
+                + ",\"code\":\"" + code + "\""
                 + ",\"message\":\"" + escape(message)
                 + "\",\"timestamp\":\"" + LocalDateTime.now() + "\"}";
         DataBuffer buffer = response.bufferFactory().wrap(body.getBytes(StandardCharsets.UTF_8));
@@ -83,6 +89,21 @@ public class GatewayErrorHandler implements WebExceptionHandler {
             }
         }
         return false;
+    }
+
+    /** Same generic codes as the services' ErrorCode.forStatus. */
+    static String codeFor(int status) {
+        return switch (status) {
+            case 400 -> "BAD_REQUEST";
+            case 401 -> "UNAUTHORIZED";
+            case 403 -> "ACCESS_DENIED";
+            case 404 -> "NOT_FOUND";
+            case 405 -> "METHOD_NOT_ALLOWED";
+            case 409 -> "CONFLICT";
+            case 415 -> "UNSUPPORTED_MEDIA_TYPE";
+            case 503 -> "SERVICE_UNAVAILABLE";
+            default -> status >= 500 ? "SERVER_ERROR" : "BAD_REQUEST";
+        };
     }
 
     private static String messageFor(ResponseStatusException ex) {

@@ -1,5 +1,7 @@
 package com.example.userservice.service;
 
+import com.example.userservice.exception.ApiException;
+import com.example.userservice.exception.ErrorCode;
 import com.example.userservice.dto.AuthResponse;
 import com.example.userservice.dto.LoginRequest;
 import com.example.userservice.dto.RegisterRequest;
@@ -10,9 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import com.example.userservice.entity.User;
 import com.example.userservice.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @RequiredArgsConstructor
@@ -25,13 +25,13 @@ public class AuthService {
     public AuthResponse register(RegisterRequest request) {
 
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Cet email est déjà utilisé.");
+            throw new ApiException(ErrorCode.EMAIL_ALREADY_USED);
         }
 
         Role role = Role.valueOf(request.getRole().toUpperCase());
         if (role == Role.ADMIN) {
             // Defense in depth: the DTO already rejects ADMIN
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Impossible de créer un compte administrateur.");
+            throw new ApiException(ErrorCode.ADMIN_REGISTRATION_FORBIDDEN);
         }
         User saved;
 
@@ -72,10 +72,10 @@ public class AuthService {
     public AuthResponse login(LoginRequest request) {
 
         User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Email ou mot de passe incorrect."));
+                .orElseThrow(() -> new ApiException(ErrorCode.BAD_CREDENTIALS));
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Email ou mot de passe incorrect.");
+            throw new ApiException(ErrorCode.BAD_CREDENTIALS);
         }
 
         String token = jwtService.generateToken(user.getEmail(), user.getRole().name(), user.getId(), user.getName());

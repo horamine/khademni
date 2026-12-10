@@ -1,11 +1,11 @@
 package com.example.userservice.service;
 
+import com.example.userservice.exception.ApiException;
+import com.example.userservice.exception.ErrorCode;
 import com.example.userservice.entity.Client;
 import com.example.userservice.repository.ClientRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -21,7 +21,7 @@ public class ClientService {
 
     public Client getClientById(Long id) {
         return clientRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Client introuvable."));
+                .orElseThrow(() -> new ApiException(ErrorCode.CLIENT_NOT_FOUND));
     }
 
     public Client updateClient(Long id, Client updated) {

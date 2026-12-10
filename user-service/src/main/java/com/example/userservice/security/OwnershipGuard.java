@@ -1,12 +1,12 @@
 package com.example.userservice.security;
 
+import com.example.userservice.exception.ApiException;
+import com.example.userservice.exception.ErrorCode;
 import com.example.userservice.entity.User;
 import com.example.userservice.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
-import org.springframework.web.server.ResponseStatusException;
 
 /**
  * Checks that the authenticated user is allowed to modify a given account:
@@ -23,9 +23,9 @@ public class OwnershipGuard {
             return;
         }
         User target = userRepository.findById(targetUserId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Utilisateur introuvable."));
+                .orElseThrow(() -> new ApiException(ErrorCode.USER_NOT_FOUND));
         if (authentication == null || !target.getEmail().equalsIgnoreCase(authentication.getName())) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Vous ne pouvez modifier que votre propre profil.");
+            throw new ApiException(ErrorCode.PROFILE_NOT_OWNED);
         }
     }
 

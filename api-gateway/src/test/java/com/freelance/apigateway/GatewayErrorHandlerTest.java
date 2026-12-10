@@ -36,6 +36,7 @@ class GatewayErrorHandlerTest {
         assertThat(exchange.getResponse().getHeaders().getContentType()).isEqualTo(MediaType.APPLICATION_JSON);
         assertThat(body(exchange))
                 .contains("\"status\":503")
+                .contains("\"code\":\"SERVICE_UNAVAILABLE\"")
                 .contains("Service momentanément indisponible");
     }
 
@@ -55,6 +56,7 @@ class GatewayErrorHandlerTest {
         assertThat(exchange.getResponse().getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
         assertThat(body(exchange))
                 .contains("\"status\":404")
+                .contains("\"code\":\"NOT_FOUND\"")
                 .contains("\"message\":\"Ressource introuvable.\"")
                 .contains("\"timestamp\":");
     }
@@ -64,7 +66,9 @@ class GatewayErrorHandlerTest {
         MockServerWebExchange exchange = handle(new ResponseStatusException(HttpStatus.METHOD_NOT_ALLOWED, "Méthode \"PATCH\" refusée"));
 
         assertThat(exchange.getResponse().getStatusCode()).isEqualTo(HttpStatus.METHOD_NOT_ALLOWED);
-        assertThat(body(exchange)).contains("\"message\":\"Méthode \\\"PATCH\\\" refusée\"");
+        assertThat(body(exchange))
+                .contains("\"code\":\"METHOD_NOT_ALLOWED\"")
+                .contains("\"message\":\"Méthode \\\"PATCH\\\" refusée\"");
     }
 
     @Test
@@ -72,6 +76,6 @@ class GatewayErrorHandlerTest {
         MockServerWebExchange exchange = handle(new IllegalStateException("boom"));
 
         assertThat(exchange.getResponse().getStatusCode()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR);
-        assertThat(body(exchange)).contains("\"status\":500").doesNotContain("boom");
+        assertThat(body(exchange)).contains("\"status\":500").contains("\"code\":\"SERVER_ERROR\"").doesNotContain("boom");
     }
 }

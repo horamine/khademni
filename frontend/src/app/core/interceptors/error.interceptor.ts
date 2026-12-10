@@ -1,17 +1,19 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
-import { inject } from '@angular/core';
+import { Injector, inject } from '@angular/core';
 import { catchError, throwError } from 'rxjs';
-import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../services/auth.service';
+import { NotifyService } from '../services/notify.service';
+import { errorKey } from '../utils/api-error';
 
 /**
- * Single place where HTTP errors are shown to the user, in the active language.
+ * Single place where HTTP errors are shown to the user: the translation of the
+ * error code sent by the backend, in the active language.
  */
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
-  const authService = inject(AuthService);
-  const toastr = inject(ToastrService);
-  const translate = inject(TranslateService);
+  // Resolved only when an error occurs: translation files are themselves loaded
+  // through HttpClient, so injecting these services eagerly would be a cycle.
+  const injector = inject(Injector);
 
   // Login and register pages show their own error message
   const isAuthForm = req.url.includes('/api/auth/login') || req.url.includes('/api/auth/register');
@@ -21,19 +23,12 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
       if (isAuthForm) {
         return throwError(() => error);
       }
-
-      const backendMessage = typeof error.error?.message === 'string' ? error.error.message : null;
-      const t = (key: string) => translate.instant(key);
-
-      if (error.status === 0) {
-        toastr.error(t('ERRORS.NETWORK'));
-      } else if (error.status === 401) {
-        authService.logout();
-        toastr.warning(t('ERRORS.SESSION_EXPIRED'));
-      } else if (error.status >= 500) {
-        toastr.error(t('ERRORS.SERVER'));
+      const notify = injector.get(NotifyService);
+      if (error.status === 401) {
+        injector.get(AuthService).logout();
+        notify.warning('ERRORS.SESSION_EXPIRED');
       } else {
-        toastr.error(backendMessage ?? t(error.status === 403 ? 'ERRORS.ACCESS_DENIED' : 'ERRORS.BAD_REQUEST'));
+        notify.error(errorKey(error, injector.get(TranslateService)));
       }
       return throwError(() => error);
     })

@@ -14,6 +14,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
+import com.freelance.projectservice.exception.ApiException;
+import com.freelance.projectservice.exception.ErrorCode;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -86,6 +88,14 @@ class ContractServiceTest {
         assertThat(((ResponseStatusException) e).getStatusCode()).isEqualTo(status);
     }
 
+    /** The stable code the frontend translates, and the status that goes with it. */
+    private static void assertCode(Throwable e, ErrorCode code) {
+        assertThat(e).isInstanceOfSatisfying(ApiException.class, api -> {
+            assertThat(api.getCode()).isEqualTo(code);
+            assertThat(api.getStatusCode()).isEqualTo(code.status());
+        });
+    }
+
     @Test
     void createsPendingContractAndMovesProjectInProgress() {
         ContractDto dto = service.createContract(
@@ -115,6 +125,7 @@ class ContractServiceTest {
         Throwable e = catchThrowable(() -> service.createContract(
                 request(LocalDate.of(2027, 1, 31), LocalDate.of(2026, 12, 15), null), CLIENT_ID));
         assertStatus(e, HttpStatus.BAD_REQUEST);
+        assertCode(e, ErrorCode.CONTRACT_DATES_INVALID);
         verify(contractRepository, never()).save(any());
     }
 
@@ -129,6 +140,7 @@ class ContractServiceTest {
         Throwable e = catchThrowable(
                 () -> service.createContract(request(null, null, null), 99L));
         assertStatus(e, HttpStatus.FORBIDDEN);
+        assertCode(e, ErrorCode.PROJECT_NOT_OWNED);
 
         project.setClientId(null);
         e = catchThrowable(
@@ -143,6 +155,7 @@ class ContractServiceTest {
         Throwable e = catchThrowable(
                 () -> service.createContract(request(null, null, null), CLIENT_ID));
         assertStatus(e, HttpStatus.CONFLICT);
+        assertCode(e, ErrorCode.CONTRACT_ALREADY_EXISTS);
         verify(contractRepository, never()).save(any());
     }
 
@@ -152,6 +165,7 @@ class ContractServiceTest {
         Throwable e = catchThrowable(
                 () -> service.createContract(request(null, null, null), CLIENT_ID));
         assertStatus(e, HttpStatus.BAD_REQUEST);
+        assertCode(e, ErrorCode.APPLICATION_NOT_ACCEPTED);
     }
 
     @Test

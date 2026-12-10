@@ -1,5 +1,7 @@
 package com.freelance.projectservice.service;
 
+import com.freelance.projectservice.exception.ApiException;
+import com.freelance.projectservice.exception.ErrorCode;
 import com.freelance.projectservice.dto.MatchScoreDto;
 import com.freelance.projectservice.dto.RecommendedFreelancerDto;
 import com.freelance.projectservice.dto.RecommendedProjectDto;
@@ -7,9 +9,7 @@ import com.freelance.projectservice.entity.Project;
 import com.freelance.projectservice.entity.ProjectStatus;
 import com.freelance.projectservice.repository.ProjectRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import java.util.ArrayList;
@@ -29,11 +29,11 @@ public class MatchScoreService {
     @SuppressWarnings("unchecked")
     public MatchScoreDto computeScore(Long freelancerId, Long projectId, String authHeader) {
         Project project = projectRepository.findById(projectId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Projet introuvable."));
+                .orElseThrow(() -> new ApiException(ErrorCode.PROJECT_NOT_FOUND));
 
         Map<String, Object> freelancer = fetchFreelancer(freelancerId, authHeader);
         if (freelancer == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Freelancer introuvable.");
+            throw new ApiException(ErrorCode.FREELANCER_NOT_FOUND);
         }
 
         List<String> skills = getList(freelancer, "skills");
@@ -95,7 +95,7 @@ public class MatchScoreService {
     @SuppressWarnings("unchecked")
     public List<RecommendedFreelancerDto> recommendFreelancersForProject(Long projectId, int limit, String authHeader) {
         Project project = projectRepository.findById(projectId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Projet introuvable."));
+                .orElseThrow(() -> new ApiException(ErrorCode.PROJECT_NOT_FOUND));
 
         List<Map<String, Object>> freelancers = fetchAllFreelancers(authHeader);
 

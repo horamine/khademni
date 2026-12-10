@@ -1,15 +1,15 @@
 package com.example.userservice.controller;
 
+import com.example.userservice.exception.ApiException;
+import com.example.userservice.exception.ErrorCode;
 import com.example.userservice.entity.User;
 import com.example.userservice.service.UserService;
 import lombok.RequiredArgsConstructor;
 import com.example.userservice.security.OwnershipGuard;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Map;
@@ -35,7 +35,7 @@ public class UserController {
     @GetMapping("/names")
     public ResponseEntity<Map<Long, String>> getNames(@RequestParam(required = false) List<Long> ids) {
         if (ids != null && ids.size() > 200) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "200 identifiants au maximum.");
+            throw new ApiException(ErrorCode.TOO_MANY_IDS);
         }
         return ResponseEntity.ok(userService.getNames(ids));
     }
@@ -49,7 +49,7 @@ public class UserController {
     @PreAuthorize("hasRole('SERVICE')")
     public ResponseEntity<Map<String, Long>> getIdsByEmail(@RequestBody List<String> emails) {
         if (emails.size() > 500) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "500 emails au maximum.");
+            throw new ApiException(ErrorCode.TOO_MANY_EMAILS);
         }
         return ResponseEntity.ok(userService.getIdsByEmail(emails));
     }

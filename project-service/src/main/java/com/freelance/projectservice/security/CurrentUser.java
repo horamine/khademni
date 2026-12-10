@@ -1,8 +1,8 @@
 package com.freelance.projectservice.security;
 
-import org.springframework.http.HttpStatus;
+import com.freelance.projectservice.exception.ApiException;
+import com.freelance.projectservice.exception.ErrorCode;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Map;
 
@@ -16,7 +16,7 @@ public final class CurrentUser {
 
     public static String email(Authentication authentication) {
         if (authentication == null || authentication.getName() == null) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Utilisateur non authentifié.");
+            throw new ApiException(ErrorCode.UNAUTHENTICATED);
         }
         return authentication.getName();
     }
@@ -29,7 +29,7 @@ public final class CurrentUser {
                 return number.longValue();
             }
         }
-        throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Session invalide, veuillez vous reconnecter.");
+        throw new ApiException(ErrorCode.SESSION_INVALID);
     }
 
     public static boolean isAdmin(Authentication authentication) {
@@ -37,7 +37,7 @@ public final class CurrentUser {
                 .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
     }
 
-    public static ResponseStatusException forbidden(String message) {
-        return new ResponseStatusException(HttpStatus.FORBIDDEN, message);
+    public static ApiException forbidden(ErrorCode code) {
+        return new ApiException(code);
     }
 }

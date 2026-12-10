@@ -7,7 +7,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { errorKey } from '../../../core/utils/api-error';
 import { NotifyService } from '../../../core/services/notify.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { LogoComponent } from '../../../shared/components/logo/logo';
@@ -36,6 +37,7 @@ export class RegisterComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly notify = inject(NotifyService);
+  private readonly translate = inject(TranslateService);
   private readonly route = inject(ActivatedRoute);
 
   readonly loading = signal(false);
@@ -96,9 +98,10 @@ export class RegisterComponent {
         this.authService.setAuth(authResponse);
         this.router.navigate([this.authService.getDashboardRoute()]);
       },
-      error: () => {
+      error: (err) => {
         this.loading.set(false);
-        this.notify.error('ERRORS.REGISTER_FAILED');
+        // e.g. BAD_CREDENTIALS, EMAIL_ALREADY_USED, or a network error
+        this.notify.error(errorKey(err, this.translate, 'ERRORS.REGISTER_FAILED'));
       }
     });
   }

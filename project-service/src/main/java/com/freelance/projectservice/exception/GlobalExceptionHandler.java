@@ -2,7 +2,6 @@ package com.freelance.projectservice.exception;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -21,16 +20,23 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * Turns every error into a clean JSON response: { status, message, timestamp }
- * so the frontend can show a readable message instead of a raw 500.
+ * Turns every error into a clean JSON response: { status, code, message, timestamp }.
+ * "code" is stable (see ErrorCode): the frontend shows its translation;
+ * "message" is a French explanation for logs and API users.
  */
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    @ExceptionHandler(ApiException.class)
+    public ResponseEntity<Map<String, Object>> handleApi(ApiException ex) {
+        return build(ex.getStatusCode(), ex.getCode(), ex.getReason());
+    }
+
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<Map<String, Object>> handleStatus(ResponseStatusException ex) {
-        return build(ex.getStatusCode(), ex.getReason() != null ? ex.getReason() : "Erreur.");
+        ErrorCode code = ErrorCode.forStatus(ex.getStatusCode().value());
+        return build(ex.getStatusCode(), code, ex.getReason() != null ? ex.getReason() : code.message());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -39,12 +45,12 @@ public class GlobalExceptionHandler {
                 .map(e -> e.getDefaultMessage())
                 .distinct()
                 .collect(Collectors.joining(" "));
-        return build(HttpStatus.BAD_REQUEST, message.isBlank() ? "Données invalides." : message);
+        return build(ErrorCode.VALIDATION_FAILED, message.isBlank() ? null : message);
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Map<String, Object>> handleUnreadable(HttpMessageNotReadableException ex) {
-        return build(HttpStatus.BAD_REQUEST, "Requête mal formée.");
+        return build(ErrorCode.MALFORMED_REQUEST, null);
     }
 
     /**
@@ -54,41 +60,46 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<Map<String, Object>> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
         if (ex.getParameter().hasParameterAnnotation(PathVariable.class)) {
-            return build(HttpStatus.NOT_FOUND, "Ressource introuvable.");
+            return build(ErrorCode.NOT_FOUND, null);
         }
-        return build(HttpStatus.BAD_REQUEST, "Valeur invalide pour le paramètre « " + ex.getName() + " ».");
+        return build(ErrorCode.INVALID_PARAMETER, "Valeur invalide pour le paramètre « " + ex.getName() + " ».");
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Map<String, Object>> handleIllegalArgument(IllegalArgumentException ex) {
-        return build(HttpStatus.BAD_REQUEST, "Valeur invalide.");
+        return build(ErrorCode.INVALID_VALUE, null);
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<Map<String, Object>> handleConflict(DataIntegrityViolationException ex) {
-        return build(HttpStatus.CONFLICT, "Données refusées : valeur en double ou trop longue.");
+        return build(ErrorCode.DATA_REJECTED, null);
     }
 
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<Map<String, Object>> handleAccessDenied(AccessDeniedException ex) {
-        return build(HttpStatus.FORBIDDEN, "Vous n'avez pas les droits pour cette action.");
+        return build(ErrorCode.ACCESS_DENIED, null);
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> handleUnexpected(Exception ex) {
         // Spring web errors (unknown URL, wrong HTTP method...) keep their own status
         if (ex instanceof ErrorResponse errorResponse) {
-            String detail = errorResponse.getBody().getDetail();
-            return build(errorResponse.getStatusCode(), detail != null ? detail : "Requête invalide.");
+            HttpStatusCode status = errorResponse.getStatusCode();
+            return build(status, ErrorCode.forStatus(status.value()), errorResponse.getBody().getDetail());
         }
         log.error("Unexpected error", ex);
-        return build(HttpStatus.INTERNAL_SERVER_ERROR, "Erreur serveur. Veuillez réessayer.");
+        return build(ErrorCode.SERVER_ERROR, null);
     }
 
-    private ResponseEntity<Map<String, Object>> build(HttpStatusCode status, String message) {
+    private ResponseEntity<Map<String, Object>> build(ErrorCode code, String message) {
+        return build(code.status(), code, message);
+    }
+
+    private ResponseEntity<Map<String, Object>> build(HttpStatusCode status, ErrorCode code, String message) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("status", status.value());
-        body.put("message", message);
+        body.put("code", code.name());
+        body.put("message", message != null ? message : code.message());
         body.put("timestamp", LocalDateTime.now().toString());
         return ResponseEntity.status(status).body(body);
     }

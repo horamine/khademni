@@ -1,5 +1,7 @@
 package com.freelance.projectservice.service;
 
+import com.freelance.projectservice.exception.ApiException;
+import com.freelance.projectservice.exception.ErrorCode;
 import com.freelance.projectservice.entity.Contract;
 import com.freelance.projectservice.entity.ContractStatus;
 import com.freelance.projectservice.entity.Project;
@@ -7,10 +9,8 @@ import com.freelance.projectservice.entity.ProjectStatus;
 import com.freelance.projectservice.repository.ContractRepository;
 import com.freelance.projectservice.repository.ProjectRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -39,7 +39,7 @@ public class ProjectService {
 
     public Project getProjectById(Long id) {
         return projectRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Projet introuvable."));
+                .orElseThrow(() -> new ApiException(ErrorCode.PROJECT_NOT_FOUND));
     }
 
     public List<Project> getProjectsByClient(Long clientId) {
@@ -89,7 +89,7 @@ public class ProjectService {
             return;
         }
         if (project.getClientId() == null || !project.getClientId().equals(userId)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Ce projet ne vous appartient pas.");
+            throw new ApiException(ErrorCode.PROJECT_NOT_OWNED);
         }
     }
 }
