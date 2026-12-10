@@ -1,7 +1,10 @@
 package com.example.userservice.controller;
 
+import com.example.userservice.dto.FreelancerProfileRequest;
+import com.example.userservice.dto.ProfileCompletion;
 import com.example.userservice.entity.Freelancer;
 import com.example.userservice.service.FreelancerService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import com.example.userservice.security.OwnershipGuard;
 import org.springframework.http.ResponseEntity;
@@ -28,15 +31,22 @@ public class FreelancerController {
         return ResponseEntity.ok(freelancerService.getFreelancerById(id));
     }
 
+    /** Only the owner of the profile (or an admin) can change it. */
     @PutMapping("/{id}")
-    public ResponseEntity<Freelancer> updateFreelancer(@PathVariable Long id, @RequestBody Freelancer freelancer,
-                                       Authentication authentication) {
+    public ResponseEntity<Freelancer> updateFreelancer(@PathVariable Long id,
+                                                       @Valid @RequestBody FreelancerProfileRequest request,
+                                                       Authentication authentication) {
         ownershipGuard.checkSelfOrAdmin(id, authentication);
-        return ResponseEntity.ok(freelancerService.updateFreelancer(id, freelancer));
+        return ResponseEntity.ok(freelancerService.updateFreelancer(id, request));
     }
 
     @GetMapping("/{id}/profile-complete")
     public ResponseEntity<Boolean> isProfileComplete(@PathVariable Long id) {
         return ResponseEntity.ok(freelancerService.isProfileComplete(id));
+    }
+
+    @GetMapping("/{id}/completion")
+    public ResponseEntity<ProfileCompletion> getCompletion(@PathVariable Long id) {
+        return ResponseEntity.ok(freelancerService.getCompletion(id));
     }
 }
