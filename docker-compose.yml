@@ -28,6 +28,10 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/user_db
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: root
+      STORAGE_DIR: /data/uploads
+    volumes:
+      # Photos, images des réalisations et CV des freelances
+      - uploads_data:/data/uploads
     depends_on:
       postgres:
         condition: service_healthy
@@ -76,3 +80,4 @@ networks:
 
 volumes:
   postgres_data:
+  uploads_data:

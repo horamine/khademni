@@ -429,7 +429,16 @@
     "RATING_ALREADY_EXISTS": "Ce contrat a déjà été évalué.",
     "RATING_SCORE_INVALID": "La note doit être entre 1 et 5.",
     "REALISATION_NOT_FOUND": "Réalisation introuvable.",
-    "REALISATION_LIMIT_REACHED": "Tu peux montrer 6 réalisations au maximum. Supprimes-en une pour en ajouter une autre."
+    "REALISATION_LIMIT_REACHED": "Tu peux montrer 6 réalisations au maximum. Supprimes-en une pour en ajouter une autre.",
+    "FILE_REQUIRED": "Aucun fichier reçu. Choisis un fichier.",
+    "FILE_NOT_FOUND": "Fichier introuvable.",
+    "UPLOAD_TOO_LARGE": "Fichier trop volumineux.",
+    "IMAGE_TOO_LARGE": "L'image ne doit pas dépasser 2 Mo.",
+    "IMAGE_TYPE_INVALID": "L'image doit être au format JPG, PNG ou WebP.",
+    "IMAGE_UNREADABLE": "Image illisible ou trop grande. Essaie avec une autre image.",
+    "CV_TOO_LARGE": "Le CV ne doit pas dépasser 5 Mo.",
+    "CV_TYPE_INVALID": "Le CV doit être un fichier PDF.",
+    "CV_RESERVED_TO_COMPANIES": "Le CV n'est visible que par les entreprises."
   },
   "COMMON": {
     "SAVE": "Enregistrer",

@@ -141,6 +141,7 @@ class FreelancerProfileTest {
                         .header("Authorization", bearer(owner)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.percent").value(0))
-                .andExpect(jsonPath("$.missing[0]").value("JOB_TITLE"));
+                .andExpect(jsonPath("$.missing[0]").value("PHOTO"))
+                .andExpect(jsonPath("$.missing.length()").value(10));
     }
 }

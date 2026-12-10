@@ -37,7 +37,18 @@ public enum ErrorCode {
 
     // Realisations
     REALISATION_NOT_FOUND(HttpStatus.NOT_FOUND, "Réalisation introuvable."),
-    REALISATION_LIMIT_REACHED(HttpStatus.CONFLICT, "6 réalisations au maximum.");
+    REALISATION_LIMIT_REACHED(HttpStatus.CONFLICT, "6 réalisations au maximum."),
+
+    // Files
+    FILE_REQUIRED(HttpStatus.BAD_REQUEST, "Aucun fichier reçu."),
+    FILE_NOT_FOUND(HttpStatus.NOT_FOUND, "Fichier introuvable."),
+    UPLOAD_TOO_LARGE(HttpStatus.PAYLOAD_TOO_LARGE, "Fichier trop volumineux."),
+    IMAGE_TOO_LARGE(HttpStatus.PAYLOAD_TOO_LARGE, "L'image ne doit pas dépasser 2 Mo."),
+    IMAGE_TYPE_INVALID(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "L'image doit être au format JPG, PNG ou WebP."),
+    IMAGE_UNREADABLE(HttpStatus.BAD_REQUEST, "Image illisible ou trop grande."),
+    CV_TOO_LARGE(HttpStatus.PAYLOAD_TOO_LARGE, "Le CV ne doit pas dépasser 5 Mo."),
+    CV_TYPE_INVALID(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Le CV doit être un fichier PDF."),
+    CV_RESERVED_TO_COMPANIES(HttpStatus.FORBIDDEN, "Le CV n'est visible que par les entreprises.");
 
     private final HttpStatus status;
     private final String message;

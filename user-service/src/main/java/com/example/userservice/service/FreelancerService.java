@@ -67,6 +67,7 @@ public class FreelancerService {
     /** Each item weighs the same; the list says what is left to fill in. */
     ProfileCompletion completion(Freelancer f) {
         List<String> missing = new ArrayList<>();
+        if (f.getPhotoFile() == null) missing.add("PHOTO");
         if (f.getJobTitle() == null) missing.add("JOB_TITLE");
         if (f.getCity() == null) missing.add("CITY");
         if (f.getBio() == null) missing.add("BIO");
@@ -76,7 +77,8 @@ public class FreelancerService {
         if (f.getGithubUrl() == null && f.getBehanceUrl() == null
                 && f.getLinkedinUrl() == null && f.getWebsiteUrl() == null) missing.add("LINKS");
         if (f.getId() == null || realisationRepository.countByFreelancerId(f.getId()) == 0) missing.add("REALISATIONS");
-        int total = 8;
+        if (f.getCvFile() == null) missing.add("CV");
+        int total = 10;
         int percent = Math.round(100f * (total - missing.size()) / total);
         return new ProfileCompletion(percent, missing);
     }

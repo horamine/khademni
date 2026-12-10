@@ -33,6 +33,9 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/api/auth/register").permitAll()
                         .requestMatchers("/api/auth/login").permitAll()
+                        // Photos and realisation images are shown in <img> tags, which send no token
+                        .requestMatchers(HttpMethod.GET, "/api/freelancers/*/photo",
+                                "/api/freelancers/*/realisations/*/image").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

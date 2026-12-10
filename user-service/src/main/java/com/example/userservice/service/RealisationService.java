@@ -5,6 +5,7 @@ import com.example.userservice.entity.Realisation;
 import com.example.userservice.exception.ApiException;
 import com.example.userservice.exception.ErrorCode;
 import com.example.userservice.repository.RealisationRepository;
+import com.example.userservice.storage.FileStorageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,6 +18,7 @@ public class RealisationService {
 
     private final RealisationRepository realisationRepository;
     private final FreelancerService freelancerService;
+    private final FileStorageService storage;
 
     public List<Realisation> list(Long freelancerId) {
         return realisationRepository.findByFreelancerIdOrderByCreatedAtAsc(freelancerId);
@@ -52,6 +54,7 @@ public class RealisationService {
 
     public void delete(Realisation realisation) {
         realisationRepository.delete(realisation);
+        storage.delete(FileStorageService.Kind.REALISATION, realisation.getImageFile());
     }
 
     private static void apply(Realisation realisation, RealisationRequest req) {
