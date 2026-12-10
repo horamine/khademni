@@ -34,6 +34,7 @@ public enum ErrorCode {
     PROJECT_STATUS_INVALID(HttpStatus.BAD_REQUEST,
             "Statut invalide. Valeurs possibles : OPEN, IN_PROGRESS, COMPLETED, CANCELLED, CLOSED."),
     STATUS_REQUIRED(HttpStatus.BAD_REQUEST, "Le statut est obligatoire."),
+    PROJECT_DEADLINE_PAST(HttpStatus.BAD_REQUEST, "La date limite ne peut pas être dans le passé."),
     FREELANCER_NOT_FOUND(HttpStatus.NOT_FOUND, "Freelancer introuvable."),
 
     // Applications

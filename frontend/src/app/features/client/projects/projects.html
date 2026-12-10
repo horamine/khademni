@@ -50,6 +50,9 @@
             <mat-card-title>{{ project.title }}</mat-card-title>
             <mat-card-subtitle>
               {{ 'PROJECTS.CREATED_ON' | translate: { date: (project.createdAt | localDate:'long') } }}
+              @if (project.deadline) {
+                <span class="deadline-line">{{ 'BROWSE.DEADLINE_ON' | translate: { date: (project.deadline | localDate:'long') } }}</span>
+              }
             </mat-card-subtitle>
             <div class="card-badge">
               <span class="status-pill" [style.background]="getStatusColor(project.status)">

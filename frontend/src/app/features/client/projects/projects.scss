@@ -144,3 +144,5 @@
   text-transform: uppercase;
   letter-spacing: calc(0.5px * var(--k-track)); // Arabic letters must stay joined
 }
+
+.deadline-line { display: block; margin-top: 2px; }

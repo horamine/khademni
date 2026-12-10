@@ -24,6 +24,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/auth/register/register').then((m) => m.RegisterComponent)
       },
+      // Public profile of a freelancer, for every signed-in user
+      {
+        path: 'freelancers/:id',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/freelancers/public-profile/public-profile').then((m) => m.PublicProfileComponent)
+      },
       // Freelancer routes
       {
         path: 'freelancer',

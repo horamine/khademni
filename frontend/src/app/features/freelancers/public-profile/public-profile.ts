@@ -1,0 +1,98 @@
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { TranslateModule } from '@ngx-translate/core';
+import { forkJoin, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { AuthService } from '../../../core/services/auth.service';
+import { ProfileService } from '../../../core/services/profile.service';
+import { Role } from '../../../core/models/user.model';
+import { FreelancerProfile, Realisation, Review } from '../../../core/models/profile.model';
+import { AmountPipe } from '../../../shared/pipes/amount.pipe';
+import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
+import { RatingStarsComponent } from '../../../shared/components/rating-stars/rating-stars';
+import { FreelancerAvatarComponent } from '../../../shared/components/freelancer-avatar/freelancer-avatar';
+import { AvailabilityPillComponent } from '../../../shared/components/availability-pill/availability-pill';
+
+/** Public profile of a freelancer (/freelancers/:id), seen by companies and by the freelancer. */
+@Component({
+  selector: 'app-public-profile',
+  standalone: true,
+  imports: [
+    RouterLink, MatIconModule, MatProgressSpinnerModule, TranslateModule,
+    AmountPipe, LocalDatePipe, RatingStarsComponent, FreelancerAvatarComponent, AvailabilityPillComponent
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './public-profile.html',
+  styleUrl: './public-profile.scss'
+})
+export class PublicProfileComponent implements OnInit {
+  private readonly profiles = inject(ProfileService);
+  private readonly auth = inject(AuthService);
+
+  private readonly route = inject(ActivatedRoute);
+  private readonly id = Number(this.route.snapshot.paramMap.get('id'));
+
+  readonly loading = signal(true);
+  readonly notFound = signal(false);
+  readonly downloading = signal(false);
+  readonly profile = signal<FreelancerProfile | null>(null);
+  readonly realisations = signal<Realisation[]>([]);
+  readonly reviews = signal<Review[]>([]);
+
+  readonly isCompany = computed(() => this.auth.role() === Role.CLIENT);
+  readonly isOwner = computed(() => this.auth.userId() === this.id);
+  readonly links = computed(() => {
+    const p = this.profile();
+    if (!p) return [];
+    return [
+      { key: 'GITHUB', url: p.githubUrl },
+      { key: 'BEHANCE', url: p.behanceUrl },
+      { key: 'LINKEDIN', url: p.linkedinUrl },
+      { key: 'WEBSITE', url: p.websiteUrl }
+    ].filter(l => !!l.url);
+  });
+
+  ngOnInit(): void {
+    const id = this.id;
+    forkJoin({
+      profile: this.profiles.get(id),
+      realisations: this.profiles.realisations(id).pipe(catchError(() => of([] as Realisation[]))),
+      reviews: this.profiles.reviews(id).pipe(catchError(() => of([] as Review[])))
+    }).subscribe({
+      next: ({ profile, realisations, reviews }) => {
+        this.profile.set(profile);
+        this.realisations.set(realisations);
+        this.reviews.set(reviews);
+        this.loading.set(false);
+      },
+      error: () => {
+        this.notFound.set(true);
+        this.loading.set(false);
+      }
+    });
+  }
+
+  imageUrl(path: string | null): string | null {
+    return this.profiles.fileUrl(path);
+  }
+
+  downloadCv(): void {
+    const p = this.profile();
+    if (!p) return;
+    this.downloading.set(true);
+    this.profiles.downloadCv(p.id).subscribe({
+      next: (blob) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `CV-${p.name.replace(/[^\p{L}\p{N}]+/gu, '-')}.pdf`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        this.downloading.set(false);
+      },
+      error: () => this.downloading.set(false)
+    });
+  }
+}

@@ -34,6 +34,15 @@ public class UserNameClient {
     private final WebClient.Builder webClientBuilder;
 
     public Map<Long, String> namesOf(Collection<Long> ids) {
+        return fetch("/api/users/names", ids);
+    }
+
+    /** Company names of clients (their own name when they gave no company), for the reviews. */
+    public Map<Long, String> companiesOf(Collection<Long> ids) {
+        return fetch("/api/users/companies", ids);
+    }
+
+    private Map<Long, String> fetch(String path, Collection<Long> ids) {
         String joinedIds = ids.stream()
                 .filter(Objects::nonNull)
                 .distinct()
@@ -46,7 +55,7 @@ public class UserNameClient {
         try {
             Map<String, String> body = webClientBuilder.build()
                     .get()
-                    .uri(uri -> uri.path("/api/users/names").queryParam("ids", joinedIds).build())
+                    .uri(uri -> uri.path(path).queryParam("ids", joinedIds).build())
                     .header(HttpHeaders.AUTHORIZATION, authHeader)
                     .retrieve()
                     .bodyToMono(new ParameterizedTypeReference<Map<String, String>>() { })

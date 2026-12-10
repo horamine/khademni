@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -26,6 +27,7 @@ public class ProjectService {
         project.setId(null);
         project.setStatus(ProjectStatus.OPEN);
         project.setClientId(clientId);
+        checkDeadline(project.getDeadline(), null);
         return projectRepository.save(project);
     }
 
@@ -53,6 +55,8 @@ public class ProjectService {
         existing.setDescription(updated.getDescription());
         existing.setRequiredSkills(updated.getRequiredSkills());
         existing.setBudget(updated.getBudget());
+        checkDeadline(updated.getDeadline(), existing.getDeadline());
+        existing.setDeadline(updated.getDeadline());
         return projectRepository.save(existing);
     }
 
@@ -81,6 +85,16 @@ public class ProjectService {
             }
         }
         return projectRepository.save(project);
+    }
+
+    /**
+     * A new deadline cannot be in the past. An old project can keep a deadline that has passed,
+     * so editing its title does not fail.
+     */
+    static void checkDeadline(LocalDate deadline, LocalDate current) {
+        if (deadline != null && !deadline.equals(current) && deadline.isBefore(LocalDate.now())) {
+            throw new ApiException(ErrorCode.PROJECT_DEADLINE_PAST);
+        }
     }
 
     /** Only the client who created the project (or an admin) can change it. */

@@ -1,0 +1,125 @@
+<div class="profile-page">
+  @if (loading()) {
+    <div class="loading-center"><mat-spinner diameter="48"></mat-spinner></div>
+  } @else if (notFound() || !profile()) {
+    <div class="empty-state">
+      <mat-icon>person_off</mat-icon>
+      <h3>{{ 'PUBLIC_PROFILE.NOT_FOUND' | translate }}</h3>
+    </div>
+  } @else {
+    @let p = profile()!;
+
+    <!-- Identity -->
+    <section class="identity">
+      <app-freelancer-avatar class="photo" [name]="p.name" [photoUrl]="p.photoUrl" [size]="168" />
+      <div class="identity-text">
+        <h1 class="name">{{ p.name }}</h1>
+        <p class="role">
+          @if (p.jobTitle) { <span dir="auto">{{ p.jobTitle }}</span> }
+          @if (p.jobTitle && p.city) { <span class="sep" aria-hidden="true">·</span> }
+          @if (p.city) { <span>{{ 'CITIES.' + p.city | translate }}</span> }
+        </p>
+        <div class="facts">
+          <app-availability-pill [status]="p.availabilityStatus" />
+          @if (p.dailyRate) {
+            <span class="rate">{{ 'PUBLIC_PROFILE.RATE_PER_DAY' | translate: { amount: (p.dailyRate | amount) } }}</span>
+          }
+          @if (p.ratingCount) {
+            <span class="rating">
+              <app-rating-stars [score]="p.ratingAverage" [readonly]="true" />
+              <strong>{{ p.ratingAverage }}</strong>
+              <span class="muted">{{ 'PUBLIC_PROFILE.REVIEWS_COUNT' | translate: { count: p.ratingCount } }}</span>
+            </span>
+          }
+        </div>
+        <div class="actions">
+          @if (isCompany() && p.hasCv) {
+            <button type="button" class="k-btn k-btn-primary" (click)="downloadCv()" [disabled]="downloading()">
+              <mat-icon>download</mat-icon>{{ 'PUBLIC_PROFILE.DOWNLOAD_CV' | translate }}
+            </button>
+          }
+          @if (isOwner()) {
+            <a class="k-btn k-btn-outline" routerLink="/freelancer/profile">
+              <mat-icon>edit</mat-icon>{{ 'PUBLIC_PROFILE.EDIT_MINE' | translate }}
+            </a>
+          }
+          @for (link of links(); track link.key) {
+            <a class="k-btn k-btn-outline link" [href]="link.url" target="_blank" rel="noopener noreferrer nofollow">
+              {{ 'PUBLIC_PROFILE.LINKS.' + link.key | translate }}
+              <mat-icon class="k-flip-rtl">north_east</mat-icon>
+            </a>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    @if (p.bio || p.skills.length) {
+      <section class="block">
+        <h2>{{ 'PUBLIC_PROFILE.ABOUT' | translate }}</h2>
+        @if (p.bio) { <p class="bio" dir="auto">{{ p.bio }}</p> }
+        @if (p.skills.length) {
+          <ul class="skills" [attr.aria-label]="'PUBLIC_PROFILE.SKILLS' | translate">
+            @for (skill of p.skills; track skill) { <li dir="auto">{{ skill }}</li> }
+          </ul>
+        }
+      </section>
+    }
+
+    <!-- Realisations -->
+    <section class="block">
+      <h2>{{ 'PUBLIC_PROFILE.REALISATIONS' | translate }}</h2>
+      @if (realisations().length === 0) {
+        <p class="muted">{{ 'PUBLIC_PROFILE.NO_REALISATIONS' | translate }}</p>
+      } @else {
+        <div class="realisations">
+          @for (r of realisations(); track r.id) {
+            <article class="realisation">
+              @if (r.imageUrl) {
+                <img [src]="imageUrl(r.imageUrl)" [alt]="r.title" loading="lazy" />
+              } @else {
+                <div class="no-image" aria-hidden="true"><mat-icon>image</mat-icon></div>
+              }
+              <div class="realisation-text">
+                <h3 dir="auto">{{ r.title }}</h3>
+                @if (r.description) { <p dir="auto">{{ r.description }}</p> }
+                @if (r.link) {
+                  <a [href]="r.link" target="_blank" rel="noopener noreferrer nofollow">
+                    {{ 'PUBLIC_PROFILE.SEE_PROJECT' | translate }}
+                    <mat-icon class="k-flip-rtl">north_east</mat-icon>
+                  </a>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+
+    <!-- Reviews -->
+    <section class="block">
+      <h2>{{ 'PUBLIC_PROFILE.REVIEWS' | translate }}</h2>
+      @if (reviews().length === 0) {
+        <p class="muted">{{ 'PUBLIC_PROFILE.NO_REVIEWS' | translate }}</p>
+      } @else {
+        <ul class="reviews">
+          @for (review of reviews(); track review.id) {
+            <li class="review">
+              <div class="review-head">
+                <app-rating-stars [score]="review.score" [readonly]="true" />
+                <span class="muted">{{ review.createdAt | localDate:'long' }}</span>
+              </div>
+              @if (review.comment) { <blockquote dir="auto">{{ review.comment }}</blockquote> }
+              <p class="review-by">
+                <strong dir="auto">{{ review.companyName || ('PUBLIC_PROFILE.A_COMPANY' | translate) }}</strong>
+                @if (review.missionTitle) {
+                  <span class="muted">— <span dir="auto">{{ review.missionTitle }}</span></span>
+                }
+              </p>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  }
+</div>

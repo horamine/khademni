@@ -2,6 +2,7 @@ package com.example.userservice.service;
 
 import com.example.userservice.exception.ApiException;
 import com.example.userservice.exception.ErrorCode;
+import com.example.userservice.entity.Client;
 import com.example.userservice.entity.User;
 import com.example.userservice.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -35,6 +36,19 @@ public class UserService {
         }
         for (User user : userRepository.findAllById(ids)) {
             names.put(user.getId(), user.getName());
+        }
+        return names;
+    }
+
+    /** Company names of the given clients (id -> company, or name when empty); unknown ids are left out. */
+    public Map<Long, String> getCompanies(Collection<Long> ids) {
+        Map<Long, String> names = new HashMap<>();
+        if (ids == null || ids.isEmpty()) {
+            return names;
+        }
+        for (User user : userRepository.findAllById(ids)) {
+            String company = user instanceof Client client ? client.getCompany() : null;
+            names.put(user.getId(), company == null || company.isBlank() ? user.getName() : company.trim());
         }
         return names;
     }

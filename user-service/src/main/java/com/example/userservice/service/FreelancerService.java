@@ -1,22 +1,38 @@
 package com.example.userservice.service;
 
+import com.example.userservice.dto.FreelancerCard;
+import com.example.userservice.dto.FreelancerProfileRequest;
+import com.example.userservice.dto.PageResponse;
+import com.example.userservice.dto.ProfileCompletion;
 import com.example.userservice.exception.ApiException;
 import com.example.userservice.exception.ErrorCode;
 import com.example.userservice.entity.Freelancer;
 import com.example.userservice.repository.FreelancerRepository;
+import com.example.userservice.repository.RealisationRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
 public class FreelancerService {
 
     private final FreelancerRepository freelancerRepository;
+    private final RealisationRepository realisationRepository;
 
     public List<Freelancer> getAllFreelancers() {
         return freelancerRepository.findAll();
+    }
+
+    /** Server-side filtered, sorted and paged list (size 1 to 48). */
+    public PageResponse<FreelancerCard> search(FreelancerSearch search, int page, int size) {
+        PageRequest request = PageRequest.of(Math.max(page, 0), Math.min(Math.max(size, 1), 48), search.toSort());
+        return PageResponse.of(freelancerRepository.findAll(search.specification(), request), FreelancerCard::of);
     }
 
     public Freelancer getFreelancerById(Long id) {
@@ -24,19 +40,77 @@ public class FreelancerService {
                 .orElseThrow(() -> new ApiException(ErrorCode.FREELANCER_NOT_FOUND));
     }
 
-    public Freelancer updateFreelancer(Long id, Freelancer updated) {
+    /** Applies the editable fields; the caller has checked the owner (or admin). */
+    public Freelancer updateFreelancer(Long id, FreelancerProfileRequest req) {
         Freelancer freelancer = getFreelancerById(id);
-        freelancer.setName(updated.getName());
-        freelancer.setEmail(updated.getEmail());
-        freelancer.setSkills(updated.getSkills());
-        freelancer.setExperienceYears(updated.getExperienceYears());
-        freelancer.setAvailability(updated.getAvailability());
-        freelancer.setProfileComplete(updated.isProfileComplete());
+        freelancer.setName(req.getName().trim());
+        freelancer.setBio(blankToNull(req.getBio()));
+        freelancer.setCity(req.getCity());
+        freelancer.setJobTitle(blankToNull(req.getJobTitle()));
+        freelancer.setSkills(cleanSkills(req.getSkills()));
+        freelancer.setDailyRate(req.getDailyRate());
+        freelancer.setAvailabilityStatus(req.getAvailabilityStatus());
+        if (req.getExperienceYears() != null) {
+            freelancer.setExperienceYears(req.getExperienceYears());
+        }
+        if (req.getAvailability() != null) {
+            freelancer.setAvailability(req.getAvailability());
+        }
+        freelancer.setGithubUrl(blankToNull(req.getGithubUrl()));
+        freelancer.setBehanceUrl(blankToNull(req.getBehanceUrl()));
+        freelancer.setLinkedinUrl(blankToNull(req.getLinkedinUrl()));
+        freelancer.setWebsiteUrl(blankToNull(req.getWebsiteUrl()));
+        freelancer.setProfileComplete(completion(freelancer).percent() == 100);
         return freelancerRepository.save(freelancer);
+    }
+
+    public void updateRatingSummary(Long id, double average, int count) {
+        Freelancer freelancer = getFreelancerById(id);
+        freelancer.setRatingAverage(count == 0 ? null : Math.round(average * 10.0) / 10.0);
+        freelancer.setRatingCount(count);
+        freelancerRepository.save(freelancer);
     }
 
     public boolean isProfileComplete(Long id) {
         Freelancer freelancer = getFreelancerById(id);
         return freelancer.isProfileComplete();
+    }
+
+    public ProfileCompletion getCompletion(Long id) {
+        return completion(getFreelancerById(id));
+    }
+
+    /** Each item weighs the same; the list says what is left to fill in. */
+    ProfileCompletion completion(Freelancer f) {
+        List<String> missing = new ArrayList<>();
+        if (f.getPhotoFile() == null) missing.add("PHOTO");
+        if (f.getJobTitle() == null) missing.add("JOB_TITLE");
+        if (f.getCity() == null) missing.add("CITY");
+        if (f.getBio() == null) missing.add("BIO");
+        if (f.getSkills() == null || f.getSkills().isEmpty()) missing.add("SKILLS");
+        if (f.getDailyRate() == null || f.getDailyRate() == 0) missing.add("DAILY_RATE");
+        if (f.getAvailabilityStatus() == null) missing.add("AVAILABILITY");
+        if (f.getGithubUrl() == null && f.getBehanceUrl() == null
+                && f.getLinkedinUrl() == null && f.getWebsiteUrl() == null) missing.add("LINKS");
+        if (f.getId() == null || realisationRepository.countByFreelancerId(f.getId()) == 0) missing.add("REALISATIONS");
+        if (f.getCvFile() == null) missing.add("CV");
+        int total = 10;
+        int percent = Math.round(100f * (total - missing.size()) / total);
+        return new ProfileCompletion(percent, missing);
+    }
+
+    private static List<String> cleanSkills(List<String> skills) {
+        if (skills == null) {
+            return new ArrayList<>();
+        }
+        return new ArrayList<>(skills.stream()
+                .filter(Objects::nonNull)
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .collect(java.util.stream.Collectors.toCollection(LinkedHashSet::new)));
+    }
+
+    private static String blankToNull(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
     }
 }
