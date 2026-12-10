@@ -1,5 +1,6 @@
 package com.freelance.projectservice.controller;
 
+import com.freelance.projectservice.exception.ErrorCode;
 import com.freelance.projectservice.dto.ContractDto;
 import com.freelance.projectservice.dto.CreateContractRequest;
 import com.freelance.projectservice.service.ContractService;
