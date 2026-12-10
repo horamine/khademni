@@ -438,7 +438,8 @@
     "IMAGE_UNREADABLE": "Image illisible ou trop grande. Essaie avec une autre image.",
     "CV_TOO_LARGE": "Le CV ne doit pas dépasser 5 Mo.",
     "CV_TYPE_INVALID": "Le CV doit être un fichier PDF.",
-    "CV_RESERVED_TO_COMPANIES": "Le CV n'est visible que par les entreprises."
+    "CV_RESERVED_TO_COMPANIES": "Le CV n'est visible que par les entreprises.",
+    "PROJECT_DEADLINE_PAST": "La date limite ne peut pas être dans le passé."
   },
   "COMMON": {
     "SAVE": "Enregistrer",

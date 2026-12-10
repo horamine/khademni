@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -36,6 +37,9 @@ public class Project {
     @NotNull(message = "Le budget est obligatoire.")
     @Positive(message = "Le budget doit être positif.")
     private Double budget;
+
+    /** Date limite de la mission (optionnelle), au format AAAA-MM-JJ. */
+    private LocalDate deadline;
 
     @Enumerated(EnumType.STRING)
     private ProjectStatus status;
