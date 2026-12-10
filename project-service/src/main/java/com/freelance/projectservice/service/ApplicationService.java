@@ -27,6 +27,7 @@ public class ApplicationService {
     private final ProjectService projectService;
     private final ProjectRepository projectRepository;
     private final UserNameClient userNameClient;
+    private final ConversationService conversationService;
 
     /** The freelancer id always comes from the JWT, never from the request body. */
     public Application applyToProject(Application application, Long freelancerId) {
@@ -40,7 +41,10 @@ public class ApplicationService {
         application.setId(null);
         application.setFreelancerId(freelancerId);
         application.setStatus("PENDING");
-        return withNames(applicationRepository.save(application));
+        Application saved = applicationRepository.save(application);
+        // The freelancer and the company can talk about the application right away
+        conversationService.openFor(saved, project);
+        return withNames(saved);
     }
 
     /** Only the owner of the project (or an admin) can see its applications. */

@@ -1,0 +1,151 @@
+package com.freelance.projectservice.service;
+
+import com.freelance.projectservice.dto.ConversationDto;
+import com.freelance.projectservice.entity.Application;
+import com.freelance.projectservice.entity.Contract;
+import com.freelance.projectservice.entity.Conversation;
+import com.freelance.projectservice.entity.Project;
+import com.freelance.projectservice.exception.ApiException;
+import com.freelance.projectservice.exception.ErrorCode;
+import com.freelance.projectservice.repository.ApplicationRepository;
+import com.freelance.projectservice.repository.ConversationRepository;
+import com.freelance.projectservice.repository.ProjectRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.stereotype.Service;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+/**
+ * Conversations between a freelancer and a company. Rules:
+ * - one conversation per application, opened when the freelancer applies;
+ * - the contract made from the application is linked to the same conversation;
+ * - only the two participants and an admin can read it or write in it.
+ */
+@Service
+@RequiredArgsConstructor
+public class ConversationService {
+
+    private final ConversationRepository conversationRepository;
+    private final ApplicationRepository applicationRepository;
+    private final ProjectRepository projectRepository;
+    private final UserNameClient userNameClient;
+
+    /** Opens the conversation of an application (or returns the one already open). */
+    public Conversation openFor(Application application, Project project) {
+        return conversationRepository.findByApplicationId(application.getId()).orElseGet(() -> {
+            Conversation conversation = new Conversation();
+            conversation.setApplicationId(application.getId());
+            conversation.setProjectId(project.getId());
+            conversation.setClientId(project.getClientId());
+            conversation.setFreelancerId(application.getFreelancerId());
+            try {
+                return conversationRepository.saveAndFlush(conversation);
+            } catch (DataIntegrityViolationException e) {
+                // Opened at the same moment by another request
+                return conversationRepository.findByApplicationId(application.getId()).orElseThrow(() -> e);
+            }
+        });
+    }
+
+    /**
+     * "Écrire" from an application or a contract: the conversation of that application,
+     * opened if it does not exist yet (applications sent before the messaging feature).
+     */
+    public ConversationDto openForApplication(Long applicationId, Long userId, boolean admin) {
+        Application application = applicationRepository.findById(applicationId)
+                .orElseThrow(() -> new ApiException(ErrorCode.APPLICATION_NOT_FOUND));
+        Project project = projectRepository.findById(application.getProjectId())
+                .orElseThrow(() -> new ApiException(ErrorCode.PROJECT_NOT_FOUND));
+        boolean participant = userId.equals(application.getFreelancerId()) || userId.equals(project.getClientId());
+        if (!participant && !admin) {
+            throw new ApiException(ErrorCode.CONVERSATION_NOT_YOURS);
+        }
+        if (project.getClientId() == null) {
+            throw new ApiException(ErrorCode.PROJECT_NOT_FOUND);
+        }
+        return toDto(openFor(application, project), userId);
+    }
+
+    /** The contract follows the conversation of its application. */
+    public void linkContract(Contract contract) {
+        conversationRepository.findByApplicationId(contract.getApplicationId()).ifPresent(conversation -> {
+            conversation.setContractId(contract.getId());
+            conversationRepository.save(conversation);
+        });
+    }
+
+    /** Conversations of the user, most recent first; an admin sees all of them. */
+    public List<ConversationDto> listFor(Long userId, boolean admin) {
+        List<Conversation> conversations = admin
+                ? conversationRepository.findAllRecentFirst()
+                : conversationRepository.findAllOfUser(userId);
+        return toDtos(conversations, userId);
+    }
+
+    public ConversationDto get(Long id, Long userId, boolean admin) {
+        return toDto(checkAccess(id, userId, admin), userId);
+    }
+
+    /** The conversation, if the user takes part in it (or is an admin). */
+    public Conversation checkAccess(Long id, Long userId, boolean admin) {
+        Conversation conversation = conversationRepository.findById(id)
+                .orElseThrow(() -> new ApiException(ErrorCode.CONVERSATION_NOT_FOUND));
+        if (!admin && !conversation.hasParticipant(userId)) {
+            throw new ApiException(ErrorCode.CONVERSATION_NOT_YOURS);
+        }
+        return conversation;
+    }
+
+    public ConversationDto toDto(Conversation conversation, Long userId) {
+        return toDtos(List.of(conversation), userId).get(0);
+    }
+
+    /** Adds the project title and both names, with one query and two user-service calls per list. */
+    protected List<ConversationDto> toDtos(List<Conversation> conversations, Long userId) {
+        if (conversations.isEmpty()) {
+            return List.of();
+        }
+        Map<Long, String> titles = new HashMap<>();
+        projectRepository.findAllById(conversations.stream().map(Conversation::getProjectId).collect(Collectors.toSet()))
+                .forEach(p -> titles.put(p.getId(), p.getTitle()));
+        Set<Long> clientIds = new HashSet<>();
+        Set<Long> freelancerIds = new HashSet<>();
+        conversations.forEach(c -> {
+            clientIds.add(c.getClientId());
+            freelancerIds.add(c.getFreelancerId());
+        });
+        Map<Long, String> companies = userNameClient.companiesOf(clientIds);
+        Map<Long, String> names = userNameClient.namesOf(freelancerIds);
+        Map<Long, Long> unread = unreadCounts(conversations, userId);
+
+        return conversations.stream().map(c -> {
+            ConversationDto dto = new ConversationDto();
+            dto.setId(c.getId());
+            dto.setProjectId(c.getProjectId());
+            dto.setProjectTitle(titles.get(c.getProjectId()));
+            dto.setApplicationId(c.getApplicationId());
+            dto.setContractId(c.getContractId());
+            dto.setClientId(c.getClientId());
+            dto.setClientName(companies.get(c.getClientId()));
+            dto.setFreelancerId(c.getFreelancerId());
+            dto.setFreelancerName(names.get(c.getFreelancerId()));
+            dto.setCreatedAt(c.getCreatedAt());
+            dto.setLastMessageAt(c.getLastMessageAt());
+            dto.setLastMessagePreview(c.getLastMessagePreview());
+            dto.setLastSenderId(c.getLastSenderId());
+            dto.setUnreadCount(unread.getOrDefault(c.getId(), 0L));
+            return dto;
+        }).collect(Collectors.toList());
+    }
+
+    /** Unread messages per conversation for the user (none until messages exist). */
+    protected Map<Long, Long> unreadCounts(List<Conversation> conversations, Long userId) {
+        return Map.of();
+    }
+}

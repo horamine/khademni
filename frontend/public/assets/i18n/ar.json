@@ -454,6 +454,8 @@
     "RATING_NOT_ALLOWED": "التقييم من حقّ الشركة صاحبة العقد فقط.",
     "RATING_ALREADY_EXISTS": "تمّ تقييم هذا العقد من قبل.",
     "RATING_SCORE_INVALID": "يجب أن يكون التقييم بين 1 و5.",
+    "CONVERSATION_NOT_FOUND": "المحادثة غير موجودة.",
+    "CONVERSATION_NOT_YOURS": "هذه المحادثة لا تخصّك.",
     "REALISATION_NOT_FOUND": "الإنجاز غير موجود.",
     "REALISATION_LIMIT_REACHED": "يمكنك عرض 6 إنجازات كحدّ أقصى. احذف واحدًا لإضافة آخر.",
     "FILE_REQUIRED": "لم يصل أيّ ملف. اختر ملفًا.",

@@ -40,6 +40,7 @@ class ContractServiceTest {
     private ApplicationRepository applicationRepository;
     private ProjectRepository projectRepository;
     private ContractService service;
+    private ConversationService conversationService;
 
     private Application application;
     private Project project;
@@ -51,7 +52,9 @@ class ContractServiceTest {
         projectRepository = mock(ProjectRepository.class);
         UserNameClient userNameClient = mock(UserNameClient.class);
         when(userNameClient.namesOf(anyCollection())).thenReturn(Map.of());
-        service = new ContractService(contractRepository, applicationRepository, projectRepository, userNameClient);
+        conversationService = mock(ConversationService.class);
+        service = new ContractService(contractRepository, applicationRepository, projectRepository, userNameClient,
+                conversationService);
 
         project = new Project();
         project.setId(4L);
@@ -108,6 +111,8 @@ class ContractServiceTest {
         assertThat(dto.getEndDate()).isEqualTo(LocalDate.of(2027, 1, 31));
         assertThat(dto.getProjectTitle()).isEqualTo("Application mobile de livraison");
         assertThat(project.getStatus()).isEqualTo(ProjectStatus.IN_PROGRESS);
+        // The contract joins the conversation of its application
+        verify(conversationService).linkContract(any(Contract.class));
     }
 
     @Test

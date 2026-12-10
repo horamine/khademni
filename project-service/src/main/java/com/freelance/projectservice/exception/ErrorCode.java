@@ -59,7 +59,11 @@ public enum ErrorCode {
     CONTRACT_NOT_COMPLETED(HttpStatus.BAD_REQUEST, "Le contrat doit être complété pour soumettre une évaluation."),
     RATING_NOT_ALLOWED(HttpStatus.FORBIDDEN, "Seul le client du contrat peut évaluer."),
     RATING_ALREADY_EXISTS(HttpStatus.CONFLICT, "Une évaluation existe déjà pour ce contrat."),
-    RATING_SCORE_INVALID(HttpStatus.BAD_REQUEST, "Le score doit être entre 1 et 5.");
+    RATING_SCORE_INVALID(HttpStatus.BAD_REQUEST, "Le score doit être entre 1 et 5."),
+
+    // Conversations
+    CONVERSATION_NOT_FOUND(HttpStatus.NOT_FOUND, "Conversation introuvable."),
+    CONVERSATION_NOT_YOURS(HttpStatus.FORBIDDEN, "Cette conversation ne vous concerne pas.");
 
     private final HttpStatus status;
     private final String message;

@@ -32,6 +32,7 @@ public class ContractService {
     private final ApplicationRepository applicationRepository;
     private final ProjectRepository projectRepository;
     private final UserNameClient userNameClient;
+    private final ConversationService conversationService;
 
     public ContractDto createContract(CreateContractRequest req, Long clientId) {
         Application application = applicationRepository.findById(req.getApplicationId())
@@ -77,6 +78,7 @@ public class ContractService {
         }
 
         Contract saved = contractRepository.save(contract);
+        conversationService.linkContract(saved);
         return toDto(saved);
     }
 
