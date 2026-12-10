@@ -34,11 +34,11 @@
           <mat-card-header>
             <mat-card-title>{{ project.title }}</mat-card-title>
             <mat-card-subtitle>
-              {{ 'BROWSE.PUBLISHED_ON' | translate: { date: (project.createdAt | date:'dd/MM/yyyy') } }}
+              {{ 'BROWSE.PUBLISHED_ON' | translate: { date: (project.createdAt | localDate:'long') } }}
             </mat-card-subtitle>
             <div class="budget-badge">
               <mat-icon>monetization_on</mat-icon>
-              {{ project.budget | amount }} DT
+              {{ project.budget | amount }}
             </div>
             @if (getRecommendation(project.id!)) {
               <div class="match-badge-corner">
@@ -116,7 +116,7 @@
             @if (project.deadline) {
               <span class="deadline">
                 <mat-icon>event</mat-icon>
-                {{ 'BROWSE.DEADLINE_ON' | translate: { date: (project.deadline | date:'dd/MM/yyyy') } }}
+                {{ 'BROWSE.DEADLINE_ON' | translate: { date: (project.deadline | localDate:'long') } }}
               </span>
             }
           </mat-card-actions>

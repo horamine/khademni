@@ -107,13 +107,13 @@
               <div class="project-item">
                 <div class="project-main">
                   <div class="project-title">{{ project.title }}</div>
-                  <div class="project-budget">{{ project.budget | amount }} DT</div>
+                  <div class="project-budget">{{ project.budget | amount }}</div>
                 </div>
                 <div class="project-meta">
                   <span class="status-pill" [style.background]="getStatusColor(project.status)">
                     {{ 'STATUS.' + project.status | translate }}
                   </span>
-                  <span class="project-date">{{ project.createdAt | date:'dd/MM/yyyy' }}</span>
+                  <span class="project-date">{{ project.createdAt | localDate }}</span>
                 </div>
                 <a mat-icon-button [routerLink]="['/client/projects', project.id]" color="primary"
                   [attr.aria-label]="'DASHBOARD.OPEN_PROJECT' | translate">

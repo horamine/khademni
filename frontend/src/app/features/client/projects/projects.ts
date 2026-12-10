@@ -14,6 +14,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ProjectService } from '../../../core/services/project.service';
 import { Project, ProjectStatus } from '../../../core/models/project.model';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
+import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 import { NotifyService } from '../../../core/services/notify.service';
 import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm-dialog';
 
@@ -21,7 +22,7 @@ import { ConfirmService } from '../../../shared/components/confirm-dialog/confir
   selector: 'app-client-projects',
   standalone: true,
   imports: [
-    AmountPipe, CommonModule, RouterLink,
+    AmountPipe, LocalDatePipe, CommonModule, RouterLink,
     MatCardModule, MatButtonModule, MatIconModule, MatChipsModule,
     MatProgressSpinnerModule, MatFormFieldModule, MatInputModule, MatSelectModule, FormsModule, TranslateModule
   ],

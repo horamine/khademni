@@ -8,9 +8,12 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatDatepickerIntl, MatDatepickerModule } from '@angular/material/datepicker';
+import { TranslatedDatepickerIntl } from '../../../core/adapters/translated-datepicker-intl';
 import { TranslateModule } from '@ngx-translate/core';
 import { NotifyService } from '../../../core/services/notify.service';
 import { ProjectService } from '../../../core/services/project.service';
+import { toLocalIsoDate } from '../../../core/adapters/dd-mm-yyyy-date-adapter';
 
 @Component({
   selector: 'app-create-project',
@@ -18,8 +21,10 @@ import { ProjectService } from '../../../core/services/project.service';
   imports: [
     CommonModule, ReactiveFormsModule, RouterLink,
     MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule,
-    MatIconModule, MatProgressSpinnerModule, TranslateModule
+    MatIconModule, MatProgressSpinnerModule, MatDatepickerModule, TranslateModule
   ],
+  // Provided here, not in app.config: the datepicker stays out of the initial bundle.
+  providers: [{ provide: MatDatepickerIntl, useClass: TranslatedDatepickerIntl }],
   templateUrl: './create-project.html',
   styleUrl: './create-project.scss'
 })
@@ -33,12 +38,14 @@ export class CreateProjectComponent implements OnInit {
   readonly loading = signal(false);
   readonly isEdit = signal(false);
   readonly projectId = signal<number | null>(null);
+  /** The deadline cannot be in the past. */
+  readonly today = new Date();
 
   form = this.fb.group({
     title: ['', [Validators.required, Validators.minLength(5)]],
     description: ['', [Validators.required, Validators.minLength(20)]],
     budget: [null as number | null, [Validators.required, Validators.min(1)]],
-    deadline: [null as string | null],
+    deadline: [null as Date | null],
     requiredSkills: ['']
   });
 
@@ -53,7 +60,7 @@ export class CreateProjectComponent implements OnInit {
             title: project.title,
             description: project.description,
             budget: project.budget,
-            deadline: project.deadline ?? null,
+            deadline: project.deadline ? fromIsoDate(project.deadline) : null,
             requiredSkills: project.requiredSkills?.join(', ') ?? ''
           });
         },
@@ -73,7 +80,7 @@ export class CreateProjectComponent implements OnInit {
       title: raw.title!,
       description: raw.description!,
       budget: raw.budget!,
-      deadline: raw.deadline ? raw.deadline : undefined,
+      deadline: raw.deadline ? toLocalIsoDate(raw.deadline) : undefined,
       requiredSkills: this.parseSkills(raw.requiredSkills ?? '')
     };
 
@@ -96,4 +103,10 @@ export class CreateProjectComponent implements OnInit {
   private parseSkills(skillsString: string): string[] {
     return skillsString.split(',').map((s) => s.trim()).filter((s) => s.length > 0);
   }
+}
+
+/** "2026-12-31" (or a date-time) read as that calendar day, in local time. */
+function fromIsoDate(value: string): Date {
+  const [y, m, d] = value.slice(0, 10).split('-').map(Number);
+  return new Date(y, m - 1, d);
 }

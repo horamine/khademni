@@ -35,11 +35,11 @@
             <div class="contract-details">
               <div class="detail-row">
                 <mat-icon color="primary">event</mat-icon>
-                <span>{{ 'CONTRACTS.PERIOD' | translate: { start: (contract.startDate | date:'dd/MM/yyyy'), end: (contract.endDate | date:'dd/MM/yyyy') } }}</span>
+                <span>{{ 'CONTRACTS.PERIOD' | translate: { start: (contract.startDate | localDate:'long'), end: (contract.endDate | localDate:'long') } }}</span>
               </div>
               <div class="detail-row">
                 <mat-icon color="primary">monetization_on</mat-icon>
-                <span>{{ contract.payment | amount }} DT</span>
+                <span>{{ contract.payment | amount }}</span>
               </div>
               <div class="detail-row">
                 <mat-icon color="primary">info</mat-icon>

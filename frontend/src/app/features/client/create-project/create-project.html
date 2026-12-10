@@ -53,8 +53,9 @@
 
           <mat-form-field appearance="outline" class="deadline-field">
             <mat-label>{{ 'PROJECT_FORM.DEADLINE' | translate }}</mat-label>
-            <mat-icon matPrefix>event</mat-icon>
-            <input matInput type="date" formControlName="deadline" />
+            <input matInput [matDatepicker]="deadlinePicker" [min]="today" formControlName="deadline" />
+            <mat-datepicker-toggle matSuffix [for]="deadlinePicker"></mat-datepicker-toggle>
+            <mat-datepicker #deadlinePicker></mat-datepicker>
           </mat-form-field>
         </div>
 

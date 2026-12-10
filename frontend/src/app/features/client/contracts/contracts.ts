@@ -15,12 +15,13 @@ import { AuthService } from '../../../core/services/auth.service';
 import { Contract, ContractStatus } from '../../../core/models/application.model';
 import { RatingDialogComponent } from './rating-dialog';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
+import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 
 @Component({
   selector: 'app-client-contracts',
   standalone: true,
   imports: [
-    AmountPipe, CommonModule,
+    AmountPipe, LocalDatePipe, CommonModule,
     MatCardModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule,
     MatDialogModule, MatChipsModule, TranslateModule
   ],

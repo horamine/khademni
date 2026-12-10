@@ -21,12 +21,13 @@ import { RecommendedFreelancer } from '../../../core/models/match.model';
 import { CreateContractDialogComponent } from './create-contract-dialog';
 import { MatchScoreBadgeComponent } from '../../../shared/components/match-score-badge/match-score-badge';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
+import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 
 @Component({
   selector: 'app-client-project-detail',
   standalone: true,
   imports: [
-    AmountPipe, CommonModule, RouterLink,
+    AmountPipe, LocalDatePipe, CommonModule, RouterLink,
     MatCardModule, MatButtonModule, MatIconModule, MatChipsModule,
     MatProgressSpinnerModule, MatDividerModule, MatDialogModule, TranslateModule,
     MatchScoreBadgeComponent

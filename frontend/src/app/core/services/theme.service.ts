@@ -1,5 +1,6 @@
 import { Injectable, computed, signal, effect, inject } from '@angular/core';
 import { Directionality, Direction } from '@angular/cdk/bidi';
+import { DateAdapter } from '@angular/material/core';
 import { TranslateService } from '@ngx-translate/core';
 
 export type Theme = 'light' | 'dark';
@@ -12,6 +13,8 @@ export const LOCALES: Record<Lang, string> = { fr: 'fr-FR', ar: 'ar-TN' };
 export class ThemeService {
   private readonly translate = inject(TranslateService);
   private readonly directionality = inject(Directionality);
+  // Optional: not every test provides a date adapter.
+  private readonly dateAdapter = inject(DateAdapter, { optional: true });
 
   readonly theme = signal<Theme>(this.loadTheme());
   readonly lang = signal<Lang>(this.loadLang());
@@ -34,6 +37,8 @@ export class ThemeService {
       document.documentElement.lang = l;
       document.documentElement.dir = this.dir();
       this.applyDirection(this.dir());
+      // Month and day names of the Material calendar
+      this.dateAdapter?.setLocale(this.locale());
     });
 
     // initialize translate

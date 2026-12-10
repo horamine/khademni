@@ -511,5 +511,18 @@
     "COMPANIES_KICKER": "توظّفون؟ أنتم الجواب.",
     "COMPANIES_TITLE": "« تمّ اختيارك. »",
     "CTA_PUBLISH": "انشر مهمّة"
+  },
+  "DATEPICKER": {
+    "CALENDAR": "التقويم",
+    "OPEN": "فتح التقويم",
+    "CLOSE": "إغلاق التقويم",
+    "PREV_MONTH": "الشهر السابق",
+    "NEXT_MONTH": "الشهر التالي",
+    "PREV_YEAR": "السنة السابقة",
+    "NEXT_YEAR": "السنة التالية",
+    "PREV_YEARS": "السنوات الـ24 السابقة",
+    "NEXT_YEARS": "السنوات الـ24 التالية",
+    "CHOOSE_DATE": "اختيار تاريخ",
+    "CHOOSE_MONTH_YEAR": "اختيار الشهر والسنة"
   }
 }

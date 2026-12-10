@@ -11,6 +11,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslateModule } from '@ngx-translate/core';
+import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 import { NotifyService } from '../../../core/services/notify.service';
 import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm-dialog';
 import { UserService } from '../../../core/services/user.service';
@@ -23,7 +24,7 @@ import { User } from '../../../core/models/user.model';
     CommonModule, FormsModule,
     MatCardModule, MatTableModule, MatButtonModule, MatIconModule,
     MatFormFieldModule, MatInputModule, MatSelectModule, MatProgressSpinnerModule,
-    MatTooltipModule, TranslateModule
+    MatTooltipModule, TranslateModule, LocalDatePipe
   ],
   templateUrl: './users.html',
   styleUrl: './users.scss'

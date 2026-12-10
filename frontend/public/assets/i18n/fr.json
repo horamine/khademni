@@ -511,5 +511,18 @@
     "COMPANIES_KICKER": "Vous recrutez ? Vous êtes la réponse.",
     "COMPANIES_TITLE": "« Tu es pris·e. »",
     "CTA_PUBLISH": "Publier une mission"
+  },
+  "DATEPICKER": {
+    "CALENDAR": "Calendrier",
+    "OPEN": "Ouvrir le calendrier",
+    "CLOSE": "Fermer le calendrier",
+    "PREV_MONTH": "Mois précédent",
+    "NEXT_MONTH": "Mois suivant",
+    "PREV_YEAR": "Année précédente",
+    "NEXT_YEAR": "Année suivante",
+    "PREV_YEARS": "24 années précédentes",
+    "NEXT_YEARS": "24 années suivantes",
+    "CHOOSE_DATE": "Choisir une date",
+    "CHOOSE_MONTH_YEAR": "Choisir le mois et l’année"
   }
 }

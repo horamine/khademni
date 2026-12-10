@@ -108,7 +108,7 @@
               <div class="app-item">
                 <div class="app-main">
                   <div class="app-project">{{ app.projectTitle || ('COMMON.PROJECT_N' | translate: { id: app.projectId }) }}</div>
-                  <div class="app-date">{{ app.appliedAt | date:'dd/MM/yyyy' }}</div>
+                  <div class="app-date">{{ app.appliedAt | localDate }}</div>
                 </div>
                 <span class="status-pill" [style.background]="getStatusColor(app.status)">
                   {{ 'APPLICATION_STATUS.' + app.status | translate }}
@@ -166,7 +166,7 @@
                   <app-match-score-badge [score]="rec.matchScore"></app-match-score-badge>
                 </div>
                 <div class="rec-budget">
-                  <mat-icon>monetization_on</mat-icon> {{ rec.budget | amount }} DT
+                  <mat-icon>monetization_on</mat-icon> {{ rec.budget | amount }}
                 </div>
                 @if (rec.requiredSkills?.length) {
                   <div class="rec-skills">

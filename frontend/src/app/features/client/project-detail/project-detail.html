@@ -16,7 +16,7 @@
             <span class="status-pill" [style.background]="getStatusColor(project()!.status)">
               {{ 'STATUS.' + project()!.status | translate }}
             </span>
-            <span class="meta-info">{{ 'PROJECTS.CREATED_ON' | translate: { date: (project()!.createdAt | date:'dd/MM/yyyy') } }}</span>
+            <span class="meta-info">{{ 'PROJECTS.CREATED_ON' | translate: { date: (project()!.createdAt | localDate:'long') } }}</span>
           </div>
         </div>
       </div>
@@ -51,7 +51,7 @@
               <mat-icon color="primary">monetization_on</mat-icon>
               <div>
                 <div class="detail-label">{{ 'PROJECTS.BUDGET' | translate }}</div>
-                <div class="detail-value">{{ project()!.budget | amount }} DT</div>
+                <div class="detail-value">{{ project()!.budget | amount }}</div>
               </div>
             </div>
             @if (project()!.deadline) {
@@ -59,7 +59,7 @@
                 <mat-icon color="primary">event</mat-icon>
                 <div>
                   <div class="detail-label">{{ 'PROJECTS.DEADLINE' | translate }}</div>
-                  <div class="detail-value">{{ project()!.deadline | date:'dd/MM/yyyy' }}</div>
+                  <div class="detail-value">{{ project()!.deadline | localDate:'long' }}</div>
                 </div>
               </div>
             }
@@ -107,7 +107,7 @@
                     </div>
                     <div class="applicant-details">
                       <div class="applicant-name">{{ app.freelancerName || ('COMMON.FREELANCER_N' | translate: { id: app.freelancerId }) }}</div>
-                      <div class="applicant-date">{{ 'APPLICATIONS.APPLIED_ON' | translate: { date: (app.appliedAt | date:'dd/MM/yyyy HH:mm') } }}</div>
+                      <div class="applicant-date">{{ 'APPLICATIONS.APPLIED_ON' | translate: { date: (app.appliedAt | localDate:'dateTime') } }}</div>
                     </div>
                     <span class="status-pill" [style.background]="getStatusColor(app.status)">
                       {{ 'APPLICATION_STATUS.' + app.status | translate }}
@@ -124,7 +124,7 @@
                   @if (app.proposedBudget) {
                     <div class="proposed-budget">
                       <mat-icon>monetization_on</mat-icon>
-                      {{ 'APPLICATIONS.PROPOSED_BUDGET' | translate }} <strong>{{ app.proposedBudget | amount }} DT</strong>
+                      {{ 'APPLICATIONS.PROPOSED_BUDGET' | translate }} <strong>{{ app.proposedBudget | amount }}</strong>
                     </div>
                   }
 

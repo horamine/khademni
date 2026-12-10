@@ -20,12 +20,13 @@ import { RecommendedProject } from '../../../core/models/match.model';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { MatchScoreBadgeComponent } from '../../../shared/components/match-score-badge/match-score-badge';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
+import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 
 @Component({
   selector: 'app-freelancer-projects',
   standalone: true,
   imports: [
-    AmountPipe, CommonModule, RouterLink, FormsModule, ReactiveFormsModule,
+    AmountPipe, LocalDatePipe, CommonModule, RouterLink, FormsModule, ReactiveFormsModule,
     MatCardModule, MatButtonModule, MatIconModule, MatChipsModule,
     MatProgressSpinnerModule, MatFormFieldModule, MatInputModule,
     MatchScoreBadgeComponent, TranslateModule

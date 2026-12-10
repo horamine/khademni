@@ -10,12 +10,13 @@ import { ConfirmService } from '../../../shared/components/confirm-dialog/confir
 import { ContractService } from '../../../core/services/contract.service';
 import { Contract, ContractStatus } from '../../../core/models/application.model';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
+import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 
 @Component({
   selector: 'app-freelancer-contracts',
   standalone: true,
   imports: [
-    AmountPipe, CommonModule,
+    AmountPipe, LocalDatePipe, CommonModule,
     MatCardModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule,
     TranslateModule
   ],

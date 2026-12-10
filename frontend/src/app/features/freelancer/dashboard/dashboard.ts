@@ -19,11 +19,12 @@ import { Application, ApplicationStatus } from '../../../core/models/application
 import { RecommendedProject } from '../../../core/models/match.model';
 import { MatchScoreBadgeComponent } from '../../../shared/components/match-score-badge/match-score-badge';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
+import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 
 @Component({
   selector: 'app-freelancer-dashboard',
   standalone: true,
-  imports: [AmountPipe, CommonModule, RouterLink, MatCardModule, MatIconModule, MatButtonModule, MatProgressSpinnerModule, MatChipsModule, TranslateModule, BaseChartDirective, MatchScoreBadgeComponent],
+  imports: [AmountPipe, LocalDatePipe, CommonModule, RouterLink, MatCardModule, MatIconModule, MatButtonModule, MatProgressSpinnerModule, MatChipsModule, TranslateModule, BaseChartDirective, MatchScoreBadgeComponent],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })

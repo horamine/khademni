@@ -85,14 +85,14 @@
             <mat-icon>work</mat-icon>
             <div>
               <div class="project-title">{{ app.projectTitle || ('COMMON.PROJECT_N' | translate: { id: app.projectId }) }}</div>
-              <div class="app-date">{{ 'APPLICATIONS.APPLIED_ON' | translate: { date: (app.appliedAt | date:'dd/MM/yyyy HH:mm') } }}</div>
+              <div class="app-date">{{ 'APPLICATIONS.APPLIED_ON' | translate: { date: (app.appliedAt | localDate:'dateTime') } }}</div>
             </div>
           </div>
 
           @if (app.proposedBudget) {
             <div class="proposed-budget">
               <mat-icon>monetization_on</mat-icon>
-              {{ app.proposedBudget | amount }} DT
+              {{ app.proposedBudget | amount }}
             </div>
           }
 
