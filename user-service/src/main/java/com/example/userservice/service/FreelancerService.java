@@ -1,6 +1,8 @@
 package com.example.userservice.service;
 
+import com.example.userservice.dto.FreelancerCard;
 import com.example.userservice.dto.FreelancerProfileRequest;
+import com.example.userservice.dto.PageResponse;
 import com.example.userservice.dto.ProfileCompletion;
 import com.example.userservice.exception.ApiException;
 import com.example.userservice.exception.ErrorCode;
@@ -8,6 +10,7 @@ import com.example.userservice.entity.Freelancer;
 import com.example.userservice.repository.FreelancerRepository;
 import com.example.userservice.repository.RealisationRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -24,6 +27,12 @@ public class FreelancerService {
 
     public List<Freelancer> getAllFreelancers() {
         return freelancerRepository.findAll();
+    }
+
+    /** Server-side filtered, sorted and paged list (size 1 to 48). */
+    public PageResponse<FreelancerCard> search(FreelancerSearch search, int page, int size) {
+        PageRequest request = PageRequest.of(Math.max(page, 0), Math.min(Math.max(size, 1), 48), search.toSort());
+        return PageResponse.of(freelancerRepository.findAll(search.specification(), request), FreelancerCard::of);
     }
 
     public Freelancer getFreelancerById(Long id) {

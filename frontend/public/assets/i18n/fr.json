@@ -218,11 +218,36 @@
     "REJECTED": "Refusé"
   },
   "FREELANCERS": {
-    "TITLE": "Freelances disponibles",
+    "TITLE": "Les freelances",
     "SEARCH": "Chercher par nom ou compétence",
     "SEARCH_PLACEHOLDER": "ex. : Angular, Java…",
     "EMPTY": "Aucun freelance trouvé",
-    "EMPTY_SUB": "Essayez avec d'autres mots."
+    "EMPTY_SUB": "Essayez avec moins de filtres.",
+    "SUBTITLE": "Trouvez la bonne personne pour votre mission, puis ouvrez son profil.",
+    "FILTERS": "Filtres",
+    "FILTER_JOB": "Métier",
+    "FILTER_JOB_PLACEHOLDER": "ex. : développeur, designer",
+    "FILTER_SKILL": "Compétence",
+    "FILTER_CITY": "Ville",
+    "ALL_CITIES": "Toutes les villes",
+    "FILTER_MAX_RATE": "Tarif max",
+    "FILTER_MIN_RATING": "Note minimum",
+    "ANY_RATING": "Toutes les notes",
+    "RATING_AT_LEAST": "{{rating}} et plus",
+    "SORT": "Trier par",
+    "SORTS": {
+      "rating": "Meilleure note",
+      "rateAsc": "Tarif croissant",
+      "rateDesc": "Tarif décroissant"
+    },
+    "ONLY_AVAILABLE": "Disponibles seulement",
+    "RESET": "Effacer les filtres",
+    "COUNT": "{{count}} freelance(s)",
+    "NO_RATING": "Pas encore noté",
+    "PAGINATION": "Pages de résultats",
+    "PREVIOUS": "Précédent",
+    "NEXT": "Suivant",
+    "PAGE_OF": "Page {{page}} sur {{total}}"
   },
   "PROFILE": {
     "TITLE": "Mon profil",

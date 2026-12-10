@@ -218,11 +218,36 @@
     "REJECTED": "مرفوض"
   },
   "FREELANCERS": {
-    "TITLE": "المستقلّون المتاحون",
+    "TITLE": "المستقلّون",
     "SEARCH": "ابحثوا بالاسم أو بالمهارة",
     "SEARCH_PLACEHOLDER": "مثال: Angular، Java…",
     "EMPTY": "لم يُعثر على أيّ مستقلّ",
-    "EMPTY_SUB": "جرّبوا كلمات أخرى."
+    "EMPTY_SUB": "جرّبوا بعوامل تصفية أقلّ.",
+    "SUBTITLE": "جدوا الشخص المناسب لمهمّتكم، ثم افتحوا ملفّه.",
+    "FILTERS": "عوامل التصفية",
+    "FILTER_JOB": "المهنة",
+    "FILTER_JOB_PLACEHOLDER": "مثال: مطوّر، مصمّم",
+    "FILTER_SKILL": "مهارة",
+    "FILTER_CITY": "المدينة",
+    "ALL_CITIES": "كلّ المدن",
+    "FILTER_MAX_RATE": "أقصى تعريفة",
+    "FILTER_MIN_RATING": "أدنى تقييم",
+    "ANY_RATING": "كلّ التقييمات",
+    "RATING_AT_LEAST": "{{rating}} فما فوق",
+    "SORT": "الترتيب حسب",
+    "SORTS": {
+      "rating": "أفضل تقييم",
+      "rateAsc": "التعريفة تصاعديًا",
+      "rateDesc": "التعريفة تنازليًا"
+    },
+    "ONLY_AVAILABLE": "المتاحون فقط",
+    "RESET": "مسح عوامل التصفية",
+    "COUNT": "{{count}} مستقلّ",
+    "NO_RATING": "لم يُقيَّم بعد",
+    "PAGINATION": "صفحات النتائج",
+    "PREVIOUS": "السابق",
+    "NEXT": "التالي",
+    "PAGE_OF": "الصفحة {{page}} من {{total}}"
   },
   "PROFILE": {
     "TITLE": "ملفّي",

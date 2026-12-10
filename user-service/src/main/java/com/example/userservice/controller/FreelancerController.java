@@ -1,6 +1,10 @@
 package com.example.userservice.controller;
 
+import com.example.userservice.dto.FreelancerCard;
 import com.example.userservice.dto.FreelancerProfileRequest;
+import com.example.userservice.dto.PageResponse;
+import com.example.userservice.entity.Governorate;
+import com.example.userservice.service.FreelancerSearch;
 import com.example.userservice.dto.ProfileCompletion;
 import com.example.userservice.dto.RatingSummaryRequest;
 import com.example.userservice.entity.Freelancer;
@@ -26,6 +30,25 @@ public class FreelancerController {
     @GetMapping
     public ResponseEntity<List<Freelancer>> getAllFreelancers() {
         return ResponseEntity.ok(freelancerService.getAllFreelancers());
+    }
+
+    /**
+     * Freelancer list for companies: GET /api/freelancers/search?jobTitle=&city=SFAX&skill=angular
+     * &maxRate=300&minRating=4&available=true&sort=rating|rateAsc|rateDesc&page=0&size=12
+     */
+    @GetMapping("/search")
+    public ResponseEntity<PageResponse<FreelancerCard>> search(
+            @RequestParam(required = false) String jobTitle,
+            @RequestParam(required = false) Governorate city,
+            @RequestParam(required = false) String skill,
+            @RequestParam(required = false) Integer maxRate,
+            @RequestParam(required = false) Double minRating,
+            @RequestParam(defaultValue = "false") boolean available,
+            @RequestParam(defaultValue = "rating") String sort,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "12") int size) {
+        FreelancerSearch search = new FreelancerSearch(jobTitle, city, skill, maxRate, minRating, available, sort);
+        return ResponseEntity.ok(freelancerService.search(search, page, size));
     }
 
     @GetMapping("/{id}")
