@@ -1,4 +1,5 @@
 import { Injectable, computed, signal, effect, inject } from '@angular/core';
+import { Directionality, Direction } from '@angular/cdk/bidi';
 import { TranslateService } from '@ngx-translate/core';
 
 export type Theme = 'light' | 'dark';
@@ -10,11 +11,14 @@ export const LOCALES: Record<Lang, string> = { fr: 'fr-FR', ar: 'ar-TN' };
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly translate = inject(TranslateService);
+  private readonly directionality = inject(Directionality);
 
   readonly theme = signal<Theme>(this.loadTheme());
   readonly lang = signal<Lang>(this.loadLang());
   /** fr-FR or ar-TN, for Intl formatters. */
   readonly locale = computed(() => LOCALES[this.lang()]);
+  /** rtl in Arabic. */
+  readonly dir = computed<Direction>(() => (this.lang() === 'ar' ? 'rtl' : 'ltr'));
 
   constructor() {
     effect(() => {
@@ -28,12 +32,24 @@ export class ThemeService {
       localStorage.setItem('lang', l);
       this.translate.use(l);
       document.documentElement.lang = l;
-      document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.dir = this.dir();
+      this.applyDirection(this.dir());
     });
 
     // initialize translate
     this.translate.setFallbackLang('fr');
     this.translate.use(this.lang());
+  }
+
+  /**
+   * Material components (sidenav, menus, dialogs, tooltips, form fields) read the
+   * CDK Directionality, which only looks at <html dir> once at startup.
+   */
+  private applyDirection(dir: Direction): void {
+    if (this.directionality.value !== dir) {
+      this.directionality.valueSignal.set(dir);
+      this.directionality.change.emit(dir);
+    }
   }
 
   toggleTheme(): void {

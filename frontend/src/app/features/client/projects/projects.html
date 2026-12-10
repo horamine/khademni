@@ -59,7 +59,7 @@
           </mat-card-header>
 
           <mat-card-content>
-            <p class="project-description">{{ project.description | slice:0:120 }}{{ (project.description?.length ?? 0) > 120 ? '...' : '' }}</p>
+            <p class="project-description" dir="auto">{{ project.description | slice:0:120 }}{{ (project.description?.length ?? 0) > 120 ? '...' : '' }}</p>
             <div class="project-budget">
               <mat-icon>monetization_on</mat-icon>
               <strong>{{ project.budget | amount }} DT</strong>

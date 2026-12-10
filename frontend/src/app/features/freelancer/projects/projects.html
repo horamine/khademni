@@ -48,7 +48,7 @@
           </mat-card-header>
 
           <mat-card-content>
-            <p class="project-description">
+            <p class="project-description" dir="auto">
               {{ project.description | slice:0:200 }}{{ (project.description?.length ?? 0) > 200 ? '...' : '' }}
             </p>
 
@@ -67,7 +67,7 @@
                 <form [formGroup]="applyForm" (ngSubmit)="submitApplication(project)">
                   <mat-form-field appearance="outline" class="full-width">
                     <mat-label>{{ 'APPLICATIONS.COVER_LETTER' | translate }}</mat-label>
-                    <textarea matInput formControlName="coverLetter" rows="4"
+                    <textarea matInput dir="auto" formControlName="coverLetter" rows="4"
                       [placeholder]="'BROWSE.COVER_PLACEHOLDER' | translate"></textarea>
                     @if (applyForm.get('coverLetter')?.touched && applyForm.get('coverLetter')?.hasError('required')) {
                       <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
@@ -90,7 +90,7 @@
                       @if (applyingTo() === project.id) {
                         <mat-spinner diameter="20"></mat-spinner>
                       } @else {
-                        <mat-icon>send</mat-icon>
+                        <mat-icon class="k-flip-rtl">send</mat-icon>
                         {{ 'BROWSE.SEND' | translate }}
                       }
                     </button>
@@ -109,7 +109,7 @@
               </button>
             } @else if (activeApplyProjectId() !== project.id) {
               <button mat-raised-button color="primary" (click)="showApplyForm(project.id!)">
-                <mat-icon>send</mat-icon>
+                <mat-icon class="k-flip-rtl">send</mat-icon>
                 {{ 'BROWSE.APPLY' | translate }}
               </button>
             }

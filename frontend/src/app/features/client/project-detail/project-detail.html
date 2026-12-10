@@ -41,7 +41,7 @@
         <mat-card-content>
           <div class="detail-section">
             <h3>{{ 'PROJECT_FORM.DESCRIPTION' | translate }}</h3>
-            <p class="description-text">{{ project()!.description }}</p>
+            <p class="description-text" dir="auto">{{ project()!.description }}</p>
           </div>
 
           <mat-divider></mat-divider>
@@ -117,7 +117,7 @@
                   @if (app.coverLetter) {
                     <div class="cover-letter">
                       <strong>{{ 'APPLICATIONS.COVER_LETTER' | translate }}</strong>
-                      <p>{{ app.coverLetter }}</p>
+                      <p dir="auto">{{ app.coverLetter }}</p>
                     </div>
                   }
 

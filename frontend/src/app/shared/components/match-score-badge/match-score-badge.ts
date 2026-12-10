@@ -35,7 +35,7 @@ import { MatchScoreDto } from '../../../core/models/match.model';
     }
     .score-ring {
       position: absolute;
-      top: 0; left: 0;
+      inset: 0;
       width: 100%; height: 100%;
     }
     .ring-bg { stroke: rgba(128,128,128,0.2); }

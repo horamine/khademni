@@ -10,7 +10,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ThemeService } from '../../../core/services/theme.service';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartData } from 'chart.js';
-import { countByMonth } from '../../../core/utils/chart-utils';
+import { countByMonth, withDirection } from '../../../core/utils/chart-utils';
 import { UserService } from '../../../core/services/user.service';
 import { ProjectService } from '../../../core/services/project.service';
 import { ContractService } from '../../../core/services/contract.service';
@@ -117,6 +117,11 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   private buildCharts(): void {
+    const rtl = this.theme.dir() === 'rtl';
+    this.usersBarOptions = withDirection(this.usersBarOptions, rtl);
+    this.growthLineOptions = withDirection(this.growthLineOptions, rtl);
+    this.projectsDonutOptions = withDirection(this.projectsDonutOptions, rtl);
+    this.contractsDonutOptions = withDirection(this.contractsDonutOptions, rtl);
     const t = (key: string) => this.translate.instant(key);
     const locale = this.theme.locale();
     const users = this.users();

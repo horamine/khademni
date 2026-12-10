@@ -28,7 +28,7 @@
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>{{ 'PROJECT_FORM.DESCRIPTION' | translate }}</mat-label>
           <mat-icon matPrefix>description</mat-icon>
-          <textarea matInput formControlName="description" rows="5"
+          <textarea matInput dir="auto" formControlName="description" rows="5"
             [placeholder]="'PROJECT_FORM.DESCRIPTION_PLACEHOLDER' | translate"></textarea>
           @if (form.get('description')?.touched && form.get('description')?.hasError('required')) {
             <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>

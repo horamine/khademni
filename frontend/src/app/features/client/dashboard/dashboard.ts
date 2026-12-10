@@ -12,7 +12,7 @@ import { CommonModule } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartData } from 'chart.js';
-import { countByMonth } from '../../../core/utils/chart-utils';
+import { countByMonth, withDirection } from '../../../core/utils/chart-utils';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 
 @Component({
@@ -71,6 +71,9 @@ export class ClientDashboardComponent implements OnInit {
   }
 
   private buildCharts(): void {
+    const rtl = this.theme.dir() === 'rtl';
+    this.lineChartOptions = withDirection(this.lineChartOptions, rtl);
+    this.donutChartOptions = withDirection(this.donutChartOptions, rtl);
     const t = (key: string) => this.translate.instant(key);
     const perMonth = countByMonth(this.projects().map(p => p.createdAt), 6, this.theme.locale());
     this.lineChartData = {

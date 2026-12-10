@@ -27,3 +27,28 @@ export function countByMonth(
 
   return { labels: buckets.map(b => b.label), data };
 }
+
+/**
+ * Returns chart options laid out for the reading direction: in Arabic, time runs
+ * from right to left, the value axis sits on the right and legends read RTL.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function withDirection<T extends Record<string, any> | undefined>(options: T, rtl: boolean): T {
+  if (!options) return options;
+  const textDirection = rtl ? 'rtl' : 'ltr';
+  const plugins = options['plugins'] ?? {};
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const result: Record<string, any> = {
+    ...options,
+    plugins: {
+      ...plugins,
+      legend: { ...(plugins.legend ?? {}), rtl, textDirection },
+      tooltip: { ...(plugins.tooltip ?? {}), rtl, textDirection },
+    },
+  };
+  if (options['scales']) {
+    const { x = {}, y = {}, ...others } = options['scales'];
+    result['scales'] = { ...others, x: { ...x, reverse: rtl }, y: { ...y, position: rtl ? 'right' : 'left' } };
+  }
+  return result as T;
+}

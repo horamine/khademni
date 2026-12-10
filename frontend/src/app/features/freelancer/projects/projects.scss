@@ -54,13 +54,14 @@
 
   mat-card-header {
     position: relative;
-    padding-right: 140px;
+    padding-inline-end: 140px;
+    min-height: 92px; // room for the budget and the match score
   }
 
   .budget-badge {
     position: absolute;
-    right: 0;
-    top: 0;
+    inset-inline-end: 16px;
+    top: 16px;
     display: flex;
     align-items: center;
     gap: 4px;
@@ -128,13 +129,14 @@ mat-card-actions {
     gap: 4px;
     font-size: 0.85rem;
     color: #636e72;
-    margin-left: auto;
+    margin-inline-start: auto;
     mat-icon { font-size: 16px; height: 16px; width: 16px; }
   }
 }
 
 .match-badge-corner {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  // Under the budget, so the two never overlap
+  top: 44px;
+  inset-inline-end: 16px;
 }

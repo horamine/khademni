@@ -15,6 +15,7 @@
 .contract-details { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 .detail-row { display: flex; align-items: center; gap: 8px; }
 .status-chip {
+  white-space: nowrap;
   padding: 2px 10px;
   border-radius: 12px;
   color: white;

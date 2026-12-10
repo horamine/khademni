@@ -11,7 +11,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ThemeService } from '../../../core/services/theme.service';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartData } from 'chart.js';
-import { countByMonth } from '../../../core/utils/chart-utils';
+import { countByMonth, withDirection } from '../../../core/utils/chart-utils';
 import { ApplicationService } from '../../../core/services/application.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { MatchService } from '../../../core/services/match.service';
@@ -95,6 +95,9 @@ export class FreelancerDashboardComponent implements OnInit {
   }
 
   private buildCharts(): void {
+    const rtl = this.theme.dir() === 'rtl';
+    this.lineChartOptions = withDirection(this.lineChartOptions, rtl);
+    this.barChartOptions = withDirection(this.barChartOptions, rtl);
     const t = (key: string) => this.translate.instant(key);
     const perMonth = countByMonth(this.applications().map(a => a.appliedAt), 6, this.theme.locale());
     this.lineChartData = {

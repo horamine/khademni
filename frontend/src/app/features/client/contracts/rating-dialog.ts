@@ -28,7 +28,7 @@ import { Contract } from '../../../core/models/application.model';
         </div>
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>{{ 'CLIENT.CONTRACTS.COMMENT' | translate }}</mat-label>
-          <textarea matInput [(ngModel)]="comment" rows="3" maxlength="1000"></textarea>
+          <textarea matInput dir="auto" [(ngModel)]="comment" rows="3" maxlength="1000"></textarea>
         </mat-form-field>
       </div>
     </mat-dialog-content>
