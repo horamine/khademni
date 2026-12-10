@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>khademni.</title>
+  <rect width="64" height="64" rx="14" fill="#0E1530"/>
+  <g fill="none" stroke="#FAF6EF" stroke-width="9" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M20.5 11 V53"/>
+    <path d="M42 25 L23 40"/>
+    <path d="M29 35.5 L42 53"/>
+  </g>
+  <circle cx="52.5" cy="48.5" r="5" fill="#E8A320"/>
+</svg>

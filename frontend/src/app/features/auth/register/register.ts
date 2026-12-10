@@ -1,6 +1,6 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -10,6 +10,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslateModule } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '../../../core/services/auth.service';
+import { LogoComponent } from '../../../shared/components/logo/logo';
 import { Role } from '../../../core/models/user.model';
 
 @Component({
@@ -24,7 +25,8 @@ import { Role } from '../../../core/models/user.model';
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
-    TranslateModule
+    TranslateModule,
+    LogoComponent
   ],
   templateUrl: './register.html',
   styleUrl: './register.scss'
@@ -34,6 +36,7 @@ export class RegisterComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly toastr = inject(ToastrService);
+  private readonly route = inject(ActivatedRoute);
 
   readonly loading = signal(false);
   readonly hidePassword = signal(true);
@@ -43,7 +46,7 @@ export class RegisterComponent {
     name: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]],
-    role: [Role.FREELANCER, Validators.required]
+    role: [this.initialRole(), Validators.required]
   });
 
   readonly passwordStrength = computed(() => {
@@ -68,11 +71,15 @@ export class RegisterComponent {
 
   readonly strengthColor = computed(() => {
     const s = this.passwordStrength();
-    if (s <= 1) return '#E74C3C';
-    if (s === 2) return '#FDCB6E';
-    if (s === 3) return '#00B894';
-    return '#00B894';
+    if (s <= 1) return 'var(--error)';
+    if (s === 2) return 'var(--k-safran)';
+    return 'var(--success)';
   });
+
+  /** « Je recrute » et « Publier une mission » arrivent avec ?role=CLIENT. */
+  private initialRole(): Role {
+    return this.route.snapshot.queryParamMap.get('role') === Role.CLIENT ? Role.CLIENT : Role.FREELANCER;
+  }
 
   get selectedRole(): Role {
     return this.form.get('role')?.value as Role ?? Role.FREELANCER;

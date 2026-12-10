@@ -1,116 +1,116 @@
-<div class="auth-split">
-  <!-- Left panel -->
-  <div class="auth-panel-left">
+<div class="auth-page">
+  <div class="auth-story">
     <div class="auth-brand">
-      <img src="blue-logo.png" alt="Khademni Logo" class="brand-logo" style="height: 50px;px; max-height:40px; width:auto;" />
-      <span>Khademni</span>
+      <app-logo [size]="30" />
+      <span class="k-arabic-name" lang="ar">خدمني</span>
     </div>
-    <h2>{{ 'AUTH.TAGLINE' | translate }}</h2>
-    <p>{{ 'AUTH.TAGLINE_SUB' | translate }}</p>
-    <div class="auth-illustration">
-      <div class="ill-circle c1"></div>
-      <div class="ill-circle c2"></div>
-      <div class="ill-circle c3"></div>
+    <h1 class="auth-title">{{ 'AUTH.REGISTER_TITLE' | translate }}</h1>
+    <p class="auth-lead">{{ 'AUTH.REGISTER_SUBTITLE' | translate }}</p>
+    <div class="auth-art">
+      <img src="assets/illustrations/etape-1-candidature.svg" width="320" height="280" [alt]="'AUTH.REGISTER_ALT' | translate" />
+      <span class="k-hand">{{ 'AUTH.REGISTER_NOTE' | translate }}</span>
+      <div class="k-exchange">
+        <div class="k-line">
+          <span class="k-who">{{ 'HOME.WHO_YOU' | translate }}</span>
+          <span class="k-said">{{ 'AUTH.REGISTER_YOU' | translate }}</span>
+        </div>
+        <div class="k-line k-voice">
+          <span class="k-who">{{ 'HOME.WHO_KHADEMNI' | translate }}</span>
+          <span class="k-said">{{ 'AUTH.REGISTER_KHADEMNI' | translate }}</span>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Right panel -->
-  <div class="auth-panel-right">
-    <div class="auth-form-wrap">
-      <div class="auth-header">
-        <h1>{{ 'AUTH.REGISTER_TITLE' | translate }}</h1>
-        <p>{{ 'AUTH.REGISTER_SUBTITLE' | translate }}</p>
+  <section class="auth-card">
+    <h2 class="auth-card-title">{{ 'AUTH.REGISTER_FORM' | translate }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="form-group">
+        <label>{{ 'AUTH.NAME' | translate }}</label>
+        <mat-form-field appearance="outline" class="full-width">
+          <input matInput formControlName="name" [placeholder]="'AUTH.NAME_PLACEHOLDER' | translate" />
+          <mat-icon matPrefix>person</mat-icon>
+          @if (form.get('name')?.touched && form.get('name')?.hasError('required')) {
+            <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
+          }
+        </mat-form-field>
       </div>
 
-      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
-        <div class="form-group">
-          <label>{{ 'AUTH.NAME' | translate }}</label>
-          <mat-form-field appearance="outline" class="full-width">
-            <input matInput formControlName="name" [placeholder]="'AUTH.NAME_PLACEHOLDER' | translate" />
-            <mat-icon matPrefix>person</mat-icon>
-            @if (form.get('name')?.touched && form.get('name')?.hasError('required')) {
-              <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
-            }
-          </mat-form-field>
-        </div>
+      <div class="form-group">
+        <label>{{ 'AUTH.EMAIL' | translate }}</label>
+        <mat-form-field appearance="outline" class="full-width">
+          <input matInput type="email" formControlName="email" [placeholder]="'AUTH.EMAIL_PLACEHOLDER' | translate" />
+          <mat-icon matPrefix>email</mat-icon>
+          @if (form.get('email')?.touched && form.get('email')?.hasError('required')) {
+            <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
+          }
+          @if (form.get('email')?.touched && form.get('email')?.hasError('email')) {
+            <mat-error>{{ 'VALIDATION.EMAIL_INVALID' | translate }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
 
-        <div class="form-group">
-          <label>{{ 'AUTH.EMAIL' | translate }}</label>
-          <mat-form-field appearance="outline" class="full-width">
-            <input matInput type="email" formControlName="email" [placeholder]="'AUTH.EMAIL_PLACEHOLDER' | translate" />
-            <mat-icon matPrefix>email</mat-icon>
-            @if (form.get('email')?.touched && form.get('email')?.hasError('required')) {
-              <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
-            }
-            @if (form.get('email')?.touched && form.get('email')?.hasError('email')) {
-              <mat-error>{{ 'VALIDATION.EMAIL_INVALID' | translate }}</mat-error>
-            }
-          </mat-form-field>
-        </div>
-
-        <div class="form-group">
-          <label>{{ 'AUTH.PASSWORD' | translate }}</label>
-          <mat-form-field appearance="outline" class="full-width">
-            <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="password" />
-            <mat-icon matPrefix>lock</mat-icon>
-            <button mat-icon-button matSuffix type="button" (click)="hidePassword.set(!hidePassword())">
-              <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
-            </button>
-            @if (form.get('password')?.touched && form.get('password')?.hasError('required')) {
-              <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
-            }
-            @if (form.get('password')?.touched && form.get('password')?.hasError('minlength')) {
-              <mat-error>{{ 'VALIDATION.PASSWORD_MIN' | translate }}</mat-error>
-            }
-          </mat-form-field>
-          <!-- Password strength meter -->
-          @if (form.get('password')?.value) {
-            <div class="strength-meter">
-              <div class="strength-bar">
-                @for (i of [1,2,3,4,5]; track i) {
-                  <div class="strength-seg" [class.active]="passwordStrength() >= i"
-                    [style.background]="passwordStrength() >= i ? strengthColor() : 'var(--border)'">
-                  </div>
-                }
-              </div>
-              <span class="strength-label" [style.color]="strengthColor()">{{ strengthLabel() | translate }}</span>
+      <div class="form-group">
+        <label>{{ 'AUTH.PASSWORD' | translate }}</label>
+        <mat-form-field appearance="outline" class="full-width">
+          <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="password" />
+          <mat-icon matPrefix>lock</mat-icon>
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword.set(!hidePassword())">
+            <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (form.get('password')?.touched && form.get('password')?.hasError('required')) {
+            <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
+          }
+          @if (form.get('password')?.touched && form.get('password')?.hasError('minlength')) {
+            <mat-error>{{ 'VALIDATION.PASSWORD_MIN' | translate }}</mat-error>
+          }
+        </mat-form-field>
+        <!-- Force du mot de passe -->
+        @if (form.get('password')?.value) {
+          <div class="strength-meter">
+            <div class="strength-bar">
+              @for (i of [1,2,3,4,5]; track i) {
+                <div class="strength-seg" [class.active]="passwordStrength() >= i"
+                  [style.background]="passwordStrength() >= i ? strengthColor() : 'var(--border)'">
+                </div>
+              }
             </div>
-          }
-        </div>
-
-        <div class="form-group">
-          <label>{{ 'AUTH.ROLE' | translate }}</label>
-          <div class="role-selector">
-            <button type="button" class="role-btn"
-              [class.active]="selectedRole === Role.FREELANCER"
-              (click)="form.get('role')?.setValue(Role.FREELANCER)">
-              <mat-icon>engineering</mat-icon>
-              {{ 'AUTH.ROLE_FREELANCER' | translate }}
-            </button>
-            <button type="button" class="role-btn"
-              [class.active]="selectedRole === Role.CLIENT"
-              (click)="form.get('role')?.setValue(Role.CLIENT)">
-              <mat-icon>business</mat-icon>
-              {{ 'AUTH.ROLE_CLIENT' | translate }}
-            </button>
+            <span class="strength-label" [style.color]="strengthColor()">{{ strengthLabel() | translate }}</span>
           </div>
-        </div>
-
-        <button mat-raised-button type="submit" [disabled]="loading()" class="submit-btn full-width">
-          @if (loading()) {
-            <mat-spinner diameter="20"></mat-spinner>
-          } @else {
-            <mat-icon>person_add</mat-icon>
-            {{ 'AUTH.SUBMIT_REGISTER' | translate }}
-          }
-        </button>
-      </form>
-
-      <div class="auth-footer">
-        <span>{{ 'AUTH.HAS_ACCOUNT' | translate }}</span>
-        <a routerLink="/login">{{ 'AUTH.SIGN_IN_LINK' | translate }}</a>
+        }
       </div>
-    </div>
-  </div>
-</div>
 
+      <div class="form-group">
+        <label>{{ 'AUTH.ROLE' | translate }}</label>
+        <div class="role-selector">
+          <button type="button" class="role-btn"
+            [class.active]="selectedRole === Role.FREELANCER" [attr.aria-pressed]="selectedRole === Role.FREELANCER"
+            (click)="form.get('role')?.setValue(Role.FREELANCER)">
+            <span class="role-main">{{ 'AUTH.ROLE_FREELANCER' | translate }}</span>
+            <span class="role-sub">{{ 'AUTH.ROLE_FREELANCER_SUB' | translate }}</span>
+          </button>
+          <button type="button" class="role-btn"
+            [class.active]="selectedRole === Role.CLIENT" [attr.aria-pressed]="selectedRole === Role.CLIENT"
+            (click)="form.get('role')?.setValue(Role.CLIENT)">
+            <span class="role-main">{{ 'AUTH.ROLE_CLIENT' | translate }}</span>
+            <span class="role-sub">{{ 'AUTH.ROLE_CLIENT_SUB' | translate }}</span>
+          </button>
+        </div>
+      </div>
+
+      <button mat-flat-button type="submit" [disabled]="loading()" class="submit-btn full-width">
+        @if (loading()) {
+          <mat-spinner diameter="20"></mat-spinner>
+        } @else {
+          {{ 'AUTH.SUBMIT_REGISTER' | translate }}
+        }
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <span>{{ 'AUTH.HAS_ACCOUNT' | translate }}</span>
+      <a routerLink="/login">{{ 'AUTH.SIGN_IN_LINK' | translate }}</a>
+    </div>
+  </section>
+</div>

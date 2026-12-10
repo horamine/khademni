@@ -1,74 +1,74 @@
-<div class="auth-split">
-  <!-- Left panel -->
-  <div class="auth-panel-left">
+<div class="auth-page">
+  <div class="auth-story">
     <div class="auth-brand">
-       <img src="blue-logo.png" alt="Khademni Logo" class="brand-logo" style="height: 50px; max-height:40px; width:auto;" />
-      <span>Khademni</span>
+      <app-logo [size]="30" />
+      <span class="k-arabic-name" lang="ar">خدمني</span>
     </div>
-    <h2>{{ 'AUTH.TAGLINE' | translate }}</h2>
-    <p>{{ 'AUTH.TAGLINE_SUB' | translate }}</p>
-    <div class="auth-illustration">
-      <div class="ill-circle c1"></div>
-      <div class="ill-circle c2"></div>
-      <div class="ill-circle c3"></div>
+    <h1 class="auth-title">{{ 'AUTH.LOGIN_TITLE' | translate }}</h1>
+    <p class="auth-lead">{{ 'AUTH.LOGIN_SUBTITLE' | translate }}</p>
+    <div class="auth-art">
+      <img src="assets/illustrations/etape-3-mission.svg" width="320" height="280" [alt]="'AUTH.LOGIN_ALT' | translate" />
+      <span class="k-hand">{{ 'AUTH.LOGIN_NOTE' | translate }}</span>
+      <div class="k-exchange">
+        <div class="k-line">
+          <span class="k-who">{{ 'HOME.WHO_YOU' | translate }}</span>
+          <span class="k-said">{{ 'AUTH.LOGIN_YOU' | translate }}</span>
+        </div>
+        <div class="k-line k-voice">
+          <span class="k-who">{{ 'HOME.WHO_KHADEMNI' | translate }}</span>
+          <span class="k-said">{{ 'AUTH.LOGIN_KHADEMNI' | translate }}</span>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Right panel -->
-  <div class="auth-panel-right">
-    <div class="auth-form-wrap">
-      <div class="auth-header">
-        <h1>{{ 'AUTH.LOGIN_TITLE' | translate }}</h1>
-        <p>{{ 'AUTH.LOGIN_SUBTITLE' | translate }}</p>
-      </div>
+  <section class="auth-card">
+    <h2 class="auth-card-title">{{ 'AUTH.LOGIN_FORM' | translate }}</h2>
 
-      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
-        <div class="form-group">
-          <label>{{ 'AUTH.EMAIL' | translate }}</label>
-          <mat-form-field appearance="outline" class="full-width">
-            <input matInput type="email" formControlName="email" [placeholder]="'AUTH.EMAIL_PLACEHOLDER' | translate" />
-            <mat-icon matPrefix>email</mat-icon>
-            @if (form.get('email')?.touched && form.get('email')?.hasError('required')) {
-              <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
-            }
-            @if (form.get('email')?.touched && form.get('email')?.hasError('email')) {
-              <mat-error>{{ 'VALIDATION.EMAIL_INVALID' | translate }}</mat-error>
-            }
-          </mat-form-field>
-        </div>
-
-        <div class="form-group">
-          <label>{{ 'AUTH.PASSWORD' | translate }}</label>
-          <mat-form-field appearance="outline" class="full-width">
-            <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="password" />
-            <mat-icon matPrefix>lock</mat-icon>
-            <button mat-icon-button matSuffix type="button" (click)="hidePassword.set(!hidePassword())">
-              <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
-            </button>
-            @if (form.get('password')?.touched && form.get('password')?.hasError('required')) {
-              <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
-            }
-            @if (form.get('password')?.touched && form.get('password')?.hasError('minlength')) {
-              <mat-error>{{ 'VALIDATION.PASSWORD_MIN' | translate }}</mat-error>
-            }
-          </mat-form-field>
-        </div>
-
-        <button mat-raised-button type="submit" [disabled]="loading()" class="submit-btn full-width">
-          @if (loading()) {
-            <mat-spinner diameter="20"></mat-spinner>
-          } @else {
-            <mat-icon>login</mat-icon>
-            {{ 'AUTH.SUBMIT_LOGIN' | translate }}
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="form-group">
+        <label>{{ 'AUTH.EMAIL' | translate }}</label>
+        <mat-form-field appearance="outline" class="full-width">
+          <input matInput type="email" formControlName="email" [placeholder]="'AUTH.EMAIL_PLACEHOLDER' | translate" />
+          <mat-icon matPrefix>email</mat-icon>
+          @if (form.get('email')?.touched && form.get('email')?.hasError('required')) {
+            <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
           }
-        </button>
-      </form>
-
-      <div class="auth-footer">
-        <span>{{ 'AUTH.NO_ACCOUNT' | translate }}</span>
-        <a routerLink="/register">{{ 'AUTH.SIGN_UP_LINK' | translate }}</a>
+          @if (form.get('email')?.touched && form.get('email')?.hasError('email')) {
+            <mat-error>{{ 'VALIDATION.EMAIL_INVALID' | translate }}</mat-error>
+          }
+        </mat-form-field>
       </div>
-    </div>
-  </div>
-</div>
 
+      <div class="form-group">
+        <label>{{ 'AUTH.PASSWORD' | translate }}</label>
+        <mat-form-field appearance="outline" class="full-width">
+          <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="password" />
+          <mat-icon matPrefix>lock</mat-icon>
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword.set(!hidePassword())">
+            <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (form.get('password')?.touched && form.get('password')?.hasError('required')) {
+            <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
+          }
+          @if (form.get('password')?.touched && form.get('password')?.hasError('minlength')) {
+            <mat-error>{{ 'VALIDATION.PASSWORD_MIN' | translate }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <button mat-flat-button type="submit" [disabled]="loading()" class="submit-btn full-width">
+        @if (loading()) {
+          <mat-spinner diameter="20"></mat-spinner>
+        } @else {
+          {{ 'AUTH.SUBMIT_LOGIN' | translate }}
+        }
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <span>{{ 'AUTH.NO_ACCOUNT' | translate }}</span>
+      <a routerLink="/register">{{ 'AUTH.SIGN_UP_LINK' | translate }}</a>
+    </div>
+  </section>
+</div>

@@ -1,7 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -13,15 +12,17 @@ import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from '../../core/services/auth.service';
 import { ThemeService } from '../../core/services/theme.service';
 import { Role } from '../../core/models/user.model';
+import { LogoComponent } from '../../shared/components/logo/logo';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
   imports: [
     CommonModule, RouterOutlet, RouterLink, RouterLinkActive,
-    MatToolbarModule, MatButtonModule, MatIconModule, MatMenuModule,
+    MatButtonModule, MatIconModule, MatMenuModule,
     MatSidenavModule, MatListModule, MatDividerModule, MatTooltipModule,
-    TranslateModule
+    TranslateModule,
+    LogoComponent
   ],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss'

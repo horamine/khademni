@@ -1,229 +1,117 @@
-<!-- ═══════════════ HERO ═══════════════ -->
+<!-- ═══════════ Titre bilingue et voyage ═══════════ -->
 <section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-content">
-    <div class="hero-text animate-on-scroll">
-      <div class="hero-badge">
-        <mat-icon>rocket_launch</mat-icon>
-        {{ 'APP.TAGLINE' | translate }}
-      </div>
-      <h1 class="hero-title">{{ 'LANDING.HERO_TITLE' | translate }}</h1>
-      <p class="hero-subtitle">{{ 'LANDING.HERO_SUBTITLE' | translate }}</p>
+  <div class="hero-title">
+    <h1 class="k-wordmark hero-name" lang="fr">Khademni<span class="k-dot">.</span></h1>
+    <span class="k-arabic-name hero-arabic" lang="ar">خدمني</span>
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-text">
+      <p class="hero-punch">{{ 'HOME.HERO_PUNCH' | translate }}</p>
+      <p class="hero-lead">{{ 'HOME.HERO_LEAD' | translate }}</p>
       <div class="hero-actions">
-        <a mat-raised-button routerLink="/register" class="cta-primary">
-          <mat-icon>arrow_forward</mat-icon>
-          {{ 'LANDING.CTA_REGISTER' | translate }}
-        </a>
-        <a mat-stroked-button routerLink="/freelancer/projects" class="cta-ghost">
-          {{ 'LANDING.CTA_BROWSE' | translate }}
-        </a>
+        <a routerLink="/register" class="k-btn k-btn-primary">{{ 'HOME.CTA_APPLY' | translate }}</a>
+        <a routerLink="/register" [queryParams]="{ role: 'CLIENT' }" class="k-btn k-btn-outline">{{ 'HOME.CTA_HIRE' | translate }}</a>
       </div>
+      <p class="hero-note">{{ 'HOME.HERO_NOTE' | translate }}</p>
     </div>
-    <div class="hero-visual animate-on-scroll">
-      <div class="hero-card-stack">
-        <div class="floating-card card-1">
-          <mat-icon>work</mat-icon>
-          <div>
-            <strong>Développeur Angular</strong>
-            <span>Budget : 1 500 DT</span>
-          </div>
-        </div>
-        <div class="floating-card card-2">
-          <mat-icon>check_circle</mat-icon>
-          <div>
-            <strong>Candidature acceptée!</strong>
-            <span>Salma O. — ★★★★★</span>
-          </div>
-        </div>
-        <div class="hero-badge-float">
-          <span class="number">1.2k+</span>
-          <span class="label">Projets</span>
-        </div>
-      </div>
+
+    <div class="hero-visual">
+      <!-- La gravure ne se retourne pas en arabe : les légendes gardent leur place -->
+      <figure class="voyage" dir="ltr">
+        <img src="assets/illustrations/hero-voyage.svg" width="620" height="540"
+          [alt]="'HOME.HERO_ALT' | translate" />
+        <svg class="voyage-arrows" viewBox="0 0 620 540" aria-hidden="true">
+          <path d="M232 566 Q300 560 322 470" />
+          <path d="M324.3 480.8 L322 470 L315.0 478.5" />
+          <path d="M118 136 Q60 170 74 228" />
+          <path d="M67.0 219.5 L74 228 L76.3 217.2" />
+          <path d="M500 86 Q556 120 536 196" />
+          <path d="M533.9 185.2 L536 196 L543.1 187.6" />
+        </svg>
+        <figcaption>
+          <span class="k-hand note note-you">{{ 'HOME.NOTE_YOU' | translate }}</span>
+          <span class="k-hand note note-light">{{ 'HOME.NOTE_LIGHT' | translate }}</span>
+          <span class="k-hand note note-mission">{{ 'HOME.NOTE_MISSION' | translate }}</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════ STATS ═══════════════ -->
-<section id="stats-strip" class="stats-strip animate-on-scroll">
-  @for (stat of stats(); track $index) {
-    <div class="stat-item">
-      <div class="stat-value">{{ stat.isDecimal ? stat.value.toFixed(1) : stat.value }}{{ stat.suffix }}</div>
-      <div class="stat-label">{{ stat.label | translate }}</div>
-    </div>
-  }
-</section>
-
-<!-- ═══════════════ FEATURES ═══════════════ -->
-<section id="features" class="features-section">
-  <div class="section-container">
-    <div class="section-header animate-on-scroll">
-      <h2>{{ 'LANDING.FEATURES_TITLE' | translate }}</h2>
-      <p>{{ 'LANDING.FEATURES_SUBTITLE' | translate }}</p>
-    </div>
-    <div class="features-grid animate-on-scroll">
-      @for (f of features; track f.titleKey) {
-        <div class="feature-card">
-          <div class="feature-icon" [style.background]="f.color + '20'" [style.color]="f.color">
-            <mat-icon>{{ f.icon }}</mat-icon>
+<!-- ═══════════ Une demande, une réponse : le standard ═══════════ -->
+<section id="standard" class="steps-section">
+  <div class="steps-inner">
+    <h2 class="section-title">{{ 'HOME.STEPS_TITLE' | translate }}</h2>
+    <div class="steps">
+      @for (step of steps; track step.img) {
+        <div class="step">
+          <div class="step-art">
+            <img [src]="'assets/illustrations/' + step.img" width="320" height="280" [alt]="step.alt | translate" />
           </div>
-          <h3>{{ f.titleKey | translate }}</h3>
-          <p>{{ f.descKey | translate }}</p>
-        </div>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════ HOW IT WORKS ═══════════════ -->
-<section id="how-it-works" class="how-section">
-  <div class="section-container">
-    <div class="section-header animate-on-scroll">
-      <h2>{{ 'LANDING.HOW_TITLE' | translate }}</h2>
-      <p>{{ 'LANDING.HOW_SUBTITLE' | translate }}</p>
-    </div>
-    <div class="how-grid animate-on-scroll">
-      <div class="how-column">
-        <div class="how-role-badge client">
-          <mat-icon>business</mat-icon>
-          {{ 'LANDING.HOW_CLIENT_TITLE' | translate }}
-        </div>
-        <div class="steps">
-          @for (step of ['HOW_CLIENT_1','HOW_CLIENT_2','HOW_CLIENT_3']; track $index) {
-            <div class="step-item">
-              <div class="step-num">{{ $index + 1 }}</div>
-              <div class="step-text">{{ 'LANDING.' + step | translate }}</div>
-            </div>
-          }
-        </div>
-      </div>
-      <div class="how-divider"></div>
-      <div class="how-column">
-        <div class="how-role-badge freelancer">
-          <mat-icon>engineering</mat-icon>
-          {{ 'LANDING.HOW_FREELANCER_TITLE' | translate }}
-        </div>
-        <div class="steps">
-          @for (step of ['HOW_FREELANCER_1','HOW_FREELANCER_2','HOW_FREELANCER_3']; track $index) {
-            <div class="step-item">
-              <div class="step-num freelancer">{{ $index + 1 }}</div>
-              <div class="step-text">{{ 'LANDING.' + step | translate }}</div>
-            </div>
-          }
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
-<section id="testimonials" class="testimonials-section">
-  <div class="section-container">
-    <div class="section-header animate-on-scroll">
-      <h2>{{ 'LANDING.TESTIMONIALS_TITLE' | translate }}</h2>
-      <p>{{ 'LANDING.TESTIMONIALS_SUBTITLE' | translate }}</p>
-    </div>
-    <div class="testimonials-grid animate-on-scroll">
-      @for (t of testimonials; track t.name) {
-        <div class="testimonial-card">
-          <div class="t-stars">
-            @for (s of [1,2,3,4,5]; track s) {
-              <mat-icon class="star" [class.filled]="s <= t.rating">star</mat-icon>
+          <span class="k-hand step-note">{{ step.note | translate }}</span>
+          <div class="k-exchange">
+            @for (line of step.lines; track $index) {
+              <div class="k-line" [class.k-voice]="line.voice">
+                <span class="k-who">{{ line.who | translate }}</span>
+                <span class="k-said">{{ line.said | translate }}</span>
+              </div>
             }
           </div>
-          <p class="t-text">"{{ t.text }}"</p>
-          <div class="t-author">
-            <div class="t-avatar">{{ t.avatar }}</div>
-            <div>
-              <strong>{{ t.name }}</strong>
-              <span>{{ t.role }}</span>
-            </div>
-          </div>
+          <p class="step-desc">{{ step.desc | translate }}</p>
         </div>
       }
     </div>
   </div>
 </section>
 
-<!-- ═══════════════ FAQ ═══════════════ -->
-<section id="faq" class="faq-section">
-  <div class="section-container faq-inner">
-    <div class="section-header animate-on-scroll">
-      <h2>{{ 'LANDING.FAQ_TITLE' | translate }}</h2>
-    </div>
-    <div class="faq-list animate-on-scroll">
-      @for (item of faqItems(); track $index) {
-        <div class="faq-item" [class.open]="item.open">
-          <button class="faq-question" (click)="toggleFaq($index)">
-            <span>{{ item.qKey | translate }}</span>
-            <mat-icon>{{ item.open ? 'expand_less' : 'expand_more' }}</mat-icon>
-          </button>
-          @if (item.open) {
-            <div class="faq-answer">{{ item.aKey | translate }}</div>
-          }
+<!-- ═══════════ Ils ont dit khademni : les membres ═══════════ -->
+<section id="membres" class="members-section">
+  <div class="members-head">
+    <h2 class="section-title">{{ 'HOME.MEMBERS_TITLE' | translate }}</h2>
+  </div>
+  <div class="members">
+    @for (m of members; track m.key) {
+      <figure class="member">
+        <div class="member-photo">{{ 'HOME.MEMBERS.' + m.key + '.PHOTO' | translate }}</div>
+        <figcaption>
+          <div class="member-quote">{{ 'HOME.MEMBERS.' + m.key + '.QUOTE' | translate }}</div>
+          <div class="member-who">{{ 'HOME.MEMBERS.' + m.key + '.WHO' | translate }}</div>
+        </figcaption>
+      </figure>
+    }
+  </div>
+</section>
+
+<!-- ═══════════ Carte de membre ═══════════ -->
+<section class="card-section">
+  <div class="card-visual">
+    <div class="member-card">
+      <img src="assets/illustrations/carte-membre.svg" width="380" height="150" [alt]="'HOME.CARD_ALT' | translate" />
+      <div class="member-card-body">
+        <app-logo [size]="15" [link]="false" />
+        <div class="member-card-name">{{ 'HOME.CARD_NAME' | translate }}</div>
+        <div class="member-card-role">{{ 'HOME.CARD_ROLE' | translate }}</div>
+        <div class="member-card-foot">
+          <span class="k-hand">{{ 'HOME.CARD_PROMO' | translate }}</span>
+          <span class="member-card-number">{{ 'HOME.CARD_NUMBER' | translate }}</span>
         </div>
-      }
+      </div>
     </div>
+  </div>
+  <div class="card-text">
+    <h2 class="card-title">{{ 'HOME.CARD_TITLE' | translate }}</h2>
+    <p>{{ 'HOME.CARD_TEXT' | translate }}</p>
   </div>
 </section>
 
-<!-- ═══════════════ CTA BANNER ═══════════════ -->
-<section class="cta-banner animate-on-scroll">
-  <div class="cta-content">
-    <h2>{{ 'LANDING.CTA_TITLE' | translate }}</h2>
-    <p>{{ 'LANDING.CTA_SUBTITLE' | translate }}</p>
-    <a mat-raised-button routerLink="/register" class="cta-white-btn">
-      <mat-icon>rocket_launch</mat-icon>
-      {{ 'LANDING.CTA_BUTTON' | translate }}
-    </a>
+<!-- ═══════════ Entreprises ═══════════ -->
+<section id="entreprises" class="companies-section">
+  <div class="companies-inner">
+    <div>
+      <p class="k-hand companies-kicker">{{ 'HOME.COMPANIES_KICKER' | translate }}</p>
+      <h2 class="companies-title">{{ 'HOME.COMPANIES_TITLE' | translate }}</h2>
+    </div>
+    <a routerLink="/register" [queryParams]="{ role: 'CLIENT' }" class="k-btn k-btn-safran companies-cta">{{ 'HOME.CTA_PUBLISH' | translate }}</a>
   </div>
 </section>
-
-<!-- ═══════════════ FOOTER ═══════════════ -->
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-logo">
-         <img src="darker-blue-logo.png" alt="Khademni Logo" class="brand-logo" style="height: 50px; max-height:40px; width:auto;" />
-        <span>Khademni</span>
-      </div>
-      <p>{{ 'APP.TAGLINE' | translate }}</p>
-      <div class="social-icons">
-        <a href="#" class="social-btn"><mat-icon>language</mat-icon></a>
-        <a href="#" class="social-btn"><mat-icon>mail</mat-icon></a>
-      </div>
-    </div>
-
-    <div class="footer-col">
-      <h4>{{ 'LANDING.FOOTER_PRODUCT' | translate }}</h4>
-      <a href="#">{{ 'LANDING.FOOTER_FEATURES' | translate }}</a>
-      <a href="#">{{ 'LANDING.FOOTER_PRICING' | translate }}</a>
-      <a href="#">{{ 'LANDING.FOOTER_BLOG' | translate }}</a>
-    </div>
-
-    <div class="footer-col">
-      <h4>{{ 'LANDING.FOOTER_COMPANY' | translate }}</h4>
-      <a href="#">{{ 'LANDING.FOOTER_ABOUT' | translate }}</a>
-      <a href="#">{{ 'LANDING.FOOTER_CAREERS' | translate }}</a>
-      <a href="#">{{ 'LANDING.FOOTER_PRESS' | translate }}</a>
-    </div>
-
-    <div class="footer-col">
-      <h4>{{ 'LANDING.FOOTER_SUPPORT' | translate }}</h4>
-      <a href="#">{{ 'LANDING.FOOTER_HELP' | translate }}</a>
-      <a href="#">{{ 'LANDING.FOOTER_CONTACT' | translate }}</a>
-      <a href="#">{{ 'LANDING.FOOTER_STATUS' | translate }}</a>
-    </div>
-
-    <div class="footer-col">
-      <h4>{{ 'LANDING.FOOTER_LEGAL' | translate }}</h4>
-      <a href="#">{{ 'LANDING.FOOTER_PRIVACY' | translate }}</a>
-      <a href="#">{{ 'LANDING.FOOTER_TERMS' | translate }}</a>
-      <a href="#">{{ 'LANDING.FOOTER_COOKIES' | translate }}</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>{{ 'LANDING.FOOTER_COPYRIGHT' | translate }}</span>
-  </div>
-</footer>
-
