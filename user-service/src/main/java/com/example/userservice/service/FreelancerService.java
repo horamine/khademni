@@ -55,6 +55,13 @@ public class FreelancerService {
         return freelancerRepository.save(freelancer);
     }
 
+    public void updateRatingSummary(Long id, double average, int count) {
+        Freelancer freelancer = getFreelancerById(id);
+        freelancer.setRatingAverage(count == 0 ? null : Math.round(average * 10.0) / 10.0);
+        freelancer.setRatingCount(count);
+        freelancerRepository.save(freelancer);
+    }
+
     public boolean isProfileComplete(Long id) {
         Freelancer freelancer = getFreelancerById(id);
         return freelancer.isProfileComplete();

@@ -2,12 +2,14 @@ package com.example.userservice.controller;
 
 import com.example.userservice.dto.FreelancerProfileRequest;
 import com.example.userservice.dto.ProfileCompletion;
+import com.example.userservice.dto.RatingSummaryRequest;
 import com.example.userservice.entity.Freelancer;
 import com.example.userservice.service.FreelancerService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import com.example.userservice.security.OwnershipGuard;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
@@ -43,6 +45,18 @@ public class FreelancerController {
     @GetMapping("/{id}/profile-complete")
     public ResponseEntity<Boolean> isProfileComplete(@PathVariable Long id) {
         return ResponseEntity.ok(freelancerService.isProfileComplete(id));
+    }
+
+    /**
+     * Copy of the rating summary, sent by project-service (role SERVICE) after each new rating,
+     * so that the freelancer list can filter and sort on the rating.
+     */
+    @PutMapping("/{id}/rating-summary")
+    @PreAuthorize("hasRole('SERVICE')")
+    public ResponseEntity<Void> updateRatingSummary(@PathVariable Long id,
+                                                    @Valid @RequestBody RatingSummaryRequest request) {
+        freelancerService.updateRatingSummary(id, request.getAverage(), request.getCount());
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/{id}/completion")

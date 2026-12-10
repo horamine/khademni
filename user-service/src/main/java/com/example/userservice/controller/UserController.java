@@ -41,6 +41,18 @@ public class UserController {
     }
 
     /**
+     * Names to show for companies in reviews: GET /api/users/companies?ids=4,5 -> {"4":"Sfax Digital"}.
+     * The company name of a client, or their own name when they gave none.
+     */
+    @GetMapping("/companies")
+    public ResponseEntity<Map<Long, String>> getCompanies(@RequestParam(required = false) List<Long> ids) {
+        if (ids != null && ids.size() > 200) {
+            throw new ApiException(ErrorCode.TOO_MANY_IDS);
+        }
+        return ResponseEntity.ok(userService.getCompanies(ids));
+    }
+
+    /**
      * Ids of users from their emails: {"sami@x.tn": 4}. Unknown emails are left out.
      * Reserved to internal calls (role SERVICE, token signed with the shared JWT secret):
      * project-service uses it once to migrate projects that stored the client email.
