@@ -31,6 +31,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         // API documentation (springdoc): /swagger-ui.html and /v3/api-docs
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        // WebSocket handshake: the JWT is checked on the STOMP CONNECT frame (StompAuthInterceptor)
+                        .requestMatchers("/ws", "/ws/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/projects").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/projects/open").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/projects/{id}").permitAll()

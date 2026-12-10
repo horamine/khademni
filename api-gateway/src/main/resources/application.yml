@@ -18,7 +18,13 @@ spring:
             - id: project-service
               uri: http://project-service:8082
               predicates:
-                - Path=/api/projects/**, /api/applications/**, /api/contracts/**, /api/ratings/**, /api/match/**
+                - Path=/api/projects/**, /api/applications/**, /api/contracts/**, /api/ratings/**, /api/match/**, /api/conversations/**, /api/notifications/**
+
+            # Messages and notifications in real time (STOMP over WebSocket, authenticated by the JWT)
+            - id: project-service-ws
+              uri: ws://project-service:8082
+              predicates:
+                - Path=/ws/**
 
           globalcors:
             corsConfigurations:

@@ -9,6 +9,7 @@ import com.freelance.projectservice.exception.ApiException;
 import com.freelance.projectservice.exception.ErrorCode;
 import com.freelance.projectservice.repository.ApplicationRepository;
 import com.freelance.projectservice.repository.ConversationRepository;
+import com.freelance.projectservice.repository.MessageRepository;
 import com.freelance.projectservice.repository.ProjectRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -35,6 +36,7 @@ public class ConversationService {
     private final ApplicationRepository applicationRepository;
     private final ProjectRepository projectRepository;
     private final UserNameClient userNameClient;
+    private final MessageRepository messageRepository;
 
     /** Opens the conversation of an application (or returns the one already open). */
     public Conversation openFor(Application application, Project project) {
@@ -107,7 +109,7 @@ public class ConversationService {
     }
 
     /** Adds the project title and both names, with one query and two user-service calls per list. */
-    protected List<ConversationDto> toDtos(List<Conversation> conversations, Long userId) {
+    private List<ConversationDto> toDtos(List<Conversation> conversations, Long userId) {
         if (conversations.isEmpty()) {
             return List.of();
         }
@@ -144,8 +146,15 @@ public class ConversationService {
         }).collect(Collectors.toList());
     }
 
-    /** Unread messages per conversation for the user (none until messages exist). */
-    protected Map<Long, Long> unreadCounts(List<Conversation> conversations, Long userId) {
-        return Map.of();
+    /** Messages of the other participant that the user has not read, per conversation (one query). */
+    private Map<Long, Long> unreadCounts(List<Conversation> conversations, Long userId) {
+        Map<Long, Long> counts = new HashMap<>();
+        List<Long> ids = conversations.stream().filter(c -> c.hasParticipant(userId)).map(Conversation::getId).toList();
+        if (!ids.isEmpty()) {
+            for (Object[] row : messageRepository.countUnread(ids, userId)) {
+                counts.put((Long) row[0], ((Number) row[1]).longValue());
+            }
+        }
+        return counts;
     }
 }
