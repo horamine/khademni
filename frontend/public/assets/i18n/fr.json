@@ -18,7 +18,7 @@
     "DASHBOARD": "Tableau de bord",
     "MY_PROJECTS": "Mes projets",
     "NEW_PROJECT": "Nouveau projet",
-    "FREELANCERS": "Freelancers",
+    "FREELANCERS": "Freelances",
     "BROWSE_PROJECTS": "Parcourir les projets",
     "MY_APPLICATIONS": "Mes candidatures",
     "MY_PROFILE": "Mon profil",
@@ -247,7 +247,8 @@
     "PAGINATION": "Pages de résultats",
     "PREVIOUS": "Précédent",
     "NEXT": "Suivant",
-    "PAGE_OF": "Page {{page}} sur {{total}}"
+    "PAGE_OF": "Page {{page}} sur {{total}}",
+    "CURRENCY": "DT"
   },
   "PROFILE": {
     "TITLE": "Mon profil",

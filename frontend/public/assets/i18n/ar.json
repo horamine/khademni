@@ -247,7 +247,8 @@
     "PAGINATION": "صفحات النتائج",
     "PREVIOUS": "السابق",
     "NEXT": "التالي",
-    "PAGE_OF": "الصفحة {{page}} من {{total}}"
+    "PAGE_OF": "الصفحة {{page}} من {{total}}",
+    "CURRENCY": "د.ت"
   },
   "PROFILE": {
     "TITLE": "ملفّي",

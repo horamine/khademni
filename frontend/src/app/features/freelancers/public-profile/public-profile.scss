@@ -172,6 +172,10 @@
   gap: 8px;
 }
 
-.review-by { margin: 12px 0 0; font-size: 14px; }
+.review-by {
+  margin: 12px 0 0;
+  font-size: 14px;
+  .muted { margin-inline-start: 6px; }
+}
 
 .muted { color: var(--text-muted); }

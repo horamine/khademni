@@ -152,6 +152,7 @@
 }
 
 .main-form {
+  .hinted { margin-bottom: 18px; }
   .row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

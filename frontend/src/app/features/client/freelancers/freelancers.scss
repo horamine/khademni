@@ -30,6 +30,7 @@
 }
 
 .filter-end {
+  grid-column: span 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -64,6 +65,11 @@
   font-weight: 600;
   cursor: pointer;
   text-decoration: underline;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .filter-end { grid-column: auto; flex-wrap: wrap; }
 }
 
 .count { margin: 24px 0 12px; color: var(--text-muted); }

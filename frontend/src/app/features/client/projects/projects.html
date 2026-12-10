@@ -51,7 +51,7 @@
             <mat-card-subtitle>
               {{ 'PROJECTS.CREATED_ON' | translate: { date: (project.createdAt | localDate:'long') } }}
               @if (project.deadline) {
-                · {{ 'BROWSE.DEADLINE_ON' | translate: { date: (project.deadline | localDate:'long') } }}
+                <span class="deadline-line">{{ 'BROWSE.DEADLINE_ON' | translate: { date: (project.deadline | localDate:'long') } }}</span>
               }
             </mat-card-subtitle>
             <div class="card-badge">
