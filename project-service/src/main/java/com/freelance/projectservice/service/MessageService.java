@@ -1,5 +1,6 @@
 package com.freelance.projectservice.service;
 
+import com.freelance.projectservice.dto.ConversationDto;
 import com.freelance.projectservice.dto.MessageDto;
 import com.freelance.projectservice.dto.MessagePage;
 import com.freelance.projectservice.entity.Conversation;
@@ -38,6 +39,10 @@ public class MessageService {
     private final MessageRepository messageRepository;
     private final MessageRateLimiter rateLimiter;
     private final RealtimePublisher realtime;
+    private final NotificationService notificationService;
+
+    /** Name shown when an admin writes in a conversation. */
+    public static final String KHADEMNI_TEAM = "Khademni";
 
     /**
      * One page of the history, oldest first. Without "before": the latest messages;
@@ -92,7 +97,21 @@ public class MessageService {
         for (Long userId : audience(conversation, senderId)) {
             realtime.toUser(userId, "MESSAGE", dto);
         }
+        notifyRecipients(conversation, senderId);
         return dto;
+    }
+
+    /** "Nouveau message de …" for the participants other than the sender. */
+    private void notifyRecipients(Conversation conversation, Long senderId) {
+        ConversationDto names = conversationService.toDto(conversation, senderId);
+        String senderName = senderId.equals(conversation.getClientId()) ? names.getClientName()
+                : senderId.equals(conversation.getFreelancerId()) ? names.getFreelancerName()
+                : KHADEMNI_TEAM;
+        for (Long userId : List.of(conversation.getClientId(), conversation.getFreelancerId())) {
+            if (!userId.equals(senderId)) {
+                notificationService.notifyMessage(userId, conversation.getId(), names.getProjectTitle(), senderName);
+            }
+        }
     }
 
     /** Marks the other participant's messages as read and tells them. An admin reads without marking. */

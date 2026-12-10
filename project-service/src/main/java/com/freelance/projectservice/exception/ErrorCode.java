@@ -66,7 +66,10 @@ public enum ErrorCode {
     CONVERSATION_NOT_YOURS(HttpStatus.FORBIDDEN, "Cette conversation ne vous concerne pas."),
     MESSAGE_EMPTY(HttpStatus.BAD_REQUEST, "Le message est vide."),
     MESSAGE_TOO_LONG(HttpStatus.BAD_REQUEST, "Le message ne doit pas dépasser 2000 caractères."),
-    MESSAGE_RATE_LIMITED(HttpStatus.TOO_MANY_REQUESTS, "Trop de messages : 20 par minute au maximum.");
+    MESSAGE_RATE_LIMITED(HttpStatus.TOO_MANY_REQUESTS, "Trop de messages : 20 par minute au maximum."),
+
+    // Notifications
+    NOTIFICATION_NOT_FOUND(HttpStatus.NOT_FOUND, "Notification introuvable.");
 
     private final HttpStatus status;
     private final String message;

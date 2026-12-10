@@ -32,6 +32,7 @@ class ApplicationServiceTest {
     private ProjectService projectService;
     private ApplicationService service;
     private ConversationService conversationService;
+    private NotificationService notificationService;
     private Project project;
 
     @BeforeEach
@@ -42,8 +43,9 @@ class ApplicationServiceTest {
         UserNameClient userNameClient = mock(UserNameClient.class);
         when(userNameClient.namesOf(anyCollection())).thenReturn(Map.of(FREELANCER_ID, "Karim Freelance"));
         conversationService = mock(ConversationService.class);
+        notificationService = mock(NotificationService.class);
         service = new ApplicationService(applicationRepository, projectService, projectRepository, userNameClient,
-                conversationService);
+                conversationService, notificationService);
 
         project = new Project();
         project.setId(4L);

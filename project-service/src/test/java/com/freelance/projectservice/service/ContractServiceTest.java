@@ -41,6 +41,7 @@ class ContractServiceTest {
     private ProjectRepository projectRepository;
     private ContractService service;
     private ConversationService conversationService;
+    private NotificationService notificationService;
 
     private Application application;
     private Project project;
@@ -53,8 +54,9 @@ class ContractServiceTest {
         UserNameClient userNameClient = mock(UserNameClient.class);
         when(userNameClient.namesOf(anyCollection())).thenReturn(Map.of());
         conversationService = mock(ConversationService.class);
+        notificationService = mock(NotificationService.class);
         service = new ContractService(contractRepository, applicationRepository, projectRepository, userNameClient,
-                conversationService);
+                conversationService, notificationService);
 
         project = new Project();
         project.setId(4L);

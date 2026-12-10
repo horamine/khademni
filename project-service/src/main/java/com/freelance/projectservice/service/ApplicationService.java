@@ -4,6 +4,7 @@ import com.freelance.projectservice.exception.ApiException;
 import com.freelance.projectservice.exception.ErrorCode;
 import com.freelance.projectservice.entity.Application;
 import com.freelance.projectservice.entity.Project;
+import com.freelance.projectservice.entity.NotificationType;
 import com.freelance.projectservice.entity.ProjectStatus;
 import com.freelance.projectservice.repository.ApplicationRepository;
 import com.freelance.projectservice.repository.ProjectRepository;
@@ -28,6 +29,7 @@ public class ApplicationService {
     private final ProjectRepository projectRepository;
     private final UserNameClient userNameClient;
     private final ConversationService conversationService;
+    private final NotificationService notificationService;
 
     /** The freelancer id always comes from the JWT, never from the request body. */
     public Application applyToProject(Application application, Long freelancerId) {
@@ -44,7 +46,10 @@ public class ApplicationService {
         Application saved = applicationRepository.save(application);
         // The freelancer and the company can talk about the application right away
         conversationService.openFor(saved, project);
-        return withNames(saved);
+        withNames(saved);
+        notificationService.notify(project.getClientId(), NotificationType.NEW_APPLICATION,
+                "/client/projects/" + project.getId(), project.getTitle(), saved.getFreelancerName());
+        return saved;
     }
 
     /** Only the owner of the project (or an admin) can see its applications. */
@@ -65,8 +70,15 @@ public class ApplicationService {
         }
         Application application = getApplicationById(id);
         projectService.checkOwner(projectService.getProjectById(application.getProjectId()), userId, admin);
+        String previousStatus = application.getStatus();
         application.setStatus(newStatus);
-        return withNames(applicationRepository.save(application));
+        Application saved = withNames(applicationRepository.save(application));
+        if (!newStatus.equals(previousStatus) && !"PENDING".equals(newStatus)) {
+            notificationService.notify(saved.getFreelancerId(),
+                    "ACCEPTED".equals(newStatus) ? NotificationType.APPLICATION_ACCEPTED : NotificationType.APPLICATION_REJECTED,
+                    "/freelancer/applications", saved.getProjectTitle(), null);
+        }
+        return saved;
     }
 
     public Application getApplicationById(Long id) {
