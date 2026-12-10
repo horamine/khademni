@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, importProvidersFrom } from '@angular/core';
+import { ApplicationConfig, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
@@ -12,6 +12,7 @@ import { DD_MM_YYYY_DATE_FORMATS, DdMmYyyyDateAdapter } from './core/adapters/dd
 import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
+import { initLanguage } from './core/init/language.initializer';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -38,6 +39,8 @@ export const appConfig: ApplicationConfig = {
       prefix: './assets/i18n/',
       suffix: '.json',
     }),
+    // Saved language applied and loaded before the first render (no flicker).
+    provideAppInitializer(initLanguage),
   ]
 };
 

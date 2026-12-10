@@ -1,4 +1,8 @@
 {
+  "APP": {
+    "TITLE": "Khademni — La plateforme freelance de Tunisie",
+    "DESCRIPTION": "Khademni met en relation les entreprises et les freelances de Tunisie. Publiez une mission, recevez des candidatures."
+  },
   "NAV": {
     "LOGIN": "Se connecter",
     "DASHBOARD": "Tableau de bord",

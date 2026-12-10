@@ -24,6 +24,12 @@ export class ThemeService {
   readonly dir = computed<Direction>(() => (this.lang() === 'ar' ? 'rtl' : 'ltr'));
 
   constructor() {
+    // Missing Arabic keys fall back to French.
+    this.translate.setFallbackLang('fr');
+    // Applied right away, not in the next effect run: the app must not render
+    // a frame in the wrong direction.
+    this.applyLang(this.lang());
+
     effect(() => {
       const t = this.theme();
       document.documentElement.setAttribute('data-theme', t);
@@ -31,19 +37,18 @@ export class ThemeService {
     });
 
     effect(() => {
-      const l = this.lang();
-      localStorage.setItem('lang', l);
-      this.translate.use(l);
-      document.documentElement.lang = l;
-      document.documentElement.dir = this.dir();
-      this.applyDirection(this.dir());
-      // Month and day names of the Material calendar
-      this.dateAdapter?.setLocale(this.locale());
+      this.applyLang(this.lang());
     });
+  }
 
-    // initialize translate
-    this.translate.setFallbackLang('fr');
-    this.translate.use(this.lang());
+  private applyLang(l: Lang): void {
+    localStorage.setItem('lang', l);
+    this.translate.use(l);
+    document.documentElement.lang = l;
+    document.documentElement.dir = this.dir();
+    this.applyDirection(this.dir());
+    // Month and day names of the Material calendar
+    this.dateAdapter?.setLocale(this.locale());
   }
 
   /**
