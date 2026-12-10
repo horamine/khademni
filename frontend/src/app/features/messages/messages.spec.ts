@@ -161,4 +161,9 @@ describe('mergeById', () => {
     const merged = mergeById([message(2, CLIENT, 'b'), message(1, CLIENT, 'a'), message(2, CLIENT, 'b')]);
     expect(merged.map(m => m.id)).toEqual([1, 2]);
   });
+
+  it('keeps the read date when a late copy of the message has none', () => {
+    const merged = mergeById([message(1, CLIENT, 'a', '2026-12-10T11:00:00'), message(1, CLIENT, 'a', null)]);
+    expect(merged[0].readAt).toBe('2026-12-10T11:00:00');
+  });
 });

@@ -245,14 +245,18 @@ export class MessagesComponent implements OnInit {
     const content = this.draft().trim();
     if (!id || !content || content.length > this.maxLength || this.sending()) return;
     this.sending.set(true);
+    // Cleared right away (the WebSocket often brings the message back before the API answers)
+    this.draft.set('');
     this.messaging.send(id, content).subscribe({
       next: message => {
         this.sending.set(false);
-        this.draft.set('');
         this.onMessage(message);
       },
-      // The error interceptor shows why (too long, too many messages...); the draft is kept
-      error: () => this.sending.set(false)
+      // The error interceptor shows why (too long, too many messages...); the text comes back
+      error: () => {
+        this.sending.set(false);
+        if (!this.draft()) this.draft.set(content);
+      }
     });
   }
 
@@ -268,9 +272,16 @@ function firstName(name?: string | null): string {
   return (name ?? '').trim().split(/\s+/)[0] ?? '';
 }
 
-/** Messages without duplicates (a message may come both from the API and the WebSocket), by id. */
+/**
+ * Messages without duplicates (a message may come both from the API and the WebSocket), by id.
+ * A known read date is kept: the API answer to my own message can arrive after the
+ * other person has already read it.
+ */
 export function mergeById(messages: ChatMessage[]): ChatMessage[] {
   const byId = new Map<number, ChatMessage>();
-  for (const m of messages) byId.set(m.id, { ...byId.get(m.id), ...m });
+  for (const m of messages) {
+    const previous = byId.get(m.id);
+    byId.set(m.id, { ...previous, ...m, readAt: m.readAt ?? previous?.readAt ?? null });
+  }
   return [...byId.values()].sort((a, b) => a.id - b.id);
 }

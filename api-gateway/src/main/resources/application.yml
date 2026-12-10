@@ -26,6 +26,11 @@ spring:
               predicates:
                 - Path=/ws/**
 
+          # Gateway 5 refuses WebSocket handshakes from any origin not listed here (403)
+          websocket:
+            allowed-origins:
+              - "http://localhost:4200"
+
           globalcors:
             corsConfigurations:
               '[/**]':

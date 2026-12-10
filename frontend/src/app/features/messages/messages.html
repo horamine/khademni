@@ -31,7 +31,7 @@
                 </span>
                 <span class="conv-project">{{ c.projectTitle }}</span>
                 <span class="conv-line">
-                  <span class="conv-preview">
+                  <span class="conv-preview" dir="auto">
                     @if (c.lastMessagePreview) {
                       @if (c.lastSenderId === me()) { {{ 'MESSAGES.YOU_PREFIX' | translate }} }{{ c.lastMessagePreview }}
                     } @else {
@@ -87,7 +87,7 @@
           <div class="msg" [class.mine]="isMine(m)" [class.team]="isTeam(m, c)">
             <span class="msg-who">{{ senderLabel(m, c) }}</span>
             <div class="msg-body">
-              <p class="msg-text">{{ m.content }}</p>
+              <p class="msg-text" dir="auto">{{ m.content }}</p>
               <span class="msg-meta">
                 <time [attr.datetime]="m.sentAt">{{ m.sentAt | localDate:'dateTime' }}</time>
                 @if (m.id === lastMineId()) {
