@@ -427,7 +427,9 @@
     "CONTRACT_NOT_COMPLETED": "Le contrat doit être terminé pour être évalué.",
     "RATING_NOT_ALLOWED": "Seule l'entreprise du contrat peut évaluer.",
     "RATING_ALREADY_EXISTS": "Ce contrat a déjà été évalué.",
-    "RATING_SCORE_INVALID": "La note doit être entre 1 et 5."
+    "RATING_SCORE_INVALID": "La note doit être entre 1 et 5.",
+    "REALISATION_NOT_FOUND": "Réalisation introuvable.",
+    "REALISATION_LIMIT_REACHED": "Tu peux montrer 6 réalisations au maximum. Supprimes-en une pour en ajouter une autre."
   },
   "COMMON": {
     "SAVE": "Enregistrer",

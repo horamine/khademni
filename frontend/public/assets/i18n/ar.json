@@ -427,7 +427,9 @@
     "CONTRACT_NOT_COMPLETED": "يجب أن ينتهي العقد قبل تقييمه.",
     "RATING_NOT_ALLOWED": "التقييم من حقّ الشركة صاحبة العقد فقط.",
     "RATING_ALREADY_EXISTS": "تمّ تقييم هذا العقد من قبل.",
-    "RATING_SCORE_INVALID": "يجب أن يكون التقييم بين 1 و5."
+    "RATING_SCORE_INVALID": "يجب أن يكون التقييم بين 1 و5.",
+    "REALISATION_NOT_FOUND": "الإنجاز غير موجود.",
+    "REALISATION_LIMIT_REACHED": "يمكنك عرض 6 إنجازات كحدّ أقصى. احذف واحدًا لإضافة آخر."
   },
   "COMMON": {
     "SAVE": "حفظ",

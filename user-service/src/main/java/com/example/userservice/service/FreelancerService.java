@@ -6,6 +6,7 @@ import com.example.userservice.exception.ApiException;
 import com.example.userservice.exception.ErrorCode;
 import com.example.userservice.entity.Freelancer;
 import com.example.userservice.repository.FreelancerRepository;
+import com.example.userservice.repository.RealisationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -19,6 +20,7 @@ import java.util.Objects;
 public class FreelancerService {
 
     private final FreelancerRepository freelancerRepository;
+    private final RealisationRepository realisationRepository;
 
     public List<Freelancer> getAllFreelancers() {
         return freelancerRepository.findAll();
@@ -73,7 +75,8 @@ public class FreelancerService {
         if (f.getAvailabilityStatus() == null) missing.add("AVAILABILITY");
         if (f.getGithubUrl() == null && f.getBehanceUrl() == null
                 && f.getLinkedinUrl() == null && f.getWebsiteUrl() == null) missing.add("LINKS");
-        int total = 7;
+        if (f.getId() == null || realisationRepository.countByFreelancerId(f.getId()) == 0) missing.add("REALISATIONS");
+        int total = 8;
         int percent = Math.round(100f * (total - missing.size()) / total);
         return new ProfileCompletion(percent, missing);
     }

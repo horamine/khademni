@@ -33,7 +33,11 @@ public enum ErrorCode {
     FREELANCER_NOT_FOUND(HttpStatus.NOT_FOUND, "Freelancer introuvable."),
     PROFILE_NOT_OWNED(HttpStatus.FORBIDDEN, "Vous ne pouvez modifier que votre propre profil."),
     TOO_MANY_IDS(HttpStatus.BAD_REQUEST, "200 identifiants au maximum."),
-    TOO_MANY_EMAILS(HttpStatus.BAD_REQUEST, "500 emails au maximum.");
+    TOO_MANY_EMAILS(HttpStatus.BAD_REQUEST, "500 emails au maximum."),
+
+    // Realisations
+    REALISATION_NOT_FOUND(HttpStatus.NOT_FOUND, "Réalisation introuvable."),
+    REALISATION_LIMIT_REACHED(HttpStatus.CONFLICT, "6 réalisations au maximum.");
 
     private final HttpStatus status;
     private final String message;
