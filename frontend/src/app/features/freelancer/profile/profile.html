@@ -1,123 +1,226 @@
-<div class="page-container">
-  <div class="page-header">
-    <h1 class="page-title">
-      <mat-icon>person</mat-icon>
-      {{ 'PROFILE.TITLE' | translate }}
-    </h1>
-  </div>
+<div class="edit-page">
+  <header class="edit-header">
+    <div>
+      <h1>{{ 'PROFILE_EDIT.TITLE' | translate }}</h1>
+      <p class="muted">{{ 'PROFILE_EDIT.SUBTITLE' | translate }}</p>
+    </div>
+    @if (userId) {
+      <a class="k-btn k-btn-outline" [routerLink]="['/freelancers', userId]">
+        <mat-icon>visibility</mat-icon>{{ 'PROFILE_EDIT.SEE_PUBLIC' | translate }}
+      </a>
+    }
+  </header>
 
   @if (loading()) {
-    <div class="loading-center">
-      <mat-spinner diameter="48"></mat-spinner>
-    </div>
-  } @else {
-    <div class="profile-grid">
-      <!-- Profile Card -->
-      <mat-card class="profile-card">
-        <mat-card-content>
-          @if (freelancer()) {
-            <div class="avatar-section">
-              <div class="avatar">{{ getInitials(freelancer()!.name) }}</div>
-              <div class="avatar-name">{{ freelancer()!.name }}</div>
-              <div class="avatar-email">{{ freelancer()!.email }}</div>
-            </div>
+    <div class="loading-center"><mat-spinner diameter="48"></mat-spinner></div>
+  } @else if (profile()) {
+    @let p = profile()!;
 
-            @if (freelancer()!.skills?.length) {
-              <div class="profile-skills">
-                <h3>{{ 'PROFILE.SKILLS' | translate }}</h3>
-                <div class="skills-row">
-                  @for (skill of freelancer()!.skills; track skill) {
-                    <span class="skill-chip">{{ skill }}</span>
-                  }
-                </div>
-              </div>
-            }
-
-            <div class="profile-stats">
-              <div class="stat-item">
-                <mat-icon>work_history</mat-icon>
-                <div>
-                  <div class="stat-label">{{ 'PROFILE.EXPERIENCE' | translate }}</div>
-                  <div class="stat-value">{{ 'PROFILE.YEARS' | translate: { count: freelancer()!.experienceYears } }}</div>
-                </div>
-              </div>
-              <div class="stat-item">
-                <mat-icon>schedule</mat-icon>
-                <div>
-                  <div class="stat-label">{{ 'PROFILE.AVAILABILITY' | translate }}</div>
-                  <div class="stat-value">{{ 'PROFILE.HOURS_PER_WEEK' | translate: { count: freelancer()!.availability } }}</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Rating Summary -->
-            <div class="rating-summary">
-              @if (ratingSummary() && ratingSummary()!.totalRatings > 0) {
-                <div class="rating-row">
-                  <app-rating-stars [score]="ratingSummary()!.averageScore" [readonly]="true"></app-rating-stars>
-                  <span class="rating-value">{{ ratingSummary()!.averageScore | number:'1.1-1' }}</span>
-                  <span class="rating-count">{{ 'PROFILE.RATINGS_COUNT' | translate: { count: ratingSummary()!.totalRatings } }}</span>
-                </div>
-              } @else {
-                <p class="no-ratings">{{ 'PROFILE.NO_RATINGS' | translate }}</p>
-              }
-            </div>
+    <!-- Completion -->
+    @if (completion(); as c) {
+      <section class="completion" [class.done]="c.percent === 100" aria-live="polite">
+        <div class="completion-head">
+          <span class="completion-title">{{ 'PROFILE_EDIT.COMPLETION' | translate: { percent: c.percent } }}</span>
+          @if (c.percent === 100) {
+            <span class="completion-done">{{ 'PROFILE_EDIT.COMPLETE' | translate }}</span>
           }
-        </mat-card-content>
-      </mat-card>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="c.percent"
+             [attr.aria-label]="'PROFILE_EDIT.COMPLETION' | translate: { percent: c.percent }">
+          <span [style.width.%]="c.percent"></span>
+        </div>
+        @if (c.missing.length) {
+          <p class="missing">
+            <span class="muted">{{ 'PROFILE_EDIT.MISSING_TITLE' | translate }}</span>
+            @for (item of c.missing; track item) {
+              <span class="missing-item">{{ 'PROFILE_EDIT.MISSING.' + item | translate }}</span>
+            }
+          </p>
+        }
+      </section>
+    }
 
-      <!-- Edit Form -->
-      <mat-card class="edit-card">
-        <mat-card-header>
-          <mat-card-title>{{ 'PROFILE.EDIT_TITLE' | translate }}</mat-card-title>
-          <mat-card-subtitle>{{ 'PROFILE.EDIT_SUB' | translate }}</mat-card-subtitle>
-        </mat-card-header>
-        <mat-card-content>
-          <form [formGroup]="form" (ngSubmit)="onSave()" class="edit-form">
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>{{ 'AUTH.NAME' | translate }}</mat-label>
-              <mat-icon matPrefix>person</mat-icon>
-              <input matInput formControlName="name" />
-              @if (form.get('name')?.touched && form.get('name')?.hasError('required')) {
-                <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
-              }
-            </mat-form-field>
+    <div class="layout">
+      <!-- Files -->
+      <aside class="side">
+        <section class="card photo-card">
+          <app-freelancer-avatar [name]="p.name" [photoUrl]="p.photoUrl" [size]="148" />
+          <div class="file-actions">
+            <label class="k-btn k-btn-outline file-btn">
+              <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onPhoto($event)"
+                     [disabled]="uploading() === 'photo'" />
+              @if (uploading() === 'photo') { <mat-spinner diameter="16" /> } @else { <mat-icon>photo_camera</mat-icon> }
+              {{ (p.photoUrl ? 'PROFILE_EDIT.PHOTO_CHANGE' : 'PROFILE_EDIT.PHOTO_ADD') | translate }}
+            </label>
+            @if (p.photoUrl) {
+              <button type="button" mat-button (click)="removePhoto()">{{ 'PROFILE_EDIT.PHOTO_REMOVE' | translate }}</button>
+            }
+          </div>
+          <p class="hint">{{ 'PROFILE_EDIT.PHOTO_HINT' | translate }}</p>
+        </section>
 
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>{{ 'PROFILE.SKILLS_FIELD' | translate }}</mat-label>
-              <mat-icon matPrefix>psychology</mat-icon>
-              <input matInput formControlName="skills" [placeholder]="'PROFILE.SKILLS_PLACEHOLDER' | translate" />
-              <mat-hint>{{ 'COMMON.SKILLS_HINT' | translate }}</mat-hint>
-            </mat-form-field>
-
-            <div class="form-row">
-              <mat-form-field appearance="outline">
-                <mat-label>{{ 'PROFILE.EXPERIENCE_FIELD' | translate }}</mat-label>
-                <mat-icon matPrefix>work_history</mat-icon>
-                <input matInput type="number" formControlName="experienceYears" min="0" />
-              </mat-form-field>
-
-              <mat-form-field appearance="outline">
-                <mat-label>{{ 'PROFILE.AVAILABILITY_FIELD' | translate }}</mat-label>
-                <mat-icon matPrefix>schedule</mat-icon>
-                <input matInput type="number" formControlName="availability" min="0" />
-              </mat-form-field>
+        <section class="card">
+          <h2>{{ 'PROFILE_EDIT.CV' | translate }}</h2>
+          @if (p.hasCv) {
+            <p class="cv-ok"><mat-icon>description</mat-icon>{{ 'PROFILE_EDIT.CV_PRESENT' | translate }}</p>
+            <div class="file-actions">
+              <button type="button" mat-button (click)="viewCv()">{{ 'PROFILE_EDIT.CV_VIEW' | translate }}</button>
+              <button type="button" mat-button (click)="removeCv()">{{ 'COMMON.DELETE' | translate }}</button>
             </div>
+          } @else {
+            <p class="muted">{{ 'PROFILE_EDIT.CV_NONE' | translate }}</p>
+          }
+          <label class="k-btn k-btn-outline file-btn">
+            <input type="file" accept="application/pdf" (change)="onCv($event)" [disabled]="uploading() === 'cv'" />
+            @if (uploading() === 'cv') { <mat-spinner diameter="16" /> } @else { <mat-icon>upload_file</mat-icon> }
+            {{ (p.hasCv ? 'PROFILE_EDIT.CV_REPLACE' : 'PROFILE_EDIT.CV_ADD') | translate }}
+          </label>
+          <p class="hint">{{ 'PROFILE_EDIT.CV_HINT' | translate }}</p>
+        </section>
+      </aside>
 
-            <div class="form-actions">
-              <button mat-raised-button color="primary" type="submit"
-                [disabled]="saving() || form.invalid">
-                @if (saving()) {
-                  <mat-spinner diameter="20"></mat-spinner>
-                } @else {
-                  <mat-icon>save</mat-icon>
-                  {{ 'COMMON.SAVE' | translate }}
-                }
+      <!-- Profile form -->
+      <form class="card main-form" [formGroup]="form" (ngSubmit)="save()">
+        <h2>{{ 'PROFILE_EDIT.INFO' | translate }}</h2>
+
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'AUTH.NAME' | translate }}</mat-label>
+            <input matInput formControlName="name" dir="auto" autocomplete="name" />
+            @if (form.controls.name.invalid) { <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error> }
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'PROFILE_EDIT.JOB_TITLE' | translate }}</mat-label>
+            <input matInput formControlName="jobTitle" dir="auto" [placeholder]="'PROFILE_EDIT.JOB_TITLE_PLACEHOLDER' | translate" />
+          </mat-form-field>
+        </div>
+
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'PROFILE_EDIT.CITY' | translate }}</mat-label>
+            <mat-select formControlName="city">
+              <mat-option [value]="null">—</mat-option>
+              @for (city of governorates; track city) {
+                <mat-option [value]="city">{{ 'CITIES.' + city | translate }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'PROFILE_EDIT.DAILY_RATE' | translate }}</mat-label>
+            <input matInput type="number" inputmode="numeric" min="0" step="10" formControlName="dailyRate" />
+            <span matTextSuffix>{{ 'PROFILE_EDIT.CURRENCY_PER_DAY' | translate }}</span>
+            @if (form.controls.dailyRate.invalid) { <mat-error>{{ 'PROFILE_EDIT.DAILY_RATE_INVALID' | translate }}</mat-error> }
+          </mat-form-field>
+        </div>
+
+        <fieldset class="availability">
+          <legend>{{ 'PROFILE_EDIT.AVAILABILITY' | translate }}</legend>
+          <div class="choices">
+            @for (status of statuses; track status) {
+              <label class="choice" [class.selected]="form.controls.availabilityStatus.value === status">
+                <input type="radio" formControlName="availabilityStatus" [value]="status" />
+                {{ 'AVAILABILITY.' + status | translate }}
+              </label>
+            }
+          </div>
+        </fieldset>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'PROFILE.SKILLS_FIELD' | translate }}</mat-label>
+          <input matInput formControlName="skills" dir="auto" [placeholder]="'PROFILE.SKILLS_PLACEHOLDER' | translate" />
+          <mat-hint>{{ 'COMMON.SKILLS_HINT' | translate }}</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'PROFILE_EDIT.BIO' | translate }}</mat-label>
+          <textarea matInput formControlName="bio" rows="6" maxlength="1000" dir="auto"
+                    [placeholder]="'PROFILE_EDIT.BIO_PLACEHOLDER' | translate"></textarea>
+          <mat-hint align="end">{{ form.controls.bio.value.length }} / 1000</mat-hint>
+        </mat-form-field>
+
+        <h3>{{ 'PROFILE_EDIT.LINKS' | translate }}</h3>
+        <div class="row">
+          @for (field of linkFields; track field) {
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'PROFILE_EDIT.LINK.' + field | translate }}</mat-label>
+              <input matInput type="url" dir="ltr" [formControlName]="field" placeholder="https://" />
+              @if (form.controls[field].invalid) { <mat-error>{{ 'PROFILE_EDIT.LINK_INVALID' | translate }}</mat-error> }
+            </mat-form-field>
+          }
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="k-btn k-btn-primary" [disabled]="saving()">
+            @if (saving()) { <mat-spinner diameter="18" /> }
+            {{ 'COMMON.SAVE' | translate }}
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Realisations -->
+    <section class="card realisations-card">
+      <div class="section-head">
+        <h2>{{ 'PROFILE_EDIT.REALISATIONS' | translate: { count: realisations().length, max: maxRealisations } }}</h2>
+        @if (editing() === null && realisations().length < maxRealisations) {
+          <button type="button" class="k-btn k-btn-outline" (click)="startRealisation()">
+            <mat-icon>add</mat-icon>{{ 'PROFILE_EDIT.REALISATION_ADD' | translate }}
+          </button>
+        }
+      </div>
+      <p class="muted">{{ 'PROFILE_EDIT.REALISATIONS_HINT' | translate }}</p>
+
+      @if (editing() !== null) {
+        <form class="realisation-form" [formGroup]="realisationForm" (ngSubmit)="saveRealisation()">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'PROFILE_EDIT.REALISATION_TITLE' | translate }}</mat-label>
+            <input matInput formControlName="title" dir="auto" maxlength="100" />
+            @if (realisationForm.controls.title.invalid) { <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error> }
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'PROFILE_EDIT.REALISATION_DESCRIPTION' | translate }}</mat-label>
+            <textarea matInput formControlName="description" rows="3" maxlength="1000" dir="auto"></textarea>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'PROFILE_EDIT.REALISATION_LINK' | translate }}</mat-label>
+            <input matInput type="url" dir="ltr" formControlName="link" placeholder="https://" />
+            @if (realisationForm.controls.link.invalid) { <mat-error>{{ 'PROFILE_EDIT.LINK_INVALID' | translate }}</mat-error> }
+          </mat-form-field>
+          <div class="form-actions">
+            <button type="button" mat-button (click)="cancelRealisation()">{{ 'COMMON.CANCEL' | translate }}</button>
+            <button type="submit" class="k-btn k-btn-primary">{{ 'COMMON.SAVE' | translate }}</button>
+          </div>
+        </form>
+      }
+
+      <div class="realisations">
+        @for (r of realisations(); track r.id) {
+          <article class="realisation">
+            @if (r.imageUrl) {
+              <img [src]="imageUrl(r.imageUrl)" [alt]="r.title" />
+            } @else {
+              <div class="no-image" aria-hidden="true"><mat-icon>image</mat-icon></div>
+            }
+            <div class="realisation-text">
+              <h3 dir="auto">{{ r.title }}</h3>
+              @if (r.description) { <p dir="auto">{{ r.description }}</p> }
+            </div>
+            <div class="realisation-actions">
+              <label class="icon-btn" [attr.title]="'PROFILE_EDIT.REALISATION_IMAGE' | translate">
+                <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onRealisationImage($event, r)"
+                       [attr.aria-label]="'PROFILE_EDIT.REALISATION_IMAGE' | translate" />
+                @if (uploading() === 'realisation-' + r.id) { <mat-spinner diameter="16" /> } @else { <mat-icon>add_photo_alternate</mat-icon> }
+              </label>
+              <button type="button" mat-icon-button (click)="startRealisation(r)" [attr.aria-label]="'COMMON.EDIT' | translate">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button type="button" mat-icon-button (click)="deleteRealisation(r)" [attr.aria-label]="'COMMON.DELETE' | translate">
+                <mat-icon>delete</mat-icon>
               </button>
             </div>
-          </form>
-        </mat-card-content>
-      </mat-card>
-    </div>
+          </article>
+        }
+      </div>
+    </section>
   }
 </div>
