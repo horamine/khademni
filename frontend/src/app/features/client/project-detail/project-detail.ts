@@ -8,6 +8,7 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
+import { WriteButtonComponent } from '../../../shared/components/write-button/write-button';
 import { TranslateModule } from '@ngx-translate/core';
 import { NotifyService } from '../../../core/services/notify.service';
 import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm-dialog';
@@ -29,7 +30,7 @@ import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
   imports: [
     AmountPipe, LocalDatePipe, CommonModule, RouterLink,
     MatCardModule, MatButtonModule, MatIconModule, MatChipsModule,
-    MatProgressSpinnerModule, MatDividerModule, MatDialogModule, TranslateModule,
+    MatProgressSpinnerModule, MatDividerModule, MatDialogModule, TranslateModule, WriteButtonComponent,
     MatchScoreBadgeComponent
   ],
   templateUrl: './project-detail.html',

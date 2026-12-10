@@ -1,0 +1,38 @@
+<button mat-icon-button class="bell-btn" [matMenuTriggerFor]="panel"
+  [attr.aria-label]="'NOTIFICATIONS.OPEN' | translate: { count: notifications.unreadCount() }"
+  [matTooltip]="'NOTIFICATIONS.TITLE' | translate">
+  <mat-icon>{{ notifications.unreadCount() > 0 ? 'notifications_active' : 'notifications_none' }}</mat-icon>
+  @if (notifications.unreadCount() > 0) {
+    <span class="bell-count" aria-hidden="true">{{ notifications.unreadCount() > 99 ? '99+' : notifications.unreadCount() }}</span>
+  }
+</button>
+
+<mat-menu #panel="matMenu" class="k-notif-menu" xPosition="before">
+  <div class="notif-head" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+    <span class="notif-title">{{ 'NOTIFICATIONS.TITLE' | translate }}</span>
+    @if (notifications.unreadCount() > 0) {
+      <button type="button" class="notif-all" (click)="markAllRead($event)">
+        {{ 'NOTIFICATIONS.MARK_ALL_READ' | translate }}
+      </button>
+    }
+  </div>
+
+  @if (notifications.items().length === 0) {
+    <p class="notif-empty" (click)="$event.stopPropagation()">{{ 'NOTIFICATIONS.EMPTY' | translate }}</p>
+  }
+  @for (n of notifications.items(); track n.id) {
+    <button mat-menu-item class="notif-item" [class.unread]="!n.readAt" (click)="open(n)">
+      <span class="notif-dot" aria-hidden="true"></span>
+      <span class="notif-body">
+        <span class="notif-text">{{ text(n) }}</span>
+        <span class="notif-date">{{ n.createdAt | localDate:'dateTime' }}</span>
+      </span>
+      @if (!n.readAt) {
+        <span class="sr-only">{{ 'NOTIFICATIONS.UNREAD' | translate }}</span>
+      }
+    </button>
+  }
+  @if (notifications.hasMore()) {
+    <button type="button" class="notif-more" (click)="loadMore($event)">{{ 'NOTIFICATIONS.LOAD_MORE' | translate }}</button>
+  }
+</mat-menu>

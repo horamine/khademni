@@ -50,6 +50,7 @@
             </div>
           </mat-card-content>
           <mat-card-actions>
+            <app-write-button [applicationId]="contract.applicationId" />
             @if (contract.status === ContractStatus.ACTIVE) {
               <button mat-raised-button color="primary" (click)="markCompleted(contract)">
                 <mat-icon>check_circle</mat-icon>

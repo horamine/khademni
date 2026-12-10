@@ -7,6 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { RouterLink } from '@angular/router';
+import { WriteButtonComponent } from '../../../shared/components/write-button/write-button';
 import { TranslateModule } from '@ngx-translate/core';
 import { ApplicationService } from '../../../core/services/application.service';
 import { AuthService } from '../../../core/services/auth.service';
@@ -20,7 +21,7 @@ import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
   imports: [
     AmountPipe, LocalDatePipe, CommonModule, RouterLink,
     MatCardModule, MatTableModule, MatTabsModule,
-    MatIconModule, MatButtonModule, MatProgressSpinnerModule, TranslateModule
+    MatIconModule, MatButtonModule, MatProgressSpinnerModule, TranslateModule, WriteButtonComponent
   ],
   templateUrl: './applications.html',
   styleUrl: './applications.scss'

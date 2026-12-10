@@ -99,6 +99,8 @@
           <span class="status-pill" [style.background]="getStatusColor(app.status)">
             {{ 'APPLICATION_STATUS.' + app.status | translate }}
           </span>
+
+          <app-write-button [applicationId]="app.id!" />
         </div>
       }
     </div>
