@@ -10,6 +10,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslateModule } from '@ngx-translate/core';
+import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 import { ApplicationService } from '../../../core/services/application.service';
 import { Application, ApplicationStatus } from '../../../core/models/application.model';
 
@@ -20,7 +21,7 @@ import { Application, ApplicationStatus } from '../../../core/models/application
     CommonModule, FormsModule,
     MatCardModule, MatTableModule, MatButtonModule, MatIconModule,
     MatFormFieldModule, MatInputModule, MatSelectModule, MatProgressSpinnerModule,
-    TranslateModule
+    TranslateModule, LocalDatePipe
   ],
   templateUrl: './applications.html',
   styleUrl: './applications.scss'

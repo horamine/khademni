@@ -7,19 +7,21 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { MatChipsModule } from '@angular/material/chips';
 import { TranslateModule } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { NotifyService } from '../../../core/services/notify.service';
+import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm-dialog';
 import { ContractService } from '../../../core/services/contract.service';
 import { RatingService } from '../../../core/services/rating.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { Contract, ContractStatus } from '../../../core/models/application.model';
 import { RatingDialogComponent } from './rating-dialog';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
+import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 
 @Component({
   selector: 'app-client-contracts',
   standalone: true,
   imports: [
-    AmountPipe, CommonModule,
+    AmountPipe, LocalDatePipe, CommonModule,
     MatCardModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule,
     MatDialogModule, MatChipsModule, TranslateModule
   ],
@@ -30,7 +32,8 @@ export class ClientContractsComponent implements OnInit {
   private readonly contractService = inject(ContractService);
   private readonly ratingService = inject(RatingService);
   private readonly authService = inject(AuthService);
-  private readonly toastr = inject(ToastrService);
+  private readonly notify = inject(NotifyService);
+  private readonly confirm = inject(ConfirmService);
   private readonly dialog = inject(MatDialog);
 
   readonly loading = signal(true);
@@ -73,22 +76,30 @@ export class ClientContractsComponent implements OnInit {
   }
 
   markCompleted(contract: Contract): void {
-    if (!confirm('Marquer ce contrat comme terminé ?')) return;
+    this.confirm.ask({ message: 'CONTRACTS.COMPLETE_CONFIRM', confirm: 'CLIENT.CONTRACTS.COMPLETE' })
+      .subscribe(ok => { if (ok) this.doComplete(contract); });
+  }
+
+  private doComplete(contract: Contract): void {
     this.contractService.complete(contract.id!).subscribe({
       next: (updated) => {
         this.contracts.update(list => list.map(c => c.id === updated.id ? updated : c));
-        this.toastr.success('Contrat terminé !');
+        this.notify.success('TOAST.CONTRACT_COMPLETED');
       },
       error: () => {} // message shown by errorInterceptor
     });
   }
 
   cancelContract(contract: Contract): void {
-    if (!confirm('Annuler ce contrat ?')) return;
+    this.confirm.ask({ message: 'CONTRACTS.CANCEL_CONFIRM', confirm: 'CONTRACTS.CANCEL', danger: true })
+      .subscribe(ok => { if (ok) this.doCancel(contract); });
+  }
+
+  private doCancel(contract: Contract): void {
     this.contractService.cancel(contract.id!).subscribe({
       next: (updated) => {
         this.contracts.update(list => list.map(c => c.id === updated.id ? updated : c));
-        this.toastr.info('Contrat annulé.');
+        this.notify.info('TOAST.CONTRACT_CANCELLED');
       },
       error: () => {} // message shown by errorInterceptor
     });
@@ -108,7 +119,7 @@ export class ClientContractsComponent implements OnInit {
               next.add(contract.id!);
               return next;
             });
-            this.toastr.success('Évaluation envoyée !');
+            this.notify.success('TOAST.RATING_SENT');
           },
           error: () => {} // message shown by errorInterceptor
         });

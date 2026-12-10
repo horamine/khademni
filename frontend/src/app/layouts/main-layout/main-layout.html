@@ -24,7 +24,7 @@
           </div>
           <div class="user-details">
             <div class="user-name">{{ authService.currentUser()?.name }}</div>
-            <div class="user-role">{{ authService.currentUser()?.role }}</div>
+            <div class="user-role">{{ 'ROLES.' + authService.currentUser()?.role | translate }}</div>
           </div>
         </div>
       }
@@ -35,7 +35,7 @@
             [routerLink]="item.route"
             routerLinkActive="active-link"
             [matTooltip]="sidenavCollapsed() ? (item.labelKey | translate) : ''"
-            matTooltipPosition="right"
+            matTooltipPosition="after"
             class="nav-item">
             <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
             @if (!sidenavCollapsed()) {
@@ -48,8 +48,8 @@
       <mat-nav-list class="nav-list nav-bottom">
         <a mat-list-item (click)="logout()" class="nav-item logout-item"
           [matTooltip]="sidenavCollapsed() ? ('SIDEBAR.LOGOUT' | translate) : ''"
-          matTooltipPosition="right">
-          <mat-icon matListItemIcon>logout</mat-icon>
+          matTooltipPosition="after">
+          <mat-icon matListItemIcon class="k-flip-rtl">logout</mat-icon>
           @if (!sidenavCollapsed()) {
             <span matListItemTitle>{{ 'SIDEBAR.LOGOUT' | translate }}</span>
           }
@@ -60,14 +60,14 @@
     <mat-sidenav-content class="sidenav-content">
       <header class="app-topbar">
         <button mat-icon-button (click)="toggleSidenav()" class="menu-btn" [attr.aria-label]="'NAV.MENU' | translate">
-          <mat-icon>{{ sidenavCollapsed() ? 'menu_open' : 'menu' }}</mat-icon>
+          <mat-icon class="k-flip-rtl">{{ sidenavCollapsed() ? 'menu_open' : 'menu' }}</mat-icon>
         </button>
 
         <span class="spacer"></span>
 
         <button type="button" class="lang-link" (click)="themeService.toggleLang()"
           [attr.lang]="themeService.lang() === 'fr' ? 'ar' : 'fr'">
-          {{ themeService.lang() === 'fr' ? 'العربية' : 'Français' }}
+          {{ 'COMMON.OTHER_LANGUAGE' | translate }}
         </button>
 
         <button mat-icon-button class="icon-btn" (click)="themeService.toggleTheme()"
@@ -90,7 +90,7 @@
           </a>
           <mat-divider></mat-divider>
           <button mat-menu-item (click)="logout()">
-            <mat-icon>logout</mat-icon>
+            <mat-icon class="k-flip-rtl">logout</mat-icon>
             {{ 'NAV.LOGOUT' | translate }}
           </button>
         </mat-menu>
@@ -117,7 +117,7 @@
         <div class="k-nav-actions">
           <button type="button" class="lang-link" (click)="themeService.toggleLang()"
             [attr.lang]="themeService.lang() === 'fr' ? 'ar' : 'fr'">
-            {{ themeService.lang() === 'fr' ? 'العربية' : 'Français' }}
+            {{ 'COMMON.OTHER_LANGUAGE' | translate }}
           </button>
 
           <button type="button" class="theme-link" (click)="themeService.toggleTheme()"

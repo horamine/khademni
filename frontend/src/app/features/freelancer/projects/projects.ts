@@ -9,28 +9,27 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { ToastrService } from 'ngx-toastr';
+import { TranslateModule } from '@ngx-translate/core';
+import { NotifyService } from '../../../core/services/notify.service';
 import { ProjectService } from '../../../core/services/project.service';
 import { ApplicationService } from '../../../core/services/application.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { MatchService } from '../../../core/services/match.service';
 import { Project } from '../../../core/models/project.model';
-import { Application } from '../../../core/models/application.model';
 import { RecommendedProject } from '../../../core/models/match.model';
-import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
-import { MatInputModule as MatInput } from '@angular/material/input';
 import { MatchScoreBadgeComponent } from '../../../shared/components/match-score-badge/match-score-badge';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
+import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 
 @Component({
   selector: 'app-freelancer-projects',
   standalone: true,
   imports: [
-    AmountPipe, CommonModule, RouterLink, FormsModule, ReactiveFormsModule,
+    AmountPipe, LocalDatePipe, CommonModule, RouterLink, FormsModule, ReactiveFormsModule,
     MatCardModule, MatButtonModule, MatIconModule, MatChipsModule,
-    MatProgressSpinnerModule, MatFormFieldModule, MatInputModule, MatDialogModule,
-    MatchScoreBadgeComponent
+    MatProgressSpinnerModule, MatFormFieldModule, MatInputModule,
+    MatchScoreBadgeComponent, TranslateModule
   ],
   templateUrl: './projects.html',
   styleUrl: './projects.scss'
@@ -40,7 +39,7 @@ export class FreelancerProjectsComponent implements OnInit {
   private readonly applicationService = inject(ApplicationService);
   private readonly authService = inject(AuthService);
   private readonly matchService = inject(MatchService);
-  private readonly toastr = inject(ToastrService);
+  private readonly notify = inject(NotifyService);
   private readonly fb = inject(FormBuilder);
 
   readonly loading = signal(true);
@@ -128,7 +127,7 @@ export class FreelancerProjectsComponent implements OnInit {
         this.applyingTo.set(null);
         this.activeApplyProjectId.set(null);
         this.appliedIds.update(ids => new Set([...ids, project.id!]));
-        this.toastr.success('Candidature envoyée avec succès !');
+        this.notify.success('TOAST.APPLICATION_SENT');
       },
       error: () => {
         this.applyingTo.set(null);

@@ -2,78 +2,78 @@
   <div class="page-header">
     <h1 class="page-title">
       <mat-icon>{{ isEdit() ? 'edit' : 'add_circle' }}</mat-icon>
-      {{ isEdit() ? 'Modifier le projet' : 'Créer un projet' }}
+      {{ (isEdit() ? 'PROJECT_FORM.EDIT_TITLE' : 'PROJECT_FORM.CREATE_TITLE') | translate }}
     </h1>
   </div>
 
   <mat-card class="form-card">
     <mat-card-header>
-      <mat-card-title>{{ isEdit() ? 'Mettre à jour' : 'Nouveau projet' }}</mat-card-title>
-      <mat-card-subtitle>{{ isEdit() ? 'Modifiez les détails de votre projet' : 'Remplissez les détails pour publier votre projet' }}</mat-card-subtitle>
+      <mat-card-title>{{ (isEdit() ? 'PROJECT_FORM.EDIT_CARD' : 'PROJECT_FORM.CREATE_CARD') | translate }}</mat-card-title>
+      <mat-card-subtitle>{{ (isEdit() ? 'PROJECT_FORM.EDIT_SUB' : 'PROJECT_FORM.CREATE_SUB') | translate }}</mat-card-subtitle>
     </mat-card-header>
     <mat-card-content>
       <form [formGroup]="form" (ngSubmit)="onSubmit()" class="project-form">
         <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Titre du projet</mat-label>
+          <mat-label>{{ 'PROJECT_FORM.TITLE' | translate }}</mat-label>
           <mat-icon matPrefix>title</mat-icon>
-          <input matInput formControlName="title" placeholder="ex: Développer une API REST" />
+          <input matInput formControlName="title" [placeholder]="'PROJECT_FORM.TITLE_PLACEHOLDER' | translate" />
           @if (form.get('title')?.touched && form.get('title')?.hasError('required')) {
-            <mat-error>Le titre est requis</mat-error>
+            <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
           }
           @if (form.get('title')?.touched && form.get('title')?.hasError('minlength')) {
-            <mat-error>Le titre doit faire au moins 5 caractères</mat-error>
+            <mat-error>{{ 'VALIDATION.MIN_LENGTH' | translate: { count: 5 } }}</mat-error>
           }
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Description</mat-label>
+          <mat-label>{{ 'PROJECT_FORM.DESCRIPTION' | translate }}</mat-label>
           <mat-icon matPrefix>description</mat-icon>
-          <textarea matInput formControlName="description" rows="5"
-            placeholder="Décrivez en détail ce dont vous avez besoin..."></textarea>
+          <textarea matInput dir="auto" formControlName="description" rows="5"
+            [placeholder]="'PROJECT_FORM.DESCRIPTION_PLACEHOLDER' | translate"></textarea>
           @if (form.get('description')?.touched && form.get('description')?.hasError('required')) {
-            <mat-error>La description est requise</mat-error>
+            <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
           }
           @if (form.get('description')?.touched && form.get('description')?.hasError('minlength')) {
-            <mat-error>La description doit faire au moins 20 caractères</mat-error>
+            <mat-error>{{ 'VALIDATION.MIN_LENGTH' | translate: { count: 20 } }}</mat-error>
           }
         </mat-form-field>
 
         <div class="form-row">
           <mat-form-field appearance="outline" class="budget-field">
-            <mat-label>Budget (DT)</mat-label>
+            <mat-label>{{ 'PROJECT_FORM.BUDGET' | translate }}</mat-label>
             <mat-icon matPrefix>monetization_on</mat-icon>
-            <input matInput type="number" formControlName="budget" placeholder="ex: 5000" min="1" />
+            <input matInput type="number" formControlName="budget" [placeholder]="'PROJECT_FORM.BUDGET_PLACEHOLDER' | translate" min="1" />
             @if (form.get('budget')?.touched && form.get('budget')?.hasError('required')) {
-              <mat-error>Le budget est requis</mat-error>
+              <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
             }
             @if (form.get('budget')?.touched && form.get('budget')?.hasError('min')) {
-              <mat-error>Le budget doit être supérieur à 0</mat-error>
+              <mat-error>{{ 'VALIDATION.POSITIVE' | translate }}</mat-error>
             }
           </mat-form-field>
 
           <mat-form-field appearance="outline" class="deadline-field">
-            <mat-label>Date limite (optionnel)</mat-label>
-            <mat-icon matPrefix>event</mat-icon>
-            <input matInput type="date" formControlName="deadline" />
+            <mat-label>{{ 'PROJECT_FORM.DEADLINE' | translate }}</mat-label>
+            <input matInput [matDatepicker]="deadlinePicker" [min]="today" formControlName="deadline" />
+            <mat-datepicker-toggle matSuffix [for]="deadlinePicker"></mat-datepicker-toggle>
+            <mat-datepicker #deadlinePicker></mat-datepicker>
           </mat-form-field>
         </div>
 
         <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Compétences requises (séparées par virgule)</mat-label>
+          <mat-label>{{ 'PROJECT_FORM.SKILLS' | translate }}</mat-label>
           <mat-icon matPrefix>psychology</mat-icon>
-          <input matInput formControlName="requiredSkills"
-            placeholder="ex: Java, Spring Boot, Angular, Docker" />
-          <mat-hint>Séparez les compétences par des virgules</mat-hint>
+          <input matInput formControlName="requiredSkills" [placeholder]="'PROJECT_FORM.SKILLS_PLACEHOLDER' | translate" />
+          <mat-hint>{{ 'COMMON.SKILLS_HINT' | translate }}</mat-hint>
         </mat-form-field>
 
         <div class="form-actions">
-          <a mat-stroked-button routerLink="/client/projects">Annuler</a>
+          <a mat-stroked-button routerLink="/client/projects">{{ 'COMMON.CANCEL' | translate }}</a>
           <button mat-raised-button color="primary" type="submit" [disabled]="loading() || form.invalid">
             @if (loading()) {
               <mat-spinner diameter="20"></mat-spinner>
             } @else {
               <mat-icon>{{ isEdit() ? 'save' : 'publish' }}</mat-icon>
-              {{ isEdit() ? 'Mettre à jour' : 'Publier le projet' }}
+              {{ (isEdit() ? 'PROJECT_FORM.UPDATE' : 'PROJECT_FORM.PUBLISH') | translate }}
             }
           </button>
         </div>
@@ -81,4 +81,3 @@
     </mat-card-content>
   </mat-card>
 </div>
-

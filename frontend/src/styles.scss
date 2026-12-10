@@ -79,6 +79,9 @@
   --k-track: 0;
 }
 
+/* Icons that point somewhere (arrows, send, logout) are mirrored in Arabic. */
+[dir="rtl"] .k-flip-rtl { transform: scaleX(-1); }
+
 [data-theme="dark"] {
   --primary: #8FA6F0;
   --primary-dark: #7189E0;
@@ -464,8 +467,9 @@ a[mat-flat-button]:active {
   border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: calc(0.5px * var(--k-track)); // Arabic letters must stay joined
   text-transform: uppercase;
+  white-space: nowrap;
 
   &.open    { background: rgba(0, 184, 148, 0.15); color: #00B894; }
   &.in_progress { background: rgba(232, 163, 32, 0.18); color: var(--k-brun); }
@@ -635,7 +639,7 @@ a[mat-flat-button]:active {
       color: var(--text);
     }
     mat-card-subtitle { color: var(--text-muted); font-size: 0.8rem; }
-    .header-actions { margin-left: auto; }
+    .header-actions { margin-inline-start: auto; }
   }
 }
 
@@ -700,7 +704,7 @@ a[mat-flat-button]:active {
   font-weight: 600;
   color: white;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: calc(0.5px * var(--k-track)); // Arabic letters must stay joined
 }
 
 /* ─── Forms ─── */
@@ -740,6 +744,11 @@ a[mat-flat-button]:active {
   .toast-error   { background: var(--error) !important; }
   .toast-info    { background: var(--k-cobalt) !important; }
   .toast-warning { background: var(--k-safran) !important; color: var(--k-encre) !important; }
+}
+[dir="rtl"] .toast-container .toast-close-button {
+  float: left;
+  right: auto;
+  left: -0.3em;
 }
 
 /* ─── Responsive ─── */

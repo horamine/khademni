@@ -1,14 +1,16 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ThemeService } from '../../../core/services/theme.service';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartData } from 'chart.js';
-import { countByMonth } from '../../../core/utils/chart-utils';
+import { countByMonth, withDirection } from '../../../core/utils/chart-utils';
 import { UserService } from '../../../core/services/user.service';
 import { ProjectService } from '../../../core/services/project.service';
 import { ContractService } from '../../../core/services/contract.service';
@@ -27,6 +29,8 @@ export class AdminDashboardComponent implements OnInit {
   private readonly userService = inject(UserService);
   private readonly projectService = inject(ProjectService);
   private readonly contractService = inject(ContractService);
+  private readonly translate = inject(TranslateService);
+  private readonly theme = inject(ThemeService);
 
   readonly loading = signal(true);
   readonly users = signal<User[]>([]);
@@ -43,10 +47,7 @@ export class AdminDashboardComponent implements OnInit {
   get completedContracts(): number { return this.contracts().filter(c => c.status === ContractStatus.COMPLETED).length; }
 
   // Bar chart — users by role
-  usersBarData: ChartData<'bar'> = {
-    labels: ['Freelancers', 'Clients', 'Admins'],
-    datasets: [{ data: [0, 0, 0], backgroundColor: ['#004E89', '#FF6B35', '#00B894'], borderWidth: 0 }]
-  };
+  usersBarData: ChartData<'bar'> = { labels: [], datasets: [] };
   usersBarOptions: ChartConfiguration<'bar'>['options'] = {
     responsive: true, maintainAspectRatio: false,
     plugins: { legend: { display: false } },
@@ -54,27 +55,7 @@ export class AdminDashboardComponent implements OnInit {
   };
 
   // Line chart — new users and projects per month (last 6 months, real data)
-  growthLineData: ChartConfiguration<'line'>['data'] = {
-    labels: countByMonth([]).labels,
-    datasets: [
-      {
-        data: countByMonth([]).data,
-        label: 'Utilisateurs',
-        borderColor: '#FF6B35',
-        backgroundColor: 'rgba(255,107,53,0.1)',
-        fill: true,
-        tension: 0.4,
-      },
-      {
-        data: countByMonth([]).data,
-        label: 'Projets',
-        borderColor: '#004E89',
-        backgroundColor: 'rgba(0,78,137,0.1)',
-        fill: true,
-        tension: 0.4,
-      }
-    ]
-  };
+  growthLineData: ChartConfiguration<'line'>['data'] = { labels: [], datasets: [] };
   growthLineOptions: ChartConfiguration<'line'>['options'] = {
     responsive: true, maintainAspectRatio: false,
     plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
@@ -82,10 +63,7 @@ export class AdminDashboardComponent implements OnInit {
   };
 
   // Donut — projects by status
-  projectsDonutData: ChartData<'doughnut'> = {
-    labels: ['Ouvert', 'En cours', 'Terminé'],
-    datasets: [{ data: [0, 0, 0], backgroundColor: ['#00B894', '#FF6B35', '#636E72'], borderWidth: 0 }]
-  };
+  projectsDonutData: ChartData<'doughnut'> = { labels: [], datasets: [] };
   projectsDonutOptions: ChartConfiguration<'doughnut'>['options'] = {
     responsive: true, maintainAspectRatio: false,
     plugins: { legend: { position: 'bottom' } },
@@ -93,15 +71,18 @@ export class AdminDashboardComponent implements OnInit {
   };
 
   // Donut — contracts by status
-  contractsDonutData: ChartData<'doughnut'> = {
-    labels: ['Actif', 'Terminé', 'Annulé'],
-    datasets: [{ data: [0, 0, 0], backgroundColor: ['#004E89', '#00B894', '#E74C3C'], borderWidth: 0 }]
-  };
+  contractsDonutData: ChartData<'doughnut'> = { labels: [], datasets: [] };
   contractsDonutOptions: ChartConfiguration<'doughnut'>['options'] = {
     responsive: true, maintainAspectRatio: false,
     plugins: { legend: { position: 'bottom' } },
     cutout: '65%'
   };
+
+  constructor() {
+    this.buildCharts();
+    // Labels and month names follow a language switch.
+    this.translate.onLangChange.pipe(takeUntilDestroyed()).subscribe(() => this.buildCharts());
+  }
 
   ngOnInit(): void {
     let loaded = 0;
@@ -110,14 +91,7 @@ export class AdminDashboardComponent implements OnInit {
     this.userService.getAllUsers().subscribe({
       next: (users) => {
         this.users.set(users);
-        const fl = users.filter(u => u.role === Role.FREELANCER).length;
-        const cl = users.filter(u => u.role === Role.CLIENT).length;
-        const ad = users.filter(u => u.role === Role.ADMIN).length;
-        this.updateGrowth(0, countByMonth(users.map(u => u.createdAt)));
-        this.usersBarData = {
-          ...this.usersBarData,
-          datasets: [{ ...this.usersBarData.datasets[0], data: [fl, cl, ad] }]
-        };
+        this.buildCharts();
         done();
       },
       error: done
@@ -126,14 +100,7 @@ export class AdminDashboardComponent implements OnInit {
     this.projectService.getAll().subscribe({
       next: (projects) => {
         this.projects.set(projects);
-        const open = projects.filter(p => p.status === ProjectStatus.OPEN).length;
-        const inProg = projects.filter(p => p.status === ProjectStatus.IN_PROGRESS).length;
-        const done2 = projects.filter(p => p.status === ProjectStatus.CLOSED || p.status === ProjectStatus.COMPLETED).length;
-        this.updateGrowth(1, countByMonth(projects.map(p => p.createdAt)));
-        this.projectsDonutData = {
-          ...this.projectsDonutData,
-          datasets: [{ ...this.projectsDonutData.datasets[0], data: [open, inProg, done2] }]
-        };
+        this.buildCharts();
         done();
       },
       error: done
@@ -142,21 +109,85 @@ export class AdminDashboardComponent implements OnInit {
     this.contractService.getAll().subscribe({
       next: (contracts) => {
         this.contracts.set(contracts);
-        const active = contracts.filter(c => c.status === ContractStatus.ACTIVE).length;
-        const completed = contracts.filter(c => c.status === ContractStatus.COMPLETED).length;
-        const cancelled = contracts.filter(c => c.status === ContractStatus.CANCELLED).length;
-        this.contractsDonutData = {
-          ...this.contractsDonutData,
-          datasets: [{ ...this.contractsDonutData.datasets[0], data: [active, completed, cancelled] }]
-        };
+        this.buildCharts();
         done();
       },
       error: done
     });
   }
 
-  private updateGrowth(datasetIndex: number, perMonth: { labels: string[]; data: number[] }): void {
-    const datasets = this.growthLineData.datasets.map((d, i) => i === datasetIndex ? { ...d, data: perMonth.data } : d);
-    this.growthLineData = { labels: perMonth.labels, datasets };
+  private buildCharts(): void {
+    const rtl = this.theme.dir() === 'rtl';
+    this.usersBarOptions = withDirection(this.usersBarOptions, rtl);
+    this.growthLineOptions = withDirection(this.growthLineOptions, rtl);
+    this.projectsDonutOptions = withDirection(this.projectsDonutOptions, rtl);
+    this.contractsDonutOptions = withDirection(this.contractsDonutOptions, rtl);
+    const t = (key: string) => this.translate.instant(key);
+    const locale = this.theme.locale();
+    const users = this.users();
+    const projects = this.projects();
+    const contracts = this.contracts();
+    const countRole = (role: Role) => users.filter(u => u.role === role).length;
+    const countProjects = (...statuses: ProjectStatus[]) => projects.filter(p => statuses.includes(p.status as ProjectStatus)).length;
+    const countContracts = (status: ContractStatus) => contracts.filter(c => c.status === status).length;
+
+    this.usersBarData = {
+      labels: [t('ROLES.FREELANCER'), t('ROLES.CLIENT'), t('ROLES.ADMIN')],
+      datasets: [{
+        data: [countRole(Role.FREELANCER), countRole(Role.CLIENT), countRole(Role.ADMIN)],
+        backgroundColor: ['#004E89', '#FF6B35', '#00B894'],
+        borderWidth: 0
+      }]
+    };
+
+    const usersPerMonth = countByMonth(users.map(u => u.createdAt), 6, locale);
+    const projectsPerMonth = countByMonth(projects.map(p => p.createdAt), 6, locale);
+    this.growthLineData = {
+      labels: usersPerMonth.labels,
+      datasets: [
+        {
+          data: usersPerMonth.data,
+          label: t('DASHBOARD.CHART_USERS'),
+          borderColor: '#FF6B35',
+          backgroundColor: 'rgba(255,107,53,0.1)',
+          fill: true,
+          tension: 0.4,
+        },
+        {
+          data: projectsPerMonth.data,
+          label: t('DASHBOARD.CHART_PROJECTS'),
+          borderColor: '#004E89',
+          backgroundColor: 'rgba(0,78,137,0.1)',
+          fill: true,
+          tension: 0.4,
+        }
+      ]
+    };
+
+    this.projectsDonutData = {
+      labels: [t('STATUS.OPEN'), t('STATUS.IN_PROGRESS'), t('STATUS.COMPLETED')],
+      datasets: [{
+        data: [
+          countProjects(ProjectStatus.OPEN),
+          countProjects(ProjectStatus.IN_PROGRESS),
+          countProjects(ProjectStatus.CLOSED, ProjectStatus.COMPLETED)
+        ],
+        backgroundColor: ['#00B894', '#FF6B35', '#636E72'],
+        borderWidth: 0
+      }]
+    };
+
+    this.contractsDonutData = {
+      labels: [t('STATUS.ACTIVE'), t('STATUS.COMPLETED'), t('STATUS.CANCELLED')],
+      datasets: [{
+        data: [
+          countContracts(ContractStatus.ACTIVE),
+          countContracts(ContractStatus.COMPLETED),
+          countContracts(ContractStatus.CANCELLED)
+        ],
+        backgroundColor: ['#004E89', '#00B894', '#E74C3C'],
+        borderWidth: 0
+      }]
+    };
   }
 }

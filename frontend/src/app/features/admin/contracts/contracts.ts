@@ -10,26 +10,30 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslateModule } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { NotifyService } from '../../../core/services/notify.service';
+import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm-dialog';
 import { ContractService } from '../../../core/services/contract.service';
 import { Contract, ContractStatus } from '../../../core/models/application.model';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
+import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 
 @Component({
   selector: 'app-admin-contracts',
   standalone: true,
   imports: [
-    AmountPipe, CommonModule, FormsModule,
+    AmountPipe, LocalDatePipe, CommonModule, FormsModule,
     MatCardModule, MatTableModule, MatButtonModule, MatIconModule,
     MatFormFieldModule, MatInputModule, MatSelectModule, MatProgressSpinnerModule,
-    TranslateModule
+    MatTooltipModule, TranslateModule
   ],
   templateUrl: './contracts.html',
   styleUrl: './contracts.scss'
 })
 export class AdminContractsComponent implements OnInit {
   private readonly contractService = inject(ContractService);
-  private readonly toastr = inject(ToastrService);
+  private readonly notify = inject(NotifyService);
+  private readonly confirm = inject(ConfirmService);
 
   readonly loading = signal(true);
   readonly contracts = signal<Contract[]>([]);
@@ -66,10 +70,14 @@ export class AdminContractsComponent implements OnInit {
   }
 
   cancelContract(contract: Contract): void {
-    if (!confirm('Annuler ce contrat ?')) return;
+    this.confirm.ask({ message: 'CONTRACTS.CANCEL_CONFIRM', confirm: 'CONTRACTS.CANCEL', danger: true })
+      .subscribe(ok => { if (ok) this.doCancel(contract); });
+  }
+
+  private doCancel(contract: Contract): void {
     this.contractService.updateStatus(contract.id!, ContractStatus.CANCELLED).subscribe({
       next: () => {
-        this.toastr.success('Contrat annulé.');
+        this.notify.success('TOAST.CONTRACT_CANCELLED');
         this.loadContracts();
       },
       error: () => {} // message shown by errorInterceptor

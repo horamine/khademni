@@ -25,21 +25,21 @@
         <mat-card class="contract-card">
           <mat-card-header>
             <mat-card-title>
-              {{ contract.projectTitle || ('CONTRACTS.CONTRACT_ID' | translate) + contract.id }}
+              {{ contract.projectTitle || ('CONTRACTS.CONTRACT_N' | translate: { id: contract.id }) }}
             </mat-card-title>
             <mat-card-subtitle>
-              {{ contract.freelancerName || ('Freelancer #' + contract.freelancerId) }}
+              {{ contract.freelancerName || ('COMMON.FREELANCER_N' | translate: { id: contract.freelancerId }) }}
             </mat-card-subtitle>
           </mat-card-header>
           <mat-card-content>
             <div class="contract-details">
               <div class="detail-row">
                 <mat-icon color="primary">event</mat-icon>
-                <span>{{ contract.startDate | date:'dd/MM/yyyy' }} → {{ contract.endDate | date:'dd/MM/yyyy' }}</span>
+                <span>{{ 'CONTRACTS.PERIOD' | translate: { start: (contract.startDate | localDate:'long'), end: (contract.endDate | localDate:'long') } }}</span>
               </div>
               <div class="detail-row">
                 <mat-icon color="primary">monetization_on</mat-icon>
-                <span>{{ contract.payment | amount }} DT</span>
+                <span>{{ contract.payment | amount }}</span>
               </div>
               <div class="detail-row">
                 <mat-icon color="primary">info</mat-icon>

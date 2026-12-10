@@ -5,7 +5,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
-import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatDatepickerIntl, MatDatepickerModule } from '@angular/material/datepicker';
+import { TranslatedDatepickerIntl } from '../../../core/adapters/translated-datepicker-intl';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { Project } from '../../../core/models/project.model';
@@ -14,6 +15,8 @@ import { toLocalIsoDate } from '../../../core/adapters/dd-mm-yyyy-date-adapter';
 
 @Component({
   selector: 'app-create-contract-dialog',
+  // Provided here, not in app.config: the datepicker stays out of the initial bundle.
+  providers: [{ provide: MatDatepickerIntl, useClass: TranslatedDatepickerIntl }],
   standalone: true,
   imports: [
     CommonModule, ReactiveFormsModule,
@@ -32,12 +35,12 @@ import { toLocalIsoDate } from '../../../core/adapters/dd-mm-yyyy-date-adapter';
         </mat-form-field>
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>{{ 'CONTRACTS.END_DATE' | translate }}</mat-label>
-          <input matInput [matDatepicker]="endPicker" formControlName="endDate" />
+          <input matInput [matDatepicker]="endPicker" [min]="form.controls.startDate.value" formControlName="endDate" />
           <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
           <mat-datepicker #endPicker></mat-datepicker>
         </mat-form-field>
         <mat-form-field appearance="outline" class="full-width">
-          <mat-label>{{ 'CONTRACTS.PAYMENT' | translate }} (DT)</mat-label>
+          <mat-label>{{ 'CONTRACTS.PAYMENT_DT' | translate }}</mat-label>
           <mat-icon matPrefix>monetization_on</mat-icon>
           <input matInput type="number" formControlName="payment" min="1" />
         </mat-form-field>

@@ -1,16 +1,16 @@
 package com.freelance.projectservice.controller;
 
+import com.freelance.projectservice.exception.ApiException;
+import com.freelance.projectservice.exception.ErrorCode;
 import com.freelance.projectservice.entity.Project;
 import com.freelance.projectservice.security.CurrentUser;
 import com.freelance.projectservice.service.ProjectService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Map;
@@ -76,14 +76,13 @@ public class ProjectController {
                                                        Authentication authentication) {
         String status = body.get("status");
         if (status == null || status.isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le statut est obligatoire.");
+            throw new ApiException(ErrorCode.STATUS_REQUIRED);
         }
         try {
             return ResponseEntity.ok(projectService.updateProjectStatus(id, status,
                     CurrentUser.id(authentication), CurrentUser.isAdmin(authentication)));
         } catch (IllegalArgumentException e) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Statut invalide. Valeurs possibles : OPEN, IN_PROGRESS, COMPLETED, CANCELLED, CLOSED.");
+            throw new ApiException(ErrorCode.PROJECT_STATUS_INVALID);
         }
     }
 }

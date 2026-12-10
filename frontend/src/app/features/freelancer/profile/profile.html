@@ -2,7 +2,7 @@
   <div class="page-header">
     <h1 class="page-title">
       <mat-icon>person</mat-icon>
-      Mon profil
+      {{ 'PROFILE.TITLE' | translate }}
     </h1>
   </div>
 
@@ -24,7 +24,7 @@
 
             @if (freelancer()!.skills?.length) {
               <div class="profile-skills">
-                <h3>Compétences</h3>
+                <h3>{{ 'PROFILE.SKILLS' | translate }}</h3>
                 <div class="skills-row">
                   @for (skill of freelancer()!.skills; track skill) {
                     <span class="skill-chip">{{ skill }}</span>
@@ -37,15 +37,15 @@
               <div class="stat-item">
                 <mat-icon>work_history</mat-icon>
                 <div>
-                  <div class="stat-label">Expérience</div>
-                  <div class="stat-value">{{ freelancer()!.experienceYears }} ans</div>
+                  <div class="stat-label">{{ 'PROFILE.EXPERIENCE' | translate }}</div>
+                  <div class="stat-value">{{ 'PROFILE.YEARS' | translate: { count: freelancer()!.experienceYears } }}</div>
                 </div>
               </div>
               <div class="stat-item">
                 <mat-icon>schedule</mat-icon>
                 <div>
-                  <div class="stat-label">Disponibilité</div>
-                  <div class="stat-value">{{ freelancer()!.availability }}h/semaine</div>
+                  <div class="stat-label">{{ 'PROFILE.AVAILABILITY' | translate }}</div>
+                  <div class="stat-value">{{ 'PROFILE.HOURS_PER_WEEK' | translate: { count: freelancer()!.availability } }}</div>
                 </div>
               </div>
             </div>
@@ -56,7 +56,7 @@
                 <div class="rating-row">
                   <app-rating-stars [score]="ratingSummary()!.averageScore" [readonly]="true"></app-rating-stars>
                   <span class="rating-value">{{ ratingSummary()!.averageScore | number:'1.1-1' }}</span>
-                  <span class="rating-count">({{ ratingSummary()!.totalRatings }} évaluation{{ ratingSummary()!.totalRatings !== 1 ? 's' : '' }})</span>
+                  <span class="rating-count">{{ 'PROFILE.RATINGS_COUNT' | translate: { count: ratingSummary()!.totalRatings } }}</span>
                 </div>
               } @else {
                 <p class="no-ratings">{{ 'PROFILE.NO_RATINGS' | translate }}</p>
@@ -69,36 +69,36 @@
       <!-- Edit Form -->
       <mat-card class="edit-card">
         <mat-card-header>
-          <mat-card-title>Modifier mes informations</mat-card-title>
-          <mat-card-subtitle>Mettez à jour votre profil pour attirer les clients</mat-card-subtitle>
+          <mat-card-title>{{ 'PROFILE.EDIT_TITLE' | translate }}</mat-card-title>
+          <mat-card-subtitle>{{ 'PROFILE.EDIT_SUB' | translate }}</mat-card-subtitle>
         </mat-card-header>
         <mat-card-content>
           <form [formGroup]="form" (ngSubmit)="onSave()" class="edit-form">
             <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Nom complet</mat-label>
+              <mat-label>{{ 'AUTH.NAME' | translate }}</mat-label>
               <mat-icon matPrefix>person</mat-icon>
               <input matInput formControlName="name" />
               @if (form.get('name')?.touched && form.get('name')?.hasError('required')) {
-                <mat-error>Le nom est requis</mat-error>
+                <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
               }
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Compétences (séparées par virgule)</mat-label>
+              <mat-label>{{ 'PROFILE.SKILLS_FIELD' | translate }}</mat-label>
               <mat-icon matPrefix>psychology</mat-icon>
-              <input matInput formControlName="skills" placeholder="ex: Angular, Java, Docker" />
-              <mat-hint>Séparez les compétences par des virgules</mat-hint>
+              <input matInput formControlName="skills" [placeholder]="'PROFILE.SKILLS_PLACEHOLDER' | translate" />
+              <mat-hint>{{ 'COMMON.SKILLS_HINT' | translate }}</mat-hint>
             </mat-form-field>
 
             <div class="form-row">
               <mat-form-field appearance="outline">
-                <mat-label>Années d'expérience</mat-label>
+                <mat-label>{{ 'PROFILE.EXPERIENCE_FIELD' | translate }}</mat-label>
                 <mat-icon matPrefix>work_history</mat-icon>
                 <input matInput type="number" formControlName="experienceYears" min="0" />
               </mat-form-field>
 
               <mat-form-field appearance="outline">
-                <mat-label>Disponibilité (h/semaine)</mat-label>
+                <mat-label>{{ 'PROFILE.AVAILABILITY_FIELD' | translate }}</mat-label>
                 <mat-icon matPrefix>schedule</mat-icon>
                 <input matInput type="number" formControlName="availability" min="0" />
               </mat-form-field>
@@ -111,7 +111,7 @@
                   <mat-spinner diameter="20"></mat-spinner>
                 } @else {
                   <mat-icon>save</mat-icon>
-                  Sauvegarder
+                  {{ 'COMMON.SAVE' | translate }}
                 }
               </button>
             </div>

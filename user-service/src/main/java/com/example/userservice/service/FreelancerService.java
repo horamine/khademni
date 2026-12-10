@@ -1,11 +1,11 @@
 package com.example.userservice.service;
 
+import com.example.userservice.exception.ApiException;
+import com.example.userservice.exception.ErrorCode;
 import com.example.userservice.entity.Freelancer;
 import com.example.userservice.repository.FreelancerRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -21,7 +21,7 @@ public class FreelancerService {
 
     public Freelancer getFreelancerById(Long id) {
         return freelancerRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Freelancer introuvable."));
+                .orElseThrow(() -> new ApiException(ErrorCode.FREELANCER_NOT_FOUND));
     }
 
     public Freelancer updateFreelancer(Long id, Freelancer updated) {

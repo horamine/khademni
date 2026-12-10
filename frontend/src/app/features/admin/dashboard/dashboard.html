@@ -79,7 +79,7 @@
         </div>
         <div class="kpi-info">
           <div class="kpi-value">{{ activeContracts }}</div>
-          <div class="kpi-label">{{ 'STATUS.ACTIVE' | translate }}</div>
+          <div class="kpi-label">{{ 'DASHBOARD.ACTIVE_CONTRACTS' | translate }}</div>
         </div>
       </div>
 
@@ -89,7 +89,7 @@
         </div>
         <div class="kpi-info">
           <div class="kpi-value">{{ completedContracts }}</div>
-          <div class="kpi-label">{{ 'STATUS.COMPLETED' | translate }}</div>
+          <div class="kpi-label">{{ 'DASHBOARD.COMPLETED_CONTRACTS' | translate }}</div>
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@
     <div class="charts-grid">
       <div class="chart-card">
         <div class="chart-title">{{ 'DASHBOARD.CHART_USERS_ROLE' | translate }}</div>
-        <div class="chart-subtitle">{{ totalUsers }} {{ 'DASHBOARD.TOTAL_USERS' | translate | lowercase }}</div>
+        <div class="chart-subtitle">{{ 'DASHBOARD.USERS_COUNT' | translate: { count: totalUsers } }}</div>
         <div style="height:200px">
           <canvas baseChart
             [data]="usersBarData"
@@ -121,8 +121,8 @@
       </div>
 
       <div class="chart-card">
-        <div class="chart-title">{{ 'DASHBOARD.CHART_APP_STATUS' | translate }}</div>
-        <div class="chart-subtitle">{{ totalProjects }} {{ 'DASHBOARD.TOTAL_PROJECTS' | translate | lowercase }}</div>
+        <div class="chart-title">{{ 'DASHBOARD.CHART_PROJECT_STATUS' | translate }}</div>
+        <div class="chart-subtitle">{{ 'DASHBOARD.PROJECTS_COUNT' | translate: { count: totalProjects } }}</div>
         <div style="height:200px">
           <canvas baseChart
             [data]="projectsDonutData"
@@ -133,8 +133,8 @@
       </div>
 
       <div class="chart-card">
-        <div class="chart-title">{{ 'CONTRACTS.TITLE' | translate }}</div>
-        <div class="chart-subtitle">{{ totalContracts }} contrat{{ totalContracts !== 1 ? 's' : '' }}</div>
+        <div class="chart-title">{{ 'DASHBOARD.CHART_CONTRACT_STATUS' | translate }}</div>
+        <div class="chart-subtitle">{{ 'DASHBOARD.CONTRACTS_COUNT' | translate: { count: totalContracts } }}</div>
         <div style="height:200px">
           <canvas baseChart
             [data]="contractsDonutData"

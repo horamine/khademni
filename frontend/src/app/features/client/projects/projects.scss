@@ -88,13 +88,13 @@
 
   mat-card-header {
     position: relative;
-    padding-right: 120px;
+    padding-inline-end: 120px;
   }
 
   .card-badge {
     position: absolute;
     top: 0;
-    right: 0;
+    inset-inline-end: 0;
   }
 }
 
@@ -142,5 +142,5 @@
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: calc(0.5px * var(--k-track)); // Arabic letters must stay joined
 }

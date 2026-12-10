@@ -15,7 +15,7 @@
         <mat-select [(ngModel)]="statusFilter" (ngModelChange)="applyFilters()">
           @for (s of statuses; track s) {
             <mat-option [value]="s">
-              {{ s ? ('STATUS.' + s | translate) : ('ADMIN.CONTRACTS.ALL_STATUSES' | translate) }}
+              {{ s ? ('STATUS.' + s | translate) : ('COMMON.ALL_STATUSES' | translate) }}
             </mat-option>
           }
         </mat-select>
@@ -47,22 +47,22 @@
 
             <ng-container matColumnDef="projectId">
               <th mat-header-cell *matHeaderCellDef>{{ 'ADMIN.CONTRACTS.PROJECT' | translate }}</th>
-              <td mat-cell *matCellDef="let c">{{ 'ADMIN.CONTRACTS.PROJECT' | translate }}{{ c.projectId }}</td>
+              <td mat-cell *matCellDef="let c">{{ c.projectTitle || ('COMMON.PROJECT_N' | translate: { id: c.projectId }) }}</td>
             </ng-container>
 
             <ng-container matColumnDef="clientId">
               <th mat-header-cell *matHeaderCellDef>{{ 'ADMIN.CONTRACTS.CLIENT' | translate }}</th>
-              <td mat-cell *matCellDef="let c">{{ 'ADMIN.CONTRACTS.CLIENT' | translate }}{{ c.clientId }}</td>
+              <td mat-cell *matCellDef="let c">{{ c.clientName || ('COMMON.CLIENT_N' | translate: { id: c.clientId }) }}</td>
             </ng-container>
 
             <ng-container matColumnDef="freelancerId">
               <th mat-header-cell *matHeaderCellDef>{{ 'ADMIN.CONTRACTS.FREELANCER' | translate }}</th>
-              <td mat-cell *matCellDef="let c">{{ 'ADMIN.CONTRACTS.FREELANCER' | translate }}{{ c.freelancerId }}</td>
+              <td mat-cell *matCellDef="let c">{{ c.freelancerName || ('COMMON.FREELANCER_N' | translate: { id: c.freelancerId }) }}</td>
             </ng-container>
 
             <ng-container matColumnDef="payment">
               <th mat-header-cell *matHeaderCellDef>{{ 'ADMIN.CONTRACTS.PAYMENT' | translate }}</th>
-              <td mat-cell *matCellDef="let c">{{ c.payment | amount }} DT</td>
+              <td mat-cell *matCellDef="let c">{{ c.payment | amount }}</td>
             </ng-container>
 
             <ng-container matColumnDef="status">
@@ -76,19 +76,20 @@
 
             <ng-container matColumnDef="startDate">
               <th mat-header-cell *matHeaderCellDef>{{ 'ADMIN.CONTRACTS.START_DATE' | translate }}</th>
-              <td mat-cell *matCellDef="let c">{{ c.startDate | date:'dd/MM/yy' }}</td>
+              <td mat-cell *matCellDef="let c">{{ c.startDate | localDate }}</td>
             </ng-container>
 
             <ng-container matColumnDef="endDate">
               <th mat-header-cell *matHeaderCellDef>{{ 'ADMIN.CONTRACTS.END_DATE' | translate }}</th>
-              <td mat-cell *matCellDef="let c">{{ c.endDate | date:'dd/MM/yy' }}</td>
+              <td mat-cell *matCellDef="let c">{{ c.endDate | localDate }}</td>
             </ng-container>
 
             <ng-container matColumnDef="actions">
               <th mat-header-cell *matHeaderCellDef>{{ 'ADMIN.CONTRACTS.ACTIONS' | translate }}</th>
               <td mat-cell *matCellDef="let c">
                 @if (c.status === ContractStatus.PENDING || c.status === ContractStatus.ACTIVE) {
-                  <button mat-icon-button color="warn" (click)="cancelContract(c)" title="Annuler">
+                  <button mat-icon-button color="warn" (click)="cancelContract(c)"
+                    [matTooltip]="'CONTRACTS.CANCEL' | translate" [attr.aria-label]="'CONTRACTS.CANCEL' | translate">
                     <mat-icon>cancel</mat-icon>
                   </button>
                 }
@@ -100,7 +101,7 @@
           </table>
         </div>
         <div class="table-footer">
-          {{ filtered().length }} contrat{{ filtered().length !== 1 ? 's' : '' }}
+          {{ 'DASHBOARD.CONTRACTS_COUNT' | translate: { count: filtered().length } }}
         </div>
       </mat-card-content>
     </mat-card>

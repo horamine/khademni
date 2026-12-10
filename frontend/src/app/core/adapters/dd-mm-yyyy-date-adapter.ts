@@ -45,6 +45,11 @@ export class DdMmYyyyDateAdapter extends NativeDateAdapter {
     return date;
   }
 
+  /** The week starts on Monday, in French as in Arabic (Tunisia). */
+  override getFirstDayOfWeek(): number {
+    return 1;
+  }
+
   override format(date: Date, displayFormat: object | string): string {
     if (displayFormat === DD_MM_YYYY) {
       return toDdMmYyyy(date);

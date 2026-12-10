@@ -12,12 +12,13 @@ import { ApplicationService } from '../../../core/services/application.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { Application, ApplicationStatus } from '../../../core/models/application.model';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
+import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 
 @Component({
   selector: 'app-freelancer-applications',
   standalone: true,
   imports: [
-    AmountPipe, CommonModule, RouterLink,
+    AmountPipe, LocalDatePipe, CommonModule, RouterLink,
     MatCardModule, MatTableModule, MatTabsModule,
     MatIconModule, MatButtonModule, MatProgressSpinnerModule, TranslateModule
   ],

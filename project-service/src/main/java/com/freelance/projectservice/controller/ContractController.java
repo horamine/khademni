@@ -1,5 +1,6 @@
 package com.freelance.projectservice.controller;
 
+import com.freelance.projectservice.exception.ErrorCode;
 import com.freelance.projectservice.dto.ContractDto;
 import com.freelance.projectservice.dto.CreateContractRequest;
 import com.freelance.projectservice.service.ContractService;
@@ -121,7 +122,7 @@ public class ContractController {
 
     private void checkSelfOrAdmin(Long userId, Authentication authentication) {
         if (!CurrentUser.isAdmin(authentication) && !userId.equals(CurrentUser.id(authentication))) {
-            throw CurrentUser.forbidden("Vous ne pouvez voir que vos propres contrats.");
+            throw CurrentUser.forbidden(ErrorCode.CONTRACTS_NOT_YOURS);
         }
     }
 

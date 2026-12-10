@@ -2,6 +2,25 @@
 <html lang="fr" dir="ltr">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // Applies the saved language and theme before the first paint, so an
+      // Arabic page never shows up left-to-right first. Same keys as ThemeService.
+      (function () {
+        var html = document.documentElement;
+        try {
+          var lang = localStorage.getItem('lang') === 'ar' ? 'ar' : 'fr';
+          var theme = localStorage.getItem('theme');
+          if (theme !== 'light' && theme !== 'dark') {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          html.lang = lang;
+          html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+          html.setAttribute('data-theme', theme);
+        } catch (e) {
+          // localStorage unavailable: French, light theme
+        }
+      })();
+    </script>
     <title>Khademni — La plateforme freelance de Tunisie</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

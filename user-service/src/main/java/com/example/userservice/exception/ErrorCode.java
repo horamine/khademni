@@ -1,0 +1,67 @@
+package com.example.userservice.exception;
+
+import org.springframework.http.HttpStatus;
+
+/**
+ * Every error the service can return. The constant name is the stable code sent to
+ * the frontend in the "code" field (ERRORS.<CODE> in fr.json / ar.json); the message
+ * stays in French for logs, curl and Swagger. Never rename a constant: add a new one.
+ */
+public enum ErrorCode {
+
+    // Generic errors, set by GlobalExceptionHandler
+    BAD_REQUEST(HttpStatus.BAD_REQUEST, "Requête invalide."),
+    VALIDATION_FAILED(HttpStatus.BAD_REQUEST, "Données invalides."),
+    MALFORMED_REQUEST(HttpStatus.BAD_REQUEST, "Requête mal formée."),
+    INVALID_PARAMETER(HttpStatus.BAD_REQUEST, "Valeur de paramètre invalide."),
+    INVALID_VALUE(HttpStatus.BAD_REQUEST, "Valeur invalide."),
+    UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "Authentification requise."),
+    ACCESS_DENIED(HttpStatus.FORBIDDEN, "Vous n'avez pas les droits pour cette action."),
+    NOT_FOUND(HttpStatus.NOT_FOUND, "Ressource introuvable."),
+    METHOD_NOT_ALLOWED(HttpStatus.METHOD_NOT_ALLOWED, "Méthode non autorisée."),
+    CONFLICT(HttpStatus.CONFLICT, "Conflit avec l'état actuel."),
+    DUPLICATE_VALUE(HttpStatus.CONFLICT, "Cette valeur est déjà utilisée."),
+    UNSUPPORTED_MEDIA_TYPE(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Format de requête non pris en charge."),
+    SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Erreur serveur. Veuillez réessayer."),
+
+    // Accounts
+    EMAIL_ALREADY_USED(HttpStatus.CONFLICT, "Cet email est déjà utilisé."),
+    ADMIN_REGISTRATION_FORBIDDEN(HttpStatus.FORBIDDEN, "Impossible de créer un compte administrateur."),
+    BAD_CREDENTIALS(HttpStatus.UNAUTHORIZED, "Email ou mot de passe incorrect."),
+    USER_NOT_FOUND(HttpStatus.NOT_FOUND, "Utilisateur introuvable."),
+    CLIENT_NOT_FOUND(HttpStatus.NOT_FOUND, "Client introuvable."),
+    FREELANCER_NOT_FOUND(HttpStatus.NOT_FOUND, "Freelancer introuvable."),
+    PROFILE_NOT_OWNED(HttpStatus.FORBIDDEN, "Vous ne pouvez modifier que votre propre profil."),
+    TOO_MANY_IDS(HttpStatus.BAD_REQUEST, "200 identifiants au maximum."),
+    TOO_MANY_EMAILS(HttpStatus.BAD_REQUEST, "500 emails au maximum.");
+
+    private final HttpStatus status;
+    private final String message;
+
+    ErrorCode(HttpStatus status, String message) {
+        this.status = status;
+        this.message = message;
+    }
+
+    public HttpStatus status() {
+        return status;
+    }
+
+    public String message() {
+        return message;
+    }
+
+    /** Generic code for a status that has no specific one (Spring web errors). */
+    public static ErrorCode forStatus(int status) {
+        return switch (status) {
+            case 400 -> BAD_REQUEST;
+            case 401 -> UNAUTHORIZED;
+            case 403 -> ACCESS_DENIED;
+            case 404 -> NOT_FOUND;
+            case 405 -> METHOD_NOT_ALLOWED;
+            case 409 -> CONFLICT;
+            case 415 -> UNSUPPORTED_MEDIA_TYPE;
+            default -> status >= 500 ? SERVER_ERROR : BAD_REQUEST;
+        };
+    }
+}

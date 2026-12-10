@@ -1,14 +1,14 @@
 package com.freelance.projectservice.service;
 
+import com.freelance.projectservice.exception.ApiException;
+import com.freelance.projectservice.exception.ErrorCode;
 import com.freelance.projectservice.entity.Application;
 import com.freelance.projectservice.entity.Project;
 import com.freelance.projectservice.entity.ProjectStatus;
 import com.freelance.projectservice.repository.ApplicationRepository;
 import com.freelance.projectservice.repository.ProjectRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.HashMap;
 import java.util.List;
@@ -32,10 +32,10 @@ public class ApplicationService {
     public Application applyToProject(Application application, Long freelancerId) {
         Project project = projectService.getProjectById(application.getProjectId());
         if (project.getStatus() != ProjectStatus.OPEN) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Ce projet n'accepte plus de candidatures.");
+            throw new ApiException(ErrorCode.PROJECT_NOT_OPEN);
         }
         if (applicationRepository.existsByProjectIdAndFreelancerId(project.getId(), freelancerId)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Vous avez déjà postulé à ce projet.");
+            throw new ApiException(ErrorCode.ALREADY_APPLIED);
         }
         application.setId(null);
         application.setFreelancerId(freelancerId);
@@ -57,7 +57,7 @@ public class ApplicationService {
     public Application updateApplicationStatus(Long id, String status, Long userId, boolean admin) {
         String newStatus = status.trim().toUpperCase();
         if (!ALLOWED_STATUSES.contains(newStatus)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Statut invalide. Valeurs possibles : PENDING, ACCEPTED, REJECTED.");
+            throw new ApiException(ErrorCode.APPLICATION_STATUS_INVALID);
         }
         Application application = getApplicationById(id);
         projectService.checkOwner(projectService.getProjectById(application.getProjectId()), userId, admin);
@@ -67,7 +67,7 @@ public class ApplicationService {
 
     public Application getApplicationById(Long id) {
         return applicationRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Candidature introuvable."));
+                .orElseThrow(() -> new ApiException(ErrorCode.APPLICATION_NOT_FOUND));
     }
 
     public List<Application> getAllApplications() {

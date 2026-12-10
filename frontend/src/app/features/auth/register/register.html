@@ -34,6 +34,9 @@
           @if (form.get('name')?.touched && form.get('name')?.hasError('required')) {
             <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
           }
+          @if (form.get('name')?.touched && form.get('name')?.hasError('minlength')) {
+            <mat-error>{{ 'VALIDATION.MIN_LENGTH' | translate: { count: 2 } }}</mat-error>
+          }
         </mat-form-field>
       </div>
 
@@ -56,7 +59,8 @@
         <mat-form-field appearance="outline" class="full-width">
           <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="password" />
           <mat-icon matPrefix>lock</mat-icon>
-          <button mat-icon-button matSuffix type="button" (click)="hidePassword.set(!hidePassword())">
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword.set(!hidePassword())"
+            [attr.aria-label]="(hidePassword() ? 'AUTH.SHOW_PASSWORD' : 'AUTH.HIDE_PASSWORD') | translate">
             <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
           </button>
           @if (form.get('password')?.touched && form.get('password')?.hasError('required')) {

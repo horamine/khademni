@@ -7,8 +7,8 @@
     <!-- Header -->
     <div class="page-header">
       <div class="header-left">
-        <a mat-icon-button routerLink="/client/projects" color="primary">
-          <mat-icon>arrow_back</mat-icon>
+        <a mat-icon-button routerLink="/client/projects" color="primary" [attr.aria-label]="'COMMON.BACK' | translate">
+          <mat-icon class="k-flip-rtl">arrow_back</mat-icon>
         </a>
         <div>
           <h1 class="page-title">{{ project()!.title }}</h1>
@@ -16,18 +16,18 @@
             <span class="status-pill" [style.background]="getStatusColor(project()!.status)">
               {{ 'STATUS.' + project()!.status | translate }}
             </span>
-            <span class="meta-info">Créé le {{ project()!.createdAt | date:'dd/MM/yyyy' }}</span>
+            <span class="meta-info">{{ 'PROJECTS.CREATED_ON' | translate: { date: (project()!.createdAt | localDate:'long') } }}</span>
           </div>
         </div>
       </div>
       <div class="header-actions">
         <a mat-stroked-button [routerLink]="['/client/projects', project()!.id, 'edit']">
           <mat-icon>edit</mat-icon>
-          Modifier
+          {{ 'COMMON.EDIT' | translate }}
         </a>
         <button mat-stroked-button color="warn" (click)="deleteProject()">
           <mat-icon>delete</mat-icon>
-          Supprimer
+          {{ 'COMMON.DELETE' | translate }}
         </button>
       </div>
     </div>
@@ -36,12 +36,12 @@
       <!-- Project Details -->
       <mat-card class="detail-card">
         <mat-card-header>
-          <mat-card-title>Détails du projet</mat-card-title>
+          <mat-card-title>{{ 'PROJECT_DETAIL.DETAILS' | translate }}</mat-card-title>
         </mat-card-header>
         <mat-card-content>
           <div class="detail-section">
-            <h3>Description</h3>
-            <p class="description-text">{{ project()!.description }}</p>
+            <h3>{{ 'PROJECT_FORM.DESCRIPTION' | translate }}</h3>
+            <p class="description-text" dir="auto">{{ project()!.description }}</p>
           </div>
 
           <mat-divider></mat-divider>
@@ -50,16 +50,16 @@
             <div class="detail-item">
               <mat-icon color="primary">monetization_on</mat-icon>
               <div>
-                <div class="detail-label">Budget</div>
-                <div class="detail-value">{{ project()!.budget | amount }} DT</div>
+                <div class="detail-label">{{ 'PROJECTS.BUDGET' | translate }}</div>
+                <div class="detail-value">{{ project()!.budget | amount }}</div>
               </div>
             </div>
             @if (project()!.deadline) {
               <div class="detail-item">
                 <mat-icon color="primary">event</mat-icon>
                 <div>
-                  <div class="detail-label">Deadline</div>
-                  <div class="detail-value">{{ project()!.deadline | date:'dd/MM/yyyy' }}</div>
+                  <div class="detail-label">{{ 'PROJECTS.DEADLINE' | translate }}</div>
+                  <div class="detail-value">{{ project()!.deadline | localDate:'long' }}</div>
                 </div>
               </div>
             }
@@ -68,7 +68,7 @@
           @if (project()!.requiredSkills?.length) {
             <mat-divider></mat-divider>
             <div class="detail-section">
-              <h3>Compétences requises</h3>
+              <h3>{{ 'PROJECTS.SKILLS' | translate }}</h3>
               <div class="skills-row">
                 @for (skill of project()!.requiredSkills; track skill) {
                   <span class="skill-chip">{{ skill }}</span>
@@ -83,19 +83,19 @@
       <mat-card class="applications-card">
         <mat-card-header>
           <mat-card-title>
-            Candidatures reçues
+            {{ 'PROJECT_DETAIL.APPLICATIONS' | translate }}
             <span class="count-badge">{{ applications().length }}</span>
           </mat-card-title>
           <mat-card-subtitle>
-            {{ pendingApplications().length }} en attente de traitement
+            {{ 'PROJECT_DETAIL.PENDING_COUNT' | translate: { count: pendingApplications().length } }}
           </mat-card-subtitle>
         </mat-card-header>
         <mat-card-content>
           @if (applications().length === 0) {
             <div class="empty-state">
               <mat-icon>inbox</mat-icon>
-              <p>Aucune candidature pour l'instant.</p>
-              <p class="empty-sub">Partagez votre projet pour recevoir des candidatures.</p>
+              <p>{{ 'PROJECT_DETAIL.NO_APPLICATIONS' | translate }}</p>
+              <p class="empty-sub">{{ 'PROJECT_DETAIL.NO_APPLICATIONS_SUB' | translate }}</p>
             </div>
           } @else {
             <div class="applications-list">
@@ -106,25 +106,25 @@
                       <mat-icon>person</mat-icon>
                     </div>
                     <div class="applicant-details">
-                      <div class="applicant-name">{{ app.freelancerName || ('Freelancer #' + app.freelancerId) }}</div>
-                      <div class="applicant-date">Postulé le {{ app.appliedAt | date:'dd/MM/yyyy HH:mm' }}</div>
+                      <div class="applicant-name">{{ app.freelancerName || ('COMMON.FREELANCER_N' | translate: { id: app.freelancerId }) }}</div>
+                      <div class="applicant-date">{{ 'APPLICATIONS.APPLIED_ON' | translate: { date: (app.appliedAt | localDate:'dateTime') } }}</div>
                     </div>
                     <span class="status-pill" [style.background]="getStatusColor(app.status)">
-                      {{ 'APPLICATIONS.' + app.status | translate }}
+                      {{ 'APPLICATION_STATUS.' + app.status | translate }}
                     </span>
                   </div>
 
                   @if (app.coverLetter) {
                     <div class="cover-letter">
-                      <strong>Lettre de motivation:</strong>
-                      <p>{{ app.coverLetter }}</p>
+                      <strong>{{ 'APPLICATIONS.COVER_LETTER' | translate }}</strong>
+                      <p dir="auto">{{ app.coverLetter }}</p>
                     </div>
                   }
 
                   @if (app.proposedBudget) {
                     <div class="proposed-budget">
                       <mat-icon>monetization_on</mat-icon>
-                      Budget proposé: <strong>{{ app.proposedBudget | amount }} DT</strong>
+                      {{ 'APPLICATIONS.PROPOSED_BUDGET' | translate }} <strong>{{ app.proposedBudget | amount }}</strong>
                     </div>
                   }
 
@@ -138,13 +138,13 @@
                         } @else {
                           <mat-icon>check</mat-icon>
                         }
-                        Accepter
+                        {{ 'APPLICATIONS.ACCEPT' | translate }}
                       </button>
                       <button mat-stroked-button color="warn"
                         (click)="rejectApplication(app)"
                         [disabled]="processingId() === app.id">
                         <mat-icon>close</mat-icon>
-                        Rejeter
+                        {{ 'APPLICATIONS.REJECT' | translate }}
                       </button>
                     </div>
                   }
@@ -184,8 +184,8 @@
                     <mat-icon>person</mat-icon>
                   </div>
                   <div class="fl-info">
-                    <div class="fl-name">{{ fl.name || ('Freelancer #' + fl.freelancerId) }}</div>
-                    <div class="fl-exp">{{ fl.experienceYears }} ans d'expérience</div>
+                    <div class="fl-name">{{ fl.name || ('COMMON.FREELANCER_N' | translate: { id: fl.freelancerId }) }}</div>
+                    <div class="fl-exp">{{ 'COMMON.EXPERIENCE_YEARS' | translate: { count: fl.experienceYears } }}</div>
                   </div>
                   <app-match-score-badge [score]="fl.matchScore"></app-match-score-badge>
                 </div>

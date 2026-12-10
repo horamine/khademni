@@ -1,7 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
@@ -13,16 +12,18 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslateModule } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { NotifyService } from '../../../core/services/notify.service';
+import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm-dialog';
 import { ProjectService } from '../../../core/services/project.service';
 import { Project, ProjectStatus } from '../../../core/models/project.model';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
+import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 
 @Component({
   selector: 'app-admin-projects',
   standalone: true,
   imports: [
-    AmountPipe, CommonModule, FormsModule, RouterLink,
+    AmountPipe, LocalDatePipe, CommonModule, FormsModule,
     MatCardModule, MatTableModule, MatButtonModule, MatIconModule,
     MatFormFieldModule, MatInputModule, MatSelectModule, MatChipsModule,
     MatProgressSpinnerModule, MatTooltipModule, TranslateModule
@@ -32,7 +33,8 @@ import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 })
 export class AdminProjectsComponent implements OnInit {
   private readonly projectService = inject(ProjectService);
-  private readonly toastr = inject(ToastrService);
+  private readonly notify = inject(NotifyService);
+  private readonly confirm = inject(ConfirmService);
 
   readonly loading = signal(true);
   readonly deletingId = signal<number | null>(null);
@@ -70,14 +72,18 @@ export class AdminProjectsComponent implements OnInit {
   }
 
   deleteProject(project: Project): void {
-    if (!confirm(`${project.title} ?`)) return;
+    this.confirm.ask({ message: 'PROJECTS.DELETE_CONFIRM', params: { title: project.title }, confirm: 'COMMON.DELETE', danger: true })
+      .subscribe(ok => { if (ok) this.doDelete(project); });
+  }
+
+  private doDelete(project: Project): void {
     this.deletingId.set(project.id!);
     this.projectService.delete(project.id!).subscribe({
       next: () => {
         this.projects.update(ps => ps.filter(p => p.id !== project.id));
         this.applyFilters();
         this.deletingId.set(null);
-        this.toastr.success('Projet supprimé.');
+        this.notify.success('TOAST.PROJECT_DELETED');
       },
       error: () => {
         this.deletingId.set(null);
