@@ -6,8 +6,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatDialog } from '@angular/material/dialog';
-import { ToastrService } from 'ngx-toastr';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -16,6 +14,8 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ProjectService } from '../../../core/services/project.service';
 import { Project, ProjectStatus } from '../../../core/models/project.model';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
+import { NotifyService } from '../../../core/services/notify.service';
+import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-client-projects',
@@ -30,7 +30,8 @@ import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 })
 export class ClientProjectsComponent implements OnInit {
   private readonly projectService = inject(ProjectService);
-  private readonly toastr = inject(ToastrService);
+  private readonly notify = inject(NotifyService);
+  private readonly confirm = inject(ConfirmService);
 
   readonly loading = signal(true);
   readonly deleting = signal<number | null>(null);
@@ -71,14 +72,18 @@ export class ClientProjectsComponent implements OnInit {
   }
 
   deleteProject(project: Project): void {
-    if (!confirm(`Supprimer le projet "${project.title}" ?`)) return;
+    this.confirm.ask({ message: 'PROJECTS.DELETE_CONFIRM', params: { title: project.title }, confirm: 'COMMON.DELETE', danger: true })
+      .subscribe(ok => { if (ok) this.doDelete(project); });
+  }
+
+  private doDelete(project: Project): void {
     this.deleting.set(project.id!);
     this.projectService.delete(project.id!).subscribe({
       next: () => {
         this.projects.update(ps => ps.filter(p => p.id !== project.id));
         this.applyFilters();
         this.deleting.set(null);
-        this.toastr.success('Projet supprimé.');
+        this.notify.success('TOAST.PROJECT_DELETED');
       },
       error: () => {
         this.deleting.set(null);

@@ -24,7 +24,7 @@
           </div>
           <div class="user-details">
             <div class="user-name">{{ authService.currentUser()?.name }}</div>
-            <div class="user-role">{{ authService.currentUser()?.role }}</div>
+            <div class="user-role">{{ 'ROLES.' + authService.currentUser()?.role | translate }}</div>
           </div>
         </div>
       }
@@ -67,7 +67,7 @@
 
         <button type="button" class="lang-link" (click)="themeService.toggleLang()"
           [attr.lang]="themeService.lang() === 'fr' ? 'ar' : 'fr'">
-          {{ themeService.lang() === 'fr' ? 'العربية' : 'Français' }}
+          {{ 'COMMON.OTHER_LANGUAGE' | translate }}
         </button>
 
         <button mat-icon-button class="icon-btn" (click)="themeService.toggleTheme()"
@@ -117,7 +117,7 @@
         <div class="k-nav-actions">
           <button type="button" class="lang-link" (click)="themeService.toggleLang()"
             [attr.lang]="themeService.lang() === 'fr' ? 'ar' : 'fr'">
-            {{ themeService.lang() === 'fr' ? 'العربية' : 'Français' }}
+            {{ 'COMMON.OTHER_LANGUAGE' | translate }}
           </button>
 
           <button type="button" class="theme-link" (click)="themeService.toggleTheme()"

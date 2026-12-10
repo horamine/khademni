@@ -8,7 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslateModule } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { NotifyService } from '../../../core/services/notify.service';
 import { UserService } from '../../../core/services/user.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { RatingService } from '../../../core/services/rating.service';
@@ -32,7 +32,7 @@ export class FreelancerProfileComponent implements OnInit {
   private readonly userService = inject(UserService);
   private readonly authService = inject(AuthService);
   private readonly ratingService = inject(RatingService);
-  private readonly toastr = inject(ToastrService);
+  private readonly notify = inject(NotifyService);
   private readonly fb = inject(FormBuilder);
 
   readonly loading = signal(true);
@@ -94,7 +94,7 @@ export class FreelancerProfileComponent implements OnInit {
       next: (updated) => {
         this.freelancer.set(updated);
         this.saving.set(false);
-        this.toastr.success('Profil mis à jour !');
+        this.notify.success('TOAST.PROFILE_UPDATED');
       },
       error: () => {
         this.saving.set(false);

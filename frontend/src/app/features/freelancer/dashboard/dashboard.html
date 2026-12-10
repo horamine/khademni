@@ -74,7 +74,7 @@
 
       <div class="chart-card">
         <div class="chart-title">{{ 'DASHBOARD.CHART_APP_STATUS' | translate }}</div>
-        <div class="chart-subtitle">{{ totalApplications }} {{ 'DASHBOARD.APPLICATIONS_TOTAL' | translate }}</div>
+        <div class="chart-subtitle">{{ 'DASHBOARD.APPLICATIONS_COUNT' | translate: { count: totalApplications } }}</div>
         <div style="height:200px">
           <canvas baseChart
             [data]="barChartData"
@@ -107,11 +107,11 @@
             @for (app of applications().slice(0, 5); track app.id) {
               <div class="app-item">
                 <div class="app-main">
-                  <div class="app-project">{{ 'PROJECTS.PROJECT_ID' | translate }}{{ app.projectId }}</div>
+                  <div class="app-project">{{ app.projectTitle || ('COMMON.PROJECT_N' | translate: { id: app.projectId }) }}</div>
                   <div class="app-date">{{ app.appliedAt | date:'dd/MM/yyyy' }}</div>
                 </div>
                 <span class="status-pill" [style.background]="getStatusColor(app.status)">
-                  {{ 'APPLICATIONS.' + app.status | translate }}
+                  {{ 'APPLICATION_STATUS.' + app.status | translate }}
                 </span>
               </div>
             }

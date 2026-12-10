@@ -5,7 +5,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslateModule } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { NotifyService } from '../../../core/services/notify.service';
+import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm-dialog';
 import { ContractService } from '../../../core/services/contract.service';
 import { Contract, ContractStatus } from '../../../core/models/application.model';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
@@ -23,7 +24,8 @@ import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 })
 export class FreelancerContractsComponent implements OnInit {
   private readonly contractService = inject(ContractService);
-  private readonly toastr = inject(ToastrService);
+  private readonly notify = inject(NotifyService);
+  private readonly confirm = inject(ConfirmService);
 
   readonly loading = signal(true);
   readonly contracts = signal<Contract[]>([]);
@@ -40,33 +42,45 @@ export class FreelancerContractsComponent implements OnInit {
   }
 
   acceptContract(contract: Contract): void {
-    if (!confirm('Accepter ce contrat ?')) return;
+    this.confirm.ask({ message: 'CONTRACTS.ACCEPT_CONFIRM', confirm: 'FREELANCER.CONTRACTS.ACCEPT' })
+      .subscribe(ok => { if (ok) this.doAccept(contract); });
+  }
+
+  private doAccept(contract: Contract): void {
     this.contractService.accept(contract.id!).subscribe({
       next: (updated) => {
         this.contracts.update(list => list.map(c => c.id === updated.id ? updated : c));
-        this.toastr.success('Contrat accepté !');
+        this.notify.success('TOAST.CONTRACT_ACCEPTED');
       },
       error: () => {} // message shown by errorInterceptor
     });
   }
 
   rejectContract(contract: Contract): void {
-    if (!confirm('Rejeter ce contrat ?')) return;
+    this.confirm.ask({ message: 'CONTRACTS.REJECT_CONFIRM', confirm: 'FREELANCER.CONTRACTS.REJECT', danger: true })
+      .subscribe(ok => { if (ok) this.doReject(contract); });
+  }
+
+  private doReject(contract: Contract): void {
     this.contractService.reject(contract.id!).subscribe({
       next: (updated) => {
         this.contracts.update(list => list.map(c => c.id === updated.id ? updated : c));
-        this.toastr.info('Contrat rejeté.');
+        this.notify.info('TOAST.CONTRACT_REJECTED');
       },
       error: () => {} // message shown by errorInterceptor
     });
   }
 
   cancelContract(contract: Contract): void {
-    if (!confirm('Annuler ce contrat ?')) return;
+    this.confirm.ask({ message: 'CONTRACTS.CANCEL_CONFIRM', confirm: 'CONTRACTS.CANCEL', danger: true })
+      .subscribe(ok => { if (ok) this.doCancel(contract); });
+  }
+
+  private doCancel(contract: Contract): void {
     this.contractService.cancel(contract.id!).subscribe({
       next: (updated) => {
         this.contracts.update(list => list.map(c => c.id === updated.id ? updated : c));
-        this.toastr.info('Contrat annulé.');
+        this.notify.info('TOAST.CONTRACT_CANCELLED');
       },
       error: () => {} // message shown by errorInterceptor
     });

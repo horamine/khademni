@@ -8,7 +8,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { ToastrService } from 'ngx-toastr';
+import { TranslateModule } from '@ngx-translate/core';
+import { NotifyService } from '../../../core/services/notify.service';
 import { ProjectService } from '../../../core/services/project.service';
 
 @Component({
@@ -17,7 +18,7 @@ import { ProjectService } from '../../../core/services/project.service';
   imports: [
     CommonModule, ReactiveFormsModule, RouterLink,
     MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule,
-    MatIconModule, MatProgressSpinnerModule
+    MatIconModule, MatProgressSpinnerModule, TranslateModule
   ],
   templateUrl: './create-project.html',
   styleUrl: './create-project.scss'
@@ -27,7 +28,7 @@ export class CreateProjectComponent implements OnInit {
   private readonly projectService = inject(ProjectService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  private readonly toastr = inject(ToastrService);
+  private readonly notify = inject(NotifyService);
 
   readonly loading = signal(false);
   readonly isEdit = signal(false);
@@ -57,7 +58,7 @@ export class CreateProjectComponent implements OnInit {
           });
         },
         error: () => {
-          this.toastr.success('Projet introuvable.');
+          this.notify.error('TOAST.PROJECT_NOT_FOUND');
           this.router.navigate(['/client/projects']);
         }
       });
@@ -83,8 +84,7 @@ export class CreateProjectComponent implements OnInit {
     request$.subscribe({
       next: (saved) => {
         this.loading.set(false);
-        const msg = this.isEdit() ? 'Projet mis à jour !' : 'Projet créé avec succès !';
-        this.toastr.success(msg);
+        this.notify.success(this.isEdit() ? 'TOAST.PROJECT_UPDATED' : 'TOAST.PROJECT_CREATED');
         this.router.navigate(['/client/projects', saved.id]);
       },
       error: () => {

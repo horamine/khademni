@@ -2,11 +2,11 @@
   <div class="page-header">
     <h1 class="page-title">
       <mat-icon>folder</mat-icon>
-      Mes projets
+      {{ 'PROJECTS.MY_PROJECTS' | translate }}
     </h1>
     <a mat-raised-button color="primary" routerLink="/client/create-project">
       <mat-icon>add</mat-icon>
-      Nouveau projet
+      {{ 'PROJECTS.NEW' | translate }}
     </a>
   </div>
 
@@ -15,15 +15,15 @@
     <mat-card-content>
       <div class="filters-row">
         <mat-form-field appearance="outline" class="search-field">
-          <mat-label>Rechercher</mat-label>
+          <mat-label>{{ 'COMMON.SEARCH' | translate }}</mat-label>
           <mat-icon matPrefix>search</mat-icon>
-          <input matInput [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()" placeholder="Titre, description..." />
+          <input matInput [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()" [placeholder]="'PROJECTS.SEARCH_PLACEHOLDER' | translate" />
         </mat-form-field>
         <mat-form-field appearance="outline" class="status-field">
-          <mat-label>Statut</mat-label>
+          <mat-label>{{ 'COMMON.STATUS' | translate }}</mat-label>
           <mat-select [(ngModel)]="statusFilter" (ngModelChange)="applyFilters()">
             @for (s of statuses; track s) {
-              <mat-option [value]="s">{{ (s ? 'STATUS.' + s : 'PROJECTS.ALL_STATUSES') | translate }}</mat-option>
+              <mat-option [value]="s">{{ (s ? 'STATUS.' + s : 'COMMON.ALL_STATUSES') | translate }}</mat-option>
             }
           </mat-select>
         </mat-form-field>
@@ -38,9 +38,9 @@
   } @else if (filteredProjects().length === 0) {
     <div class="empty-state">
       <mat-icon>folder_off</mat-icon>
-      <h3>Aucun projet trouvé</h3>
-      <p>Créez votre premier projet pour commencer à recevoir des candidatures.</p>
-      <a mat-raised-button color="primary" routerLink="/client/create-project">Créer un projet</a>
+      <h3>{{ 'PROJECTS.EMPTY' | translate }}</h3>
+      <p>{{ 'PROJECTS.EMPTY_CLIENT' | translate }}</p>
+      <a mat-raised-button color="primary" routerLink="/client/create-project">{{ 'PROJECTS.CREATE' | translate }}</a>
     </div>
   } @else {
     <div class="projects-grid">
@@ -49,7 +49,7 @@
           <mat-card-header>
             <mat-card-title>{{ project.title }}</mat-card-title>
             <mat-card-subtitle>
-              Créé le {{ project.createdAt | date:'dd/MM/yyyy' }}
+              {{ 'PROJECTS.CREATED_ON' | translate: { date: (project.createdAt | date:'dd/MM/yyyy') } }}
             </mat-card-subtitle>
             <div class="card-badge">
               <span class="status-pill" [style.background]="getStatusColor(project.status)">
@@ -79,11 +79,11 @@
           <mat-card-actions>
             <a mat-button color="primary" [routerLink]="['/client/projects', project.id]">
               <mat-icon>visibility</mat-icon>
-              Voir
+              {{ 'COMMON.VIEW' | translate }}
             </a>
             <a mat-button [routerLink]="['/client/projects', project.id, 'edit']">
               <mat-icon>edit</mat-icon>
-              Modifier
+              {{ 'COMMON.EDIT' | translate }}
             </a>
             <button mat-button color="warn"
               (click)="deleteProject(project)"
@@ -93,7 +93,7 @@
               } @else {
                 <mat-icon>delete</mat-icon>
               }
-              Supprimer
+              {{ 'COMMON.DELETE' | translate }}
             </button>
           </mat-card-actions>
         </mat-card>

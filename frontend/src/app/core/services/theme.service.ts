@@ -1,8 +1,11 @@
-import { Injectable, signal, effect, inject } from '@angular/core';
+import { Injectable, computed, signal, effect, inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 
 export type Theme = 'light' | 'dark';
 export type Lang = 'fr' | 'ar';
+
+/** Locale used by Intl and Angular formatting for each interface language. */
+export const LOCALES: Record<Lang, string> = { fr: 'fr-FR', ar: 'ar-TN' };
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
@@ -10,6 +13,8 @@ export class ThemeService {
 
   readonly theme = signal<Theme>(this.loadTheme());
   readonly lang = signal<Lang>(this.loadLang());
+  /** fr-FR or ar-TN, for Intl formatters. */
+  readonly locale = computed(() => LOCALES[this.lang()]);
 
   constructor() {
     effect(() => {

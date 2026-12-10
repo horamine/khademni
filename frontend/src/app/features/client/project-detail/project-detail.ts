@@ -9,7 +9,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
-import { ToastrService } from 'ngx-toastr';
+import { NotifyService } from '../../../core/services/notify.service';
+import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm-dialog';
 import { ProjectService } from '../../../core/services/project.service';
 import { ApplicationService } from '../../../core/services/application.service';
 import { ContractService } from '../../../core/services/contract.service';
@@ -40,7 +41,8 @@ export class ClientProjectDetailComponent implements OnInit {
   private readonly applicationService = inject(ApplicationService);
   private readonly contractService = inject(ContractService);
   private readonly matchService = inject(MatchService);
-  private readonly toastr = inject(ToastrService);
+  private readonly notify = inject(NotifyService);
+  private readonly confirm = inject(ConfirmService);
   private readonly dialog = inject(MatDialog);
 
   readonly loading = signal(true);
@@ -85,13 +87,17 @@ export class ClientProjectDetailComponent implements OnInit {
   }
 
   acceptApplication(app: Application): void {
-    if (!confirm(`Accepter cette candidature ? Le projet passera en "En cours".`)) return;
+    this.confirm.ask({ message: 'PROJECT_DETAIL.ACCEPT_CONFIRM', confirm: 'APPLICATIONS.ACCEPT' })
+      .subscribe(ok => { if (ok) this.doAccept(app); });
+  }
+
+  private doAccept(app: Application): void {
     this.processingId.set(app.id!);
     this.applicationService.accept(app.id!).subscribe({
       next: () => {
         this.applications.update(apps => apps.map(a => a.id === app.id ? { ...a, status: ApplicationStatus.ACCEPTED } : a));
         this.processingId.set(null);
-        this.toastr.success('Candidature acceptée !');
+        this.notify.success('TOAST.APPLICATION_ACCEPTED');
         this.projectService.updateStatus(this.project()!.id!, ProjectStatus.IN_PROGRESS).subscribe({
           next: (updated) => this.project.set(updated)
         });
@@ -103,13 +109,17 @@ export class ClientProjectDetailComponent implements OnInit {
   }
 
   rejectApplication(app: Application): void {
-    if (!confirm(`Rejeter cette candidature ?`)) return;
+    this.confirm.ask({ message: 'PROJECT_DETAIL.REJECT_CONFIRM', confirm: 'APPLICATIONS.REJECT', danger: true })
+      .subscribe(ok => { if (ok) this.doReject(app); });
+  }
+
+  private doReject(app: Application): void {
     this.processingId.set(app.id!);
     this.applicationService.reject(app.id!).subscribe({
       next: () => {
         this.applications.update(apps => apps.map(a => a.id === app.id ? { ...a, status: ApplicationStatus.REJECTED } : a));
         this.processingId.set(null);
-        this.toastr.info('Candidature rejetée.');
+        this.notify.info('TOAST.APPLICATION_REJECTED');
       },
       error: () => {
         this.processingId.set(null);
@@ -130,7 +140,7 @@ export class ClientProjectDetailComponent implements OnInit {
           endDate: result.endDate,
           payment: result.payment
         }).subscribe({
-          next: () => this.toastr.success('Contrat créé !'),
+          next: () => this.notify.success('TOAST.CONTRACT_CREATED'),
           error: () => {} // message shown by errorInterceptor
         });
       }
@@ -138,10 +148,14 @@ export class ClientProjectDetailComponent implements OnInit {
   }
 
   deleteProject(): void {
-    if (!confirm(`Supprimer le projet "${this.project()?.title}" ? Cette action est irréversible.`)) return;
+    this.confirm.ask({ message: 'PROJECTS.DELETE_CONFIRM', params: { title: this.project()?.title }, confirm: 'COMMON.DELETE', danger: true })
+      .subscribe(ok => { if (ok) this.doDelete(); });
+  }
+
+  private doDelete(): void {
     this.projectService.delete(this.project()!.id!).subscribe({
       next: () => {
-        this.toastr.success('Projet supprimé.');
+        this.notify.success('TOAST.PROJECT_DELETED');
         this.router.navigate(['/client/projects']);
       },
       error: () => {} // message shown by errorInterceptor

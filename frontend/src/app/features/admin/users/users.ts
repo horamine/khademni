@@ -9,9 +9,12 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { ToastrService } from 'ngx-toastr';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { TranslateModule } from '@ngx-translate/core';
+import { NotifyService } from '../../../core/services/notify.service';
+import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm-dialog';
 import { UserService } from '../../../core/services/user.service';
-import { User, Role } from '../../../core/models/user.model';
+import { User } from '../../../core/models/user.model';
 
 @Component({
   selector: 'app-admin-users',
@@ -19,14 +22,16 @@ import { User, Role } from '../../../core/models/user.model';
   imports: [
     CommonModule, FormsModule,
     MatCardModule, MatTableModule, MatButtonModule, MatIconModule,
-    MatFormFieldModule, MatInputModule, MatSelectModule, MatProgressSpinnerModule
+    MatFormFieldModule, MatInputModule, MatSelectModule, MatProgressSpinnerModule,
+    MatTooltipModule, TranslateModule
   ],
   templateUrl: './users.html',
   styleUrl: './users.scss'
 })
 export class AdminUsersComponent implements OnInit {
   private readonly userService = inject(UserService);
-  private readonly toastr = inject(ToastrService);
+  private readonly notify = inject(NotifyService);
+  private readonly confirm = inject(ConfirmService);
 
   readonly loading = signal(true);
   readonly deletingId = signal<number | null>(null);
@@ -65,14 +70,18 @@ export class AdminUsersComponent implements OnInit {
   }
 
   deleteUser(user: User): void {
-    if (!confirm(`Supprimer l'utilisateur "${user.name}" ? Cette action est irréversible.`)) return;
+    this.confirm.ask({ message: 'USERS.DELETE_CONFIRM', params: { name: user.name }, confirm: 'COMMON.DELETE', danger: true })
+      .subscribe(ok => { if (ok) this.doDelete(user); });
+  }
+
+  private doDelete(user: User): void {
     this.deletingId.set(user.id);
     this.userService.deleteUser(user.id).subscribe({
       next: () => {
         this.users.update(us => us.filter(u => u.id !== user.id));
         this.applyFilters();
         this.deletingId.set(null);
-        this.toastr.success('Utilisateur supprimé.');
+        this.notify.success('TOAST.USER_DELETED');
       },
       error: () => {
         this.deletingId.set(null);
@@ -90,7 +99,7 @@ export class AdminUsersComponent implements OnInit {
   }
 
   // TODO: Block user functionality (requires backend support)
-  blockUser(user: User): void {
-    this.toastr.info('Fonctionnalité de blocage non disponible (TODO backend).');
+  blockUser(): void {
+    this.notify.info('USERS.BLOCK_UNAVAILABLE');
   }
 }

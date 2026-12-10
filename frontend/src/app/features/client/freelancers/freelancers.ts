@@ -7,6 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { TranslateModule } from '@ngx-translate/core';
 import { UserService } from '../../../core/services/user.service';
 import { Freelancer } from '../../../core/models/user.model';
 
@@ -16,7 +17,7 @@ import { Freelancer } from '../../../core/models/user.model';
   imports: [
     CommonModule, FormsModule,
     MatCardModule, MatButtonModule, MatIconModule,
-    MatFormFieldModule, MatInputModule, MatProgressSpinnerModule
+    MatFormFieldModule, MatInputModule, MatProgressSpinnerModule, TranslateModule
   ],
   templateUrl: './freelancers.html',
   styleUrl: './freelancers.scss'

@@ -1,4 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
@@ -6,7 +7,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatChipsModule } from '@angular/material/chips';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ThemeService } from '../../../core/services/theme.service';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartData } from 'chart.js';
 import { countByMonth } from '../../../core/utils/chart-utils';
@@ -29,6 +31,8 @@ export class FreelancerDashboardComponent implements OnInit {
   private readonly applicationService = inject(ApplicationService);
   private readonly authService = inject(AuthService);
   private readonly matchService = inject(MatchService);
+  private readonly translate = inject(TranslateService);
+  private readonly theme = inject(ThemeService);
 
   readonly loading = signal(true);
   readonly applications = signal<Application[]>([]);
@@ -41,18 +45,7 @@ export class FreelancerDashboardComponent implements OnInit {
   get rejectedApplications(): number { return this.applications().filter(a => a.status === ApplicationStatus.REJECTED).length; }
 
   // Line chart — applications sent per month (last 6 months, real data)
-  lineChartData: ChartConfiguration<'line'>['data'] = {
-    labels: countByMonth([]).labels,
-    datasets: [{
-      data: countByMonth([]).data,
-      label: 'Candidatures',
-      borderColor: '#004E89',
-      backgroundColor: 'rgba(0,78,137,0.1)',
-      fill: true,
-      tension: 0.4,
-      pointBackgroundColor: '#004E89',
-    }]
-  };
+  lineChartData: ChartConfiguration<'line'>['data'] = { labels: [], datasets: [] };
   lineChartOptions: ChartConfiguration<'line'>['options'] = {
     responsive: true, maintainAspectRatio: false,
     plugins: { legend: { display: false } },
@@ -60,15 +53,18 @@ export class FreelancerDashboardComponent implements OnInit {
   };
 
   // Bar chart — applications by status (real data)
-  barChartData: ChartData<'bar'> = {
-    labels: ['Acceptées', 'En attente', 'Refusées'],
-    datasets: [{ data: [0, 0, 0], label: 'Candidatures', backgroundColor: ['#00B894', '#FDCB6E', '#E74C3C'] }]
-  };
+  barChartData: ChartData<'bar'> = { labels: [], datasets: [] };
   barChartOptions: ChartConfiguration<'bar'>['options'] = {
     responsive: true, maintainAspectRatio: false,
     plugins: { legend: { display: false } },
     scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
   };
+
+  constructor() {
+    this.buildCharts();
+    // Labels and month names follow a language switch.
+    this.translate.onLangChange.pipe(takeUntilDestroyed()).subscribe(() => this.buildCharts());
+  }
 
   ngOnInit(): void {
     const userId = this.authService.userId();
@@ -76,7 +72,7 @@ export class FreelancerDashboardComponent implements OnInit {
       this.applicationService.getByFreelancer(userId).subscribe({
         next: (apps) => {
           this.applications.set(apps);
-          this.updateCharts(apps);
+          this.buildCharts();
           this.loading.set(false);
         },
         error: () => this.loading.set(false)
@@ -98,17 +94,27 @@ export class FreelancerDashboardComponent implements OnInit {
     });
   }
 
-  private updateCharts(apps: Application[]): void {
-    const perMonth = countByMonth(apps.map(a => a.appliedAt));
+  private buildCharts(): void {
+    const t = (key: string) => this.translate.instant(key);
+    const perMonth = countByMonth(this.applications().map(a => a.appliedAt), 6, this.theme.locale());
     this.lineChartData = {
       labels: perMonth.labels,
-      datasets: [{ ...this.lineChartData.datasets[0], data: perMonth.data }]
+      datasets: [{
+        data: perMonth.data,
+        label: t('DASHBOARD.CHART_APPLICATIONS'),
+        borderColor: '#004E89',
+        backgroundColor: 'rgba(0,78,137,0.1)',
+        fill: true,
+        tension: 0.4,
+        pointBackgroundColor: '#004E89',
+      }]
     };
     this.barChartData = {
-      ...this.barChartData,
+      labels: [t('APPLICATION_STATUS.ACCEPTED'), t('APPLICATION_STATUS.PENDING'), t('APPLICATION_STATUS.REJECTED')],
       datasets: [{
-        ...this.barChartData.datasets[0],
-        data: [this.acceptedApplications, this.pendingApplications, this.rejectedApplications]
+        data: [this.acceptedApplications, this.pendingApplications, this.rejectedApplications],
+        label: t('DASHBOARD.CHART_APPLICATIONS'),
+        backgroundColor: ['#00B894', '#FDCB6E', '#E74C3C']
       }]
     };
   }

@@ -37,7 +37,7 @@ import { toLocalIsoDate } from '../../../core/adapters/dd-mm-yyyy-date-adapter';
           <mat-datepicker #endPicker></mat-datepicker>
         </mat-form-field>
         <mat-form-field appearance="outline" class="full-width">
-          <mat-label>{{ 'CONTRACTS.PAYMENT' | translate }} (DT)</mat-label>
+          <mat-label>{{ 'CONTRACTS.PAYMENT_DT' | translate }}</mat-label>
           <mat-icon matPrefix>monetization_on</mat-icon>
           <input matInput type="number" formControlName="payment" min="1" />
         </mat-form-field>
