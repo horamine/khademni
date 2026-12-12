@@ -47,25 +47,25 @@
     <mat-card class="table-card">
       <mat-card-content>
         <div class="table-responsive">
-          <table mat-table [dataSource]="filtered()" class="admin-table">
+          <table mat-table [dataSource]="filtered()" class="admin-table k-cards-mobile">
             <ng-container matColumnDef="id">
               <th mat-header-cell *matHeaderCellDef>{{ 'ADMIN.PROJECTS.ID' | translate }}</th>
-              <td mat-cell *matCellDef="let p">#{{ p.id }}</td>
+              <td mat-cell *matCellDef="let p" [attr.data-label]="'ADMIN.PROJECTS.ID' | translate">#{{ p.id }}</td>
             </ng-container>
 
             <ng-container matColumnDef="title">
               <th mat-header-cell *matHeaderCellDef>{{ 'ADMIN.PROJECTS.TITLE_COL' | translate }}</th>
-              <td mat-cell *matCellDef="let p" class="title-cell">{{ p.title }}</td>
+              <td mat-cell *matCellDef="let p" [attr.data-label]="'ADMIN.PROJECTS.TITLE_COL' | translate" class="title-cell">{{ p.title }}</td>
             </ng-container>
 
             <ng-container matColumnDef="clientId">
               <th mat-header-cell *matHeaderCellDef>{{ 'ADMIN.PROJECTS.CLIENT' | translate }}</th>
-              <td mat-cell *matCellDef="let p">{{ p.clientId ? ('COMMON.CLIENT_N' | translate: { id: p.clientId }) : '—' }}</td>
+              <td mat-cell *matCellDef="let p" [attr.data-label]="'ADMIN.PROJECTS.CLIENT' | translate">{{ p.clientId ? ('COMMON.CLIENT_N' | translate: { id: p.clientId }) : '—' }}</td>
             </ng-container>
 
             <ng-container matColumnDef="status">
               <th mat-header-cell *matHeaderCellDef>{{ 'ADMIN.PROJECTS.STATUS' | translate }}</th>
-              <td mat-cell *matCellDef="let p">
+              <td mat-cell *matCellDef="let p" [attr.data-label]="'ADMIN.PROJECTS.STATUS' | translate">
                 <span class="status-chip" [style.background]="getStatusColor(p.status)">
                   {{ 'STATUS.' + p.status | translate }}
                 </span>
@@ -74,17 +74,17 @@
 
             <ng-container matColumnDef="budget">
               <th mat-header-cell *matHeaderCellDef>{{ 'ADMIN.PROJECTS.BUDGET' | translate }}</th>
-              <td mat-cell *matCellDef="let p">{{ p.budget | amount }}</td>
+              <td mat-cell *matCellDef="let p" [attr.data-label]="'ADMIN.PROJECTS.BUDGET' | translate">{{ p.budget | amount }}</td>
             </ng-container>
 
             <ng-container matColumnDef="createdAt">
               <th mat-header-cell *matHeaderCellDef>{{ 'ADMIN.PROJECTS.CREATED_AT' | translate }}</th>
-              <td mat-cell *matCellDef="let p">{{ p.createdAt | localDate }}</td>
+              <td mat-cell *matCellDef="let p" [attr.data-label]="'ADMIN.PROJECTS.CREATED_AT' | translate">{{ p.createdAt | localDate }}</td>
             </ng-container>
 
             <ng-container matColumnDef="actions">
               <th mat-header-cell *matHeaderCellDef>{{ 'ADMIN.PROJECTS.ACTIONS' | translate }}</th>
-              <td mat-cell *matCellDef="let p">
+              <td mat-cell *matCellDef="let p" [attr.data-label]="'ADMIN.PROJECTS.ACTIONS' | translate" class="k-cell-actions">
                 <div class="action-btns">
                   <button mat-icon-button color="primary"
                     [matTooltip]="'COMMON.DELETE' | translate" [attr.aria-label]="'COMMON.DELETE' | translate"

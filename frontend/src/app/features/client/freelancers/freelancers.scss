@@ -72,6 +72,10 @@
   .filter-end { grid-column: auto; flex-wrap: wrap; }
 }
 
+@media (max-width: 767.98px) {
+  .reset { min-height: 44px; padding: 0 8px; }
+}
+
 .count { margin: 24px 0 12px; color: var(--text-muted); }
 
 .cards {

@@ -36,17 +36,17 @@
     <mat-card class="table-card">
       <mat-card-content>
         <div class="table-container">
-          <table mat-table [dataSource]="filtered()" class="users-table">
+          <table mat-table [dataSource]="filtered()" class="users-table k-cards-mobile">
             <!-- ID -->
             <ng-container matColumnDef="id">
               <th mat-header-cell *matHeaderCellDef>#</th>
-              <td mat-cell *matCellDef="let user">{{ user.id }}</td>
+              <td mat-cell *matCellDef="let user" data-label="#">{{ user.id }}</td>
             </ng-container>
 
             <!-- Name -->
             <ng-container matColumnDef="name">
               <th mat-header-cell *matHeaderCellDef>{{ 'USERS.NAME' | translate }}</th>
-              <td mat-cell *matCellDef="let user">
+              <td mat-cell *matCellDef="let user" [attr.data-label]="'USERS.NAME' | translate">
                 <div class="user-name-cell">
                   <div class="user-avatar">{{ user.name.charAt(0).toUpperCase() }}</div>
                   {{ user.name }}
@@ -57,13 +57,13 @@
             <!-- Email -->
             <ng-container matColumnDef="email">
               <th mat-header-cell *matHeaderCellDef>{{ 'USERS.EMAIL' | translate }}</th>
-              <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+              <td mat-cell *matCellDef="let user" [attr.data-label]="'USERS.EMAIL' | translate">{{ user.email }}</td>
             </ng-container>
 
             <!-- Role -->
             <ng-container matColumnDef="role">
               <th mat-header-cell *matHeaderCellDef>{{ 'USERS.ROLE' | translate }}</th>
-              <td mat-cell *matCellDef="let user">
+              <td mat-cell *matCellDef="let user" [attr.data-label]="'USERS.ROLE' | translate">
                 <span class="role-pill" [style.background]="getRoleColor(user.role)">
                   {{ 'ROLES.' + user.role | translate }}
                 </span>
@@ -73,13 +73,13 @@
             <!-- Created At -->
             <ng-container matColumnDef="createdAt">
               <th mat-header-cell *matHeaderCellDef>{{ 'USERS.JOINED' | translate }}</th>
-              <td mat-cell *matCellDef="let user">{{ user.createdAt | localDate }}</td>
+              <td mat-cell *matCellDef="let user" [attr.data-label]="'USERS.JOINED' | translate">{{ user.createdAt | localDate }}</td>
             </ng-container>
 
             <!-- Actions -->
             <ng-container matColumnDef="actions">
               <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.ACTIONS' | translate }}</th>
-              <td mat-cell *matCellDef="let user">
+              <td mat-cell *matCellDef="let user" [attr.data-label]="'COMMON.ACTIONS' | translate" class="k-cell-actions">
                 <button mat-icon-button (click)="blockUser()" color="warn"
                   [matTooltip]="'USERS.BLOCK' | translate" [attr.aria-label]="'USERS.BLOCK' | translate">
                   <mat-icon>block</mat-icon>

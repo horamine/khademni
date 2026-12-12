@@ -763,6 +763,86 @@ a[mat-flat-button]:active {
   .stats-grid { grid-template-columns: 1fr; }
 }
 
+/* ─── Téléphone (moins de 768 px) ─── */
+@media (max-width: 767.98px) {
+  /* Filet de sécurité : rien ne déborde sur le côté (clip garde la barre « sticky ») */
+  html, body { overflow-x: clip; }
+
+  /* Cibles tactiles d'au moins 44 px */
+  html {
+    --mat-button-filled-container-height: 44px;
+    --mat-button-outlined-container-height: 44px;
+    --mat-button-protected-container-height: 44px;
+    --mat-button-text-container-height: 44px;
+    --mat-button-tonal-container-height: 44px;
+    --mat-icon-button-state-layer-size: 44px;
+  }
+  .mat-mdc-icon-button.mat-mdc-button-base { padding: 10px; }
+  .k-btn { min-height: 44px; }
+
+  /* Dialogues en plein écran */
+  .cdk-overlay-pane.mat-mdc-dialog-panel {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh;
+    max-height: 100dvh !important;
+  }
+  .mat-mdc-dialog-container .mdc-dialog__surface { border-radius: 0 !important; }
+  .mat-mdc-dialog-container .mat-mdc-dialog-content { max-height: none; flex: 1; }
+
+  /* Formulaires sur une colonne */
+  .form-row, .filters-row { flex-direction: column; align-items: stretch !important; }
+  .form-row > *, .filters-row > * { width: 100%; min-width: 0 !important; flex: 1 1 auto !important; }
+
+  /* Tableaux : une carte par ligne, chaque valeur précédée de sa colonne */
+  .table-container:has(> .k-cards-mobile) { overflow: visible; }
+  table.k-cards-mobile {
+    display: block;
+    min-width: 0 !important;
+    width: 100%;
+    background: transparent !important;
+
+    thead { display: none; }
+    tbody { display: flex; flex-direction: column; gap: 12px; }
+
+    tr.mat-mdc-row {
+      display: block;
+      height: auto;
+      padding: 8px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    td.mat-mdc-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0 !important;
+      max-width: none !important;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      text-align: end;
+      overflow-wrap: anywhere;
+
+      &:last-child { border-bottom: none; }
+
+      &::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-align: start;
+      }
+
+      &.k-cell-actions { justify-content: flex-end; }
+      &.k-cell-actions::before { content: none; }
+    }
+  }
+}
+
 /* ─── Reduced motion ─── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
