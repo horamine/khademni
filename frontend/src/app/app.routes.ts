@@ -34,6 +34,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/auth/register/register').then((m) => m.RegisterComponent)
       },
+      // The standard of each métier and the promotion in progress, readable without an account
+      {
+        path: 'standard',
+        loadComponent: () =>
+          import('./features/selection/standard/standard').then((m) => m.StandardComponent)
+      },
       // Public profile of a freelancer, readable without an account (the CV stays for companies)
       {
         path: 'freelancers/:id',

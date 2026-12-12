@@ -144,7 +144,7 @@
         <app-logo [size]="24" />
 
         <div class="k-nav-links">
-          <a routerLink="/" fragment="standard">{{ 'NAV.STANDARD' | translate }}</a>
+          <a routerLink="/standard" routerLinkActive="current">{{ 'NAV.STANDARD' | translate }}</a>
           <a routerLink="/" fragment="membres">{{ 'NAV.MEMBERS' | translate }}</a>
           <a routerLink="/" fragment="entreprises">{{ 'NAV.COMPANIES' | translate }}</a>
         </div>
@@ -169,7 +169,7 @@
             <mat-icon>menu</mat-icon>
           </button>
           <mat-menu #publicMenu="matMenu">
-            <a mat-menu-item routerLink="/" fragment="standard">{{ 'NAV.STANDARD' | translate }}</a>
+            <a mat-menu-item routerLink="/standard">{{ 'NAV.STANDARD' | translate }}</a>
             <a mat-menu-item routerLink="/" fragment="membres">{{ 'NAV.MEMBERS' | translate }}</a>
             <a mat-menu-item routerLink="/" fragment="entreprises">{{ 'NAV.COMPANIES' | translate }}</a>
             <mat-divider></mat-divider>
