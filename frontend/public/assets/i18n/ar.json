@@ -476,7 +476,13 @@
     "PROJECT_DEADLINE_PAST": "لا يمكن أن يكون الموعد النهائي في الماضي.",
     "TRADE_NOT_FOUND": "المهنة غير موجودة.",
     "TRADE_CODE_USED": "رمز المهنة هذا مستعمل من قبل.",
-    "CRITERION_NOT_FOUND": "المعيار غير موجود."
+    "CRITERION_NOT_FOUND": "المعيار غير موجود.",
+    "PROMOTION_NOT_FOUND": "الدفعة غير موجودة.",
+    "NO_OPEN_PROMOTION": "لا توجد دفعة مفتوحة حاليًا. عُد عند الافتتاح القادم.",
+    "PROMOTION_DATES_INVALID": "يجب أن يكون تاريخ الغلق بعد تاريخ الافتتاح.",
+    "PROMOTION_NAME_USED": "اسم الدفعة هذا مستعمل من قبل.",
+    "PROMOTION_PERIOD_OVERLAP": "توجد دفعة أخرى مفتوحة في هذه الفترة: دفعة واحدة فقط في كلّ مرّة.",
+    "PROMOTION_PLACES_INVALID": "يجب أن يكون لكلّ مهنة في الدفعة مقعد واحد على الأقلّ."
   },
   "COMMON": {
     "SAVE": "حفظ",

@@ -476,7 +476,13 @@
     "PROJECT_DEADLINE_PAST": "La date limite ne peut pas être dans le passé.",
     "TRADE_NOT_FOUND": "Métier introuvable.",
     "TRADE_CODE_USED": "Ce code de métier est déjà utilisé.",
-    "CRITERION_NOT_FOUND": "Critère introuvable."
+    "CRITERION_NOT_FOUND": "Critère introuvable.",
+    "PROMOTION_NOT_FOUND": "Promotion introuvable.",
+    "NO_OPEN_PROMOTION": "Aucune promotion n'est ouverte en ce moment. Reviens à la prochaine ouverture.",
+    "PROMOTION_DATES_INVALID": "La date de clôture doit être après la date d'ouverture.",
+    "PROMOTION_NAME_USED": "Ce nom de promotion est déjà utilisé.",
+    "PROMOTION_PERIOD_OVERLAP": "Une autre promotion est ouverte sur cette période : une seule à la fois.",
+    "PROMOTION_PLACES_INVALID": "Chaque métier de la promotion doit avoir au moins une place."
   },
   "COMMON": {
     "SAVE": "Enregistrer",

@@ -38,6 +38,7 @@ public class SecurityConfig {
                                 "/api/freelancers/*/realisations/*/image").permitAll()
                         // Selection: métiers and their standard are public
                         .requestMatchers(HttpMethod.GET, "/api/selection/trades", "/api/selection/trades/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/selection/promotions", "/api/selection/promotions/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

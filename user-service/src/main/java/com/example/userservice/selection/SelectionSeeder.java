@@ -3,15 +3,21 @@ package com.example.userservice.selection;
 import com.example.userservice.selection.entity.Criterion;
 import com.example.userservice.selection.entity.ProofType;
 import com.example.userservice.selection.entity.Trade;
+import com.example.userservice.selection.entity.Promotion;
 import com.example.userservice.selection.repository.CriterionRepository;
+import com.example.userservice.selection.repository.PromotionRepository;
 import com.example.userservice.selection.repository.TradeRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Clock;
+import java.time.LocalDate;
 
 import static com.example.userservice.selection.entity.ProofType.FILE;
 import static com.example.userservice.selection.entity.ProofType.LINK;
@@ -27,6 +33,12 @@ public class SelectionSeeder implements ApplicationRunner {
 
     private final TradeRepository tradeRepository;
     private final CriterionRepository criterionRepository;
+    private final PromotionRepository promotionRepository;
+    private final Clock clock;
+
+    /** Opens a first promotion (Djerba) on an empty database; off in the tests. */
+    @Value("${selection.seed-promotion:true}")
+    private boolean seedPromotion;
 
     private Trade current;
     private int position;
@@ -36,6 +48,9 @@ public class SelectionSeeder implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         if (tradeRepository.count() == 0) {
             seedTrades();
+        }
+        if (seedPromotion && promotionRepository.count() == 0) {
+            seedPromotion();
         }
     }
 
@@ -120,6 +135,18 @@ public class SelectionSeeder implements ApplicationRunner {
                 "ردّك العلني على تعليق سلبي، بالدارجة أو بالفرنسية.", TEXT);
 
         log.info("Selection: 5 métiers and their standard created");
+    }
+
+    /** Djerba, open for 60 days from the first start, 10 places per métier. */
+    private void seedPromotion() {
+        LocalDate today = LocalDate.now(clock);
+        Promotion promotion = new Promotion();
+        promotion.setName("Djerba");
+        promotion.setOpensOn(today);
+        promotion.setClosesOn(today.plusDays(60));
+        tradeRepository.findByActiveTrueOrderByIdAsc().forEach(t -> promotion.getPlaces().put(t.getId(), 10));
+        promotionRepository.save(promotion);
+        log.info("Selection: promotion Djerba open until {}", promotion.getClosesOn());
     }
 
     private void trade(String code, String nameFr, String nameAr) {

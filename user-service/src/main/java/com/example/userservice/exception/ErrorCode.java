@@ -55,7 +55,15 @@ public enum ErrorCode {
     TRADE_CODE_USED(HttpStatus.CONFLICT, "Ce code de métier est déjà utilisé."),
 
     // Selection: standard
-    CRITERION_NOT_FOUND(HttpStatus.NOT_FOUND, "Critère introuvable.");
+    CRITERION_NOT_FOUND(HttpStatus.NOT_FOUND, "Critère introuvable."),
+
+    // Selection: promotions
+    PROMOTION_NOT_FOUND(HttpStatus.NOT_FOUND, "Promotion introuvable."),
+    NO_OPEN_PROMOTION(HttpStatus.NOT_FOUND, "Aucune promotion n'est ouverte en ce moment."),
+    PROMOTION_DATES_INVALID(HttpStatus.BAD_REQUEST, "La date de clôture doit être après la date d'ouverture."),
+    PROMOTION_NAME_USED(HttpStatus.CONFLICT, "Ce nom de promotion est déjà utilisé."),
+    PROMOTION_PERIOD_OVERLAP(HttpStatus.CONFLICT, "Une autre promotion est ouverte sur cette période."),
+    PROMOTION_PLACES_INVALID(HttpStatus.BAD_REQUEST, "Chaque métier doit avoir au moins une place.");
 
     private final HttpStatus status;
     private final String message;
