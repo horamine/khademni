@@ -192,7 +192,10 @@
     "SEND": "Envoyer ma candidature",
     "SENT": "Candidature envoyée",
     "APPLY": "Postuler",
-    "DEADLINE_ON": "Date limite : {{date}}"
+    "DEADLINE_ON": "Date limite : {{date}}",
+    "JOIN": "Rejoindre Khademni",
+    "JOIN_HINT": "Seuls les membres admis par la sélection postulent aux missions. Prouve ton niveau sur le standard de ton métier, et les entreprises sauront à quoi s'attendre.",
+    "SEE_STANDARD": "Voir le standard"
   },
   "APPLICATIONS": {
     "MY_APPLICATIONS": "Mes candidatures",

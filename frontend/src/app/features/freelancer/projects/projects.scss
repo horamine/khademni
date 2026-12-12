@@ -140,3 +140,18 @@ mat-card-actions {
   top: 44px;
   inset-inline-end: 16px;
 }
+
+/* Non-membre : invitation à rejoindre Khademni */
+.join-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  border-inline-start: 4px solid var(--k-safran);
+  background: var(--surface);
+
+  p { flex: 1 1 280px; margin: 0; }
+}

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -15,6 +15,7 @@ import { ProjectService } from '../../../core/services/project.service';
 import { ApplicationService } from '../../../core/services/application.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { MatchService } from '../../../core/services/match.service';
+import { SelectionService } from '../../../core/services/selection.service';
 import { Project } from '../../../core/models/project.model';
 import { RecommendedProject } from '../../../core/models/match.model';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
@@ -41,6 +42,13 @@ export class FreelancerProjectsComponent implements OnInit {
   private readonly matchService = inject(MatchService);
   private readonly notify = inject(NotifyService);
   private readonly fb = inject(FormBuilder);
+  private readonly selection = inject(SelectionService);
+
+  /** Only members admitted by the selection apply; the others are invited to join (undefined: still loading). */
+  readonly member = computed(() => {
+    const m = this.selection.myMembership();
+    return m === undefined ? undefined : !!m;
+  });
 
   readonly loading = signal(true);
   readonly projects = signal<Project[]>([]);
@@ -59,6 +67,8 @@ export class FreelancerProjectsComponent implements OnInit {
   activeApplyProjectId = signal<number | null>(null);
 
   ngOnInit(): void {
+    const userId = this.authService.userId();
+    if (userId) this.selection.loadMyMembership(userId).subscribe();
     this.projectService.getOpen().subscribe({
       next: (projects) => {
         this.projects.set(projects);
