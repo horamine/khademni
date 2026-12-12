@@ -7,6 +7,7 @@ import com.freelance.projectservice.dto.CreateContractRequest;
 import com.freelance.projectservice.entity.Application;
 import com.freelance.projectservice.entity.Contract;
 import com.freelance.projectservice.entity.ContractStatus;
+import com.freelance.projectservice.entity.NotificationType;
 import com.freelance.projectservice.entity.Project;
 import com.freelance.projectservice.entity.ProjectStatus;
 import com.freelance.projectservice.repository.ApplicationRepository;
@@ -32,6 +33,8 @@ public class ContractService {
     private final ApplicationRepository applicationRepository;
     private final ProjectRepository projectRepository;
     private final UserNameClient userNameClient;
+    private final ConversationService conversationService;
+    private final NotificationService notificationService;
 
     public ContractDto createContract(CreateContractRequest req, Long clientId) {
         Application application = applicationRepository.findById(req.getApplicationId())
@@ -77,7 +80,11 @@ public class ContractService {
         }
 
         Contract saved = contractRepository.save(contract);
-        return toDto(saved);
+        conversationService.linkContract(saved);
+        ContractDto dto = toDto(saved);
+        notificationService.notify(dto.getFreelancerId(), NotificationType.CONTRACT_PROPOSED,
+                "/freelancer/contracts", dto.getProjectTitle(), dto.getClientName());
+        return dto;
     }
 
     public ContractDto acceptContract(Long id, Long freelancerId) {
@@ -90,7 +97,10 @@ public class ContractService {
         }
         contract.setStatus(ContractStatus.ACTIVE);
         contract.setUpdatedAt(LocalDateTime.now());
-        return toDto(contractRepository.save(contract));
+        ContractDto accepted = toDto(contractRepository.save(contract));
+        notificationService.notify(accepted.getClientId(), NotificationType.CONTRACT_ACCEPTED,
+                "/client/contracts", accepted.getProjectTitle(), accepted.getFreelancerName());
+        return accepted;
     }
 
     public ContractDto rejectContract(Long id, Long freelancerId) {
@@ -123,7 +133,10 @@ public class ContractService {
             projectRepository.save(project);
         });
 
-        return toDto(contractRepository.save(contract));
+        ContractDto completed = toDto(contractRepository.save(contract));
+        notificationService.notify(completed.getFreelancerId(), NotificationType.CONTRACT_COMPLETED,
+                "/freelancer/contracts", completed.getProjectTitle(), completed.getClientName());
+        return completed;
     }
 
     public ContractDto cancelContract(Long id, Long userId) {

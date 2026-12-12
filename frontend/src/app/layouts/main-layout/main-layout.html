@@ -41,6 +41,12 @@
             @if (!sidenavCollapsed()) {
               <span matListItemTitle>{{ item.labelKey | translate }}</span>
             }
+            @if (item.route === '/messages' && messaging.unreadTotal() > 0) {
+              <span matListItemMeta class="nav-badge" [class.mini]="sidenavCollapsed()"
+                [attr.aria-label]="'MESSAGES.UNREAD' | translate: { count: messaging.unreadTotal() }">
+                {{ messaging.unreadTotal() > 99 ? '99+' : messaging.unreadTotal() }}
+              </span>
+            }
           </a>
         }
       </mat-nav-list>
@@ -69,6 +75,8 @@
           [attr.lang]="themeService.lang() === 'fr' ? 'ar' : 'fr'">
           {{ 'COMMON.OTHER_LANGUAGE' | translate }}
         </button>
+
+        <app-notification-bell />
 
         <button mat-icon-button class="icon-btn" (click)="themeService.toggleTheme()"
           [attr.aria-label]="themeService.theme() === 'dark' ? ('COMMON.LIGHT_MODE' | translate) : ('COMMON.DARK_MODE' | translate)"

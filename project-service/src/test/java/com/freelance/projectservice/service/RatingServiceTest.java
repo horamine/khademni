@@ -38,6 +38,7 @@ class RatingServiceTest {
 
     private RatingRepository ratingRepository;
     private RatingSummaryPublisher publisher;
+    private NotificationService notificationService;
     private RatingService service;
     private Contract contract;
 
@@ -48,7 +49,9 @@ class RatingServiceTest {
         ProjectRepository projectRepository = mock(ProjectRepository.class);
         UserNameClient userNameClient = mock(UserNameClient.class);
         publisher = mock(RatingSummaryPublisher.class);
-        service = new RatingService(ratingRepository, contractRepository, projectRepository, userNameClient, publisher);
+        notificationService = mock(NotificationService.class);
+        service = new RatingService(ratingRepository, contractRepository, projectRepository, userNameClient, publisher,
+                notificationService);
 
         contract = new Contract();
         contract.setId(20L);

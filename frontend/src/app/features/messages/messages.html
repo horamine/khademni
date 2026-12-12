@@ -1,0 +1,128 @@
+<div class="messages-page" [class.thread-open]="activeId() !== null">
+  <!-- ═══ Conversations ═══ -->
+  <aside class="conv-panel" [attr.aria-label]="'MESSAGES.LIST_LABEL' | translate">
+    <header class="conv-head">
+      <h1 class="conv-title">{{ 'MESSAGES.TITLE' | translate }}</h1>
+      @if (!realtime.connected()) {
+        <span class="conn-state" role="status">
+          <span class="conn-dot"></span>{{ 'MESSAGES.RECONNECTING' | translate }}
+        </span>
+      }
+    </header>
+
+    @if (loadingList()) {
+      <div class="center"><mat-spinner diameter="36"></mat-spinner></div>
+    } @else if (conversations().length === 0) {
+      <p class="conv-empty">{{ (isFreelancer() ? 'MESSAGES.EMPTY_LIST_FREELANCER' : 'MESSAGES.EMPTY_LIST_CLIENT') | translate }}</p>
+    } @else {
+      <ul class="conv-list">
+        @for (c of conversations(); track c.id) {
+          <li>
+            <a class="conv-item" [routerLink]="['/messages', c.id]" [class.active]="c.id === activeId()"
+              [class.unread]="c.unreadCount > 0"
+              [attr.aria-current]="c.id === activeId() ? 'page' : null">
+              <span class="conv-avatar" aria-hidden="true">{{ otherName(c).charAt(0).toUpperCase() }}</span>
+              <span class="conv-main">
+                <span class="conv-line">
+                  <span class="conv-name">{{ otherName(c) }}</span>
+                  @if (c.lastMessageAt) {
+                    <span class="conv-date">{{ c.lastMessageAt | localDate:'short' }}</span>
+                  }
+                </span>
+                <span class="conv-project">{{ c.projectTitle }}</span>
+                <span class="conv-line">
+                  <span class="conv-preview" dir="auto">
+                    @if (c.lastMessagePreview) {
+                      @if (c.lastSenderId === me()) { {{ 'MESSAGES.YOU_PREFIX' | translate }} }{{ c.lastMessagePreview }}
+                    } @else {
+                      <em>{{ 'MESSAGES.NO_MESSAGE_YET' | translate }}</em>
+                    }
+                  </span>
+                  @if (c.unreadCount > 0) {
+                    <span class="conv-badge" [attr.aria-label]="'MESSAGES.UNREAD' | translate: { count: c.unreadCount }">
+                      {{ c.unreadCount }}
+                    </span>
+                  }
+                </span>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  </aside>
+
+  <!-- ═══ Fil de discussion ═══ -->
+  <section class="thread-panel">
+    @if (activeId() !== null && active(); as c) {
+      <header class="thread-head">
+        <a class="back-link" routerLink="/messages" [attr.aria-label]="'MESSAGES.BACK' | translate">
+          <mat-icon class="k-flip-rtl">arrow_back</mat-icon>
+        </a>
+        <div class="thread-who">
+          <h2 class="thread-name">{{ otherName(c) }}</h2>
+          <p class="thread-project">
+            {{ 'MESSAGES.ABOUT' | translate: { title: c.projectTitle ?? '' } }}
+            @if (c.contractId) {
+              <span class="thread-tag">{{ 'MESSAGES.CONTRACT' | translate }}</span>
+            } @else {
+              <span class="thread-tag">{{ 'MESSAGES.APPLICATION' | translate }}</span>
+            }
+          </p>
+        </div>
+      </header>
+
+      <div class="thread-scroll" #scroller role="log" aria-live="polite" [attr.aria-label]="'MESSAGES.THREAD_LABEL' | translate">
+        @if (hasMore()) {
+          <button type="button" class="k-btn k-btn-outline k-btn-sm older-btn" (click)="loadOlder()" [disabled]="loadingOlder()">
+            {{ 'MESSAGES.LOAD_OLDER' | translate }}
+          </button>
+        }
+        @if (loadingThread()) {
+          <div class="center"><mat-spinner diameter="32"></mat-spinner></div>
+        } @else if (messages().length === 0) {
+          <p class="thread-empty">{{ (isFreelancer() ? 'MESSAGES.EMPTY_THREAD_FREELANCER' : 'MESSAGES.EMPTY_THREAD_CLIENT') | translate }}</p>
+        }
+        @for (m of messages(); track m.id) {
+          <div class="msg" [class.mine]="isMine(m)" [class.team]="isTeam(m, c)">
+            <span class="msg-who">{{ senderLabel(m, c) }}</span>
+            <div class="msg-body">
+              <p class="msg-text" dir="auto">{{ m.content }}</p>
+              <span class="msg-meta">
+                <time [attr.datetime]="m.sentAt">{{ m.sentAt | localDate:'dateTime' }}</time>
+                @if (m.id === lastMineId()) {
+                  · {{ (m.readAt ? 'MESSAGES.READ' : 'MESSAGES.SENT') | translate }}
+                }
+              </span>
+            </div>
+          </div>
+        }
+      </div>
+
+      <form class="composer" (ngSubmit)="send()">
+        <label class="sr-only" for="message-input">{{ 'MESSAGES.INPUT_LABEL' | translate }}</label>
+        <textarea id="message-input" name="content" rows="2"
+          [ngModel]="draft()" (ngModelChange)="draft.set($event)"
+          (keydown)="onKeydown($event)"
+          [attr.maxlength]="maxLength"
+          [placeholder]="(isFreelancer() ? 'MESSAGES.PLACEHOLDER_FREELANCER' : 'MESSAGES.PLACEHOLDER_CLIENT') | translate"></textarea>
+        <div class="composer-side">
+          @if (remaining() < 200) {
+            <span class="chars-left" [class.over]="remaining() < 0">{{ 'MESSAGES.CHARS_LEFT' | translate: { count: remaining() } }}</span>
+          }
+          <button type="submit" class="k-btn k-btn-primary k-btn-sm send-btn"
+            [disabled]="sending() || !draft().trim() || remaining() < 0">
+            {{ 'MESSAGES.SEND' | translate }}
+          </button>
+        </div>
+      </form>
+    } @else {
+      <div class="thread-none">
+        <div class="exchange">
+          <div class="exchange-row"><span class="exchange-who">{{ 'MESSAGES.YOU' | translate }}</span><span class="exchange-text">{{ 'MESSAGES.INTRO_YOU' | translate }}</span></div>
+          <div class="exchange-row khademni"><span class="exchange-who">{{ 'MESSAGES.KHADEMNI' | translate }}</span><span class="exchange-text">{{ (isFreelancer() ? 'MESSAGES.INTRO_KHADEMNI_FREELANCER' : 'MESSAGES.INTRO_KHADEMNI_CLIENT') | translate }}</span></div>
+        </div>
+      </div>
+    }
+  </section>
+</div>

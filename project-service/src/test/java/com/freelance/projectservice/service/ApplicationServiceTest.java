@@ -31,6 +31,8 @@ class ApplicationServiceTest {
     private ApplicationRepository applicationRepository;
     private ProjectService projectService;
     private ApplicationService service;
+    private ConversationService conversationService;
+    private NotificationService notificationService;
     private Project project;
 
     @BeforeEach
@@ -40,7 +42,10 @@ class ApplicationServiceTest {
         ProjectRepository projectRepository = mock(ProjectRepository.class);
         UserNameClient userNameClient = mock(UserNameClient.class);
         when(userNameClient.namesOf(anyCollection())).thenReturn(Map.of(FREELANCER_ID, "Karim Freelance"));
-        service = new ApplicationService(applicationRepository, projectService, projectRepository, userNameClient);
+        conversationService = mock(ConversationService.class);
+        notificationService = mock(NotificationService.class);
+        service = new ApplicationService(applicationRepository, projectService, projectRepository, userNameClient,
+                conversationService, notificationService);
 
         project = new Project();
         project.setId(4L);
@@ -73,6 +78,8 @@ class ApplicationServiceTest {
         assertThat(saved.getStatus()).isEqualTo("PENDING");
         assertThat(saved.getProjectTitle()).isEqualTo("Application mobile de livraison");
         assertThat(saved.getFreelancerName()).isEqualTo("Karim Freelance");
+        // The conversation with the company opens with the application
+        org.mockito.Mockito.verify(conversationService).openFor(saved, project);
     }
 
     @ParameterizedTest

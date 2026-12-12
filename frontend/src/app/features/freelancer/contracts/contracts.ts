@@ -4,6 +4,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { WriteButtonComponent } from '../../../shared/components/write-button/write-button';
 import { TranslateModule } from '@ngx-translate/core';
 import { NotifyService } from '../../../core/services/notify.service';
 import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm-dialog';
@@ -18,7 +19,7 @@ import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
   imports: [
     AmountPipe, LocalDatePipe, CommonModule,
     MatCardModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule,
-    TranslateModule
+    TranslateModule, WriteButtonComponent
   ],
   templateUrl: './contracts.html',
   styleUrl: './contracts.scss'

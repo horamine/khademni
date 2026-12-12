@@ -1,8 +1,18 @@
-import { Routes } from '@angular/router';
+import { Routes, UrlMatchResult, UrlSegment } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
 import { Role } from './core/models/user.model';
 import { MainLayout } from './layouts/main-layout/main-layout';
+
+/** /messages or /messages/12 (id as a route parameter). */
+export function messagesMatcher(segments: UrlSegment[]): UrlMatchResult | null {
+  if (segments[0]?.path !== 'messages' || segments.length > 2) return null;
+  if (segments.length === 2 && !/^\d+$/.test(segments[1].path)) return null;
+  return {
+    consumed: segments,
+    posParams: segments.length === 2 ? { id: segments[1] } : {}
+  };
+}
 
 export const routes: Routes = [
   {
@@ -30,6 +40,15 @@ export const routes: Routes = [
         canActivate: [authGuard],
         loadComponent: () =>
           import('./features/freelancers/public-profile/public-profile').then((m) => m.PublicProfileComponent)
+      },
+      // Messages, for every signed-in user (access to each conversation is checked by the API).
+      // One route for /messages and /messages/:id, so that the page stays in place when
+      // another conversation is opened.
+      {
+        matcher: messagesMatcher,
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/messages/messages').then((m) => m.MessagesComponent)
       },
       // Freelancer routes
       {

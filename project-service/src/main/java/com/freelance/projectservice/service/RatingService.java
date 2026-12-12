@@ -8,6 +8,7 @@ import com.freelance.projectservice.dto.RatingDto;
 import com.freelance.projectservice.entity.Contract;
 import com.freelance.projectservice.entity.ContractStatus;
 import com.freelance.projectservice.entity.Project;
+import com.freelance.projectservice.entity.NotificationType;
 import com.freelance.projectservice.entity.Rating;
 import com.freelance.projectservice.repository.ContractRepository;
 import com.freelance.projectservice.repository.ProjectRepository;
@@ -36,6 +37,7 @@ public class RatingService {
     private final ProjectRepository projectRepository;
     private final UserNameClient userNameClient;
     private final RatingSummaryPublisher summaryPublisher;
+    private final NotificationService notificationService;
 
     public RatingDto createRating(CreateRatingRequest req, Long clientId) {
         Contract contract = contractRepository.findById(req.getContractId())
@@ -69,7 +71,10 @@ public class RatingService {
             throw new ApiException(ErrorCode.RATING_ALREADY_EXISTS);
         }
         summaryPublisher.publishQuietly(getAverageForFreelancer(contract.getFreelancerId()));
-        return toDtos(List.of(saved)).get(0);
+        RatingDto dto = toDtos(List.of(saved)).get(0);
+        notificationService.notify(contract.getFreelancerId(), NotificationType.NEW_RATING,
+                "/freelancers/" + contract.getFreelancerId(), dto.getMissionTitle(), dto.getCompanyName());
+        return dto;
     }
 
     /** Reviews of a freelancer, newest first, with the company name and the mission title. */
