@@ -411,6 +411,11 @@
     height: calc(100dvh - 68px - 24px);
   }
 
+  /* Sous 768 px, la barre du haut compacte mesure 56 px (+ 1 px de bordure) */
+  @media (max-width: 767.98px) {
+    .messages-page { height: calc(100dvh - 57px - 24px); }
+  }
+
   .messages-page.thread-open .conv-panel { display: none; }
   .messages-page:not(.thread-open) .thread-panel { display: none; }
 

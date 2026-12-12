@@ -90,6 +90,19 @@
   .theme-link { display: none; }
 }
 
+/* Téléphone : logo et menu seulement, le reste est dans le menu */
+@media (max-width: 767.98px) {
+  .k-nav-inner { padding: 10px 12px 10px 20px; }
+  .k-nav-actions > :not(.k-nav-burger) { display: none; }
+  .k-nav-burger {
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+}
+
 /* ═══════════ Espace connecté ═══════════ */
 
 .sidenav-container {
@@ -283,8 +296,28 @@
 
 .page-content { flex: 1; }
 
-@media (max-width: 768px) {
-  .app-sidenav { width: 240px !important; }
-  .app-topbar { padding: 0 12px; }
+/* Mobile : tiroir par-dessus la page, ombré, jamais réduit en rail */
+.app-sidenav.drawer {
+  width: min(300px, 86vw);
+  box-shadow: 0 0 40px rgba(14, 21, 48, 0.35);
+
+  .nav-item { min-height: 48px; }
+
+  /* Langue et thème : des boutons, mais présentés comme les autres entrées */
+  .drawer-lang, .drawer-theme {
+    border: 0 !important;
+    background: transparent;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    width: calc(100% - 24px);
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Barre compacte : menu, logo, cloche */
+  .app-topbar { padding: 0 8px; gap: 4px; min-height: 56px; }
+  .app-topbar .menu-btn { margin-inline-start: 0; }
+  .topbar-logo { margin-inline-start: 4px; }
   .user-name-text { display: none !important; }
 }

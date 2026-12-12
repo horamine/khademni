@@ -2,14 +2,17 @@
   <!-- ═══════════ Espace connecté : barre latérale encre ═══════════ -->
   <mat-sidenav-container class="sidenav-container">
     <mat-sidenav
-      [opened]="true"
-      mode="side"
-      [class.collapsed]="sidenavCollapsed()"
+      [opened]="sidenavOpened()"
+      [mode]="sidenavMode()"
+      (openedChange)="onSidenavOpenedChange($event)"
+      [class.collapsed]="rail()"
+      [class.drawer]="isMobile()"
+      id="app-sidenav"
       class="app-sidenav">
 
       <div class="sidenav-header">
         <div class="brand-link">
-          @if (sidenavCollapsed()) {
+          @if (rail()) {
             <a routerLink="/" class="k-wordmark brand-mini" aria-label="Khademni">k<span class="k-dot">.</span></a>
           } @else {
             <app-logo [size]="22" />
@@ -17,7 +20,7 @@
         </div>
       </div>
 
-      @if (!sidenavCollapsed()) {
+      @if (!rail()) {
         <div class="user-info">
           <div class="user-avatar">
             {{ (authService.currentUser()?.name ?? 'U').charAt(0).toUpperCase() }}
@@ -34,15 +37,16 @@
           <a mat-list-item
             [routerLink]="item.route"
             routerLinkActive="active-link"
-            [matTooltip]="sidenavCollapsed() ? (item.labelKey | translate) : ''"
+            (click)="closeDrawer()"
+            [matTooltip]="rail() ? (item.labelKey | translate) : ''"
             matTooltipPosition="after"
             class="nav-item">
             <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
-            @if (!sidenavCollapsed()) {
+            @if (!rail()) {
               <span matListItemTitle>{{ item.labelKey | translate }}</span>
             }
             @if (item.route === '/messages' && messaging.unreadTotal() > 0) {
-              <span matListItemMeta class="nav-badge" [class.mini]="sidenavCollapsed()"
+              <span matListItemMeta class="nav-badge" [class.mini]="rail()"
                 [attr.aria-label]="'MESSAGES.UNREAD' | translate: { count: messaging.unreadTotal() }">
                 {{ messaging.unreadTotal() > 99 ? '99+' : messaging.unreadTotal() }}
               </span>
@@ -52,11 +56,23 @@
       </mat-nav-list>
 
       <mat-nav-list class="nav-list nav-bottom">
+        @if (isMobile()) {
+          <!-- Sur téléphone, la barre du haut est réduite : langue et thème passent ici -->
+          <button mat-list-item type="button" class="nav-item drawer-lang" (click)="themeService.toggleLang()"
+            [attr.lang]="themeService.lang() === 'fr' ? 'ar' : 'fr'">
+            <mat-icon matListItemIcon>translate</mat-icon>
+            <span matListItemTitle>{{ 'COMMON.OTHER_LANGUAGE' | translate }}</span>
+          </button>
+          <button mat-list-item type="button" class="nav-item drawer-theme" (click)="themeService.toggleTheme()">
+            <mat-icon matListItemIcon>{{ themeService.theme() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+            <span matListItemTitle>{{ (themeService.theme() === 'dark' ? 'COMMON.LIGHT_MODE' : 'COMMON.DARK_MODE') | translate }}</span>
+          </button>
+        }
         <a mat-list-item (click)="logout()" class="nav-item logout-item"
-          [matTooltip]="sidenavCollapsed() ? ('SIDEBAR.LOGOUT' | translate) : ''"
+          [matTooltip]="rail() ? ('SIDEBAR.LOGOUT' | translate) : ''"
           matTooltipPosition="after">
           <mat-icon matListItemIcon class="k-flip-rtl">logout</mat-icon>
-          @if (!sidenavCollapsed()) {
+          @if (!rail()) {
             <span matListItemTitle>{{ 'SIDEBAR.LOGOUT' | translate }}</span>
           }
         </a>
@@ -65,19 +81,29 @@
 
     <mat-sidenav-content class="sidenav-content">
       <header class="app-topbar">
-        <button mat-icon-button (click)="toggleSidenav()" class="menu-btn" [attr.aria-label]="'NAV.MENU' | translate">
-          <mat-icon class="k-flip-rtl">{{ sidenavCollapsed() ? 'menu_open' : 'menu' }}</mat-icon>
+        <button mat-icon-button (click)="toggleSidenav()" class="menu-btn"
+          aria-controls="app-sidenav"
+          [attr.aria-expanded]="isMobile() ? drawerOpen() : !rail()"
+          [attr.aria-label]="(isMobile() && drawerOpen() ? 'NAV.CLOSE_MENU' : 'NAV.MENU') | translate">
+          <mat-icon class="k-flip-rtl">{{ isMobile() ? 'menu' : (rail() ? 'menu_open' : 'menu') }}</mat-icon>
         </button>
+
+        @if (isMobile()) {
+          <app-logo [size]="20" class="topbar-logo" />
+        }
 
         <span class="spacer"></span>
 
+        @if (!isMobile()) {
         <button type="button" class="lang-link" (click)="themeService.toggleLang()"
           [attr.lang]="themeService.lang() === 'fr' ? 'ar' : 'fr'">
           {{ 'COMMON.OTHER_LANGUAGE' | translate }}
         </button>
+        }
 
         <app-notification-bell />
 
+        @if (!isMobile()) {
         <button mat-icon-button class="icon-btn" (click)="themeService.toggleTheme()"
           [attr.aria-label]="themeService.theme() === 'dark' ? ('COMMON.LIGHT_MODE' | translate) : ('COMMON.DARK_MODE' | translate)"
           [matTooltip]="themeService.theme() === 'dark' ? ('COMMON.LIGHT_MODE' | translate) : ('COMMON.DARK_MODE' | translate)">
@@ -102,6 +128,7 @@
             {{ 'NAV.LOGOUT' | translate }}
           </button>
         </mat-menu>
+        }
       </header>
 
       <main class="page-content">
@@ -147,6 +174,20 @@
             <a mat-menu-item routerLink="/" fragment="entreprises">{{ 'NAV.COMPANIES' | translate }}</a>
             <mat-divider></mat-divider>
             <a mat-menu-item routerLink="/login">{{ 'NAV.LOGIN' | translate }}</a>
+            @if (isMobile()) {
+              <!-- Sur téléphone, la barre ne garde que le logo et ce menu -->
+              <a mat-menu-item routerLink="/register">{{ 'NAV.APPLY' | translate }}</a>
+              <mat-divider></mat-divider>
+              <button mat-menu-item type="button" (click)="themeService.toggleLang()"
+                [attr.lang]="themeService.lang() === 'fr' ? 'ar' : 'fr'">
+                <mat-icon>translate</mat-icon>
+                {{ 'COMMON.OTHER_LANGUAGE' | translate }}
+              </button>
+              <button mat-menu-item type="button" (click)="themeService.toggleTheme()">
+                <mat-icon>{{ themeService.theme() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+                {{ (themeService.theme() === 'dark' ? 'COMMON.LIGHT_MODE' : 'COMMON.DARK_MODE') | translate }}
+              </button>
+            }
           </mat-menu>
         </div>
       </nav>
