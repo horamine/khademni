@@ -5,6 +5,7 @@ import com.example.userservice.repository.UserRepository;
 import com.example.userservice.selection.entity.Membership;
 import com.example.userservice.selection.entity.Promotion;
 import com.example.userservice.selection.repository.MembershipRepository;
+import com.example.userservice.selection.repository.ReferralCodeRepository;
 import com.example.userservice.service.JwtService;
 import com.example.userservice.support.TestUsers;
 import org.junit.jupiter.api.BeforeEach;
@@ -39,6 +40,8 @@ class DecisionTest {
     private UserRepository userRepository;
     @Autowired
     private MembershipRepository membershipRepository;
+    @Autowired
+    private ReferralCodeRepository referralCodeRepository;
     @Autowired
     private JwtService jwtService;
     @Autowired
@@ -100,6 +103,7 @@ class DecisionTest {
         assertThat(m.getPromotionId()).isEqualTo(promotion.getId());
         assertThat(m.getAdmittedOn()).isEqualTo(LocalDate.now());
         assertThat(m.isFounder()).isFalse();
+        assertThat(referralCodeRepository.countBySponsorId(sami.getId())).isEqualTo(3);
         mockMvc.perform(get("/api/selection/promotions/" + promotion.getId()))
                 .andExpect(jsonPath("$.places[0].admitted").value(1));
     }

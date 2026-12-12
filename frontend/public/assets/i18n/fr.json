@@ -505,7 +505,12 @@
     "REVIEW_INCOMPLETE": "Donne un avis pour chaque critère du standard.",
     "REVIEWS_PENDING": "Les 2 examinateurs doivent avoir envoyé leur avis avant la décision.",
     "PROMOTION_FULL": "Toutes les places de ce métier sont prises dans cette promotion.",
-    "ALREADY_MEMBER": "Tu es déjà membre de Khademni."
+    "ALREADY_MEMBER": "Tu es déjà membre de Khademni.",
+    "NOT_A_MEMBER": "Réservé aux membres admis de Khademni.",
+    "REFERRAL_CODE_INVALID": "Code de parrainage inconnu. Vérifie-le auprès de ton parrain.",
+    "REFERRAL_CODE_ALREADY_USED": "Ce code de parrainage a déjà été utilisé.",
+    "ALREADY_SPONSORED": "Tu as déjà un parrain.",
+    "EXAMINER_IS_SPONSOR": "Un parrain ne peut pas examiner le dossier de son filleul."
   },
   "COMMON": {
     "SAVE": "Enregistrer",

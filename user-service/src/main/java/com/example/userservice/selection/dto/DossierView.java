@@ -23,6 +23,8 @@ public record DossierView(
         LocalDateTime decidedAt,
         String decisionComment,
         Person freelancer,
+        /** The freelancer used a referral code of a member: shown to the examiners. */
+        boolean sponsored,
         PromotionRef promotion,
         TradeRef trade,
         boolean complete,

@@ -92,7 +92,14 @@ public enum ErrorCode {
     // Selection: decision
     REVIEWS_PENDING(HttpStatus.CONFLICT, "Les 2 examinateurs doivent avoir envoyé leur avis avant la décision."),
     PROMOTION_FULL(HttpStatus.CONFLICT, "Toutes les places de ce métier sont prises dans cette promotion."),
-    ALREADY_MEMBER(HttpStatus.CONFLICT, "Ce freelance est déjà membre.");
+    ALREADY_MEMBER(HttpStatus.CONFLICT, "Ce freelance est déjà membre."),
+
+    // Selection: referral
+    NOT_A_MEMBER(HttpStatus.FORBIDDEN, "Réservé aux membres admis."),
+    REFERRAL_CODE_INVALID(HttpStatus.NOT_FOUND, "Code de parrainage inconnu."),
+    REFERRAL_CODE_ALREADY_USED(HttpStatus.CONFLICT, "Ce code de parrainage a déjà été utilisé."),
+    ALREADY_SPONSORED(HttpStatus.CONFLICT, "Vous avez déjà un parrain."),
+    EXAMINER_IS_SPONSOR(HttpStatus.BAD_REQUEST, "Un parrain ne peut pas examiner le dossier de son filleul.");
 
     private final HttpStatus status;
     private final String message;

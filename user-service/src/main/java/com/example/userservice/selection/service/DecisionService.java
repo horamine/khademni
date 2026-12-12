@@ -23,7 +23,7 @@ import java.util.UUID;
 
 /**
  * Decision of the admin once both examiners have sent their review.
- * ADMIS creates the membership, within the places of the métier in the promotion;
+ * ADMIS creates the membership (and its 3 referral codes), within the places of the métier in the promotion;
  * PAS_ENCORE keeps the opinions per criterion for the freelancer, who may apply again
  * in a later promotion.
  */
@@ -37,6 +37,7 @@ public class DecisionService {
     private final MembershipRepository membershipRepository;
     private final PromotionRepository promotionRepository;
     private final PromotionService promotionService;
+    private final ReferralService referralService;
 
     @Transactional
     public Dossier decide(Long dossierId, Decision decision, String comment) {
@@ -79,7 +80,9 @@ public class DecisionService {
         membership.setMemberNumber("TMP-" + UUID.randomUUID().toString().substring(0, 24));
         membership = membershipRepository.saveAndFlush(membership);
         membership.setMemberNumber(memberNumber(today.getYear(), membership.getId()));
-        return membershipRepository.save(membership);
+        membership = membershipRepository.save(membership);
+        referralService.issue(membership.getUserId());
+        return membership;
     }
 
     /** KH-2027-0042: year of admission and a number that never repeats. */

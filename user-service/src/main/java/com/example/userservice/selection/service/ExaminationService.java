@@ -46,6 +46,7 @@ public class ExaminationService {
     private final StandardService standardService;
     private final UserRepository userRepository;
     private final SelectionUsers users;
+    private final ReferralService referralService;
 
     /** DEPOSE -> EN_EXAMEN. While no review is sent, the admin may change the examiners. */
     @Transactional
@@ -83,6 +84,9 @@ public class ExaminationService {
     void checkExaminer(Dossier dossier, User examiner) {
         if (examiner.getId().equals(dossier.getFreelancerId())) {
             throw new ApiException(ErrorCode.EXAMINER_OWN_DOSSIER);
+        }
+        if (referralService.sponsorOf(dossier.getFreelancerId()).filter(examiner.getId()::equals).isPresent()) {
+            throw new ApiException(ErrorCode.EXAMINER_IS_SPONSOR);
         }
         if (!isQualified(dossier, examiner)) {
             throw new ApiException(ErrorCode.EXAMINER_NOT_ELIGIBLE);

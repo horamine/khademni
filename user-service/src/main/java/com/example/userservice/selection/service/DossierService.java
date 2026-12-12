@@ -17,6 +17,7 @@ import com.example.userservice.selection.entity.Trade;
 import com.example.userservice.selection.repository.DossierRepository;
 import com.example.userservice.selection.repository.MembershipRepository;
 import com.example.userservice.selection.repository.ProofRepository;
+import com.example.userservice.selection.repository.ReferralCodeRepository;
 import com.example.userservice.selection.repository.ReviewRepository;
 import com.example.userservice.storage.FileStorageService;
 import com.example.userservice.storage.FileStorageService.Kind;
@@ -47,6 +48,7 @@ public class DossierService {
     private final ProofRepository proofRepository;
     private final ReviewRepository reviewRepository;
     private final MembershipRepository membershipRepository;
+    private final ReferralCodeRepository referralCodeRepository;
     private final PromotionService promotionService;
     private final TradeService tradeService;
     private final StandardService standardService;
@@ -96,6 +98,7 @@ public class DossierService {
         return new DossierView(dossier.getId(), dossier.getStatus(), dossier.getCreatedAt(), dossier.getSubmittedAt(),
                 dossier.getDecidedAt(), dossier.getDecisionComment(),
                 new DossierView.Person(dossier.getFreelancerId(), users.name(dossier.getFreelancerId())),
+                referralCodeRepository.existsByUsedById(dossier.getFreelancerId()),
                 new DossierView.PromotionRef(promotion.getId(), promotion.getName(), promotion.getOpensOn(),
                         promotion.getClosesOn()),
                 new DossierView.TradeRef(trade.getId(), trade.getCode(), trade.getNameFr(), trade.getNameAr()),

@@ -12,6 +12,7 @@ import com.example.userservice.selection.repository.DossierRepository;
 import com.example.userservice.selection.repository.MembershipRepository;
 import com.example.userservice.selection.repository.PromotionRepository;
 import com.example.userservice.selection.repository.ProofRepository;
+import com.example.userservice.selection.repository.ReferralCodeRepository;
 import com.example.userservice.selection.repository.ReviewRepository;
 import com.example.userservice.selection.repository.TradeRepository;
 import com.example.userservice.support.TestUsers;
@@ -48,6 +49,7 @@ final class SelectionData {
     }
 
     void reset() {
+        bean(ReferralCodeRepository.class).deleteAll();
         bean(ReviewRepository.class).deleteAll();
         bean(MembershipRepository.class).deleteAll();
         bean(ProofRepository.class).deleteAll();
