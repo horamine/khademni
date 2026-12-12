@@ -87,7 +87,12 @@ public enum ErrorCode {
     EXAMINER_NOT_ELIGIBLE(HttpStatus.BAD_REQUEST, "L'examinateur doit être un membre admis du même métier, ou un admin."),
     EXAMINERS_LOCKED(HttpStatus.CONFLICT, "Un avis est déjà envoyé : les examinateurs ne peuvent plus changer."),
     NOT_ASSIGNED_EXAMINER(HttpStatus.FORBIDDEN, "Vous n'êtes pas examinateur de ce dossier."),
-    REVIEW_INCOMPLETE(HttpStatus.BAD_REQUEST, "Il faut un avis pour chaque critère du standard, et seulement pour eux.");
+    REVIEW_INCOMPLETE(HttpStatus.BAD_REQUEST, "Il faut un avis pour chaque critère du standard, et seulement pour eux."),
+
+    // Selection: decision
+    REVIEWS_PENDING(HttpStatus.CONFLICT, "Les 2 examinateurs doivent avoir envoyé leur avis avant la décision."),
+    PROMOTION_FULL(HttpStatus.CONFLICT, "Toutes les places de ce métier sont prises dans cette promotion."),
+    ALREADY_MEMBER(HttpStatus.CONFLICT, "Ce freelance est déjà membre.");
 
     private final HttpStatus status;
     private final String message;

@@ -5,6 +5,8 @@ import com.example.userservice.exception.ErrorCode;
 import com.example.userservice.selection.dto.PromotionRequest;
 import com.example.userservice.selection.dto.PromotionView;
 import com.example.userservice.selection.entity.Promotion;
+import com.example.userservice.selection.entity.Membership;
+import com.example.userservice.selection.repository.MembershipRepository;
 import com.example.userservice.selection.repository.PromotionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,6 +17,7 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /** Promotions: one open at a time, guaranteed by periods that never overlap. */
 @Service
@@ -23,6 +26,7 @@ public class PromotionService {
 
     private final PromotionRepository promotionRepository;
     private final TradeService tradeService;
+    private final MembershipRepository membershipRepository;
     private final Clock clock;
 
     public LocalDate today() {
@@ -46,9 +50,10 @@ public class PromotionService {
         return PromotionView.of(promotion, today(), admittedByTrade(promotion));
     }
 
-    /** Members admitted in this promotion, per métier (filled once admissions exist). */
+    /** Members admitted in this promotion, per métier. */
     private Map<Long, Long> admittedByTrade(Promotion promotion) {
-        return Map.of();
+        return membershipRepository.findByPromotionId(promotion.getId()).stream()
+                .collect(Collectors.groupingBy(Membership::getTradeId, Collectors.counting()));
     }
 
     @Transactional

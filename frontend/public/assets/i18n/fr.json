@@ -502,7 +502,10 @@
     "EXAMINER_NOT_ELIGIBLE": "L'examinateur doit être un membre admis du même métier, ou un admin.",
     "EXAMINERS_LOCKED": "Un avis est déjà envoyé : les examinateurs ne peuvent plus changer.",
     "NOT_ASSIGNED_EXAMINER": "Tu n'es pas examinateur de ce dossier.",
-    "REVIEW_INCOMPLETE": "Donne un avis pour chaque critère du standard."
+    "REVIEW_INCOMPLETE": "Donne un avis pour chaque critère du standard.",
+    "REVIEWS_PENDING": "Les 2 examinateurs doivent avoir envoyé leur avis avant la décision.",
+    "PROMOTION_FULL": "Toutes les places de ce métier sont prises dans cette promotion.",
+    "ALREADY_MEMBER": "Tu es déjà membre de Khademni."
   },
   "COMMON": {
     "SAVE": "Enregistrer",

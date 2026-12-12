@@ -15,6 +15,7 @@ import com.example.userservice.selection.entity.Proof;
 import com.example.userservice.selection.entity.ProofType;
 import com.example.userservice.selection.entity.Trade;
 import com.example.userservice.selection.repository.DossierRepository;
+import com.example.userservice.selection.repository.MembershipRepository;
 import com.example.userservice.selection.repository.ProofRepository;
 import com.example.userservice.selection.repository.ReviewRepository;
 import com.example.userservice.storage.FileStorageService;
@@ -45,6 +46,7 @@ public class DossierService {
     private final DossierRepository dossierRepository;
     private final ProofRepository proofRepository;
     private final ReviewRepository reviewRepository;
+    private final MembershipRepository membershipRepository;
     private final PromotionService promotionService;
     private final TradeService tradeService;
     private final StandardService standardService;
@@ -86,8 +88,9 @@ public class DossierService {
         Map<Long, Proof> proofs = proofRepository.findByDossierId(dossier.getId()).stream()
                 .collect(Collectors.toMap(Proof::getCriterionId, Function.identity()));
         List<Criterion> criteria = standardService.criteria(dossier.getTradeId());
+        Map<Long, List<DossierView.Feedback>> feedback = feedback(dossier, reader);
         List<DossierView.Item> items = criteria.stream()
-                .map(c -> new DossierView.Item(c, proofView(dossier, proofs.get(c.getId()))))
+                .map(c -> new DossierView.Item(c, proofView(dossier, proofs.get(c.getId())), feedback.get(c.getId())))
                 .toList();
         boolean complete = criteria.stream().allMatch(c -> proofs.containsKey(c.getId()));
         return new DossierView(dossier.getId(), dossier.getStatus(), dossier.getCreatedAt(), dossier.getSubmittedAt(),
@@ -97,6 +100,22 @@ public class DossierService {
                         promotion.getClosesOn()),
                 new DossierView.TradeRef(trade.getId(), trade.getCode(), trade.getNameFr(), trade.getNameAr()),
                 complete, items, reviews(dossier, reader));
+    }
+
+    /**
+     * Once the dossier is decided, its author sees what the examiners said on each criterion
+     * (verdict and comment, never who said it): that is what to work on before the next promotion.
+     */
+    private Map<Long, List<DossierView.Feedback>> feedback(Dossier dossier, User reader) {
+        if (!dossier.getStatus().isDecided() || !dossier.getFreelancerId().equals(reader.getId())) {
+            return Map.of();
+        }
+        return reviewRepository.findByDossierIdOrderByIdAsc(dossier.getId()).stream()
+                .filter(Review::isSubmitted)
+                .flatMap(r -> r.getOpinions().stream())
+                .collect(Collectors.groupingBy(o -> o.getCriterionId(),
+                        Collectors.mapping(o -> new DossierView.Feedback(o.getVerdict(), o.getComment()),
+                                Collectors.toList())));
     }
 
     /** Admin: all reviews; examiner: their own; anyone else: none. */
@@ -147,8 +166,11 @@ public class DossierService {
         return dossierRepository.save(dossier);
     }
 
-    /** Extra rules on who may open a dossier (members cannot). */
+    /** A member does not apply again; after PAS_ENCORE, the next promotion is open to them. */
     private void checkCanApply(User user) {
+        if (membershipRepository.existsByUserId(user.getId())) {
+            throw new ApiException(ErrorCode.ALREADY_MEMBER);
+        }
     }
 
     @Transactional
