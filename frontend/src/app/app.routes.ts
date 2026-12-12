@@ -1,6 +1,7 @@
 import { Routes, UrlMatchResult, UrlSegment } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
+import { examinerGuard } from './core/guards/examiner.guard';
 import { Role } from './core/models/user.model';
 import { MainLayout } from './layouts/main-layout/main-layout';
 
@@ -54,6 +55,23 @@ export const routes: Routes = [
         canActivate: [authGuard],
         loadComponent: () =>
           import('./features/messages/messages').then((m) => m.MessagesComponent)
+      },
+      // Examiner space: admins and admitted members (the API checks each assignment)
+      {
+        path: 'selection/examens',
+        canActivate: [authGuard, examinerGuard],
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import('./features/selection/examinations/examinations').then((m) => m.ExaminationsComponent)
+          },
+          {
+            path: ':id',
+            loadComponent: () =>
+              import('./features/selection/examination/examination').then((m) => m.ExaminationComponent)
+          }
+        ]
       },
       // Freelancer routes
       {

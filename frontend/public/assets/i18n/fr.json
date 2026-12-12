@@ -30,7 +30,8 @@
     "CONTRACTS": "Contrats",
     "MESSAGES": "Messages",
     "LOGOUT": "Se déconnecter",
-    "SELECTION": "Ma sélection"
+    "SELECTION": "Ma sélection",
+    "EXAMINATIONS": "Examens"
   },
   "ROLES": {
     "FREELANCER": "Freelance",
@@ -958,6 +959,39 @@
       "COPY_CODE": "Copier le code {{code}}",
       "COPIED_TOAST": "Code {{code}} copié.",
       "COPY_ERROR": "Copie impossible : sélectionne le code à la main."
+    },
+    "VERDICT": {
+      "ATTEINT": "Atteint",
+      "PAS_ENCORE": "Pas encore"
+    },
+    "DECISION": {
+      "ADMIS": "Admettre",
+      "PAS_ENCORE": "Pas encore"
+    },
+    "EXAM": {
+      "KICKER": "Espace examinateur",
+      "TITLE": "Les dossiers à examiner.",
+      "LEAD": "Tu regardes le travail, critère par critère, comme tu aimerais qu'on regarde le tien : avec exigence et respect. Le candidat lira tes commentaires, sans ton nom.",
+      "EMPTY": "Aucun dossier ne t'est assigné pour le moment.",
+      "SPONSORED": "parrainé·e",
+      "TO_DO": "Avis à donner",
+      "SENT_ON": "Avis envoyé le {{date}}",
+      "BACK": "Mes examens",
+      "SUBMITTED_ON": "Déposé le {{date}}",
+      "SPONSORED_HINT": "Parrainé·e par un membre (cela n'admet pas d'office)",
+      "HOW": "Pour chaque critère : la preuve, ton avis et un commentaire utile au candidat. Ton avis se corrige jusqu'à la décision.",
+      "READ_ONLY": "La décision est prise : ton avis n'est plus modifiable.",
+      "PROOF": "Preuve",
+      "VERDICT": "Ton avis",
+      "COMMENT_LABEL": "Commentaire pour le candidat",
+      "COMMENT_PLACEHOLDER": "Ce qui est réussi, ce qui manque, concrètement.",
+      "RECOMMENDATION": "Ta recommandation",
+      "REACHED": "{{count}} critères atteints sur {{total}}.",
+      "GLOBAL_COMMENT": "Mot pour l'admin (facultatif)",
+      "SEND": "Envoyer mon avis",
+      "UPDATE": "Mettre à jour mon avis",
+      "NOT_READY": "Donne un avis pour chaque critère et une recommandation.",
+      "SENT": "Avis envoyé. Merci pour ton regard."
     }
   }
 }

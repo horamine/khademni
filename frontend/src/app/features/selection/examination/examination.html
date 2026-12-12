@@ -1,0 +1,89 @@
+<div class="k-page">
+  <a class="back" routerLink="/selection/examens">
+    <mat-icon class="k-flip-rtl" aria-hidden="true">arrow_back</mat-icon>{{ 'SELECTION.EXAM.BACK' | translate }}
+  </a>
+
+  @if (loading()) {
+    <div class="loading-center"><mat-spinner diameter="40"></mat-spinner></div>
+  } @else if (failed() || !dossier()) {
+    <div class="empty-state"><mat-icon>folder_off</mat-icon><p>{{ 'ERRORS.NOT_ASSIGNED_EXAMINER' | translate }}</p></div>
+  } @else {
+    @let d = dossier()!;
+    <header class="head">
+      <p class="k-kicker">{{ 'SELECTION.PROMOTION_NAME' | translate: { name: d.promotion.name } }} · {{ d.trade | localized:'name' }}</p>
+      <h1 class="k-page-title" dir="auto">{{ d.freelancer.name }}</h1>
+      <div class="facts">
+        <app-dossier-status [status]="d.status" />
+        @if (d.submittedAt) { <span class="muted">{{ 'SELECTION.EXAM.SUBMITTED_ON' | translate: { date: (d.submittedAt | localDate:'long') } }}</span> }
+        @if (d.sponsored) {
+          <span class="sponsored"><mat-icon aria-hidden="true">handshake</mat-icon>{{ 'SELECTION.EXAM.SPONSORED_HINT' | translate }}</span>
+        }
+      </div>
+      <p class="k-lead">{{ (editable() ? 'SELECTION.EXAM.HOW' : 'SELECTION.EXAM.READ_ONLY') | translate }}</p>
+    </header>
+
+    <ol class="criteria">
+      @for (it of d.items; track it.criterion.id; let i = $index) {
+        @let o = opinion(it.criterion.id);
+        <li class="k-panel criterion" [attr.data-verdict]="o.verdict ?? 'NONE'">
+          <div class="c-head">
+            <span class="num" aria-hidden="true">{{ i + 1 }}</span>
+            <div>
+              <h2 class="c-title">{{ it.criterion | localized:'title' }}</h2>
+              @if (it.criterion | localized:'description') { <p class="muted c-desc">{{ it.criterion | localized:'description' }}</p> }
+            </div>
+          </div>
+
+          <div class="proof">
+            <span class="label">{{ 'SELECTION.EXAM.PROOF' | translate }}</span>
+            <app-proof-view [proof]="it.proof" />
+          </div>
+
+          <fieldset class="opinion" [disabled]="!editable()">
+            <legend class="label">{{ 'SELECTION.EXAM.VERDICT' | translate }}</legend>
+            <div class="k-choice-group" role="radiogroup" [attr.aria-label]="'SELECTION.EXAM.VERDICT' | translate">
+              @for (v of verdicts; track v) {
+                <button type="button" class="k-choice" role="radio" [attr.aria-checked]="o.verdict === v"
+                  [attr.data-v]="v" (click)="setVerdict(it.criterion.id, v)" [disabled]="!editable()">
+                  {{ 'SELECTION.VERDICT.' + v | translate }}
+                </button>
+              }
+            </div>
+            <label class="sr-only" [for]="'c-' + it.criterion.id">{{ 'SELECTION.EXAM.COMMENT_LABEL' | translate }}</label>
+            <textarea [id]="'c-' + it.criterion.id" class="k-input" rows="3" maxlength="1000" dir="auto"
+              [placeholder]="'SELECTION.EXAM.COMMENT_PLACEHOLDER' | translate"
+              [ngModel]="o.comment" (ngModelChange)="setComment(it.criterion.id, $event)" [disabled]="!editable()"></textarea>
+          </fieldset>
+        </li>
+      }
+    </ol>
+
+    <section class="k-panel recommendation">
+      <h2 class="k-section-title">{{ 'SELECTION.EXAM.RECOMMENDATION' | translate }}</h2>
+      <p class="muted">{{ 'SELECTION.EXAM.REACHED' | translate: { count: reached(), total: d.items.length } }}</p>
+      <div class="k-choice-group" role="radiogroup" [attr.aria-label]="'SELECTION.EXAM.RECOMMENDATION' | translate">
+        @for (r of decisions; track r) {
+          <button type="button" class="k-choice" role="radio" [attr.aria-checked]="recommendation() === r"
+            (click)="recommendation.set(r)" [disabled]="!editable()">
+            {{ 'SELECTION.DECISION.' + r | translate }}
+          </button>
+        }
+      </div>
+      <label class="label" for="review-comment">{{ 'SELECTION.EXAM.GLOBAL_COMMENT' | translate }}</label>
+      <textarea id="review-comment" class="k-input" rows="3" maxlength="2000" dir="auto"
+        [ngModel]="comment()" (ngModelChange)="comment.set($event)" [disabled]="!editable()"></textarea>
+      @if (editable()) {
+        <div class="send">
+          <button type="button" class="k-btn k-btn-primary" (click)="send()" [disabled]="!ready() || sending()">
+            {{ (mine()?.submittedAt ? 'SELECTION.EXAM.UPDATE' : 'SELECTION.EXAM.SEND') | translate }}
+          </button>
+          @if (mine()?.submittedAt) {
+            <span class="muted">{{ 'SELECTION.EXAM.SENT_ON' | translate: { date: (mine()!.submittedAt | localDate:'dateTime') } }}</span>
+          } @else if (!ready()) {
+            <span class="muted">{{ 'SELECTION.EXAM.NOT_READY' | translate }}</span>
+          }
+        </div>
+      }
+    </section>
+  }
+</div>
