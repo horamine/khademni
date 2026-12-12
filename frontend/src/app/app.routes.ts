@@ -195,6 +195,16 @@ export const routes: Routes = [
             loadComponent: () =>
               import('./features/admin/contracts/contracts').then((m) => m.AdminContractsComponent)
           },
+          {
+            path: 'selection',
+            loadComponent: () =>
+              import('./features/admin/selection/admin-selection').then((m) => m.AdminSelectionComponent)
+          },
+          {
+            path: 'selection/dossiers/:id',
+            loadComponent: () =>
+              import('./features/admin/selection/admin-dossier').then((m) => m.AdminDossierComponent)
+          },
           { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
         ]
       },

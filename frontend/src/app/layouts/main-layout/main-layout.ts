@@ -170,6 +170,7 @@ export class MainLayout {
       { labelKey: 'SIDEBAR.PROJECTS', icon: 'folder', route: '/admin/projects' },
       { labelKey: 'SIDEBAR.APPLICATIONS', icon: 'list_alt', route: '/admin/applications' },
       { labelKey: 'SIDEBAR.CONTRACTS', icon: 'description', route: '/admin/contracts' },
+      { labelKey: 'SIDEBAR.ADMIN_SELECTION', icon: 'verified', route: '/admin/selection' },
       { labelKey: 'SIDEBAR.EXAMINATIONS', icon: 'rule', route: '/selection/examens' },
       { labelKey: 'SIDEBAR.MESSAGES', icon: 'forum', route: '/messages' },
     ];
