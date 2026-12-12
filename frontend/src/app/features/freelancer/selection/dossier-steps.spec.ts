@@ -1,4 +1,4 @@
-import { canSubmit, filledIds, firstOpenStep, progress, proofProblem, trackingStage, wizardSteps } from './dossier-steps';
+import { canSubmit, criterionVerdict, filledIds, firstOpenStep, progress, proofProblem, trackingStage, wizardSteps } from './dossier-steps';
 import { draft } from './selection-fixtures';
 
 describe('Dossier steps', () => {
@@ -55,5 +55,13 @@ describe('Dossier steps', () => {
     expect(trackingStage('EN_EXAMEN')).toBe(1);
     expect(trackingStage('ADMIS')).toBe(2);
     expect(trackingStage('PAS_ENCORE')).toBe(2);
+  });
+
+  it('sums up the examiners on a criterion: reached only when both say so', () => {
+    const c = draft().items[0];
+    expect(criterionVerdict(c)).toBeNull();
+    expect(criterionVerdict({ ...c, feedback: [{ verdict: 'ATTEINT' }, { verdict: 'ATTEINT' }] })).toBe('ATTEINT');
+    expect(criterionVerdict({ ...c, feedback: [{ verdict: 'ATTEINT' }, { verdict: 'PAS_ENCORE', comment: 'Ajoute un projet en équipe.' }] }))
+      .toBe('PAS_ENCORE');
   });
 });

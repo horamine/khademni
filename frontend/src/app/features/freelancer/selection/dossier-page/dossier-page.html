@@ -22,7 +22,12 @@
         <h1 class="k-page-title">{{ 'SELECTION.DOSSIER.TITLE' | translate }}</h1>
         <app-dossier-status [status]="d.status" />
       </header>
-      <app-dossier-tracking [dossier]="d" />
+      <app-dossier-tracking [dossier]="d" [showProofs]="d.status !== 'PAS_ENCORE'" />
+      @if (d.status === 'ADMIS') {
+        <app-dossier-admitted [dossier]="d" />
+      } @else if (d.status === 'PAS_ENCORE') {
+        <app-dossier-not-yet [dossier]="d" />
+      }
     }
   }
 </div>

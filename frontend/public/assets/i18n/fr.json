@@ -914,6 +914,31 @@
       "NEXT_DEPOSE": "Tu seras prévenu·e dès que l'examen commence. Les décisions tombent après la clôture du {{date}}.",
       "NEXT_EXAMEN": "Tu recevras une notification avec la décision et un avis pour chaque critère.",
       "SENT": "Ce que tu as envoyé ({{count}} critères)"
+    },
+    "CARD": {
+      "LABEL": "Carte de membre de {{name}}",
+      "FOUNDER": "Membre fondateur",
+      "FOUNDERS": "Les fondateurs",
+      "NUMBER": "N°"
+    },
+    "ADMITTED": {
+      "TITLE": "Mabrouk !",
+      "LEAD": "Tu fais partie de la promotion {{name}}. Ta carte de membre est prête : les missions des entreprises te sont ouvertes.",
+      "MISSIONS": "Voir les missions",
+      "MY_CARD": "Ma carte et mes codes"
+    },
+    "NOT_YET": {
+      "TITLE": "Pas encore.",
+      "YOU": "« Alors ? »",
+      "KHADEMNI": "« Pas encore. {{reached}} critères sur {{total}} sont atteints. Voilà ce qu'il manque. »",
+      "LEAD": "Ce n'est pas un non : c'est la liste précise de ce qu'il te reste à montrer. Les examinateurs ont écrit pour toi, critère par critère.",
+      "WORD": "Le mot de Khademni",
+      "REACHED": "Atteint",
+      "TO_WORK": "À retravailler",
+      "NEXT_OPEN": "La promotion {{name}} est ouverte : tu peux redéposer un dossier.",
+      "NEXT_PLANNED": "Prochaine promotion : {{name}}, ouverture le {{date}}.",
+      "NEXT_UNKNOWN": "La prochaine promotion sera annoncée bientôt. Tu as le temps de bien la préparer.",
+      "PREPARE": "Préparer la promotion suivante"
     }
   }
 }

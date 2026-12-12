@@ -12,6 +12,8 @@ import { DossierWizardComponent } from '../dossier-wizard/dossier-wizard';
 import { DossierStatusComponent } from '../../../../shared/components/dossier-status/dossier-status';
 import { LocalizedPipe } from '../../../../shared/pipes/localized.pipe';
 import { DossierTrackingComponent } from '../dossier-tracking/dossier-tracking';
+import { DossierAdmittedComponent } from '../dossier-admitted/dossier-admitted';
+import { DossierNotYetComponent } from '../dossier-not-yet/dossier-not-yet';
 
 /**
  * A dossier of the freelancer (/freelancer/selection/dossiers/:id, the link of the
@@ -21,7 +23,7 @@ import { DossierTrackingComponent } from '../dossier-tracking/dossier-tracking';
   selector: 'app-dossier-page',
   standalone: true,
   imports: [RouterLink, MatIconModule, MatProgressSpinnerModule, TranslateModule, DossierWizardComponent, DossierStatusComponent,
-    DossierTrackingComponent, LocalizedPipe],
+    DossierTrackingComponent, DossierAdmittedComponent, DossierNotYetComponent, LocalizedPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './dossier-page.html',
   styleUrl: './dossier-page.scss'

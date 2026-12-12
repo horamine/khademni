@@ -1,4 +1,4 @@
-import { Criterion, Dossier, DossierStatus, MAX_TEXT_PROOF, ProofType } from '../../../core/models/selection.model';
+import { Criterion, Dossier, DossierItem, DossierStatus, MAX_TEXT_PROOF, ProofType, Verdict } from '../../../core/models/selection.model';
 
 /** Longest link the API keeps. */
 export const MAX_URL = 500;
@@ -65,6 +65,16 @@ export function proofProblem(type: ProofType, raw: string | null | undefined): P
 /** The dossier can be deposited: a draft with a proof for every criterion. */
 export function canSubmit(dossier: Dossier): boolean {
   return dossier.status === 'BROUILLON' && dossier.items.length > 0 && dossier.items.every(i => !!i.proof);
+}
+
+/**
+ * What the examiners said on a criterion, all together: ATTEINT when every one of them
+ * says so, PAS_ENCORE when one of them does not, null without feedback.
+ */
+export function criterionVerdict(item: DossierItem): Verdict | null {
+  const feedback = item.feedback ?? [];
+  if (feedback.length === 0) return null;
+  return feedback.every(f => f.verdict === 'ATTEINT') ? 'ATTEINT' : 'PAS_ENCORE';
 }
 
 /** Where the dossier stands on the way Déposé -> En examen -> Décision (0, 1 or 2; -1 for a draft). */
