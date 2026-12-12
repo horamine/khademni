@@ -99,7 +99,10 @@ public enum ErrorCode {
     REFERRAL_CODE_INVALID(HttpStatus.NOT_FOUND, "Code de parrainage inconnu."),
     REFERRAL_CODE_ALREADY_USED(HttpStatus.CONFLICT, "Ce code de parrainage a déjà été utilisé."),
     ALREADY_SPONSORED(HttpStatus.CONFLICT, "Vous avez déjà un parrain."),
-    EXAMINER_IS_SPONSOR(HttpStatus.BAD_REQUEST, "Un parrain ne peut pas examiner le dossier de son filleul.");
+    EXAMINER_IS_SPONSOR(HttpStatus.BAD_REQUEST, "Un parrain ne peut pas examiner le dossier de son filleul."),
+
+    // Selection: members
+    MEMBERSHIP_NOT_FOUND(HttpStatus.NOT_FOUND, "Ce freelance n'est pas membre.");
 
     private final HttpStatus status;
     private final String message;

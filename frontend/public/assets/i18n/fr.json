@@ -510,7 +510,10 @@
     "REFERRAL_CODE_INVALID": "Code de parrainage inconnu. Vérifie-le auprès de ton parrain.",
     "REFERRAL_CODE_ALREADY_USED": "Ce code de parrainage a déjà été utilisé.",
     "ALREADY_SPONSORED": "Tu as déjà un parrain.",
-    "EXAMINER_IS_SPONSOR": "Un parrain ne peut pas examiner le dossier de son filleul."
+    "EXAMINER_IS_SPONSOR": "Un parrain ne peut pas examiner le dossier de son filleul.",
+    "MEMBERSHIP_NOT_FOUND": "Ce freelance n'est pas encore membre de Khademni.",
+    "MEMBERSHIP_REQUIRED": "Seuls les membres admis de Khademni peuvent postuler aux missions. Dépose ton dossier d'admission pour rejoindre la prochaine promotion.",
+    "MEMBERSHIP_CHECK_UNAVAILABLE": "Impossible de vérifier ton adhésion pour le moment. Réessaie dans un instant."
   },
   "COMMON": {
     "SAVE": "Enregistrer",

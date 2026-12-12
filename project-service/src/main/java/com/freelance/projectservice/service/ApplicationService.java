@@ -30,12 +30,19 @@ public class ApplicationService {
     private final UserNameClient userNameClient;
     private final ConversationService conversationService;
     private final NotificationService notificationService;
+    private final MembershipClient membershipClient;
 
-    /** The freelancer id always comes from the JWT, never from the request body. */
+    /**
+     * The freelancer id always comes from the JWT, never from the request body.
+     * Missions are reserved to members of Khademni (admitted by the selection, or founders).
+     */
     public Application applyToProject(Application application, Long freelancerId) {
         Project project = projectService.getProjectById(application.getProjectId());
         if (project.getStatus() != ProjectStatus.OPEN) {
             throw new ApiException(ErrorCode.PROJECT_NOT_OPEN);
+        }
+        if (!membershipClient.isMember(freelancerId)) {
+            throw new ApiException(ErrorCode.MEMBERSHIP_REQUIRED);
         }
         if (applicationRepository.existsByProjectIdAndFreelancerId(project.getId(), freelancerId)) {
             throw new ApiException(ErrorCode.ALREADY_APPLIED);

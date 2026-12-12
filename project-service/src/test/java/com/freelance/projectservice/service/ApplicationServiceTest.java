@@ -1,6 +1,8 @@
 package com.freelance.projectservice.service;
 
 import com.freelance.projectservice.entity.Application;
+import com.freelance.projectservice.exception.ApiException;
+import com.freelance.projectservice.exception.ErrorCode;
 import com.freelance.projectservice.entity.Project;
 import com.freelance.projectservice.entity.ProjectStatus;
 import com.freelance.projectservice.repository.ApplicationRepository;
@@ -33,6 +35,7 @@ class ApplicationServiceTest {
     private ApplicationService service;
     private ConversationService conversationService;
     private NotificationService notificationService;
+    private MembershipClient membershipClient;
     private Project project;
 
     @BeforeEach
@@ -44,8 +47,10 @@ class ApplicationServiceTest {
         when(userNameClient.namesOf(anyCollection())).thenReturn(Map.of(FREELANCER_ID, "Karim Freelance"));
         conversationService = mock(ConversationService.class);
         notificationService = mock(NotificationService.class);
+        membershipClient = mock(MembershipClient.class);
+        when(membershipClient.isMember(FREELANCER_ID)).thenReturn(true);
         service = new ApplicationService(applicationRepository, projectService, projectRepository, userNameClient,
-                conversationService, notificationService);
+                conversationService, notificationService, membershipClient);
 
         project = new Project();
         project.setId(4L);
@@ -98,6 +103,24 @@ class ApplicationServiceTest {
         Throwable e = catchThrowable(() -> service.applyToProject(incoming(), FREELANCER_ID));
         assertThat(e).isInstanceOf(ResponseStatusException.class);
         assertThat(((ResponseStatusException) e).getStatusCode()).isEqualTo(HttpStatus.CONFLICT);
+        verify(applicationRepository, never()).save(any());
+    }
+
+    @Test
+    void aFreelancerWhoIsNotAMemberCannotApply() {
+        when(membershipClient.isMember(FREELANCER_ID)).thenReturn(false);
+        Throwable e = catchThrowable(() -> service.applyToProject(incoming(), FREELANCER_ID));
+        assertThat(e).isInstanceOf(ApiException.class);
+        assertThat(((ApiException) e).getCode()).isEqualTo(ErrorCode.MEMBERSHIP_REQUIRED);
+        assertThat(((ApiException) e).getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN);
+        verify(applicationRepository, never()).save(any());
+    }
+
+    @Test
+    void whenTheMembershipCannotBeCheckedTheApplicationIsRefused() {
+        when(membershipClient.isMember(FREELANCER_ID)).thenThrow(new ApiException(ErrorCode.MEMBERSHIP_CHECK_UNAVAILABLE));
+        Throwable e = catchThrowable(() -> service.applyToProject(incoming(), FREELANCER_ID));
+        assertThat(((ApiException) e).getStatusCode()).isEqualTo(HttpStatus.SERVICE_UNAVAILABLE);
         verify(applicationRepository, never()).save(any());
     }
 
