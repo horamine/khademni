@@ -17,6 +17,7 @@ import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 import { NotifyService } from '../../../core/services/notify.service';
 import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm-dialog';
+import { statusTone } from '../../../shared/utils/brand-colors';
 
 @Component({
   selector: 'app-client-projects',
@@ -92,13 +93,5 @@ export class ClientProjectsComponent implements OnInit {
     });
   }
 
-  getStatusColor(status?: string): string {
-    switch (status) {
-      case 'OPEN': return '#00B894';
-      case 'IN_PROGRESS': return '#FF6B35';
-      case 'CLOSED': case 'COMPLETED': return '#636E72';
-      case 'CANCELLED': return '#E74C3C';
-      default: return '#636E72';
-    }
-  }
+  readonly getStatusTone = statusTone;
 }

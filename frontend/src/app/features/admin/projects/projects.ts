@@ -18,6 +18,7 @@ import { ProjectService } from '../../../core/services/project.service';
 import { Project, ProjectStatus } from '../../../core/models/project.model';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
+import { statusTone } from '../../../shared/utils/brand-colors';
 
 @Component({
   selector: 'app-admin-projects',
@@ -91,13 +92,5 @@ export class AdminProjectsComponent implements OnInit {
     });
   }
 
-  getStatusColor(status?: string): string {
-    switch (status) {
-      case 'OPEN': return '#00B894';
-      case 'IN_PROGRESS': return '#FF6B35';
-      case 'COMPLETED': case 'CLOSED': return '#636E72';
-      case 'CANCELLED': return '#E74C3C';
-      default: return '#636E72';
-    }
-  }
+  readonly getStatusTone = statusTone;
 }

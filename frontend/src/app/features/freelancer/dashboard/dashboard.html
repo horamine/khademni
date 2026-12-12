@@ -18,7 +18,7 @@
     <!-- KPI Cards -->
     <div class="stats-grid">
       <div class="kpi-card">
-        <div class="kpi-icon" style="background:linear-gradient(135deg,#FF6B35,#e05a2a)">
+        <div class="kpi-icon" data-kpi="safran">
           <mat-icon class="k-flip-rtl">send</mat-icon>
         </div>
         <div class="kpi-info">
@@ -28,7 +28,7 @@
       </div>
 
       <div class="kpi-card">
-        <div class="kpi-icon" style="background:linear-gradient(135deg,#FDCB6E,#e6b65a)">
+        <div class="kpi-icon" data-kpi="brun">
           <mat-icon>pending</mat-icon>
         </div>
         <div class="kpi-info">
@@ -38,7 +38,7 @@
       </div>
 
       <div class="kpi-card">
-        <div class="kpi-icon" style="background:linear-gradient(135deg,#00B894,#009d7e)">
+        <div class="kpi-icon" data-kpi="success">
           <mat-icon>check_circle</mat-icon>
         </div>
         <div class="kpi-info">
@@ -48,7 +48,7 @@
       </div>
 
       <div class="kpi-card">
-        <div class="kpi-icon" style="background:linear-gradient(135deg,#E74C3C,#c0392b)">
+        <div class="kpi-icon" data-kpi="error">
           <mat-icon>cancel</mat-icon>
         </div>
         <div class="kpi-info">
@@ -110,7 +110,7 @@
                   <div class="app-project">{{ app.projectTitle || ('COMMON.PROJECT_N' | translate: { id: app.projectId }) }}</div>
                   <div class="app-date">{{ app.appliedAt | localDate }}</div>
                 </div>
-                <span class="status-pill" [style.background]="getStatusColor(app.status)">
+                <span class="status-pill" [attr.data-tone]="getStatusTone(app.status)">
                   {{ 'APPLICATION_STATUS.' + app.status | translate }}
                 </span>
               </div>

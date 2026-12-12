@@ -13,7 +13,7 @@
         <div>
           <h1 class="page-title">{{ project()!.title }}</h1>
           <div class="header-meta">
-            <span class="status-pill" [style.background]="getStatusColor(project()!.status)">
+            <span class="status-pill" [attr.data-tone]="getStatusTone(project()!.status)">
               {{ 'STATUS.' + project()!.status | translate }}
             </span>
             <span class="meta-info">{{ 'PROJECTS.CREATED_ON' | translate: { date: (project()!.createdAt | localDate:'long') } }}</span>
@@ -109,7 +109,7 @@
                       <div class="applicant-name">{{ app.freelancerName || ('COMMON.FREELANCER_N' | translate: { id: app.freelancerId }) }}</div>
                       <div class="applicant-date">{{ 'APPLICATIONS.APPLIED_ON' | translate: { date: (app.appliedAt | localDate:'dateTime') } }}</div>
                     </div>
-                    <span class="status-pill" [style.background]="getStatusColor(app.status)">
+                    <span class="status-pill" [attr.data-tone]="getStatusTone(app.status)">
                       {{ 'APPLICATION_STATUS.' + app.status | translate }}
                     </span>
                   </div>

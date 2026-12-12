@@ -23,6 +23,7 @@ import { CreateContractDialogComponent } from './create-contract-dialog';
 import { MatchScoreBadgeComponent } from '../../../shared/components/match-score-badge/match-score-badge';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
+import { statusTone } from '../../../shared/utils/brand-colors';
 
 @Component({
   selector: 'app-client-project-detail',
@@ -164,18 +165,7 @@ export class ClientProjectDetailComponent implements OnInit {
     });
   }
 
-  getStatusColor(status?: string): string {
-    switch (status) {
-      case 'OPEN': return '#00B894';
-      case 'IN_PROGRESS': return '#FF6B35';
-      case 'CLOSED': case 'COMPLETED': return '#636E72';
-      case 'CANCELLED': return '#E74C3C';
-      case 'PENDING': return '#FDCB6E';
-      case 'ACCEPTED': return '#00B894';
-      case 'REJECTED': return '#E74C3C';
-      default: return '#636E72';
-    }
-  }
+  readonly getStatusTone = statusTone;
 
   pendingApplications(): Application[] {
     return this.applications().filter(a => a.status === ApplicationStatus.PENDING);

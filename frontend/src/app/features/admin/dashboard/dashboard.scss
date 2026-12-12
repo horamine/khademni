@@ -1,6 +1,6 @@
 /* Admin dashboard uses global styles */
 .action-primary {
-  background: linear-gradient(135deg, var(--primary) 0%, #e05a2a 100%) !important;
+  background: var(--k-encre) !important;
   color: white !important;
   border-radius: var(--radius-md) !important;
   font-weight: 600 !important;
@@ -22,18 +22,18 @@
 }
 
 .action-users {
-  background: linear-gradient(135deg, #FF6B35, #e05a2a) !important;
+  background: var(--k-encre) !important;
 }
 
 .action-projects {
-  background: linear-gradient(135deg, #004E89, #003a6b) !important;
+  background: var(--k-cobalt) !important;
 }
 
 .action-applications {
-  background: linear-gradient(135deg, #00B894, #009d7e) !important;
+  background: var(--success) !important;
 }
 
 .action-contracts {
-  background: linear-gradient(135deg, #6C5CE7, #5a4ed1) !important;
+  background: var(--k-brun) !important;
 }
 

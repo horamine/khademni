@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslateService } from '@ngx-translate/core';
 import { MatchScoreDto } from '../../../core/models/match.model';
+import { BRAND } from '../../utils/brand-colors';
 
 @Component({
   selector: 'app-match-score-badge',
@@ -54,9 +55,9 @@ export class MatchScoreBadgeComponent {
   private readonly translate = inject(TranslateService);
 
   get color(): string {
-    if (this.score >= 75) return '#00B894';
-    if (this.score >= 50) return '#FF6B35';
-    return '#b2bec3';
+    if (this.score >= 75) return BRAND.success;
+    if (this.score >= 50) return BRAND.cobalt;
+    return BRAND.bordure;
   }
 
   get dashOffset(): number {

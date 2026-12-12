@@ -16,6 +16,7 @@ import { NotifyService } from '../../../core/services/notify.service';
 import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm-dialog';
 import { UserService } from '../../../core/services/user.service';
 import { User } from '../../../core/models/user.model';
+import { roleTone } from '../../../shared/utils/brand-colors';
 
 @Component({
   selector: 'app-admin-users',
@@ -90,14 +91,7 @@ export class AdminUsersComponent implements OnInit {
     });
   }
 
-  getRoleColor(role: string): string {
-    switch (role) {
-      case 'FREELANCER': return '#004E89';
-      case 'CLIENT': return '#FF6B35';
-      case 'ADMIN': return '#E74C3C';
-      default: return '#636E72';
-    }
-  }
+  readonly getRoleTone = roleTone;
 
   // TODO: Block user functionality (requires backend support)
   blockUser(): void {

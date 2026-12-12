@@ -29,7 +29,7 @@
     font-size: 1.6rem;
     font-weight: 700;
     margin: 0 0 8px 0;
-    color: #FF6B35;
+    color: var(--primary);
   }
 
   .header-meta {
@@ -41,7 +41,7 @@
 
   .meta-info {
     font-size: 0.85rem;
-    color: #636e72;
+    color: var(--text-muted);
   }
 
   .header-actions {
@@ -71,12 +71,12 @@
     font-size: 1rem;
     font-weight: 600;
     margin: 0 0 8px 0;
-    color: #004E89;
+    color: var(--k-cobalt);
   }
 }
 
 .description-text {
-  color: #636e72;
+  color: var(--text-muted);
   line-height: 1.6;
   white-space: pre-wrap;
   margin: 0;
@@ -93,8 +93,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  mat-icon { color: #FF6B35; }
-  .detail-label { font-size: 0.8rem; color: #636e72; }
+  mat-icon { color: var(--primary); }
+  .detail-label { font-size: 0.8rem; color: var(--text-muted); }
   .detail-value { font-weight: 600; font-size: 1rem; }
 }
 
@@ -109,14 +109,14 @@
   border-radius: 20px;
   background: #e8f0fe;
   font-size: 0.8rem;
-  color: #004E89;
+  color: var(--k-cobalt);
   font-weight: 500;
 }
 
 .applications-card {
   mat-card-header {
     .count-badge {
-      background: #FF6B35;
+      background: var(--primary);
       color: white;
       border-radius: 50%;
       width: 22px;
@@ -145,12 +145,12 @@
   transition: border-color 0.2s;
 
   &.accepted {
-    border-color: #00B894;
+    border-color: var(--success);
     background: #f0faf7;
   }
 
   &.rejected {
-    border-color: #dfe6e9;
+    border-color: var(--border);
     background: #f8f9fa;
     opacity: 0.8;
   }
@@ -167,7 +167,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #FF6B35, #004E89);
+  background: linear-gradient(135deg, var(--primary), var(--k-cobalt));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -178,7 +178,7 @@
 .applicant-details {
   flex: 1;
   .applicant-name { font-weight: 600; font-size: 0.95rem; }
-  .applicant-date { font-size: 0.8rem; color: #636e72; }
+  .applicant-date { font-size: 0.8rem; color: var(--text-muted); }
 }
 
 .cover-letter {
@@ -188,8 +188,8 @@
   margin: 8px 0;
   font-size: 0.9rem;
   line-height: 1.5;
-  strong { display: block; margin-bottom: 4px; color: #004E89; }
-  p { margin: 0; color: #636e72; }
+  strong { display: block; margin-bottom: 4px; color: var(--k-cobalt); }
+  p { margin: 0; color: var(--text-muted); }
 }
 
 .proposed-budget {
@@ -197,7 +197,7 @@
   align-items: center;
   gap: 4px;
   font-size: 0.9rem;
-  color: #FF6B35;
+  color: var(--primary);
   margin: 8px 0;
   mat-icon { font-size: 16px; height: 16px; width: 16px; }
 }
@@ -224,7 +224,7 @@
   align-items: center;
   padding: 40px 20px;
   gap: 8px;
-  color: #636e72;
+  color: var(--text-muted);
   text-align: center;
 
   mat-icon {
@@ -242,8 +242,8 @@
 .freelancers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 8px; }
 .freelancer-rec-card { border: 1px solid rgba(128,128,128,0.15); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 .fl-header { display: flex; align-items: center; gap: 8px; }
-.fl-avatar { width: 36px; height: 36px; background: rgba(255,107,53,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.fl-avatar { width: 36px; height: 36px; background: rgba(35, 64, 168, 0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
 .fl-info { flex: 1; }
 .fl-name { font-weight: 600; font-size: 14px; }
-.fl-exp { font-size: 12px; color: var(--text-secondary, #636e72); }
+.fl-exp { font-size: 12px; color: var(--text-secondary, var(--text-muted)); }
 .fl-skills { display: flex; flex-wrap: wrap; gap: 4px; }

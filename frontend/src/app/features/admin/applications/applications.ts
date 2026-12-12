@@ -13,6 +13,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 import { ApplicationService } from '../../../core/services/application.service';
 import { Application, ApplicationStatus } from '../../../core/models/application.model';
+import { statusTone } from '../../../shared/utils/brand-colors';
 
 @Component({
   selector: 'app-admin-applications',
@@ -58,12 +59,5 @@ export class AdminApplicationsComponent implements OnInit {
     this.filtered.set(result);
   }
 
-  getStatusColor(status?: string): string {
-    switch (status) {
-      case 'PENDING': return '#FDCB6E';
-      case 'ACCEPTED': return '#00B894';
-      case 'REJECTED': return '#E74C3C';
-      default: return '#636E72';
-    }
-  }
+  readonly getStatusTone = statusTone;
 }

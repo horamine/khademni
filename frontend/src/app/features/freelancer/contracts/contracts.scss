@@ -5,11 +5,11 @@
 }
 .page-header { margin-bottom: 24px; }
 .page-title { display: flex; align-items: center; gap: 8px; font-size: 24px; margin: 0; }
-.page-subtitle { color: var(--text-secondary, #636e72); margin-top: 4px; }
+.page-subtitle { color: var(--text-secondary, var(--text-muted)); margin-top: 4px; }
 .loading-center { display: flex; justify-content: center; padding: 60px; }
 .empty-card { text-align: center; padding: 40px; }
 .empty-content { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.empty-icon { font-size: 48px; width: 48px; height: 48px; color: var(--text-secondary, #b2bec3); }
+.empty-icon { font-size: 48px; width: 48px; height: 48px; color: var(--text-muted); }
 .contracts-list { display: flex; flex-direction: column; gap: 16px; }
 .contract-card { border-radius: 12px; }
 .contract-details { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }

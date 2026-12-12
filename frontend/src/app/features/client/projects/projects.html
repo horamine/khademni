@@ -55,7 +55,7 @@
               }
             </mat-card-subtitle>
             <div class="card-badge">
-              <span class="status-pill" [style.background]="getStatusColor(project.status)">
+              <span class="status-pill" [attr.data-tone]="getStatusTone(project.status)">
                 {{ 'STATUS.' + project.status | translate }}
               </span>
             </div>

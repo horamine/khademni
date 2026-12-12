@@ -14,6 +14,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { Application, ApplicationStatus } from '../../../core/models/application.model';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
+import { statusTone } from '../../../shared/utils/brand-colors';
 
 @Component({
   selector: 'app-freelancer-applications',
@@ -57,12 +58,5 @@ export class FreelancerApplicationsComponent implements OnInit {
     return this.applications().filter(a => a.status === status);
   }
 
-  getStatusColor(status?: string): string {
-    switch (status) {
-      case 'PENDING': return '#FDCB6E';
-      case 'ACCEPTED': return '#00B894';
-      case 'REJECTED': return '#E74C3C';
-      default: return '#636E72';
-    }
-  }
+  readonly getStatusTone = statusTone;
 }

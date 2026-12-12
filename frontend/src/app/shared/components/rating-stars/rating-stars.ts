@@ -41,14 +41,14 @@ import { ThemeService } from '../../../core/services/theme.service';
   styles: [`
     .stars-row { display: flex; align-items: center; gap: 2px; }
     .star-icon { color: #ccc; font-size: 22px; width: 22px; height: 22px; transition: color 0.15s; }
-    .star-icon.filled { color: #FDCB6E; }
+    .star-icon.filled { color: var(--k-safran); }
     .star-button {
       display: inline-flex; align-items: center; justify-content: center;
       padding: 2px; margin: 0; border: none; border-radius: 4px;
       background: transparent; cursor: pointer;
     }
     .star-button:hover .star-icon { color: #e0a800; }
-    .star-button:focus-visible { outline: 2px solid var(--primary-color, #FF6B35); outline-offset: 1px; }
+    .star-button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
   `]
 })
 export class RatingStarsComponent {

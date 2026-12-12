@@ -18,7 +18,7 @@
     <!-- KPI Cards -->
     <div class="stats-grid">
       <div class="kpi-card">
-        <div class="kpi-icon" style="background: linear-gradient(135deg,#FF6B35,#e05a2a)">
+        <div class="kpi-icon" data-kpi="safran">
           <mat-icon>folder_open</mat-icon>
         </div>
         <div class="kpi-info">
@@ -28,7 +28,7 @@
       </div>
 
       <div class="kpi-card">
-        <div class="kpi-icon" style="background: linear-gradient(135deg,#00B894,#009d7e)">
+        <div class="kpi-icon" data-kpi="success">
           <mat-icon>pending_actions</mat-icon>
         </div>
         <div class="kpi-info">
@@ -38,7 +38,7 @@
       </div>
 
       <div class="kpi-card">
-        <div class="kpi-icon" style="background: linear-gradient(135deg,#004E89,#003a6b)">
+        <div class="kpi-icon" data-kpi="cobalt">
           <mat-icon>construction</mat-icon>
         </div>
         <div class="kpi-info">
@@ -48,7 +48,7 @@
       </div>
 
       <div class="kpi-card">
-        <div class="kpi-icon" style="background: linear-gradient(135deg,#636E72,#4a5568)">
+        <div class="kpi-icon" data-kpi="encre">
           <mat-icon>check_circle</mat-icon>
         </div>
         <div class="kpi-info">
@@ -110,7 +110,7 @@
                   <div class="project-budget">{{ project.budget | amount }}</div>
                 </div>
                 <div class="project-meta">
-                  <span class="status-pill" [style.background]="getStatusColor(project.status)">
+                  <span class="status-pill" [attr.data-tone]="getStatusTone(project.status)">
                     {{ 'STATUS.' + project.status | translate }}
                   </span>
                   <span class="project-date">{{ project.createdAt | localDate }}</span>

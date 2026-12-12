@@ -19,7 +19,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #FF6B35;
+    color: var(--primary);
   }
 }
 
@@ -58,7 +58,7 @@
   align-items: center;
   padding: 60px 20px;
   gap: 12px;
-  color: #636e72;
+  color: var(--text-muted);
   text-align: center;
 
   mat-icon {
@@ -99,7 +99,7 @@
 }
 
 .project-description {
-  color: #636e72;
+  color: var(--text-muted);
   font-size: 0.9rem;
   line-height: 1.5;
   margin-bottom: 12px;
@@ -109,7 +109,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #FF6B35;
+  color: var(--primary);
   font-weight: 600;
   margin-bottom: 12px;
   mat-icon { font-size: 18px; height: 18px; width: 18px; }
@@ -126,12 +126,12 @@
   border-radius: 20px;
   background: #f0f0f0;
   font-size: 0.78rem;
-  color: #004E89;
+  color: var(--k-cobalt);
   font-weight: 500;
 
   &.more {
     background: #e8f0fe;
-    color: #004E89;
+    color: var(--k-cobalt);
   }
 }
 

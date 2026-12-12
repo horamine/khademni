@@ -64,7 +64,7 @@
             <ng-container matColumnDef="role">
               <th mat-header-cell *matHeaderCellDef>{{ 'USERS.ROLE' | translate }}</th>
               <td mat-cell *matCellDef="let user" [attr.data-label]="'USERS.ROLE' | translate">
-                <span class="role-pill" [style.background]="getRoleColor(user.role)">
+                <span class="role-pill" [attr.data-tone]="getRoleTone(user.role)">
                   {{ 'ROLES.' + user.role | translate }}
                 </span>
               </td>

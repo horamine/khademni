@@ -1,6 +1,6 @@
 /* Freelancer dashboard uses global styles + component-specific */
 .header-cta {
-  background: linear-gradient(135deg, var(--primary) 0%, #e05a2a 100%) !important;
+  background: var(--k-encre) !important;
   color: white !important;
   border-radius: var(--radius-md) !important;
   font-weight: 600 !important;
@@ -12,10 +12,10 @@
 .rec-card { border: 1px solid rgba(128,128,128,0.15); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 .rec-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .rec-title { font-weight: 600; font-size: 14px; flex: 1; }
-.rec-budget { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--text-secondary, #636e72); }
+.rec-budget { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--text-secondary, var(--text-muted)); }
 .rec-budget mat-icon { font-size: 16px; width: 16px; height: 16px; }
 .rec-skills { display: flex; flex-wrap: wrap; gap: 4px; }
-.skill-chip { padding: 2px 8px; background: rgba(255,107,53,0.15); color: #FF6B35; border-radius: 10px; font-size: 11px; font-weight: 600; }
+.skill-chip { padding: 2px 8px; background: rgba(35, 64, 168, 0.15); color: var(--primary); border-radius: 10px; font-size: 11px; font-weight: 600; }
 .rec-link { margin-top: auto; font-size: 12px; }
 .loading-small { display: flex; justify-content: center; padding: 20px; }
-.empty-recs { color: var(--text-secondary, #636e72); text-align: center; padding: 20px 0; margin: 0; }
+.empty-recs { color: var(--text-secondary, var(--text-muted)); text-align: center; padding: 20px 0; margin: 0; }

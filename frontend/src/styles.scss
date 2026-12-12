@@ -606,15 +606,27 @@ a[mat-flat-button]:active {
   text-transform: uppercase;
   white-space: nowrap;
 
-  &.open    { background: rgba(0, 184, 148, 0.15); color: #00B894; }
+  &.open    { background: rgba(35, 64, 168, 0.12); color: var(--k-cobalt); }
   &.in_progress { background: rgba(232, 163, 32, 0.18); color: var(--k-brun); }
   &.closed,
-  &.completed { background: rgba(99, 110, 114, 0.15); color: #636E72; }
-  &.cancelled { background: rgba(231, 76, 60, 0.12); color: #E74C3C; }
-  &.pending   { background: rgba(253, 203, 110, 0.2); color: #c9a030; }
-  &.accepted  { background: rgba(0, 184, 148, 0.15); color: #00B894; }
-  &.rejected  { background: rgba(231, 76, 60, 0.12); color: #E74C3C; }
+  &.completed { background: rgba(14, 21, 48, 0.08); color: var(--text-muted); }
+  &.cancelled { background: rgba(192, 57, 43, 0.12); color: var(--error); }
+  &.pending   { background: rgba(232, 163, 32, 0.18); color: var(--k-brun); }
+  &.accepted  { background: rgba(46, 125, 91, 0.14); color: var(--success); }
+  &.rejected  { background: rgba(192, 57, 43, 0.12); color: var(--error); }
 }
+
+/* Statuts colorés par ton (shared/utils/brand-colors.ts : statusTone, roleTone) */
+html :is(.status-chip, .status-pill, .role-pill)[data-tone] {
+  &[data-tone="pending"] { background: var(--k-safran); color: var(--k-encre); }
+  &[data-tone="open"]    { background: var(--k-cobalt); color: #fff; }
+  &[data-tone="active"]  { background: var(--k-encre); color: var(--k-creme); }
+  &[data-tone="success"] { background: var(--success); color: #fff; }
+  &[data-tone="danger"]  { background: var(--error); color: #fff; }
+  &[data-tone="neutral"] { background: var(--k-papier); color: var(--k-encre); }
+}
+
+[data-theme="dark"] :is(.status-chip, .status-pill, .role-pill)[data-tone="active"] { background: var(--k-creme); color: var(--k-encre); }
 
 /* ─── Skill tag ─── */
 .skill-tag {
@@ -660,6 +672,13 @@ a[mat-flat-button]:active {
     flex-shrink: 0;
 
     mat-icon { color: white; font-size: 24px; width: 24px; height: 24px; }
+
+    background: var(--k-encre);
+    &[data-kpi="cobalt"]  { background: var(--k-cobalt); }
+    &[data-kpi="safran"]  { background: var(--k-safran); mat-icon { color: var(--k-encre); } }
+    &[data-kpi="brun"]    { background: var(--k-brun); }
+    &[data-kpi="success"] { background: var(--success); }
+    &[data-kpi="error"]   { background: var(--error); }
   }
 
   .kpi-info {

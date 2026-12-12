@@ -1,4 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { BRAND } from '../../../shared/utils/brand-colors';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -135,7 +136,7 @@ export class AdminDashboardComponent implements OnInit {
       labels: [t('ROLES.FREELANCER'), t('ROLES.CLIENT'), t('ROLES.ADMIN')],
       datasets: [{
         data: [countRole(Role.FREELANCER), countRole(Role.CLIENT), countRole(Role.ADMIN)],
-        backgroundColor: ['#004E89', '#FF6B35', '#00B894'],
+        backgroundColor: [BRAND.cobalt, BRAND.encre, BRAND.safran],
         borderWidth: 0
       }]
     };
@@ -148,16 +149,16 @@ export class AdminDashboardComponent implements OnInit {
         {
           data: usersPerMonth.data,
           label: t('DASHBOARD.CHART_USERS'),
-          borderColor: '#FF6B35',
-          backgroundColor: 'rgba(255,107,53,0.1)',
+          borderColor: BRAND.safran,
+          backgroundColor: 'rgba(232,163,32,0.12)',
           fill: true,
           tension: 0.4,
         },
         {
           data: projectsPerMonth.data,
           label: t('DASHBOARD.CHART_PROJECTS'),
-          borderColor: '#004E89',
-          backgroundColor: 'rgba(0,78,137,0.1)',
+          borderColor: BRAND.cobalt,
+          backgroundColor: 'rgba(35,64,168,0.1)',
           fill: true,
           tension: 0.4,
         }
@@ -172,7 +173,7 @@ export class AdminDashboardComponent implements OnInit {
           countProjects(ProjectStatus.IN_PROGRESS),
           countProjects(ProjectStatus.CLOSED, ProjectStatus.COMPLETED)
         ],
-        backgroundColor: ['#00B894', '#FF6B35', '#636E72'],
+        backgroundColor: [BRAND.cobalt, BRAND.encre, BRAND.bordure],
         borderWidth: 0
       }]
     };
@@ -185,7 +186,7 @@ export class AdminDashboardComponent implements OnInit {
           countContracts(ContractStatus.COMPLETED),
           countContracts(ContractStatus.CANCELLED)
         ],
-        backgroundColor: ['#004E89', '#00B894', '#E74C3C'],
+        backgroundColor: [BRAND.encre, BRAND.success, BRAND.error],
         borderWidth: 0
       }]
     };

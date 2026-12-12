@@ -43,7 +43,7 @@
               </div>
               <div class="detail-row">
                 <mat-icon color="primary">info</mat-icon>
-                <span class="status-chip" [style.background]="getStatusColor(contract.status)">
+                <span class="status-chip" [attr.data-tone]="getStatusTone(contract.status)">
                   {{ 'STATUS.' + contract.status | translate }}
                 </span>
               </div>
