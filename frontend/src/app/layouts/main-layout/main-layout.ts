@@ -1,7 +1,7 @@
 import { Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { NavigationEnd, Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { NavigationStart, Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
@@ -74,9 +74,9 @@ export class MainLayout {
       });
     });
     const destroyRef = inject(DestroyRef);
-    // A link followed from the drawer closes it
+    // Any navigation closes the drawer at once, without waiting for a lazy page to load
     inject(Router).events.pipe(
-      filter(event => event instanceof NavigationEnd),
+      filter(event => event instanceof NavigationStart),
       takeUntilDestroyed(destroyRef)
     ).subscribe(() => this.drawerOpen.set(false));
     // Back to a wide screen: no drawer left open for the next time
@@ -112,6 +112,11 @@ export class MainLayout {
     } else {
       this.sidenavCollapsed.update(v => !v);
     }
+  }
+
+  /** A link in the drawer closes it, even the link of the page already shown. */
+  closeDrawer(): void {
+    this.drawerOpen.set(false);
   }
 
   /** Touching the backdrop or pressing Escape closes the drawer: keep the state in step. */

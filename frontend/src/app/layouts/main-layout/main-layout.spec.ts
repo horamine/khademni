@@ -72,6 +72,14 @@ describe('MainLayout sidebar', () => {
     expect(layout.drawerOpen()).toBe(false);
   });
 
+  it('closes the drawer as soon as a link in it is clicked, even the current page', () => {
+    const { fixture, el, menuButton, layout } = setup(true);
+    menuButton().click();
+    fixture.detectChanges();
+    (el.querySelector('mat-sidenav a.nav-item') as HTMLAnchorElement).click();
+    expect(layout.drawerOpen()).toBe(false);
+  });
+
   it('closes the drawer when the backdrop is touched', () => {
     const { fixture, menuButton, layout } = setup(true);
     menuButton().click();
@@ -79,6 +87,28 @@ describe('MainLayout sidebar', () => {
     // Material reports the backdrop click (or Escape) through openedChange
     layout.onSidenavOpenedChange(false);
     expect(layout.drawerOpen()).toBe(false);
+  });
+
+  it('keeps only the menu, the logo and the bell in the top bar on a phone', () => {
+    const { el } = setup(true);
+    const topbar = el.querySelector('.app-topbar') as HTMLElement;
+    expect(topbar.querySelector('.menu-btn')).not.toBeNull();
+    expect(topbar.querySelector('app-logo')).not.toBeNull();
+    expect(topbar.querySelector('app-notification-bell')).not.toBeNull();
+    expect(topbar.querySelector('.lang-link')).toBeNull();
+    expect(topbar.querySelector('.user-menu-btn')).toBeNull();
+    // Language and theme move into the drawer
+    expect(el.querySelector('mat-sidenav .drawer-lang')).not.toBeNull();
+    expect(el.querySelector('mat-sidenav .drawer-theme')).not.toBeNull();
+  });
+
+  it('keeps the full top bar on a wide screen', () => {
+    const { el } = setup(false);
+    const topbar = el.querySelector('.app-topbar') as HTMLElement;
+    expect(topbar.querySelector('app-logo')).toBeNull();
+    expect(topbar.querySelector('.lang-link')).not.toBeNull();
+    expect(topbar.querySelector('.user-menu-btn')).not.toBeNull();
+    expect(el.querySelector('mat-sidenav .drawer-lang')).toBeNull();
   });
 
   it('does not leave the drawer open when the screen gets wide again', () => {
