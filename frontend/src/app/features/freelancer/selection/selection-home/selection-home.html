@@ -1,0 +1,75 @@
+<div class="k-page selection-home">
+  @if (loading()) {
+    <div class="loading-center"><mat-spinner diameter="40"></mat-spinner></div>
+  } @else if (membership(); as m) {
+    <!-- ═══ Membre : sa carte (lot 5) ═══ -->
+    <section class="member" data-member-zone>
+      <p class="k-kicker">{{ 'SELECTION.HOME.KICKER' | translate }}</p>
+      <h1 class="k-page-title">{{ 'SELECTION.HOME.MEMBER_TITLE' | translate }}</h1>
+      <p class="k-lead">{{ 'SELECTION.HOME.MEMBER_LEAD' | translate: { number: m.memberNumber } }}</p>
+    </section>
+  } @else {
+    <header>
+      <p class="k-kicker">{{ 'SELECTION.HOME.KICKER' | translate }}</p>
+      <h1 class="k-page-title">{{ 'SELECTION.HOME.TITLE' | translate }}</h1>
+      <p class="k-lead">{{ 'SELECTION.HOME.LEAD' | translate }}</p>
+    </header>
+
+    @if (current(); as d) {
+      <!-- ═══ Le dossier de la promotion en cours ═══ -->
+      <a class="k-panel dossier-card current" [routerLink]="['/freelancer/selection/dossiers', d.id]">
+        <div class="dossier-main">
+          <span class="dossier-promo">{{ 'SELECTION.PROMOTION_NAME' | translate: { name: d.promotion.name } }}</span>
+          <span class="dossier-trade">{{ d.trade | localized:'name' }}</span>
+        </div>
+        <app-dossier-status [status]="d.status" />
+        <span class="dossier-go">
+          {{ (d.status === 'BROUILLON' ? 'SELECTION.HOME.CONTINUE' : 'SELECTION.HOME.FOLLOW') | translate }}
+          <mat-icon class="k-flip-rtl" aria-hidden="true">arrow_forward</mat-icon>
+        </span>
+      </a>
+    } @else if (promotion(); as p) {
+      <!-- ═══ Ouvrir un dossier : choix du métier ═══ -->
+      <section class="k-panel open-panel">
+        <h2 class="k-section-title">{{ 'SELECTION.HOME.CHOOSE_TRADE' | translate: { name: p.name } }}</h2>
+        <p class="muted">{{ 'SELECTION.HOME.CLOSES' | translate: { date: (p.closesOn | localDate:'long') } }}</p>
+        <div class="k-choice-group" role="radiogroup" [attr.aria-label]="'SELECTION.HOME.CHOOSE_TRADE' | translate: { name: p.name }">
+          @for (o of offered(); track o.trade.id) {
+            <button type="button" class="k-choice trade-choice" role="radio" [attr.aria-checked]="chosenId() === o.trade.id"
+              [disabled]="o.left === 0" (click)="chosenId.set(o.trade.id)">
+              <span>{{ o.trade | localized:'name' }}</span>
+              <small>{{ 'SELECTION.HOME.PLACES' | translate: { count: o.left } }}</small>
+            </button>
+          }
+        </div>
+        <div class="open-actions">
+          <button type="button" class="k-btn k-btn-primary" [disabled]="!chosenId() || creating()" (click)="open()">
+            {{ 'SELECTION.HOME.OPEN' | translate }}
+          </button>
+          <a class="k-btn k-btn-outline" routerLink="/standard">{{ 'SELECTION.HOME.SEE_STANDARD' | translate }}</a>
+        </div>
+      </section>
+    } @else {
+      <section class="k-panel">
+        <p>{{ 'SELECTION.STANDARD.NO_PROMOTION' | translate }}</p>
+        <a class="k-btn k-btn-outline k-btn-sm" routerLink="/standard">{{ 'SELECTION.HOME.SEE_STANDARD' | translate }}</a>
+      </section>
+    }
+
+    @if (history().length) {
+      <section class="history">
+        <h2 class="k-section-title">{{ 'SELECTION.HOME.HISTORY' | translate }}</h2>
+        @for (d of history(); track d.id) {
+          <a class="k-panel dossier-card" [routerLink]="['/freelancer/selection/dossiers', d.id]">
+            <div class="dossier-main">
+              <span class="dossier-promo">{{ 'SELECTION.PROMOTION_NAME' | translate: { name: d.promotion.name } }}</span>
+              <span class="dossier-trade">{{ d.trade | localized:'name' }}</span>
+            </div>
+            <app-dossier-status [status]="d.status" />
+            <mat-icon class="k-flip-rtl dossier-arrow" aria-hidden="true">arrow_forward</mat-icon>
+          </a>
+        }
+      </section>
+    }
+  }
+</div>

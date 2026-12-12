@@ -1,0 +1,26 @@
+<div class="k-page">
+  <a class="back" routerLink="/freelancer/selection">
+    <mat-icon class="k-flip-rtl" aria-hidden="true">arrow_back</mat-icon>{{ 'SELECTION.HOME.BACK' | translate }}
+  </a>
+
+  @if (loading()) {
+    <div class="loading-center"><mat-spinner diameter="40"></mat-spinner></div>
+  } @else if (errorKey()) {
+    <div class="empty-state">
+      <mat-icon>folder_off</mat-icon>
+      <p>{{ errorKey()! | translate }}</p>
+    </div>
+  } @else if (dossier(); as d) {
+    @if (d.status === 'BROUILLON') {
+      <!-- Recreated for another dossier (link of a notification) -->
+      @for (key of [d.id]; track key) {
+        <app-dossier-wizard [dossier]="d" (changed)="onChanged($event)" />
+      }
+    } @else {
+      <section class="status">
+        <h1 class="k-page-title">{{ 'SELECTION.DOSSIER.TITLE' | translate }}</h1>
+        <app-dossier-status [status]="d.status" />
+      </section>
+    }
+  }
+</div>

@@ -70,6 +70,17 @@ export const routes: Routes = [
             loadComponent: () =>
               import('./features/freelancer/profile/profile').then((m) => m.FreelancerProfileComponent)
           },
+          // Selection: the dossiers of the freelancer; /dossiers/:id is the link of the notifications
+          {
+            path: 'selection',
+            loadComponent: () =>
+              import('./features/freelancer/selection/selection-home/selection-home').then((m) => m.SelectionHomeComponent)
+          },
+          {
+            path: 'selection/dossiers/:id',
+            loadComponent: () =>
+              import('./features/freelancer/selection/dossier-page/dossier-page').then((m) => m.DossierPageComponent)
+          },
           {
             path: 'projects',
             loadComponent: () =>
