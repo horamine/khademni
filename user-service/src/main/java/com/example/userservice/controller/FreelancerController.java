@@ -9,6 +9,8 @@ import com.example.userservice.dto.ProfileCompletion;
 import com.example.userservice.dto.RatingSummaryRequest;
 import com.example.userservice.entity.Freelancer;
 import com.example.userservice.service.FreelancerService;
+import com.example.userservice.selection.service.MembershipService;
+import org.springframework.beans.BeanUtils;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import com.example.userservice.security.OwnershipGuard;
@@ -26,6 +28,7 @@ public class FreelancerController {
 
     private final FreelancerService freelancerService;
     private final OwnershipGuard ownershipGuard;
+    private final MembershipService membershipService;
 
     @GetMapping
     public ResponseEntity<List<Freelancer>> getAllFreelancers() {
@@ -51,9 +54,22 @@ public class FreelancerController {
         return ResponseEntity.ok(freelancerService.search(search, page, size));
     }
 
+    /**
+     * Public profile, readable without an account, with the membership (métier, promotion,
+     * member number) when the freelancer is a member. Without an account the email is left out.
+     */
     @GetMapping("/{id}")
-    public ResponseEntity<Freelancer> getFreelancerById(@PathVariable Long id) {
-        return ResponseEntity.ok(freelancerService.getFreelancerById(id));
+    public ResponseEntity<Freelancer> getFreelancerById(@PathVariable Long id, Authentication authentication) {
+        Freelancer freelancer = freelancerService.getFreelancerById(id);
+        if (authentication == null) {
+            // A detached copy: hiding the email must never be saved
+            Freelancer copy = new Freelancer();
+            BeanUtils.copyProperties(freelancer, copy);
+            copy.setEmail(null);
+            freelancer = copy;
+        }
+        freelancer.setMembership(membershipService.find(id).orElse(null));
+        return ResponseEntity.ok(freelancer);
     }
 
     /** Only the owner of the profile (or an admin) can change it. */

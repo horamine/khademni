@@ -37,6 +37,18 @@ export interface FreelancerProfile {
   hasCv: boolean;
   ratingAverage: number | null;
   ratingCount: number | null;
+  /** Set when the freelancer is a member of Khademni. */
+  membership?: Membership;
+}
+
+/** Membership of Khademni: admitted by the selection, or founder (no métier nor promotion). */
+export interface Membership {
+  userId: number;
+  memberNumber: string;
+  founder: boolean;
+  admittedOn: string;
+  trade?: { id: number; code: string; nameFr: string; nameAr: string };
+  promotion?: { id: number; name: string };
 }
 
 /** What PUT /api/freelancers/{id} accepts. */

@@ -36,6 +36,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/projects").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/projects/open").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/projects/{id}").permitAll()
+                        // Reviews shown on the public profile of a freelancer
+                        .requestMatchers(HttpMethod.GET, "/api/ratings/freelancer/*", "/api/ratings/freelancer/*/average").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
