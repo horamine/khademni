@@ -667,7 +667,10 @@
     "SEE_PROJECT": "Voir le projet",
     "REVIEWS": "Avis des entreprises",
     "NO_REVIEWS": "Pas encore d'avis : ils arrivent après la première mission terminée.",
-    "A_COMPANY": "Une entreprise"
+    "A_COMPANY": "Une entreprise",
+    "MEMBER_TITLE": "Membre de Khademni",
+    "MEMBER_SINCE": "Admis·e dans la promotion {{name}}, le {{date}}.",
+    "MEMBER_FOUNDER": "Membre fondateur depuis le {{date}}."
   },
   "PROFILE_EDIT": {
     "TITLE": "Mon profil",
@@ -837,7 +840,8 @@
       "OPEN": "Ouvrir mon dossier",
       "SEE_STANDARD": "Voir le standard",
       "HISTORY": "Mes dossiers précédents",
-      "BACK": "Ma sélection"
+      "BACK": "Ma sélection",
+      "PUBLIC_PROFILE": "Voir mon profil public"
     },
     "DOSSIER": {
       "TITLE": "Mon dossier d'admission",
@@ -919,7 +923,11 @@
       "LABEL": "Carte de membre de {{name}}",
       "FOUNDER": "Membre fondateur",
       "FOUNDERS": "Les fondateurs",
-      "NUMBER": "N°"
+      "NUMBER": "N°",
+      "DOWNLOAD": "Télécharger ma carte (image)",
+      "DOWNLOAD_ERROR": "L'image n'a pas pu être créée. Réessaie.",
+      "TAGLINE": "Membre de Khademni",
+      "SHARE_HINT": "Une image prête à publier sur LinkedIn : ta carte, ta promotion, ton numéro."
     },
     "ADMITTED": {
       "TITLE": "Mabrouk !",
@@ -939,6 +947,17 @@
       "NEXT_PLANNED": "Prochaine promotion : {{name}}, ouverture le {{date}}.",
       "NEXT_UNKNOWN": "La prochaine promotion sera annoncée bientôt. Tu as le temps de bien la préparer.",
       "PREPARE": "Préparer la promotion suivante"
+    },
+    "REFERRAL": {
+      "TITLE": "Tes codes de parrainage",
+      "INTRO": "Trois codes, un par personne. Donne-les à des gens dont tu connais le travail : ton nom sera signalé aux examinateurs, mais c'est leur dossier qui décide.",
+      "FREE": "Disponible",
+      "USED_BY": "Utilisé par {{name}} le {{date}}",
+      "COPY": "Copier",
+      "COPIED": "Copié",
+      "COPY_CODE": "Copier le code {{code}}",
+      "COPIED_TOAST": "Code {{code}} copié.",
+      "COPY_ERROR": "Copie impossible : sélectionne le code à la main."
     }
   }
 }

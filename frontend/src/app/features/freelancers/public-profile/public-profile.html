@@ -53,6 +53,27 @@
       </div>
     </section>
 
+    <!-- Membership: the member card -->
+    @if (p.membership; as m) {
+      <section class="block membership">
+        <div class="membership-text">
+          <h2>{{ 'PUBLIC_PROFILE.MEMBER_TITLE' | translate }}</h2>
+          <p class="muted">
+            @if (m.founder) {
+              {{ 'PUBLIC_PROFILE.MEMBER_FOUNDER' | translate: { date: (m.admittedOn | localDate:'long') } }}
+            } @else {
+              {{ 'PUBLIC_PROFILE.MEMBER_SINCE' | translate: { name: m.promotion?.name ?? '', date: (m.admittedOn | localDate:'long') } }}
+            }
+          </p>
+          @if (isOwner()) {
+            <app-member-card-download [name]="p.name" [membership]="m" [city]="p.city" />
+          }
+        </div>
+        <app-member-card class="membership-card" [name]="p.name" [number]="m.memberNumber" [trade]="m.trade"
+          [city]="p.city" [promotion]="m.promotion?.name" />
+      </section>
+    }
+
     <!-- About -->
     @if (p.bio || p.skills.length) {
       <section class="block">

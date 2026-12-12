@@ -14,6 +14,8 @@ import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 import { RatingStarsComponent } from '../../../shared/components/rating-stars/rating-stars';
 import { FreelancerAvatarComponent } from '../../../shared/components/freelancer-avatar/freelancer-avatar';
 import { AvailabilityPillComponent } from '../../../shared/components/availability-pill/availability-pill';
+import { MemberCardComponent } from '../../../shared/components/member-card/member-card';
+import { MemberCardDownloadComponent } from '../../../shared/components/member-card/member-card-download';
 
 /** Public profile of a freelancer (/freelancers/:id), seen by companies and by the freelancer. */
 @Component({
@@ -21,7 +23,8 @@ import { AvailabilityPillComponent } from '../../../shared/components/availabili
   standalone: true,
   imports: [
     RouterLink, MatIconModule, MatProgressSpinnerModule, TranslateModule,
-    AmountPipe, LocalDatePipe, RatingStarsComponent, FreelancerAvatarComponent, AvailabilityPillComponent
+    AmountPipe, LocalDatePipe, RatingStarsComponent, FreelancerAvatarComponent, AvailabilityPillComponent,
+    MemberCardComponent, MemberCardDownloadComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './public-profile.html',

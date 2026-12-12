@@ -2,11 +2,25 @@
   @if (loading()) {
     <div class="loading-center"><mat-spinner diameter="40"></mat-spinner></div>
   } @else if (membership(); as m) {
-    <!-- ═══ Membre : sa carte (lot 5) ═══ -->
+    <!-- ═══ Membre : sa carte et ses codes ═══ -->
     <section class="member" data-member-zone>
       <p class="k-kicker">{{ 'SELECTION.HOME.KICKER' | translate }}</p>
       <h1 class="k-page-title">{{ 'SELECTION.HOME.MEMBER_TITLE' | translate }}</h1>
       <p class="k-lead">{{ 'SELECTION.HOME.MEMBER_LEAD' | translate: { number: m.memberNumber } }}</p>
+      <div class="member-grid">
+        <div class="member-card-zone">
+          <app-member-card [name]="name" [number]="m.memberNumber" [trade]="m.trade" [city]="city()"
+            [promotion]="m.promotion?.name" [tilted]="true" />
+          <div class="card-actions">
+            <app-member-card-download [name]="name" [membership]="m" [city]="city()" />
+            <a class="k-btn k-btn-outline k-btn-sm" [routerLink]="['/freelancers', m.userId]">{{ 'SELECTION.HOME.PUBLIC_PROFILE' | translate }}</a>
+          </div>
+          <p class="muted share">{{ 'SELECTION.CARD.SHARE_HINT' | translate }}</p>
+        </div>
+        @if (!m.founder) {
+          <app-referral-codes />
+        }
+      </div>
     </section>
   } @else {
     <header>

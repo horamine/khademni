@@ -11,6 +11,10 @@ import { Dossier, Promotion, Trade } from '../../../../core/models/selection.mod
 import { DossierStatusComponent } from '../../../../shared/components/dossier-status/dossier-status';
 import { LocalizedPipe } from '../../../../shared/pipes/localized.pipe';
 import { LocalDatePipe } from '../../../../shared/pipes/local-date.pipe';
+import { MemberCardComponent } from '../../../../shared/components/member-card/member-card';
+import { MemberCardDownloadComponent } from '../../../../shared/components/member-card/member-card-download';
+import { ProfileService } from '../../../../core/services/profile.service';
+import { ReferralCodesComponent } from '../referral-codes/referral-codes';
 
 /**
  * « Ma sélection » (/freelancer/selection): the dossiers of the freelancer, and the
@@ -21,7 +25,8 @@ import { LocalDatePipe } from '../../../../shared/pipes/local-date.pipe';
   standalone: true,
   imports: [
     RouterLink, MatIconModule, MatProgressSpinnerModule, TranslateModule,
-    DossierStatusComponent, LocalizedPipe, LocalDatePipe
+    DossierStatusComponent, LocalizedPipe, LocalDatePipe,
+    MemberCardComponent, MemberCardDownloadComponent, ReferralCodesComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './selection-home.html',
@@ -40,6 +45,9 @@ export class SelectionHomeComponent implements OnInit {
   readonly promotion = signal<Promotion | null>(null);
   readonly trades = signal<Trade[]>([]);
   readonly chosenId = signal<number | null>(null);
+  readonly city = signal<string | null>(null);
+  readonly name = this.auth.currentUser()?.name ?? '';
+  private readonly profiles = inject(ProfileService);
 
   /** The dossier of the freelancer in the promotion in progress, if any. */
   readonly current = computed(() => {
@@ -67,6 +75,7 @@ export class SelectionHomeComponent implements OnInit {
     }).subscribe({
       next: ({ membership, dossiers, promotion, trades }) => {
         this.membership.set(membership);
+        if (membership) this.profiles.get(userId).subscribe({ next: p => this.city.set(p.city), error: () => undefined });
         this.dossiers.set(dossiers);
         this.promotion.set(promotion);
         this.trades.set(trades);

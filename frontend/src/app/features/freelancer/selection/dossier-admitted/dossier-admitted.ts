@@ -10,12 +10,14 @@ import { SelectionService } from '../../../../core/services/selection.service';
 import { Membership } from '../../../../core/models/profile.model';
 import { Dossier } from '../../../../core/models/selection.model';
 import { MemberCardComponent } from '../../../../shared/components/member-card/member-card';
+import { MemberCardDownloadComponent } from '../../../../shared/components/member-card/member-card-download';
+import { ReferralCodesComponent } from '../referral-codes/referral-codes';
 
 /** « Mabrouk »: the freelancer is admitted, here is their member card. */
 @Component({
   selector: 'app-dossier-admitted',
   standalone: true,
-  imports: [RouterLink, MatIconModule, TranslateModule, MemberCardComponent],
+  imports: [RouterLink, MatIconModule, TranslateModule, MemberCardComponent, MemberCardDownloadComponent, ReferralCodesComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './dossier-admitted.html',
   styleUrl: './dossier-admitted.scss'

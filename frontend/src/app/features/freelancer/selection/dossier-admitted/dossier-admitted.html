@@ -29,6 +29,9 @@
     @if (membership(); as m) {
       <app-member-card [name]="d.freelancer.name" [number]="m.memberNumber" [trade]="m.trade ?? d.trade"
         [city]="city()" [promotion]="m.promotion?.name ?? d.promotion.name" [tilted]="true" />
+      <app-member-card-download class="download" [name]="d.freelancer.name" [membership]="m" [city]="city()" />
     }
   </div>
 </section>
+
+<app-referral-codes class="codes" />

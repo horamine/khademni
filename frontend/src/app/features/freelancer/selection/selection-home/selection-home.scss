@@ -54,3 +54,17 @@
   .open-actions .k-btn { flex: 1 1 100%; }
   .trade-choice { flex: 1 1 100%; }
 }
+
+/* ═══ Membre : carte et codes ═══ */
+.member-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 56px;
+  margin-top: 32px;
+  align-items: flex-start;
+}
+
+.member-card-zone { flex: 0 1 400px; display: flex; flex-direction: column; gap: 20px; padding: 12px; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.share { margin: 0; font-size: 14px; }
+app-referral-codes { flex: 1 1 320px; }
