@@ -16,6 +16,7 @@ import com.example.userservice.selection.repository.DossierRepository;
 import com.example.userservice.selection.repository.MembershipRepository;
 import com.example.userservice.selection.repository.ReviewRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -47,6 +48,8 @@ public class ExaminationService {
     private final UserRepository userRepository;
     private final SelectionUsers users;
     private final ReferralService referralService;
+    private final PromotionService promotionService;
+    private final ApplicationEventPublisher events;
 
     /** DEPOSE -> EN_EXAMEN. While no review is sent, the admin may change the examiners. */
     @Transactional
@@ -76,8 +79,14 @@ public class ExaminationService {
             review.setAssignedAt(LocalDateTime.now());
             reviewRepository.save(review);
         }
+        boolean firstAssignment = dossier.getStatus() == DossierStatus.DEPOSE;
         dossier.setStatus(DossierStatus.EN_EXAMEN);
-        return dossierRepository.save(dossier);
+        Dossier saved = dossierRepository.save(dossier);
+        if (firstAssignment) {
+            events.publishEvent(new AdmissionEvent(saved.getFreelancerId(), "ADMISSION_IN_REVIEW", saved.getId(),
+                    promotionService.get(saved.getPromotionId()).getName()));
+        }
+        return saved;
     }
 
     /** Throws the reason why this user cannot examine this dossier. */

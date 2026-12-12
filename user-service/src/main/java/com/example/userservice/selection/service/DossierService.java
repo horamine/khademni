@@ -22,6 +22,7 @@ import com.example.userservice.selection.repository.ReviewRepository;
 import com.example.userservice.storage.FileStorageService;
 import com.example.userservice.storage.FileStorageService.Kind;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -54,6 +55,7 @@ public class DossierService {
     private final StandardService standardService;
     private final SelectionUsers users;
     private final FileStorageService storage;
+    private final ApplicationEventPublisher events;
 
     // ---- reading ----
 
@@ -260,7 +262,10 @@ public class DossierService {
         }
         dossier.setStatus(DossierStatus.DEPOSE);
         dossier.setSubmittedAt(LocalDateTime.now());
-        return dossierRepository.save(dossier);
+        Dossier saved = dossierRepository.save(dossier);
+        events.publishEvent(new AdmissionEvent(saved.getFreelancerId(), "ADMISSION_RECEIVED", saved.getId(),
+                promotion.getName()));
+        return saved;
     }
 
     // ---- helpers ----

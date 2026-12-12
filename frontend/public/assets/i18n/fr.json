@@ -513,7 +513,8 @@
     "EXAMINER_IS_SPONSOR": "Un parrain ne peut pas examiner le dossier de son filleul.",
     "MEMBERSHIP_NOT_FOUND": "Ce freelance n'est pas encore membre de Khademni.",
     "MEMBERSHIP_REQUIRED": "Seuls les membres admis de Khademni peuvent postuler aux missions. Dépose ton dossier d'admission pour rejoindre la prochaine promotion.",
-    "MEMBERSHIP_CHECK_UNAVAILABLE": "Impossible de vérifier ton adhésion pour le moment. Réessaie dans un instant."
+    "MEMBERSHIP_CHECK_UNAVAILABLE": "Impossible de vérifier ton adhésion pour le moment. Réessaie dans un instant.",
+    "NOTIFICATION_TYPE_INVALID": "Type de notification non autorisé."
   },
   "COMMON": {
     "SAVE": "Enregistrer",
@@ -774,7 +775,11 @@
       "CONTRACT_ACCEPTED": "{{name}} a accepté le contrat « {{title}} ».",
       "CONTRACT_COMPLETED": "La mission « {{title}} » est terminée.",
       "NEW_RATING": "{{name}} a laissé un avis sur « {{title}} ».",
-      "NEW_MESSAGE": "Nouveau message de {{name}} — « {{title}} »."
+      "NEW_MESSAGE": "Nouveau message de {{name}} — « {{title}} ».",
+      "ADMISSION_RECEIVED": "Ton dossier d'admission pour la promotion « {{title}} » est bien reçu.",
+      "ADMISSION_IN_REVIEW": "Ton dossier pour la promotion « {{title}} » est en examen.",
+      "ADMISSION_ADMITTED": "Mabrouk ! Ton dossier est accepté : bienvenue dans la promotion « {{title}} ».",
+      "ADMISSION_NOT_YET": "Pas encore pour la promotion « {{title}} » : les avis par critère t'attendent dans ton dossier."
     }
   }
 }

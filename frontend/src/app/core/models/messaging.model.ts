@@ -39,7 +39,11 @@ export type NotificationType =
   | 'CONTRACT_ACCEPTED'
   | 'CONTRACT_COMPLETED'
   | 'NEW_RATING'
-  | 'NEW_MESSAGE';
+  | 'NEW_MESSAGE'
+  | 'ADMISSION_RECEIVED'
+  | 'ADMISSION_IN_REVIEW'
+  | 'ADMISSION_ADMITTED'
+  | 'ADMISSION_NOT_YET';
 
 export interface AppNotification {
   id: number;

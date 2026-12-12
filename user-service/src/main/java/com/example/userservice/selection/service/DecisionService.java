@@ -13,6 +13,7 @@ import com.example.userservice.selection.repository.MembershipRepository;
 import com.example.userservice.selection.repository.PromotionRepository;
 import com.example.userservice.selection.repository.ReviewRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,6 +39,7 @@ public class DecisionService {
     private final PromotionRepository promotionRepository;
     private final PromotionService promotionService;
     private final ReferralService referralService;
+    private final ApplicationEventPublisher events;
 
     @Transactional
     public Dossier decide(Long dossierId, Decision decision, String comment) {
@@ -55,7 +57,11 @@ public class DecisionService {
         dossier.setStatus(decision == Decision.ADMIS ? DossierStatus.ADMIS : DossierStatus.PAS_ENCORE);
         dossier.setDecidedAt(LocalDateTime.now());
         dossier.setDecisionComment(comment == null || comment.isBlank() ? null : comment.trim());
-        return dossierRepository.save(dossier);
+        Dossier saved = dossierRepository.save(dossier);
+        events.publishEvent(new AdmissionEvent(saved.getFreelancerId(),
+                decision == Decision.ADMIS ? "ADMISSION_ADMITTED" : "ADMISSION_NOT_YET", saved.getId(),
+                promotionService.get(saved.getPromotionId()).getName()));
+        return saved;
     }
 
     private Membership admit(Dossier dossier) {

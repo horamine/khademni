@@ -71,7 +71,8 @@ public enum ErrorCode {
     MESSAGE_RATE_LIMITED(HttpStatus.TOO_MANY_REQUESTS, "Trop de messages : 20 par minute au maximum."),
 
     // Notifications
-    NOTIFICATION_NOT_FOUND(HttpStatus.NOT_FOUND, "Notification introuvable.");
+    NOTIFICATION_NOT_FOUND(HttpStatus.NOT_FOUND, "Notification introuvable."),
+    NOTIFICATION_TYPE_INVALID(HttpStatus.BAD_REQUEST, "Type de notification non autorisé.");
 
     private final HttpStatus status;
     private final String message;
