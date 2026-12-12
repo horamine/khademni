@@ -52,7 +52,10 @@ public enum ErrorCode {
 
     // Selection: métiers
     TRADE_NOT_FOUND(HttpStatus.NOT_FOUND, "Métier introuvable."),
-    TRADE_CODE_USED(HttpStatus.CONFLICT, "Ce code de métier est déjà utilisé.");
+    TRADE_CODE_USED(HttpStatus.CONFLICT, "Ce code de métier est déjà utilisé."),
+
+    // Selection: standard
+    CRITERION_NOT_FOUND(HttpStatus.NOT_FOUND, "Critère introuvable.");
 
     private final HttpStatus status;
     private final String message;

@@ -475,7 +475,8 @@
     "CV_RESERVED_TO_COMPANIES": "السيرة الذاتية متاحة للشركات فقط.",
     "PROJECT_DEADLINE_PAST": "لا يمكن أن يكون الموعد النهائي في الماضي.",
     "TRADE_NOT_FOUND": "المهنة غير موجودة.",
-    "TRADE_CODE_USED": "رمز المهنة هذا مستعمل من قبل."
+    "TRADE_CODE_USED": "رمز المهنة هذا مستعمل من قبل.",
+    "CRITERION_NOT_FOUND": "المعيار غير موجود."
   },
   "COMMON": {
     "SAVE": "حفظ",

@@ -475,7 +475,8 @@
     "CV_RESERVED_TO_COMPANIES": "Le CV n'est visible que par les entreprises.",
     "PROJECT_DEADLINE_PAST": "La date limite ne peut pas être dans le passé.",
     "TRADE_NOT_FOUND": "Métier introuvable.",
-    "TRADE_CODE_USED": "Ce code de métier est déjà utilisé."
+    "TRADE_CODE_USED": "Ce code de métier est déjà utilisé.",
+    "CRITERION_NOT_FOUND": "Critère introuvable."
   },
   "COMMON": {
     "SAVE": "Enregistrer",
