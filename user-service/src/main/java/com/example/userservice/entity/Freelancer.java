@@ -1,6 +1,8 @@
 package com.example.userservice.entity;
 
+import com.example.userservice.selection.dto.MembershipView;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -66,6 +68,15 @@ public class Freelancer extends User {
     /** Copy of the ratings kept by project-service, so the list can filter and sort on it. */
     private Double ratingAverage;
     private Integer ratingCount;
+
+    /**
+     * Membership of Khademni (number, métier, promotion), filled when the profile is read;
+     * absent when the freelancer is not a member. Not stored here.
+     */
+    @Transient
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private MembershipView membership;
 
     /** Relative URL of the photo; the file name changes at each upload, so caches stay correct. */
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)

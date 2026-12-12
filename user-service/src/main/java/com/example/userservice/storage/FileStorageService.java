@@ -52,7 +52,9 @@ public class FileStorageService {
     public enum Kind {
         PHOTO("photos", 512),
         REALISATION("realisations", 1200),
-        CV("cv", 0);
+        CV("cv", 0),
+        /** Proofs of the admission dossiers: PDF, or image resized to 1600 px. */
+        PROOF("proofs", 1600);
 
         final String folder;
         final int maxSide;
@@ -99,6 +101,19 @@ public class FileStorageService {
             throw new ApiException(ErrorCode.CV_TYPE_INVALID);
         }
         return write(Kind.CV, ".pdf", bytes);
+    }
+
+    /** Checks and stores the proof of a criterion: a real PDF, or a JPG, PNG or WebP image (5 MB max). */
+    public String storeProof(MultipartFile file) {
+        byte[] bytes = read(file, MAX_CV_BYTES, ErrorCode.PROOF_FILE_TOO_LARGE);
+        Detected type = detect(bytes);
+        if (type == Detected.PDF) {
+            return write(Kind.PROOF, ".pdf", bytes);
+        }
+        if (type != Detected.JPEG && type != Detected.PNG && type != Detected.WEBP) {
+            throw new ApiException(ErrorCode.PROOF_FILE_TYPE_INVALID);
+        }
+        return write(Kind.PROOF, ".jpg", toJpeg(resize(decode(bytes), Kind.PROOF.maxSide)));
     }
 
     public byte[] load(Kind kind, String name) {

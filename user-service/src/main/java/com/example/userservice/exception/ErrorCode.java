@@ -48,7 +48,61 @@ public enum ErrorCode {
     IMAGE_UNREADABLE(HttpStatus.BAD_REQUEST, "Image illisible ou trop grande."),
     CV_TOO_LARGE(HttpStatus.PAYLOAD_TOO_LARGE, "Le CV ne doit pas dépasser 5 Mo."),
     CV_TYPE_INVALID(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Le CV doit être un fichier PDF."),
-    CV_RESERVED_TO_COMPANIES(HttpStatus.FORBIDDEN, "Le CV n'est visible que par les entreprises.");
+    CV_RESERVED_TO_COMPANIES(HttpStatus.FORBIDDEN, "Le CV n'est visible que par les entreprises."),
+
+    // Selection: métiers
+    TRADE_NOT_FOUND(HttpStatus.NOT_FOUND, "Métier introuvable."),
+    TRADE_CODE_USED(HttpStatus.CONFLICT, "Ce code de métier est déjà utilisé."),
+
+    // Selection: standard
+    CRITERION_NOT_FOUND(HttpStatus.NOT_FOUND, "Critère introuvable."),
+
+    // Selection: promotions
+    PROMOTION_NOT_FOUND(HttpStatus.NOT_FOUND, "Promotion introuvable."),
+    NO_OPEN_PROMOTION(HttpStatus.NOT_FOUND, "Aucune promotion n'est ouverte en ce moment."),
+    PROMOTION_DATES_INVALID(HttpStatus.BAD_REQUEST, "La date de clôture doit être après la date d'ouverture."),
+    PROMOTION_NAME_USED(HttpStatus.CONFLICT, "Ce nom de promotion est déjà utilisé."),
+    PROMOTION_PERIOD_OVERLAP(HttpStatus.CONFLICT, "Une autre promotion est ouverte sur cette période."),
+    PROMOTION_PLACES_INVALID(HttpStatus.BAD_REQUEST, "Chaque métier doit avoir au moins une place."),
+    PROMOTION_CLOSED(HttpStatus.CONFLICT, "La promotion de ce dossier est close."),
+    CRITERION_IN_USE(HttpStatus.CONFLICT, "Ce critère a déjà des preuves dans des dossiers : il ne peut plus être supprimé."),
+
+    // Selection: dossiers
+    FREELANCER_ONLY(HttpStatus.FORBIDDEN, "Réservé aux comptes freelance."),
+    TRADE_NOT_IN_PROMOTION(HttpStatus.BAD_REQUEST, "Ce métier n'est pas ouvert dans la promotion en cours."),
+    DOSSIER_NOT_FOUND(HttpStatus.NOT_FOUND, "Dossier introuvable."),
+    DOSSIER_NOT_YOURS(HttpStatus.FORBIDDEN, "Ce dossier ne vous concerne pas."),
+    DOSSIER_ALREADY_EXISTS(HttpStatus.CONFLICT, "Vous avez déjà un dossier dans cette promotion."),
+    DOSSIER_NOT_EDITABLE(HttpStatus.CONFLICT, "Ce dossier est déposé : il ne peut plus être modifié."),
+    DOSSIER_INCOMPLETE(HttpStatus.BAD_REQUEST, "Chaque critère du standard doit avoir sa preuve avant le dépôt."),
+    PROOF_TYPE_MISMATCH(HttpStatus.BAD_REQUEST, "Ce type de preuve ne correspond pas au critère."),
+    PROOF_VALUE_INVALID(HttpStatus.BAD_REQUEST, "Preuve invalide : adresse http(s) pour un lien ou une vidéo, 4000 caractères au plus pour un texte."),
+    PROOF_FILE_TOO_LARGE(HttpStatus.PAYLOAD_TOO_LARGE, "Le fichier ne doit pas dépasser 5 Mo."),
+    PROOF_FILE_TYPE_INVALID(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Le fichier doit être un PDF ou une image JPG, PNG ou WebP."),
+
+    // Selection: examination
+    DOSSIER_STATUS_INVALID(HttpStatus.CONFLICT, "Cette action n'est pas possible au statut actuel du dossier."),
+    EXAMINERS_COUNT_INVALID(HttpStatus.BAD_REQUEST, "Il faut exactement 2 examinateurs différents."),
+    EXAMINER_OWN_DOSSIER(HttpStatus.BAD_REQUEST, "Un candidat ne peut pas examiner son propre dossier."),
+    EXAMINER_NOT_ELIGIBLE(HttpStatus.BAD_REQUEST, "L'examinateur doit être un membre admis du même métier, ou un admin."),
+    EXAMINERS_LOCKED(HttpStatus.CONFLICT, "Un avis est déjà envoyé : les examinateurs ne peuvent plus changer."),
+    NOT_ASSIGNED_EXAMINER(HttpStatus.FORBIDDEN, "Vous n'êtes pas examinateur de ce dossier."),
+    REVIEW_INCOMPLETE(HttpStatus.BAD_REQUEST, "Il faut un avis pour chaque critère du standard, et seulement pour eux."),
+
+    // Selection: decision
+    REVIEWS_PENDING(HttpStatus.CONFLICT, "Les 2 examinateurs doivent avoir envoyé leur avis avant la décision."),
+    PROMOTION_FULL(HttpStatus.CONFLICT, "Toutes les places de ce métier sont prises dans cette promotion."),
+    ALREADY_MEMBER(HttpStatus.CONFLICT, "Ce freelance est déjà membre."),
+
+    // Selection: referral
+    NOT_A_MEMBER(HttpStatus.FORBIDDEN, "Réservé aux membres admis."),
+    REFERRAL_CODE_INVALID(HttpStatus.NOT_FOUND, "Code de parrainage inconnu."),
+    REFERRAL_CODE_ALREADY_USED(HttpStatus.CONFLICT, "Ce code de parrainage a déjà été utilisé."),
+    ALREADY_SPONSORED(HttpStatus.CONFLICT, "Vous avez déjà un parrain."),
+    EXAMINER_IS_SPONSOR(HttpStatus.BAD_REQUEST, "Un parrain ne peut pas examiner le dossier de son filleul."),
+
+    // Selection: members
+    MEMBERSHIP_NOT_FOUND(HttpStatus.NOT_FOUND, "Ce freelance n'est pas membre.");
 
     private final HttpStatus status;
     private final String message;

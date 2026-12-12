@@ -43,6 +43,8 @@ public enum ErrorCode {
     APPLICATIONS_NOT_YOURS(HttpStatus.FORBIDDEN, "Vous ne pouvez voir que vos propres candidatures."),
     PROJECT_NOT_OPEN(HttpStatus.BAD_REQUEST, "Ce projet n'accepte plus de candidatures."),
     ALREADY_APPLIED(HttpStatus.CONFLICT, "Vous avez déjà postulé à ce projet."),
+    MEMBERSHIP_REQUIRED(HttpStatus.FORBIDDEN, "Seuls les membres admis de Khademni peuvent postuler aux missions."),
+    MEMBERSHIP_CHECK_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "Vérification de l'adhésion impossible pour le moment."),
 
     // Contracts
     CONTRACT_NOT_FOUND(HttpStatus.NOT_FOUND, "Contrat introuvable."),
@@ -69,7 +71,8 @@ public enum ErrorCode {
     MESSAGE_RATE_LIMITED(HttpStatus.TOO_MANY_REQUESTS, "Trop de messages : 20 par minute au maximum."),
 
     // Notifications
-    NOTIFICATION_NOT_FOUND(HttpStatus.NOT_FOUND, "Notification introuvable.");
+    NOTIFICATION_NOT_FOUND(HttpStatus.NOT_FOUND, "Notification introuvable."),
+    NOTIFICATION_TYPE_INVALID(HttpStatus.BAD_REQUEST, "Type de notification non autorisé.");
 
     private final HttpStatus status;
     private final String message;

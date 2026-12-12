@@ -86,8 +86,10 @@ class NotificationTriggersTest {
     }
 
     private ApplicationService applications() {
+        MembershipClient members = mock(MembershipClient.class);
+        when(members.isMember(anyLong())).thenReturn(true);
         return new ApplicationService(applicationRepository, projectService, projectRepository, names,
-                conversationService, notifications);
+                conversationService, notifications, members);
     }
 
     private ContractService contracts() {

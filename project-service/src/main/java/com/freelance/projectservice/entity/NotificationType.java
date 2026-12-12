@@ -16,5 +16,18 @@ public enum NotificationType {
     /** To the freelancer: the company left a review. */
     NEW_RATING,
     /** To the other participant of a conversation (one unread notification per conversation). */
-    NEW_MESSAGE
+    NEW_MESSAGE,
+    /** To the freelancer, sent by user-service: their admission dossier was received (deposited). */
+    ADMISSION_RECEIVED,
+    /** To the freelancer: 2 examiners are examining the dossier. */
+    ADMISSION_IN_REVIEW,
+    /** To the freelancer: decision ADMIS. */
+    ADMISSION_ADMITTED,
+    /** To the freelancer: decision PAS_ENCORE (the comments per criterion are in the dossier). */
+    ADMISSION_NOT_YET;
+
+    /** The types another service may create through POST /api/notifications/internal. */
+    public boolean isAdmission() {
+        return name().startsWith("ADMISSION_");
+    }
 }

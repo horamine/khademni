@@ -28,6 +28,12 @@ public final class TestUsers {
         return repo.save(c);
     }
 
+    public static User admin(UserRepository repo, String name) {
+        User u = new User();
+        fill(u, name, Role.ADMIN);
+        return repo.save(u);
+    }
+
     public static String bearer(JwtService jwt, User user) {
         return "Bearer " + jwt.generateToken(user.getEmail(), user.getRole().name(), user.getId(), user.getName());
     }
