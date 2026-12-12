@@ -495,7 +495,14 @@
     "PROOF_TYPE_MISMATCH": "Ce type de preuve ne correspond pas au critère.",
     "PROOF_VALUE_INVALID": "Preuve invalide : une adresse http(s) pour un lien ou une vidéo, 4000 caractères au plus pour un texte.",
     "PROOF_FILE_TOO_LARGE": "Le fichier ne doit pas dépasser 5 Mo.",
-    "PROOF_FILE_TYPE_INVALID": "Le fichier doit être un PDF ou une image JPG, PNG ou WebP."
+    "PROOF_FILE_TYPE_INVALID": "Le fichier doit être un PDF ou une image JPG, PNG ou WebP.",
+    "DOSSIER_STATUS_INVALID": "Cette action n'est pas possible au statut actuel du dossier.",
+    "EXAMINERS_COUNT_INVALID": "Choisis exactement 2 examinateurs différents.",
+    "EXAMINER_OWN_DOSSIER": "Un candidat ne peut pas examiner son propre dossier.",
+    "EXAMINER_NOT_ELIGIBLE": "L'examinateur doit être un membre admis du même métier, ou un admin.",
+    "EXAMINERS_LOCKED": "Un avis est déjà envoyé : les examinateurs ne peuvent plus changer.",
+    "NOT_ASSIGNED_EXAMINER": "Tu n'es pas examinateur de ce dossier.",
+    "REVIEW_INCOMPLETE": "Donne un avis pour chaque critère du standard."
   },
   "COMMON": {
     "SAVE": "Enregistrer",

@@ -495,7 +495,14 @@
     "PROOF_TYPE_MISMATCH": "نوع الإثبات هذا لا يتوافق مع المعيار.",
     "PROOF_VALUE_INVALID": "إثبات غير صالح: عنوان http(s) للرابط أو الفيديو، و4000 حرف على الأكثر للنصّ.",
     "PROOF_FILE_TOO_LARGE": "يجب ألّا يتجاوز الملف 5 ميغابايت.",
-    "PROOF_FILE_TYPE_INVALID": "يجب أن يكون الملف PDF أو صورة JPG أو PNG أو WebP."
+    "PROOF_FILE_TYPE_INVALID": "يجب أن يكون الملف PDF أو صورة JPG أو PNG أو WebP.",
+    "DOSSIER_STATUS_INVALID": "هذا الإجراء غير ممكن في الحالة الحالية للملف.",
+    "EXAMINERS_COUNT_INVALID": "اختر مقيّمَين اثنين مختلفين بالضبط.",
+    "EXAMINER_OWN_DOSSIER": "لا يمكن للمترشّح تقييم ملفه بنفسه.",
+    "EXAMINER_NOT_ELIGIBLE": "يجب أن يكون المقيّم عضوًا مقبولًا في نفس المهنة، أو مشرفًا.",
+    "EXAMINERS_LOCKED": "تمّ إرسال تقييم: لم يعد بالإمكان تغيير المقيّمين.",
+    "NOT_ASSIGNED_EXAMINER": "لست مقيّمًا لهذا الملف.",
+    "REVIEW_INCOMPLETE": "قدّم رأيًا في كلّ معيار من المعايير."
   },
   "COMMON": {
     "SAVE": "حفظ",

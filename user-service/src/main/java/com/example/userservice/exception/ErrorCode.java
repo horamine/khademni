@@ -78,7 +78,16 @@ public enum ErrorCode {
     PROOF_TYPE_MISMATCH(HttpStatus.BAD_REQUEST, "Ce type de preuve ne correspond pas au critère."),
     PROOF_VALUE_INVALID(HttpStatus.BAD_REQUEST, "Preuve invalide : adresse http(s) pour un lien ou une vidéo, 4000 caractères au plus pour un texte."),
     PROOF_FILE_TOO_LARGE(HttpStatus.PAYLOAD_TOO_LARGE, "Le fichier ne doit pas dépasser 5 Mo."),
-    PROOF_FILE_TYPE_INVALID(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Le fichier doit être un PDF ou une image JPG, PNG ou WebP.");
+    PROOF_FILE_TYPE_INVALID(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Le fichier doit être un PDF ou une image JPG, PNG ou WebP."),
+
+    // Selection: examination
+    DOSSIER_STATUS_INVALID(HttpStatus.CONFLICT, "Cette action n'est pas possible au statut actuel du dossier."),
+    EXAMINERS_COUNT_INVALID(HttpStatus.BAD_REQUEST, "Il faut exactement 2 examinateurs différents."),
+    EXAMINER_OWN_DOSSIER(HttpStatus.BAD_REQUEST, "Un candidat ne peut pas examiner son propre dossier."),
+    EXAMINER_NOT_ELIGIBLE(HttpStatus.BAD_REQUEST, "L'examinateur doit être un membre admis du même métier, ou un admin."),
+    EXAMINERS_LOCKED(HttpStatus.CONFLICT, "Un avis est déjà envoyé : les examinateurs ne peuvent plus changer."),
+    NOT_ASSIGNED_EXAMINER(HttpStatus.FORBIDDEN, "Vous n'êtes pas examinateur de ce dossier."),
+    REVIEW_INCOMPLETE(HttpStatus.BAD_REQUEST, "Il faut un avis pour chaque critère du standard, et seulement pour eux.");
 
     private final HttpStatus status;
     private final String message;

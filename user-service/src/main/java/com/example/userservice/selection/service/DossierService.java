@@ -5,15 +5,18 @@ import com.example.userservice.entity.User;
 import com.example.userservice.exception.ApiException;
 import com.example.userservice.exception.ErrorCode;
 import com.example.userservice.selection.dto.DossierView;
+import com.example.userservice.selection.dto.ReviewView;
 import com.example.userservice.selection.entity.Criterion;
 import com.example.userservice.selection.entity.Dossier;
 import com.example.userservice.selection.entity.DossierStatus;
 import com.example.userservice.selection.entity.Promotion;
+import com.example.userservice.selection.entity.Review;
 import com.example.userservice.selection.entity.Proof;
 import com.example.userservice.selection.entity.ProofType;
 import com.example.userservice.selection.entity.Trade;
 import com.example.userservice.selection.repository.DossierRepository;
 import com.example.userservice.selection.repository.ProofRepository;
+import com.example.userservice.selection.repository.ReviewRepository;
 import com.example.userservice.storage.FileStorageService;
 import com.example.userservice.storage.FileStorageService.Kind;
 import lombok.RequiredArgsConstructor;
@@ -41,6 +44,7 @@ public class DossierService {
 
     private final DossierRepository dossierRepository;
     private final ProofRepository proofRepository;
+    private final ReviewRepository reviewRepository;
     private final PromotionService promotionService;
     private final TradeService tradeService;
     private final StandardService standardService;
@@ -53,7 +57,7 @@ public class DossierService {
         return dossierRepository.findById(id).orElseThrow(() -> new ApiException(ErrorCode.DOSSIER_NOT_FOUND));
     }
 
-    /** The owner and the admin read a dossier; anyone else gets DOSSIER_NOT_YOURS. */
+    /** The owner, its examiners and the admin read a dossier; anyone else gets DOSSIER_NOT_YOURS. */
     public Dossier readable(Long id, User user) {
         Dossier dossier = get(id);
         if (!canRead(dossier, user)) {
@@ -63,7 +67,8 @@ public class DossierService {
     }
 
     private boolean canRead(Dossier dossier, User user) {
-        return SelectionUsers.isAdmin(user) || dossier.getFreelancerId().equals(user.getId());
+        return SelectionUsers.isAdmin(user) || dossier.getFreelancerId().equals(user.getId())
+                || reviewRepository.existsByDossierIdAndExaminerId(dossier.getId(), user.getId());
     }
 
     public List<DossierView> mine(User user) {
@@ -91,7 +96,22 @@ public class DossierService {
                 new DossierView.PromotionRef(promotion.getId(), promotion.getName(), promotion.getOpensOn(),
                         promotion.getClosesOn()),
                 new DossierView.TradeRef(trade.getId(), trade.getCode(), trade.getNameFr(), trade.getNameAr()),
-                complete, items);
+                complete, items, reviews(dossier, reader));
+    }
+
+    /** Admin: all reviews; examiner: their own; anyone else: none. */
+    private List<ReviewView> reviews(Dossier dossier, User reader) {
+        boolean admin = SelectionUsers.isAdmin(reader);
+        List<ReviewView> reviews = reviewRepository.findByDossierIdOrderByIdAsc(dossier.getId()).stream()
+                .filter(r -> admin || r.getExaminerId().equals(reader.getId()))
+                .map(this::reviewView)
+                .toList();
+        return reviews.isEmpty() ? null : reviews;
+    }
+
+    private ReviewView reviewView(Review r) {
+        return new ReviewView(new DossierView.Person(r.getExaminerId(), users.name(r.getExaminerId())),
+                r.getAssignedAt(), r.getSubmittedAt(), r.getRecommendation(), r.getComment(), List.copyOf(r.getOpinions()));
     }
 
     private static DossierView.ProofView proofView(Dossier dossier, Proof proof) {

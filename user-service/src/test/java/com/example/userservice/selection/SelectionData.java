@@ -1,14 +1,20 @@
 package com.example.userservice.selection;
 
+import com.example.userservice.entity.Freelancer;
+import com.example.userservice.repository.UserRepository;
 import com.example.userservice.selection.entity.Criterion;
+import com.example.userservice.selection.entity.Membership;
 import com.example.userservice.selection.entity.Promotion;
 import com.example.userservice.selection.entity.ProofType;
 import com.example.userservice.selection.entity.Trade;
 import com.example.userservice.selection.repository.CriterionRepository;
 import com.example.userservice.selection.repository.DossierRepository;
+import com.example.userservice.selection.repository.MembershipRepository;
 import com.example.userservice.selection.repository.PromotionRepository;
 import com.example.userservice.selection.repository.ProofRepository;
+import com.example.userservice.selection.repository.ReviewRepository;
 import com.example.userservice.selection.repository.TradeRepository;
+import com.example.userservice.support.TestUsers;
 import org.springframework.context.ApplicationContext;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
@@ -18,6 +24,8 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -40,6 +48,8 @@ final class SelectionData {
     }
 
     void reset() {
+        bean(ReviewRepository.class).deleteAll();
+        bean(MembershipRepository.class).deleteAll();
         bean(ProofRepository.class).deleteAll();
         bean(DossierRepository.class).deleteAll();
         bean(PromotionRepository.class).deleteAll();
@@ -74,6 +84,32 @@ final class SelectionData {
         promotion.setOpensOn(LocalDate.now().minusDays(60));
         promotion.setClosesOn(LocalDate.now().minusDays(1));
         bean(PromotionRepository.class).save(promotion);
+    }
+
+    /** A freelancer admitted in a métier (or a founder when tradeId is null). */
+    Freelancer member(String name, Long tradeId) {
+        Freelancer f = TestUsers.freelancer(bean(UserRepository.class), name);
+        Membership m = new Membership();
+        m.setUserId(f.getId());
+        m.setMemberNumber("KH-T-" + UUID.randomUUID().toString().substring(0, 8));
+        m.setTradeId(tradeId);
+        m.setFounder(tradeId == null);
+        m.setAdmittedOn(LocalDate.now());
+        bean(MembershipRepository.class).save(m);
+        return f;
+    }
+
+    /** JSON of a review: the same verdict on every criterion of the métier. */
+    String review(long tradeId, String verdict, String recommendation) {
+        String opinions = criteria(tradeId).stream()
+                .map(c -> "{\"criterionId\":" + c.getId() + ",\"verdict\":\"" + verdict
+                        + "\",\"comment\":\"Avis sur " + c.getId() + "\"}")
+                .collect(Collectors.joining(","));
+        return "{\"recommendation\":\"" + recommendation + "\",\"comment\":\"Bon travail\",\"opinions\":[" + opinions + "]}";
+    }
+
+    static String examiners(long a, long b) {
+        return "{\"examinerIds\":[" + a + "," + b + "]}";
     }
 
     /** Opens a draft through the API and returns its id. */

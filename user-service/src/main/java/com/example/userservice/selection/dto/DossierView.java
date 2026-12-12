@@ -25,7 +25,9 @@ public record DossierView(
         PromotionRef promotion,
         TradeRef trade,
         boolean complete,
-        List<Item> items) {
+        List<Item> items,
+        /** Admin: every review; examiner: their own; the freelancer never sees who examined. */
+        List<ReviewView> reviews) {
 
     public record Person(Long id, String name) {
     }
