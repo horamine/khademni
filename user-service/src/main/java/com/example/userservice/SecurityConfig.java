@@ -36,6 +36,8 @@ public class SecurityConfig {
                         // Photos and realisation images are shown in <img> tags, which send no token
                         .requestMatchers(HttpMethod.GET, "/api/freelancers/*/photo",
                                 "/api/freelancers/*/realisations/*/image").permitAll()
+                        // Selection: métiers and their standard are public
+                        .requestMatchers(HttpMethod.GET, "/api/selection/trades", "/api/selection/trades/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

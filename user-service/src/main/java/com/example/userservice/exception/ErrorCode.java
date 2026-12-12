@@ -48,7 +48,11 @@ public enum ErrorCode {
     IMAGE_UNREADABLE(HttpStatus.BAD_REQUEST, "Image illisible ou trop grande."),
     CV_TOO_LARGE(HttpStatus.PAYLOAD_TOO_LARGE, "Le CV ne doit pas dépasser 5 Mo."),
     CV_TYPE_INVALID(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Le CV doit être un fichier PDF."),
-    CV_RESERVED_TO_COMPANIES(HttpStatus.FORBIDDEN, "Le CV n'est visible que par les entreprises.");
+    CV_RESERVED_TO_COMPANIES(HttpStatus.FORBIDDEN, "Le CV n'est visible que par les entreprises."),
+
+    // Selection: métiers
+    TRADE_NOT_FOUND(HttpStatus.NOT_FOUND, "Métier introuvable."),
+    TRADE_CODE_USED(HttpStatus.CONFLICT, "Ce code de métier est déjà utilisé.");
 
     private final HttpStatus status;
     private final String message;
