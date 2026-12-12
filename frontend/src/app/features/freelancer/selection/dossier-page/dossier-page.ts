@@ -10,6 +10,8 @@ import { SelectionService } from '../../../../core/services/selection.service';
 import { Dossier } from '../../../../core/models/selection.model';
 import { DossierWizardComponent } from '../dossier-wizard/dossier-wizard';
 import { DossierStatusComponent } from '../../../../shared/components/dossier-status/dossier-status';
+import { LocalizedPipe } from '../../../../shared/pipes/localized.pipe';
+import { DossierTrackingComponent } from '../dossier-tracking/dossier-tracking';
 
 /**
  * A dossier of the freelancer (/freelancer/selection/dossiers/:id, the link of the
@@ -18,7 +20,8 @@ import { DossierStatusComponent } from '../../../../shared/components/dossier-st
 @Component({
   selector: 'app-dossier-page',
   standalone: true,
-  imports: [RouterLink, MatIconModule, MatProgressSpinnerModule, TranslateModule, DossierWizardComponent, DossierStatusComponent],
+  imports: [RouterLink, MatIconModule, MatProgressSpinnerModule, TranslateModule, DossierWizardComponent, DossierStatusComponent,
+    DossierTrackingComponent, LocalizedPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './dossier-page.html',
   styleUrl: './dossier-page.scss'

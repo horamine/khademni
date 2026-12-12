@@ -1,10 +1,15 @@
-import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { HttpContextToken, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { Injector, inject } from '@angular/core';
 import { catchError, throwError } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../services/auth.service';
 import { NotifyService } from '../services/notify.service';
 import { errorKey } from '../utils/api-error';
+
+/**
+ * Statuses a caller expects and handles itself (e.g. 404 "not a member"): no toast for them.
+ */
+export const HANDLED_STATUSES = new HttpContextToken<number[]>(() => []);
 
 /**
  * Single place where HTTP errors are shown to the user: the translation of the
@@ -20,7 +25,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
-      if (isAuthForm) {
+      if (isAuthForm || req.context.get(HANDLED_STATUSES).includes(error.status)) {
         return throwError(() => error);
       }
       const notify = injector.get(NotifyService);

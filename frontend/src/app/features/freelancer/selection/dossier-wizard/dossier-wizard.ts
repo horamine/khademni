@@ -183,9 +183,8 @@ export class DossierWizardComponent implements OnInit {
         this.setState(criterionId, 'saved');
         this.lastSavedAt.set(new Date());
       }),
-      catchError((e: HttpErrorResponse) => {
+      catchError(() => {
         this.setState(criterionId, 'error');
-        this.notify.error(errorKey(e, this.translate));
         return EMPTY;
       })
     );
@@ -210,7 +209,7 @@ export class DossierWizardComponent implements OnInit {
           this.setState(criterion.id, 'saved');
           this.lastSavedAt.set(new Date());
         },
-        error: (e: HttpErrorResponse) => this.notify.error(errorKey(e, this.translate))
+        error: () => undefined
       });
   }
 
@@ -222,7 +221,7 @@ export class DossierWizardComponent implements OnInit {
       .pipe(finalize(() => this.uploading.set(null)))
       .subscribe({
         next: updated => this.apply(updated),
-        error: (e: HttpErrorResponse) => this.notify.error(errorKey(e, this.translate))
+        error: () => undefined
       });
   }
 
@@ -233,7 +232,7 @@ export class DossierWizardComponent implements OnInit {
         window.open(url, '_blank', 'noopener');
         setTimeout(() => URL.revokeObjectURL(url), 60_000);
       },
-      error: (e: HttpErrorResponse) => this.notify.error(errorKey(e, this.translate))
+      error: () => undefined
     });
   }
 
@@ -268,7 +267,7 @@ export class DossierWizardComponent implements OnInit {
       )
       .subscribe({
         next: () => void this.router.navigate(['/freelancer/selection']),
-        error: (e: HttpErrorResponse) => this.notify.error(errorKey(e, this.translate))
+        error: () => undefined
       });
   }
 
@@ -289,7 +288,7 @@ export class DossierWizardComponent implements OnInit {
           this.notify.success('SELECTION.DOSSIER.SUBMITTED');
           this.apply(updated);
         },
-        error: (e: HttpErrorResponse) => this.notify.error(errorKey(e, this.translate))
+        error: () => undefined
       });
   }
 

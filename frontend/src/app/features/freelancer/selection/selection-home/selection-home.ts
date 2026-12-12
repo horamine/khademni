@@ -1,14 +1,11 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
-import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { forkJoin } from 'rxjs';
 import { AuthService } from '../../../../core/services/auth.service';
 import { SelectionService } from '../../../../core/services/selection.service';
-import { NotifyService } from '../../../../core/services/notify.service';
-import { errorKey } from '../../../../core/utils/api-error';
 import { Membership } from '../../../../core/models/profile.model';
 import { Dossier, Promotion, Trade } from '../../../../core/models/selection.model';
 import { DossierStatusComponent } from '../../../../shared/components/dossier-status/dossier-status';
@@ -35,8 +32,6 @@ export class SelectionHomeComponent implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  private readonly notify = inject(NotifyService);
-  private readonly translate = inject(TranslateService);
 
   readonly loading = signal(true);
   readonly creating = signal(false);
@@ -80,8 +75,7 @@ export class SelectionHomeComponent implements OnInit {
         if (wanted) this.chosenId.set(wanted.trade.id);
         this.loading.set(false);
       },
-      error: (e: HttpErrorResponse) => {
-        this.notify.error(errorKey(e, this.translate));
+      error: () => {
         this.loading.set(false);
       }
     });
@@ -93,9 +87,8 @@ export class SelectionHomeComponent implements OnInit {
     this.creating.set(true);
     this.selection.createDossier(tradeId).subscribe({
       next: d => void this.router.navigate(['/freelancer/selection/dossiers', d.id]),
-      error: (e: HttpErrorResponse) => {
+      error: () => {
         this.creating.set(false);
-        this.notify.error(errorKey(e, this.translate));
       }
     });
   }

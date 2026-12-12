@@ -17,10 +17,12 @@
         <app-dossier-wizard [dossier]="d" (changed)="onChanged($event)" />
       }
     } @else {
-      <section class="status">
+      <header class="status">
+        <p class="k-kicker">{{ 'SELECTION.PROMOTION_NAME' | translate: { name: d.promotion.name } }} · {{ d.trade | localized:'name' }}</p>
         <h1 class="k-page-title">{{ 'SELECTION.DOSSIER.TITLE' | translate }}</h1>
         <app-dossier-status [status]="d.status" />
-      </section>
+      </header>
+      <app-dossier-tracking [dossier]="d" />
     }
   }
 </div>

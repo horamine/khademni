@@ -843,7 +843,7 @@
       "TITLE": "Mon dossier d'admission",
       "LEAD": "{{trade}} · dépôt jusqu'au {{date}}. Chaque réponse s'enregistre toute seule : tu peux t'arrêter et revenir.",
       "PROGRESS_LABEL": "Avancement du dossier",
-      "PROGRESS": "{{done}} critères sur {{total}}",
+      "PROGRESS": "Critères remplis : {{done}} / {{total}}",
       "SAVING": "Enregistrement…",
       "SAVED_AT": "Brouillon enregistré · {{time}}",
       "AUTOSAVE": "Enregistrement automatique",
@@ -892,6 +892,28 @@
       "SUBMITTED": "Dossier déposé. Bonne chance !",
       "PREVIOUS": "Précédent",
       "NEXT": "Suivant"
+    },
+    "PROOF": {
+      "OPEN_FILE": "Ouvrir le fichier",
+      "NONE": "Aucune preuve"
+    },
+    "TRACKING": {
+      "LABEL": "Étapes de l'examen",
+      "DEPOSE": "Déposé",
+      "EN_EXAMEN": "En examen",
+      "DECISION": "Décision",
+      "STATE_DONE": "étape passée",
+      "STATE_CURRENT": "étape en cours",
+      "STATE_UPCOMING": "étape à venir",
+      "NOTE_DEPOSE": "tu as levé l'ancre",
+      "NOTE_EXAMEN": "le phare, c'est le standard",
+      "NOTE_DECISION": "l'île en vue",
+      "SAID_DEPOSE": "« Bien reçu. Deux examinateurs du métier vont être désignés. »",
+      "YOU_EXAMEN": "« Alors ? »",
+      "SAID_EXAMEN": "« Deux membres du métier regardent ton travail, critère par critère. »",
+      "NEXT_DEPOSE": "Tu seras prévenu·e dès que l'examen commence. Les décisions tombent après la clôture du {{date}}.",
+      "NEXT_EXAMEN": "Tu recevras une notification avec la décision et un avis pour chaque critère.",
+      "SENT": "Ce que tu as envoyé ({{count}} critères)"
     }
   }
 }

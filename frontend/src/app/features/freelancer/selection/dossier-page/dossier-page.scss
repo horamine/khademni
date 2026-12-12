@@ -12,4 +12,5 @@
   &:hover { color: var(--text); }
 }
 
-.status { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.status { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; margin-bottom: 28px; }
+.status .k-kicker { margin: 0; }

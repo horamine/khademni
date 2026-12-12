@@ -1,5 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { HANDLED_STATUSES } from '../interceptors/error.interceptor';
 import { Observable, catchError, map, of, shareReplay, tap, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Membership } from '../models/profile.model';
@@ -7,6 +8,9 @@ import {
   Criterion, CriterionRequest, Decision, Dossier, DossierStatus, Person, Promotion, PromotionRequest,
   ReferralCode, ReviewRequest, Sponsorship, Standard, Trade, TradeRequest
 } from '../models/selection.model';
+
+/** Requests whose errors the caller shows itself (no toast). */
+const handled = (...statuses: number[]) => ({ context: new HttpContext().set(HANDLED_STATUSES, statuses) });
 
 /** The selection API of user-service (/api/selection). */
 @Injectable({ providedIn: 'root' })
@@ -65,7 +69,7 @@ export class SelectionService {
 
   /** The promotion open today, or null when there is none. */
   currentPromotion(): Observable<Promotion | null> {
-    return this.http.get<Promotion>(`${this.url}/promotions/current`).pipe(
+    return this.http.get<Promotion>(`${this.url}/promotions/current`, handled(404)).pipe(
       catchError((e: HttpErrorResponse) => (e.status === 404 ? of(null) : throwError(() => e)))
     );
   }
@@ -153,7 +157,7 @@ export class SelectionService {
 
   /** Membership of a freelancer, or null when they are not a member. */
   membership(userId: number): Observable<Membership | null> {
-    return this.http.get<Membership>(`${this.url}/members/${userId}`).pipe(
+    return this.http.get<Membership>(`${this.url}/members/${userId}`, handled(404)).pipe(
       catchError((e: HttpErrorResponse) => (e.status === 404 ? of(null) : throwError(() => e)))
     );
   }
@@ -187,11 +191,12 @@ export class SelectionService {
   }
 
   redeem(code: string): Observable<Sponsorship> {
-    return this.http.post<Sponsorship>(`${this.url}/referral-codes/redeem`, { code: code.trim().toUpperCase() });
+    return this.http.post<Sponsorship>(`${this.url}/referral-codes/redeem`, { code: code.trim().toUpperCase() },
+      handled(400, 404, 409));
   }
 
   mySponsorship(): Observable<Sponsorship> {
-    return this.http.get<Sponsorship>(`${this.url}/sponsorship/mine`).pipe(
+    return this.http.get<Sponsorship>(`${this.url}/sponsorship/mine`, handled(400, 403, 404)).pipe(
       catchError(() => of({ sponsored: false }))
     );
   }
