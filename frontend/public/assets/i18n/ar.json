@@ -482,7 +482,20 @@
     "PROMOTION_DATES_INVALID": "يجب أن يكون تاريخ الغلق بعد تاريخ الافتتاح.",
     "PROMOTION_NAME_USED": "اسم الدفعة هذا مستعمل من قبل.",
     "PROMOTION_PERIOD_OVERLAP": "توجد دفعة أخرى مفتوحة في هذه الفترة: دفعة واحدة فقط في كلّ مرّة.",
-    "PROMOTION_PLACES_INVALID": "يجب أن يكون لكلّ مهنة في الدفعة مقعد واحد على الأقلّ."
+    "PROMOTION_PLACES_INVALID": "يجب أن يكون لكلّ مهنة في الدفعة مقعد واحد على الأقلّ.",
+    "PROMOTION_CLOSED": "دفعة هذا الملف مغلقة. يمكنك الترشّح في الدفعة القادمة.",
+    "CRITERION_IN_USE": "لهذا المعيار إثباتات في ملفات: عدّله بدل حذفه.",
+    "FREELANCER_ONLY": "مخصّص لحسابات المستقلّين.",
+    "TRADE_NOT_IN_PROMOTION": "هذه المهنة غير مفتوحة في الدفعة الحالية.",
+    "DOSSIER_NOT_FOUND": "الملف غير موجود.",
+    "DOSSIER_NOT_YOURS": "هذا الملف لا يخصّك.",
+    "DOSSIER_ALREADY_EXISTS": "لديك ملف في هذه الدفعة من قبل.",
+    "DOSSIER_NOT_EDITABLE": "تمّ إيداع هذا الملف: لم يعد قابلًا للتعديل.",
+    "DOSSIER_INCOMPLETE": "يجب تقديم إثبات لكلّ معيار من المعايير قبل الإيداع.",
+    "PROOF_TYPE_MISMATCH": "نوع الإثبات هذا لا يتوافق مع المعيار.",
+    "PROOF_VALUE_INVALID": "إثبات غير صالح: عنوان http(s) للرابط أو الفيديو، و4000 حرف على الأكثر للنصّ.",
+    "PROOF_FILE_TOO_LARGE": "يجب ألّا يتجاوز الملف 5 ميغابايت.",
+    "PROOF_FILE_TYPE_INVALID": "يجب أن يكون الملف PDF أو صورة JPG أو PNG أو WebP."
   },
   "COMMON": {
     "SAVE": "حفظ",

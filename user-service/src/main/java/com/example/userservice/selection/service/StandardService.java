@@ -6,6 +6,7 @@ import com.example.userservice.selection.dto.CriterionRequest;
 import com.example.userservice.selection.dto.StandardView;
 import com.example.userservice.selection.entity.Criterion;
 import com.example.userservice.selection.repository.CriterionRepository;
+import com.example.userservice.selection.repository.ProofRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,6 +20,7 @@ public class StandardService {
 
     private final TradeService tradeService;
     private final CriterionRepository criterionRepository;
+    private final ProofRepository proofRepository;
 
     public StandardView standard(Long tradeId) {
         return new StandardView(tradeService.get(tradeId), criteria(tradeId));
@@ -53,9 +55,14 @@ public class StandardService {
         return criterionRepository.save(criterion);
     }
 
+    /** Refused once a dossier holds a proof for it (CRITERION_IN_USE): change it instead. */
     @Transactional
     public void delete(Long tradeId, Long criterionId) {
-        criterionRepository.delete(get(tradeId, criterionId));
+        Criterion criterion = get(tradeId, criterionId);
+        if (proofRepository.existsByCriterionId(criterionId)) {
+            throw new ApiException(ErrorCode.CRITERION_IN_USE);
+        }
+        criterionRepository.delete(criterion);
     }
 
     private static void apply(Criterion criterion, CriterionRequest request) {

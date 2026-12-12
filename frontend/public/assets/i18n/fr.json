@@ -482,7 +482,20 @@
     "PROMOTION_DATES_INVALID": "La date de clôture doit être après la date d'ouverture.",
     "PROMOTION_NAME_USED": "Ce nom de promotion est déjà utilisé.",
     "PROMOTION_PERIOD_OVERLAP": "Une autre promotion est ouverte sur cette période : une seule à la fois.",
-    "PROMOTION_PLACES_INVALID": "Chaque métier de la promotion doit avoir au moins une place."
+    "PROMOTION_PLACES_INVALID": "Chaque métier de la promotion doit avoir au moins une place.",
+    "PROMOTION_CLOSED": "La promotion de ce dossier est close. Tu pourras candidater à la prochaine.",
+    "CRITERION_IN_USE": "Ce critère a déjà des preuves dans des dossiers : modifie-le plutôt que de le supprimer.",
+    "FREELANCER_ONLY": "Réservé aux comptes freelance.",
+    "TRADE_NOT_IN_PROMOTION": "Ce métier n'est pas ouvert dans la promotion en cours.",
+    "DOSSIER_NOT_FOUND": "Dossier introuvable.",
+    "DOSSIER_NOT_YOURS": "Ce dossier ne te concerne pas.",
+    "DOSSIER_ALREADY_EXISTS": "Tu as déjà un dossier dans cette promotion.",
+    "DOSSIER_NOT_EDITABLE": "Ce dossier est déposé : il ne peut plus être modifié.",
+    "DOSSIER_INCOMPLETE": "Chaque critère du standard doit avoir sa preuve avant le dépôt.",
+    "PROOF_TYPE_MISMATCH": "Ce type de preuve ne correspond pas au critère.",
+    "PROOF_VALUE_INVALID": "Preuve invalide : une adresse http(s) pour un lien ou une vidéo, 4000 caractères au plus pour un texte.",
+    "PROOF_FILE_TOO_LARGE": "Le fichier ne doit pas dépasser 5 Mo.",
+    "PROOF_FILE_TYPE_INVALID": "Le fichier doit être un PDF ou une image JPG, PNG ou WebP."
   },
   "COMMON": {
     "SAVE": "Enregistrer",

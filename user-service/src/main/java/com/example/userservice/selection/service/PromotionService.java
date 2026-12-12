@@ -47,7 +47,7 @@ public class PromotionService {
     }
 
     /** Members admitted in this promotion, per métier (filled once admissions exist). */
-    protected Map<Long, Long> admittedByTrade(Promotion promotion) {
+    private Map<Long, Long> admittedByTrade(Promotion promotion) {
         return Map.of();
     }
 

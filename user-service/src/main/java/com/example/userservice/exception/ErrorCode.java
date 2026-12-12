@@ -63,7 +63,22 @@ public enum ErrorCode {
     PROMOTION_DATES_INVALID(HttpStatus.BAD_REQUEST, "La date de clôture doit être après la date d'ouverture."),
     PROMOTION_NAME_USED(HttpStatus.CONFLICT, "Ce nom de promotion est déjà utilisé."),
     PROMOTION_PERIOD_OVERLAP(HttpStatus.CONFLICT, "Une autre promotion est ouverte sur cette période."),
-    PROMOTION_PLACES_INVALID(HttpStatus.BAD_REQUEST, "Chaque métier doit avoir au moins une place.");
+    PROMOTION_PLACES_INVALID(HttpStatus.BAD_REQUEST, "Chaque métier doit avoir au moins une place."),
+    PROMOTION_CLOSED(HttpStatus.CONFLICT, "La promotion de ce dossier est close."),
+    CRITERION_IN_USE(HttpStatus.CONFLICT, "Ce critère a déjà des preuves dans des dossiers : il ne peut plus être supprimé."),
+
+    // Selection: dossiers
+    FREELANCER_ONLY(HttpStatus.FORBIDDEN, "Réservé aux comptes freelance."),
+    TRADE_NOT_IN_PROMOTION(HttpStatus.BAD_REQUEST, "Ce métier n'est pas ouvert dans la promotion en cours."),
+    DOSSIER_NOT_FOUND(HttpStatus.NOT_FOUND, "Dossier introuvable."),
+    DOSSIER_NOT_YOURS(HttpStatus.FORBIDDEN, "Ce dossier ne vous concerne pas."),
+    DOSSIER_ALREADY_EXISTS(HttpStatus.CONFLICT, "Vous avez déjà un dossier dans cette promotion."),
+    DOSSIER_NOT_EDITABLE(HttpStatus.CONFLICT, "Ce dossier est déposé : il ne peut plus être modifié."),
+    DOSSIER_INCOMPLETE(HttpStatus.BAD_REQUEST, "Chaque critère du standard doit avoir sa preuve avant le dépôt."),
+    PROOF_TYPE_MISMATCH(HttpStatus.BAD_REQUEST, "Ce type de preuve ne correspond pas au critère."),
+    PROOF_VALUE_INVALID(HttpStatus.BAD_REQUEST, "Preuve invalide : adresse http(s) pour un lien ou une vidéo, 4000 caractères au plus pour un texte."),
+    PROOF_FILE_TOO_LARGE(HttpStatus.PAYLOAD_TOO_LARGE, "Le fichier ne doit pas dépasser 5 Mo."),
+    PROOF_FILE_TYPE_INVALID(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Le fichier doit être un PDF ou une image JPG, PNG ou WebP.");
 
     private final HttpStatus status;
     private final String message;
