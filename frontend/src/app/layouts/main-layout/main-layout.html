@@ -2,14 +2,17 @@
   <!-- ═══════════ Espace connecté : barre latérale encre ═══════════ -->
   <mat-sidenav-container class="sidenav-container">
     <mat-sidenav
-      [opened]="true"
-      mode="side"
-      [class.collapsed]="sidenavCollapsed()"
+      [opened]="sidenavOpened()"
+      [mode]="sidenavMode()"
+      (openedChange)="onSidenavOpenedChange($event)"
+      [class.collapsed]="rail()"
+      [class.drawer]="isMobile()"
+      id="app-sidenav"
       class="app-sidenav">
 
       <div class="sidenav-header">
         <div class="brand-link">
-          @if (sidenavCollapsed()) {
+          @if (rail()) {
             <a routerLink="/" class="k-wordmark brand-mini" aria-label="Khademni">k<span class="k-dot">.</span></a>
           } @else {
             <app-logo [size]="22" />
@@ -17,7 +20,7 @@
         </div>
       </div>
 
-      @if (!sidenavCollapsed()) {
+      @if (!rail()) {
         <div class="user-info">
           <div class="user-avatar">
             {{ (authService.currentUser()?.name ?? 'U').charAt(0).toUpperCase() }}
@@ -34,15 +37,15 @@
           <a mat-list-item
             [routerLink]="item.route"
             routerLinkActive="active-link"
-            [matTooltip]="sidenavCollapsed() ? (item.labelKey | translate) : ''"
+            [matTooltip]="rail() ? (item.labelKey | translate) : ''"
             matTooltipPosition="after"
             class="nav-item">
             <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
-            @if (!sidenavCollapsed()) {
+            @if (!rail()) {
               <span matListItemTitle>{{ item.labelKey | translate }}</span>
             }
             @if (item.route === '/messages' && messaging.unreadTotal() > 0) {
-              <span matListItemMeta class="nav-badge" [class.mini]="sidenavCollapsed()"
+              <span matListItemMeta class="nav-badge" [class.mini]="rail()"
                 [attr.aria-label]="'MESSAGES.UNREAD' | translate: { count: messaging.unreadTotal() }">
                 {{ messaging.unreadTotal() > 99 ? '99+' : messaging.unreadTotal() }}
               </span>
@@ -53,10 +56,10 @@
 
       <mat-nav-list class="nav-list nav-bottom">
         <a mat-list-item (click)="logout()" class="nav-item logout-item"
-          [matTooltip]="sidenavCollapsed() ? ('SIDEBAR.LOGOUT' | translate) : ''"
+          [matTooltip]="rail() ? ('SIDEBAR.LOGOUT' | translate) : ''"
           matTooltipPosition="after">
           <mat-icon matListItemIcon class="k-flip-rtl">logout</mat-icon>
-          @if (!sidenavCollapsed()) {
+          @if (!rail()) {
             <span matListItemTitle>{{ 'SIDEBAR.LOGOUT' | translate }}</span>
           }
         </a>
@@ -65,8 +68,11 @@
 
     <mat-sidenav-content class="sidenav-content">
       <header class="app-topbar">
-        <button mat-icon-button (click)="toggleSidenav()" class="menu-btn" [attr.aria-label]="'NAV.MENU' | translate">
-          <mat-icon class="k-flip-rtl">{{ sidenavCollapsed() ? 'menu_open' : 'menu' }}</mat-icon>
+        <button mat-icon-button (click)="toggleSidenav()" class="menu-btn"
+          aria-controls="app-sidenav"
+          [attr.aria-expanded]="isMobile() ? drawerOpen() : !rail()"
+          [attr.aria-label]="(isMobile() && drawerOpen() ? 'NAV.CLOSE_MENU' : 'NAV.MENU') | translate">
+          <mat-icon class="k-flip-rtl">{{ isMobile() ? 'menu' : (rail() ? 'menu_open' : 'menu') }}</mat-icon>
         </button>
 
         <span class="spacer"></span>

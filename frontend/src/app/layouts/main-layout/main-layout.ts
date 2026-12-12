@@ -1,11 +1,13 @@
-import { Component, DestroyRef, effect, inject, signal, untracked } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { NavigationEnd, Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatDrawerMode, MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -18,6 +20,9 @@ import { NotificationBellComponent } from '../../shared/components/notification-
 import { RealtimeService } from '../../core/services/realtime.service';
 import { NotificationsService } from '../../core/services/notifications.service';
 import { MessagingService } from '../../core/services/messaging.service';
+
+/** Phones: the sidebar becomes a drawer over the page. */
+export const MOBILE_QUERY = '(max-width: 767.98px)';
 
 @Component({
   selector: 'app-main-layout',
@@ -36,8 +41,18 @@ export class MainLayout {
   protected readonly authService = inject(AuthService);
   protected readonly themeService = inject(ThemeService);
   readonly Role = Role;
-  readonly sidenavOpen = signal(true);
+  readonly isMobile = toSignal(
+    inject(BreakpointObserver).observe(MOBILE_QUERY).pipe(map(state => state.matches)),
+    { initialValue: false }
+  );
+  /** Desktop: narrow icon rail or full width. */
   readonly sidenavCollapsed = signal(false);
+  /** Mobile: drawer closed by default, opened by the menu button. */
+  readonly drawerOpen = signal(false);
+  readonly sidenavMode = computed<MatDrawerMode>(() => (this.isMobile() ? 'over' : 'side'));
+  readonly sidenavOpened = computed(() => !this.isMobile() || this.drawerOpen());
+  /** The icon rail only exists on desktop: the drawer always shows the labels. */
+  readonly rail = computed(() => !this.isMobile() && this.sidenavCollapsed());
   private readonly realtime = inject(RealtimeService);
   private readonly notifications = inject(NotificationsService);
   protected readonly messaging = inject(MessagingService);
@@ -59,6 +74,15 @@ export class MainLayout {
       });
     });
     const destroyRef = inject(DestroyRef);
+    // A link followed from the drawer closes it
+    inject(Router).events.pipe(
+      filter(event => event instanceof NavigationEnd),
+      takeUntilDestroyed(destroyRef)
+    ).subscribe(() => this.drawerOpen.set(false));
+    // Back to a wide screen: no drawer left open for the next time
+    effect(() => {
+      if (!this.isMobile()) untracked(() => this.drawerOpen.set(false));
+    });
     this.realtime.events$.pipe(takeUntilDestroyed(destroyRef)).subscribe(event => {
       if (event.type === 'MESSAGE' && event.payload.senderId !== this.authService.userId()) {
         this.refreshUnreadMessages();
@@ -82,9 +106,17 @@ export class MainLayout {
   }
 
   toggleSidenav(): void {
-    if (this.authService.isAuthenticated()) {
+    if (!this.authService.isAuthenticated()) return;
+    if (this.isMobile()) {
+      this.drawerOpen.update(v => !v);
+    } else {
       this.sidenavCollapsed.update(v => !v);
     }
+  }
+
+  /** Touching the backdrop or pressing Escape closes the drawer: keep the state in step. */
+  onSidenavOpenedChange(opened: boolean): void {
+    if (this.isMobile()) this.drawerOpen.set(opened);
   }
 
   get clientNavItems() {

@@ -283,8 +283,15 @@
 
 .page-content { flex: 1; }
 
-@media (max-width: 768px) {
-  .app-sidenav { width: 240px !important; }
+/* Mobile : tiroir par-dessus la page, ombré, jamais réduit en rail */
+.app-sidenav.drawer {
+  width: min(300px, 86vw);
+  box-shadow: 0 0 40px rgba(14, 21, 48, 0.35);
+
+  .nav-item { min-height: 48px; }
+}
+
+@media (max-width: 767.98px) {
   .app-topbar { padding: 0 12px; }
   .user-name-text { display: none !important; }
 }

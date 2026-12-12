@@ -12,7 +12,8 @@
     "MEMBERS": "الأعضاء",
     "COMPANIES": "الشركات",
     "APPLY": "ترشّح",
-    "MENU": "القائمة"
+    "MENU": "القائمة",
+    "CLOSE_MENU": "إغلاق القائمة"
   },
   "SIDEBAR": {
     "DASHBOARD": "لوحة التحكم",
