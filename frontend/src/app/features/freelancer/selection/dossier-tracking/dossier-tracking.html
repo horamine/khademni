@@ -6,7 +6,7 @@
         [attr.aria-current]="i === current() ? 'step' : null">
         <figure class="art" dir="ltr">
           <img [src]="'assets/illustrations/' + s.img" width="320" height="280" [alt]="s.alt | translate" />
-          <figcaption class="k-hand">{{ s.note | translate }}</figcaption>
+          <figcaption class="k-hand" dir="auto">{{ s.note | translate }}</figcaption>
         </figure>
         <div class="stage-text">
           <span class="dot" aria-hidden="true">

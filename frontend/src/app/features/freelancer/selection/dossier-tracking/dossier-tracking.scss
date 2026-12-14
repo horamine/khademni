@@ -33,13 +33,16 @@
 
   img { display: block; width: 100%; height: auto; border-radius: 14px; }
 
+  /* Sous la gravure, sur crème : lisible en français comme en arabe (jamais posée sur la mer) */
   figcaption {
-    position: absolute;
-    inset-inline: 0;
-    bottom: 4px;
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--k-creme);
+    color: var(--k-brun);
     text-align: center;
-    font-size: 22px;
-    line-height: 1;
+    font-size: 20px;
+    line-height: 1.2;
   }
 }
 
