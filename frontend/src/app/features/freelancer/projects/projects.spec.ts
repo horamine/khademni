@@ -12,7 +12,7 @@ import { environment } from '../../../../environments/environment';
 const api = environment.apiUrl;
 const project = { id: 9, title: 'Site vitrine', description: 'Un site', budget: 1200, status: 'OPEN', requiredSkills: [] };
 
-function render(membership: object | null, projects: object[] = [project]) {
+function render(membership: object | null, projects: object[] = [project], applications: object[] = []) {
   localStorage.setItem('auth', JSON.stringify({ token: 't', userId: 7, email: 'y@x.tn', role: 'FREELANCER', name: 'Yasmine' }));
   TestBed.configureTestingModule({
     imports: [FreelancerProjectsComponent],
@@ -24,6 +24,7 @@ function render(membership: object | null, projects: object[] = [project]) {
   const m = http.expectOne(`${api}/api/selection/members/7`);
   if (membership) m.flush(membership); else m.flush({}, { status: 404, statusText: 'Not Found' });
   http.expectOne(`${api}/api/projects/open`).flush(projects);
+  http.expectOne(`${api}/api/applications/freelancer/7`).flush(applications);
   http.match(() => true).forEach(r => r.flush([]));
   fixture.detectChanges();
   return fixture.nativeElement as HTMLElement;
@@ -43,6 +44,13 @@ describe('FreelancerProjectsComponent', () => {
     const el = render({ userId: 7, memberNumber: 'KH-2026-0001', founder: false, admittedOn: '2026-12-12' });
     expect(el.querySelector('[data-join]')).toBeNull();
     expect(el.textContent).toContain('BROWSE.APPLY');
+  });
+
+  it('does not offer to apply again where the member already applied (an accepted invitation too)', () => {
+    const el = render({ userId: 7, memberNumber: 'KH-2026-0001', founder: false, admittedOn: '2026-12-12' },
+      [project], [{ id: 70, projectId: 9, freelancerId: 7, status: 'PENDING' }]);
+    expect(el.textContent).not.toContain('BROWSE.APPLY');
+    expect(el.textContent).toContain('BROWSE.SENT');
   });
 
   it('shows the projects of the métier of the member first', () => {

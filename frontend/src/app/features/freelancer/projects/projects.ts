@@ -84,6 +84,13 @@ export class FreelancerProjectsComponent implements OnInit {
   ngOnInit(): void {
     const userId = this.authService.userId();
     if (userId) this.selection.loadMyMembership(userId).subscribe();
+    // Already applied (also through an accepted invitation): no second "Postuler".
+    if (userId) {
+      this.applicationService.getByFreelancer(userId).subscribe({
+        next: (apps) => this.appliedIds.update(ids => new Set([...ids, ...apps.map(a => a.projectId)])),
+        error: () => {}
+      });
+    }
     this.projectService.getOpen().subscribe({
       next: (projects) => {
         this.projects.set(projects);
