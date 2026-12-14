@@ -1,5 +1,6 @@
 package com.freelance.projectservice.service;
 
+import com.freelance.projectservice.config.TunisTime;
 import com.freelance.projectservice.exception.ApiException;
 import com.freelance.projectservice.exception.ErrorCode;
 import com.freelance.projectservice.entity.Contract;
@@ -92,7 +93,7 @@ public class ProjectService {
      * so editing its title does not fail.
      */
     static void checkDeadline(LocalDate deadline, LocalDate current) {
-        if (deadline != null && !deadline.equals(current) && deadline.isBefore(LocalDate.now())) {
+        if (deadline != null && !deadline.equals(current) && deadline.isBefore(TunisTime.today())) {
             throw new ApiException(ErrorCode.PROJECT_DEADLINE_PAST);
         }
     }

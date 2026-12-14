@@ -1,5 +1,9 @@
 package com.freelance.projectservice.config;
 
+import java.util.List;
+import org.springframework.messaging.converter.JacksonJsonMessageConverter;
+import org.springframework.messaging.converter.MessageConverter;
+import tools.jackson.databind.json.JsonMapper;
 import com.freelance.projectservice.security.StompAuthInterceptor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -21,6 +25,8 @@ import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerCo
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     private final StompAuthInterceptor stompAuthInterceptor;
+    /** The mapper of the API: events carry their dates with the offset of Tunis, like the REST answers. */
+    private final JsonMapper jsonMapper;
 
     @Value("${app.ws.allowed-origins:http://localhost:4200}")
     private String[] allowedOrigins;
@@ -47,5 +53,11 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Override
     public void configureClientInboundChannel(ChannelRegistration registration) {
         registration.interceptors(stompAuthInterceptor);
+    }
+
+    @Override
+    public boolean configureMessageConverters(List<MessageConverter> converters) {
+        converters.add(new JacksonJsonMessageConverter(jsonMapper));
+        return false;
     }
 }
