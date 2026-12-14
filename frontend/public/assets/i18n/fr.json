@@ -32,7 +32,8 @@
     "LOGOUT": "Se déconnecter",
     "SELECTION": "Ma sélection",
     "EXAMINATIONS": "Examens",
-    "ADMIN_SELECTION": "Sélection"
+    "ADMIN_SELECTION": "Sélection",
+    "MY_INVITATIONS": "Mes invitations"
   },
   "ROLES": {
     "FREELANCER": "Freelance",
@@ -539,7 +540,13 @@
     "MEMBERSHIP_NOT_FOUND": "Ce freelance n'est pas encore membre de Khademni.",
     "MEMBERSHIP_REQUIRED": "Seuls les membres admis de Khademni peuvent postuler aux missions. Dépose ton dossier d'admission pour rejoindre la prochaine promotion.",
     "MEMBERSHIP_CHECK_UNAVAILABLE": "Impossible de vérifier ton adhésion pour le moment. Réessaie dans un instant.",
-    "NOTIFICATION_TYPE_INVALID": "Type de notification non autorisé."
+    "NOTIFICATION_TYPE_INVALID": "Type de notification non autorisé.",
+    "INVITEE_NOT_MEMBER": "Seuls les membres admis de Khademni peuvent être invités.",
+    "ALREADY_INVITED": "Ce freelance est déjà invité à ce projet.",
+    "INVITEE_ALREADY_APPLIED": "Ce freelance a déjà postulé à ce projet.",
+    "INVITATION_NOT_FOUND": "Invitation introuvable.",
+    "INVITATION_NOT_YOURS": "Cette invitation ne te concerne pas.",
+    "INVITATION_ALREADY_ANSWERED": "Tu as déjà répondu à cette invitation."
   },
   "COMMON": {
     "SAVE": "Enregistrer",
@@ -807,7 +814,10 @@
       "ADMISSION_RECEIVED": "Ton dossier d'admission pour la promotion « {{title}} » est bien reçu.",
       "ADMISSION_IN_REVIEW": "Ton dossier pour la promotion « {{title}} » est en examen.",
       "ADMISSION_ADMITTED": "Mabrouk ! Ton dossier est accepté : bienvenue dans la promotion « {{title}} ».",
-      "ADMISSION_NOT_YET": "Pas encore pour la promotion « {{title}} » : les avis par critère t'attendent dans ton dossier."
+      "ADMISSION_NOT_YET": "Pas encore pour la promotion « {{title}} » : les avis par critère t'attendent dans ton dossier.",
+      "INVITATION_RECEIVED": "{{name}} t'invite à son projet « {{title}} ».",
+      "INVITATION_ACCEPTED": "{{name}} a accepté votre invitation à « {{title}} ».",
+      "INVITATION_DECLINED": "{{name}} a décliné votre invitation à « {{title}} »."
     }
   },
   "SELECTION": {
@@ -1075,6 +1085,35 @@
       "DECIDED": "Décision envoyée au candidat.",
       "DECISION_WAIT": "La décision se prend quand les 2 avis sont arrivés ({{count}} / 2).",
       "REASSIGN": "Changer les examinateurs"
+    }
+  },
+  "INVITATIONS": {
+    "INVITE": "Inviter à un projet",
+    "DIALOG_TITLE": "Inviter {{name}} à un projet",
+    "CHOOSE_PROJECT": "Projet ouvert",
+    "NO_OPEN_PROJECT": "Vous n'avez aucun projet ouvert. Publiez une mission pour inviter des membres.",
+    "ALREADY_INVITED": "déjà invité·e",
+    "MESSAGE_LABEL": "Message (facultatif)",
+    "MESSAGE_PLACEHOLDER": "Ce qui vous intéresse dans ce profil, ce que vous attendez…",
+    "SEND": "Envoyer l'invitation",
+    "SENT_TOAST": "Invitation envoyée à {{name}}.",
+    "TITLE": "Mes invitations",
+    "EMPTY": "Aucune invitation pour l'instant.",
+    "EMPTY_SUB": "Les entreprises peuvent t'inviter à leurs projets depuis ton profil public.",
+    "PENDING_COUNT": "En attente de ta réponse : {{count}}",
+    "A_COMPANY": "Une entreprise",
+    "INVITES_YOU": "t'invite à son projet",
+    "RECEIVED_ON": "Reçue le {{date}}",
+    "ACCEPT": "Accepter",
+    "DECLINE": "Refuser",
+    "ACCEPT_HINT": "Accepter crée ta candidature et ouvre la conversation avec l'entreprise.",
+    "PROJECT_CLOSED": "Ce projet n'est plus ouvert.",
+    "ACCEPTED_TOAST": "Invitation acceptée : ta candidature à « {{title}} » est envoyée.",
+    "DECLINED_TOAST": "Invitation à « {{title}} » refusée.",
+    "STATUS": {
+      "PENDING": "En attente",
+      "ACCEPTED": "Acceptée",
+      "DECLINED": "Refusée"
     }
   }
 }

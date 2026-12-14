@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialog } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslateModule } from '@ngx-translate/core';
 import { forkJoin, of } from 'rxjs';
@@ -16,6 +17,7 @@ import { FreelancerAvatarComponent } from '../../../shared/components/freelancer
 import { AvailabilityPillComponent } from '../../../shared/components/availability-pill/availability-pill';
 import { MemberCardComponent } from '../../../shared/components/member-card/member-card';
 import { MemberCardDownloadComponent } from '../../../shared/components/member-card/member-card-download';
+import { openInviteDialog } from '../../../shared/components/invite-dialog/invite-dialog';
 
 /** Public profile of a freelancer (/freelancers/:id), seen by companies and by the freelancer. */
 @Component({
@@ -33,6 +35,7 @@ import { MemberCardDownloadComponent } from '../../../shared/components/member-c
 export class PublicProfileComponent implements OnInit {
   private readonly profiles = inject(ProfileService);
   private readonly auth = inject(AuthService);
+  private readonly dialog = inject(MatDialog);
 
   private readonly route = inject(ActivatedRoute);
   private readonly id = Number(this.route.snapshot.paramMap.get('id'));
@@ -79,6 +82,11 @@ export class PublicProfileComponent implements OnInit {
 
   imageUrl(path: string | null): string | null {
     return this.profiles.fileUrl(path);
+  }
+
+  /** "Inviter à un projet": only a company, only a member of Khademni. */
+  invite(p: FreelancerProfile): void {
+    openInviteDialog(this.dialog, { freelancerId: p.id, freelancerName: p.name });
   }
 
   downloadCv(): void {

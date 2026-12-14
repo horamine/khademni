@@ -100,6 +100,11 @@
             </div>
             <app-availability-pill [status]="f.availabilityStatus" />
           </a>
+          @if (f.member) {
+            <button type="button" class="k-btn k-btn-outline k-btn-sm invite" (click)="invite(f)" data-invite>
+              <mat-icon>mail</mat-icon>{{ 'INVITATIONS.INVITE' | translate }}
+            </button>
+          }
         </li>
       }
     </ul>

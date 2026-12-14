@@ -166,3 +166,8 @@
   .k-btn { display: inline-flex; align-items: center; gap: 4px; }
   .k-btn[disabled] { opacity: 0.4; cursor: default; }
 }
+
+// "Inviter à un projet" under the card of a member (a button cannot sit inside the link)
+.cards > li { display: flex; flex-direction: column; gap: 8px; }
+.cards > li > .card { flex: 1; }
+.invite { align-self: stretch; justify-content: center; }

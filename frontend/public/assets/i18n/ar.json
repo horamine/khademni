@@ -32,7 +32,8 @@
     "LOGOUT": "تسجيل الخروج",
     "SELECTION": "ترشّحي",
     "EXAMINATIONS": "التقييمات",
-    "ADMIN_SELECTION": "الانتقاء"
+    "ADMIN_SELECTION": "الانتقاء",
+    "MY_INVITATIONS": "دعواتي"
   },
   "ROLES": {
     "FREELANCER": "مستقلّ",
@@ -539,7 +540,13 @@
     "MEMBERSHIP_NOT_FOUND": "هذا المستقلّ ليس عضوًا في خدمني بعد.",
     "MEMBERSHIP_REQUIRED": "الترشّح للمهمّات مخصّص للأعضاء المقبولين في خدمني. أودع ملف قبولك للالتحاق بالدفعة القادمة.",
     "MEMBERSHIP_CHECK_UNAVAILABLE": "تعذّر التحقّق من عضويتك حاليًا. أعد المحاولة بعد قليل.",
-    "NOTIFICATION_TYPE_INVALID": "نوع إشعار غير مسموح به."
+    "NOTIFICATION_TYPE_INVALID": "نوع إشعار غير مسموح به.",
+    "INVITEE_NOT_MEMBER": "لا يمكن دعوة إلّا الأعضاء المقبولين في خدمني.",
+    "ALREADY_INVITED": "هذا المستقلّ مدعوّ إلى هذا المشروع من قبل.",
+    "INVITEE_ALREADY_APPLIED": "هذا المستقلّ ترشّح لهذا المشروع من قبل.",
+    "INVITATION_NOT_FOUND": "الدعوة غير موجودة.",
+    "INVITATION_NOT_YOURS": "هذه الدعوة لا تخصّك.",
+    "INVITATION_ALREADY_ANSWERED": "لقد رددت على هذه الدعوة من قبل."
   },
   "COMMON": {
     "SAVE": "حفظ",
@@ -807,7 +814,10 @@
       "ADMISSION_RECEIVED": "وصلنا ملف قبولك في دفعة «{{title}}».",
       "ADMISSION_IN_REVIEW": "ملفك في دفعة «{{title}}» قيد التقييم.",
       "ADMISSION_ADMITTED": "مبروك! تمّ قبولك في دفعة «{{title}}».",
-      "ADMISSION_NOT_YET": "ليس بعد في دفعة «{{title}}»: آراء المقيّمين في كلّ معيار تنتظرك في ملفك."
+      "ADMISSION_NOT_YET": "ليس بعد في دفعة «{{title}}»: آراء المقيّمين في كلّ معيار تنتظرك في ملفك.",
+      "INVITATION_RECEIVED": "{{name}} تدعوك إلى مشروعها «{{title}}».",
+      "INVITATION_ACCEPTED": "قبل {{name}} دعوتكم إلى «{{title}}».",
+      "INVITATION_DECLINED": "اعتذر {{name}} عن دعوتكم إلى «{{title}}»."
     }
   },
   "SELECTION": {
@@ -1075,6 +1085,35 @@
       "DECIDED": "تمّ إرسال القرار إلى المترشّح.",
       "DECISION_WAIT": "يُتّخذ القرار عند وصول الرأيين ({{count}} / 2).",
       "REASSIGN": "تغيير المقيّمين"
+    }
+  },
+  "INVITATIONS": {
+    "INVITE": "دعوة إلى مشروع",
+    "DIALOG_TITLE": "دعوة {{name}} إلى مشروع",
+    "CHOOSE_PROJECT": "مشروع مفتوح",
+    "NO_OPEN_PROJECT": "ليس لديكم أيّ مشروع مفتوح. انشروا مهمّة لدعوة الأعضاء.",
+    "ALREADY_INVITED": "مدعوّ من قبل",
+    "MESSAGE_LABEL": "رسالة (اختيارية)",
+    "MESSAGE_PLACEHOLDER": "ما الذي يهمّكم في هذا الملفّ، وما تنتظرونه…",
+    "SEND": "إرسال الدعوة",
+    "SENT_TOAST": "أُرسلت الدعوة إلى {{name}}.",
+    "TITLE": "دعواتي",
+    "EMPTY": "لا توجد دعوات حاليًا.",
+    "EMPTY_SUB": "يمكن للشركات دعوتك إلى مشاريعها من ملفّك العامّ.",
+    "PENDING_COUNT": "في انتظار ردّك: {{count}}",
+    "A_COMPANY": "شركة",
+    "INVITES_YOU": "تدعوك إلى مشروعها",
+    "RECEIVED_ON": "وصلت في {{date}}",
+    "ACCEPT": "قبول",
+    "DECLINE": "رفض",
+    "ACCEPT_HINT": "القبول يُنشئ ترشّحك ويفتح المحادثة مع الشركة.",
+    "PROJECT_CLOSED": "هذا المشروع لم يعد مفتوحًا.",
+    "ACCEPTED_TOAST": "قُبلت الدعوة: أُرسل ترشّحك لـ«{{title}}».",
+    "DECLINED_TOAST": "رُفضت الدعوة إلى «{{title}}».",
+    "STATUS": {
+      "PENDING": "في الانتظار",
+      "ACCEPTED": "مقبولة",
+      "DECLINED": "مرفوضة"
     }
   }
 }

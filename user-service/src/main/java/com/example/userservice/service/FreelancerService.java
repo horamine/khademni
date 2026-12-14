@@ -10,6 +10,9 @@ import com.example.userservice.entity.Freelancer;
 import com.example.userservice.repository.FreelancerRepository;
 import com.example.userservice.repository.RealisationRepository;
 import lombok.RequiredArgsConstructor;
+import com.example.userservice.selection.entity.Membership;
+import com.example.userservice.selection.repository.MembershipRepository;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
@@ -17,12 +20,15 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
 public class FreelancerService {
 
     private final FreelancerRepository freelancerRepository;
+    private final MembershipRepository membershipRepository;
     private final RealisationRepository realisationRepository;
 
     public List<Freelancer> getAllFreelancers() {
@@ -32,7 +38,10 @@ public class FreelancerService {
     /** Server-side filtered, sorted and paged list (size 1 to 48). */
     public PageResponse<FreelancerCard> search(FreelancerSearch search, int page, int size) {
         PageRequest request = PageRequest.of(Math.max(page, 0), Math.min(Math.max(size, 1), 48), search.toSort());
-        return PageResponse.of(freelancerRepository.findAll(search.specification(), request), FreelancerCard::of);
+        Page<Freelancer> found = freelancerRepository.findAll(search.specification(), request);
+        Set<Long> members = membershipRepository.findByUserIdIn(found.map(Freelancer::getId).getContent()).stream()
+                .map(Membership::getUserId).collect(Collectors.toSet());
+        return PageResponse.of(found, f -> FreelancerCard.of(f, members.contains(f.getId())));
     }
 
     public Freelancer getFreelancerById(Long id) {

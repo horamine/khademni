@@ -108,6 +108,8 @@ export interface FreelancerCard {
   ratingAverage: number | null;
   ratingCount: number;
   photoUrl: string | null;
+  /** Admitted to Khademni: can be invited to a project. */
+  member: boolean;
 }
 
 export type FreelancerSort = 'rating' | 'rateAsc' | 'rateDesc';

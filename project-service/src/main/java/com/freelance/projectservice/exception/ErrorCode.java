@@ -46,6 +46,14 @@ public enum ErrorCode {
     MEMBERSHIP_REQUIRED(HttpStatus.FORBIDDEN, "Seuls les membres admis de Khademni peuvent postuler aux missions."),
     MEMBERSHIP_CHECK_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "Vérification de l'adhésion impossible pour le moment."),
 
+    // Invitations
+    INVITEE_NOT_MEMBER(HttpStatus.BAD_REQUEST, "Seuls les membres admis de Khademni peuvent être invités."),
+    ALREADY_INVITED(HttpStatus.CONFLICT, "Ce freelance est déjà invité à ce projet."),
+    INVITEE_ALREADY_APPLIED(HttpStatus.CONFLICT, "Ce freelance a déjà postulé à ce projet."),
+    INVITATION_NOT_FOUND(HttpStatus.NOT_FOUND, "Invitation introuvable."),
+    INVITATION_NOT_YOURS(HttpStatus.FORBIDDEN, "Cette invitation ne vous concerne pas."),
+    INVITATION_ALREADY_ANSWERED(HttpStatus.CONFLICT, "Vous avez déjà répondu à cette invitation."),
+
     // Contracts
     CONTRACT_NOT_FOUND(HttpStatus.NOT_FOUND, "Contrat introuvable."),
     CONTRACTS_NOT_YOURS(HttpStatus.FORBIDDEN, "Vous ne pouvez voir que vos propres contrats."),

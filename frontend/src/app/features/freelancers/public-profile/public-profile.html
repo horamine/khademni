@@ -33,8 +33,13 @@
           }
         </div>
         <div class="actions">
+          @if (isCompany() && p.membership) {
+            <button type="button" class="k-btn k-btn-primary" (click)="invite(p)" data-invite>
+              <mat-icon>mail</mat-icon>{{ 'INVITATIONS.INVITE' | translate }}
+            </button>
+          }
           @if (isCompany() && p.hasCv) {
-            <button type="button" class="k-btn k-btn-primary" (click)="downloadCv()" [disabled]="downloading()">
+            <button type="button" class="k-btn" [class.k-btn-primary]="!p.membership" [class.k-btn-outline]="!!p.membership" (click)="downloadCv()" [disabled]="downloading()">
               <mat-icon>download</mat-icon>{{ 'PUBLIC_PROFILE.DOWNLOAD_CV' | translate }}
             </button>
           }

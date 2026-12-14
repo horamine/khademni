@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -17,6 +18,7 @@ import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { RatingStarsComponent } from '../../../shared/components/rating-stars/rating-stars';
 import { FreelancerAvatarComponent } from '../../../shared/components/freelancer-avatar/freelancer-avatar';
 import { AvailabilityPillComponent } from '../../../shared/components/availability-pill/availability-pill';
+import { openInviteDialog } from '../../../shared/components/invite-dialog/invite-dialog';
 
 export const PAGE_SIZE = 12;
 const SORTS: FreelancerSort[] = ['rating', 'rateAsc', 'rateDesc'];
@@ -61,6 +63,7 @@ export class ClientFreelancersComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly fb = inject(FormBuilder);
+  private readonly dialog = inject(MatDialog);
 
   readonly governorates = GOVERNORATES;
   readonly sorts = SORTS;
@@ -131,5 +134,10 @@ export class ClientFreelancersComponent implements OnInit {
         sort: v.sort === 'rating' ? null : v.sort, page: page > 0 ? page : null
       }
     });
+  }
+
+  /** "Inviter à un projet" (members only). */
+  invite(f: FreelancerCard): void {
+    openInviteDialog(this.dialog, { freelancerId: f.id, freelancerName: f.name });
   }
 }

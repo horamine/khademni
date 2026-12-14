@@ -110,6 +110,11 @@ export const routes: Routes = [
               import('./features/freelancer/applications/applications').then((m) => m.FreelancerApplicationsComponent)
           },
           {
+            path: 'invitations',
+            loadComponent: () =>
+              import('./features/freelancer/invitations/invitations').then((m) => m.FreelancerInvitationsComponent)
+          },
+          {
             path: 'contracts',
             loadComponent: () =>
               import('./features/freelancer/contracts/contracts').then((m) => m.FreelancerContractsComponent)

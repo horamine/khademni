@@ -34,7 +34,8 @@ const STATUS_TONES: Record<string, Tone> = {
   COMPLETED: 'success',
   CLOSED: 'neutral',
   CANCELLED: 'danger',
-  REJECTED: 'danger'
+  REJECTED: 'danger',
+  DECLINED: 'neutral'
 };
 
 export function statusTone(status: string | null | undefined): Tone {

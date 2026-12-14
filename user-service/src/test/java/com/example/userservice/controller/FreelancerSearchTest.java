@@ -5,6 +5,8 @@ import com.example.userservice.entity.Client;
 import com.example.userservice.entity.Freelancer;
 import com.example.userservice.entity.Governorate;
 import com.example.userservice.repository.UserRepository;
+import com.example.userservice.selection.entity.Membership;
+import com.example.userservice.selection.repository.MembershipRepository;
 import com.example.userservice.service.JwtService;
 import com.example.userservice.support.TestUsers;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,6 +18,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -38,6 +41,8 @@ class FreelancerSearchTest {
     private UserRepository userRepository;
     @Autowired
     private JwtService jwtService;
+    @Autowired
+    private MembershipRepository membershipRepository;
 
     private String marker;
     private String companyToken;
@@ -82,6 +87,25 @@ class FreelancerSearchTest {
                 .andExpect(jsonPath("$.content[2].name").value("Chaima"))
                 .andExpect(jsonPath("$.content[3].name").value("Dali"))
                 .andExpect(jsonPath("$.content[0].email").doesNotExist());
+    }
+
+    @Test
+    void theCardSaysWhoIsAMemberOfKhademni() throws Exception {
+        Freelancer amira = userRepository.findAll().stream()
+                .filter(u -> u instanceof Freelancer f && ("Développeur " + marker).equals(f.getJobTitle()) && "Amira".equals(f.getName()))
+                .map(Freelancer.class::cast).findFirst().orElseThrow();
+        Membership m = new Membership();
+        m.setUserId(amira.getId());
+        m.setMemberNumber("KH-T-" + marker);
+        m.setFounder(true);
+        m.setAdmittedOn(LocalDate.of(2026, 12, 12));
+        membershipRepository.save(m);
+
+        search("")
+                .andExpect(jsonPath("$.content[0].name").value("Amira"))
+                .andExpect(jsonPath("$.content[0].member").value(true))
+                .andExpect(jsonPath("$.content[1].member").value(false))
+                .andExpect(jsonPath("$.content[3].member").value(false));
     }
 
     @Test

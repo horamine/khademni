@@ -154,6 +154,7 @@ export class MainLayout {
       { labelKey: 'SIDEBAR.DASHBOARD', icon: 'dashboard', route: '/freelancer/dashboard' },
       { labelKey: 'SIDEBAR.SELECTION', icon: 'verified', route: '/freelancer/selection' },
       { labelKey: 'SIDEBAR.BROWSE_PROJECTS', icon: 'work', route: '/freelancer/projects' },
+      { labelKey: 'SIDEBAR.MY_INVITATIONS', icon: 'mail', route: '/freelancer/invitations' },
       { labelKey: 'SIDEBAR.MY_APPLICATIONS', icon: 'list_alt', route: '/freelancer/applications' },
       { labelKey: 'SIDEBAR.MY_PROFILE', icon: 'person', route: '/freelancer/profile' },
       { labelKey: 'SIDEBAR.MY_CONTRACTS', icon: 'description', route: '/freelancer/contracts' },
