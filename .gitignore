@@ -19,3 +19,6 @@ dist/
 
 # Playwright MCP (captures locales)
 .playwright-mcp/
+
+# Secrets du serveur (mise en ligne)
+.env
