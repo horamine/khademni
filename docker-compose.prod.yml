@@ -1,0 +1,65 @@
+# Mise en ligne : à utiliser AVEC docker-compose.yml
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# Les secrets viennent du fichier .env (voir .env.example), jamais du dépôt.
+# Seul Caddy est ouvert sur Internet (ports 80 et 443, HTTPS automatique).
+
+x-java: &java
+  restart: unless-stopped
+  environment: &java-env
+    JWT_SECRET: ${JWT_SECRET:?JWT_SECRET manquant dans .env}
+    SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant dans .env}
+    SPRINGDOC_API_DOCS_ENABLED: "false"
+    SPRINGDOC_SWAGGER_UI_ENABLED: "false"
+    JAVA_TOOL_OPTIONS: "-Xmx400m -XX:+UseSerialGC"
+
+services:
+  postgres:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant dans .env}
+
+  user-service:
+    <<: *java
+    ports: !reset []
+    environment:
+      <<: *java-env
+      DEFAULT_ADMIN_EMAIL: ${ADMIN_EMAIL:?ADMIN_EMAIL manquant dans .env}
+      DEFAULT_ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD manquant dans .env}
+
+  project-service:
+    <<: *java
+    ports: !reset []
+
+  api-gateway:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx256m -XX:+UseSerialGC"
+
+  frontend:
+    restart: unless-stopped
+    ports: !reset []
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN manquant dans .env}
+      ACME_EMAIL: ${ADMIN_EMAIL}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+    networks:
+      - khademni-network
+
+volumes:
+  caddy_data:
+  caddy_config:
