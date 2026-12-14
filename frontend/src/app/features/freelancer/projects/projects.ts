@@ -20,8 +20,19 @@ import { Project } from '../../../core/models/project.model';
 import { RecommendedProject } from '../../../core/models/match.model';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { MatchScoreBadgeComponent } from '../../../shared/components/match-score-badge/match-score-badge';
+import { MatchReasonsComponent } from '../../../shared/components/match-reasons/match-reasons';
+import { LocalizedPipe } from '../../../shared/pipes/localized.pipe';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
+
+/** Projects of the métier first (in their order), then the others; without a métier, all are "others". */
+export function splitByTrade(projects: Project[], tradeCode: string | null): { mine: Project[]; others: Project[] } {
+  if (!tradeCode) return { mine: [], others: projects };
+  return {
+    mine: projects.filter(p => p.tradeCode === tradeCode),
+    others: projects.filter(p => p.tradeCode !== tradeCode)
+  };
+}
 
 @Component({
   selector: 'app-freelancer-projects',
@@ -30,7 +41,7 @@ import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
     AmountPipe, LocalDatePipe, CommonModule, RouterLink, FormsModule, ReactiveFormsModule,
     MatCardModule, MatButtonModule, MatIconModule, MatChipsModule,
     MatProgressSpinnerModule, MatFormFieldModule, MatInputModule,
-    MatchScoreBadgeComponent, TranslateModule
+    MatchScoreBadgeComponent, MatchReasonsComponent, LocalizedPipe, TranslateModule
   ],
   templateUrl: './projects.html',
   styleUrl: './projects.scss'
@@ -56,6 +67,10 @@ export class FreelancerProjectsComponent implements OnInit {
   readonly applyingTo = signal<number | null>(null);
   readonly appliedIds = signal<Set<number>>(new Set());
   readonly topRecommendedIds = signal<Map<number, RecommendedProject>>(new Map());
+  /** Métier of the member (none for the others). */
+  readonly myTrade = computed(() => this.selection.myMembership()?.trade ?? null);
+  /** The projects of my métier first, then the others. */
+  readonly groups = computed(() => splitByTrade(this.filtered(), this.myTrade()?.code ?? null));
 
   searchTerm = '';
 
@@ -83,7 +98,7 @@ export class FreelancerProjectsComponent implements OnInit {
   private loadRecommendations(): void {
     const userId = this.authService.userId();
     if (!userId) return;
-    this.matchService.getRecommendedProjects(userId, 5).subscribe({
+    this.matchService.getRecommendedProjects(userId, 50).subscribe({
       next: (recs) => {
         const map = new Map<number, RecommendedProject>();
         recs.forEach(r => map.set(r.projectId, r));

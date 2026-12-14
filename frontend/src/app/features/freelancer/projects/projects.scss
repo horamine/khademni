@@ -157,3 +157,12 @@ mat-card-actions {
 }
 
 .join-btn mat-icon { font-size: 18px; width: 18px; height: 18px; }
+
+// "Dans ton métier" first, then the other projects
+.group-title {
+  margin: 24px 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--k-encre);
+}
+.match-reasons { margin: 0 0 12px; }

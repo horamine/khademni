@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
@@ -21,9 +21,19 @@ import { Application, ApplicationStatus } from '../../../core/models/application
 import { RecommendedFreelancer } from '../../../core/models/match.model';
 import { CreateContractDialogComponent } from './create-contract-dialog';
 import { MatchScoreBadgeComponent } from '../../../shared/components/match-score-badge/match-score-badge';
+import { MatchReasonsComponent } from '../../../shared/components/match-reasons/match-reasons';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 import { statusTone } from '../../../shared/utils/brand-colors';
+
+export type ApplicationSort = 'score' | 'date';
+
+/** Best compatibility first (unknown scores last), or newest first; ties stay newest first. */
+export function sortApplications(apps: Application[], by: ApplicationSort): Application[] {
+  const time = (a: Application) => (a.appliedAt ? Date.parse(a.appliedAt) : 0);
+  return [...apps].sort((a, b) =>
+    by === 'score' ? (b.matchScore ?? -1) - (a.matchScore ?? -1) || time(b) - time(a) : time(b) - time(a));
+}
 
 @Component({
   selector: 'app-client-project-detail',
@@ -32,7 +42,7 @@ import { statusTone } from '../../../shared/utils/brand-colors';
     AmountPipe, LocalDatePipe, CommonModule, RouterLink,
     MatCardModule, MatButtonModule, MatIconModule, MatChipsModule,
     MatProgressSpinnerModule, MatDividerModule, MatDialogModule, TranslateModule, WriteButtonComponent,
-    MatchScoreBadgeComponent
+    MatchScoreBadgeComponent, MatchReasonsComponent
   ],
   templateUrl: './project-detail.html',
   styleUrl: './project-detail.scss'
@@ -53,6 +63,9 @@ export class ClientProjectDetailComponent implements OnInit {
   readonly applications = signal<Application[]>([]);
   readonly processingId = signal<number | null>(null);
   readonly recommendedFreelancers = signal<RecommendedFreelancer[]>([]);
+  /** Order of the applications received: best compatibility first, or newest first. */
+  readonly sortBy = signal<ApplicationSort>('score');
+  readonly sortedApplications = computed(() => sortApplications(this.applications(), this.sortBy()));
 
   readonly ApplicationStatus = ApplicationStatus;
   readonly ProjectStatus = ProjectStatus;

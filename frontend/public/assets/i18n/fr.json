@@ -167,7 +167,10 @@
     "SKILLS": "Compétences requises",
     "SKILLS_PLACEHOLDER": "ex. : Java, Spring Boot, Angular, Docker",
     "UPDATE": "Mettre à jour",
-    "PUBLISH": "Publier le projet"
+    "PUBLISH": "Publier le projet",
+    "TRADE": "Métier",
+    "TRADE_NONE": "Tous les métiers",
+    "TRADE_HINT": "Les membres de ce métier voient le projet en premier."
   },
   "PROJECT_DETAIL": {
     "DETAILS": "Détails du projet",
@@ -176,7 +179,11 @@
     "NO_APPLICATIONS": "Aucune candidature pour l'instant.",
     "NO_APPLICATIONS_SUB": "Partagez votre projet pour recevoir des candidatures.",
     "ACCEPT_CONFIRM": "Accepter cette candidature ? Le projet passera « En cours ».",
-    "REJECT_CONFIRM": "Refuser cette candidature ?"
+    "REJECT_CONFIRM": "Refuser cette candidature ?",
+    "SORT_LABEL": "Trier par",
+    "SORT_SCORE": "Compatibilité",
+    "SORT_DATE": "Date",
+    "DAILY_RATE": "{{amount}} / jour"
   },
   "BROWSE": {
     "TITLE": "Projets disponibles",
@@ -195,7 +202,9 @@
     "DEADLINE_ON": "Date limite : {{date}}",
     "JOIN": "Rejoindre Khademni",
     "JOIN_HINT": "Seuls les membres admis par la sélection postulent aux missions. Prouve ton niveau sur le standard de ton métier, et les entreprises sauront à quoi s'attendre.",
-    "SEE_STANDARD": "Voir le standard"
+    "SEE_STANDARD": "Voir le standard",
+    "MY_TRADE": "Dans ton métier : {{trade}}",
+    "OTHER_PROJECTS": "Autres projets"
   },
   "APPLICATIONS": {
     "MY_APPLICATIONS": "Mes candidatures",
@@ -378,10 +387,20 @@
     "RECOMMENDATIONS_DESC": "Les 5 projets les plus proches de ton profil",
     "NO_RECOMMENDATIONS": "Aucune recommandation pour l'instant.",
     "VIEW_PROJECT": "Voir le projet",
-    "SCORE_LABEL": "Score",
-    "SKILLS": "Compétences",
-    "EXPERIENCE": "Expérience",
-    "AVAILABILITY": "Disponibilité"
+    "SCORE_ARIA": "Compatibilité : {{score}} sur 100",
+    "REASONS_LABEL": "Raisons du score",
+    "REASONS": {
+      "SKILLS": "{{matched}} compétences sur {{total}}",
+      "SKILLS_ONE": "{{matched}} compétence sur {{total}}",
+      "TRADE_MATCH": "Métier du projet",
+      "TRADE_OTHER": "Autre métier",
+      "RATE_IN_BUDGET": "Tarif dans le budget",
+      "RATE_TIGHT": "Budget serré pour ce tarif",
+      "RATE_OVER": "Tarif au-dessus du budget",
+      "AVAILABLE": "Disponible",
+      "AVAILABLE_SOON": "Bientôt disponible",
+      "UNAVAILABLE": "Indisponible"
+    }
   },
   "RATING": {
     "LABEL": "Note sur 5",

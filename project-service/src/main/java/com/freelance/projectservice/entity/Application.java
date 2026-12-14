@@ -1,5 +1,7 @@
 package com.freelance.projectservice.entity;
 
+import com.freelance.projectservice.match.CompatibilityScore;
+import java.util.List;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
@@ -39,6 +41,15 @@ public class Application {
     @Transient
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String freelancerName;
+
+    /** Compatibility with the project (0 to 100), shown to the company; null when unknown. */
+    @Transient
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private Integer matchScore;
+
+    @Transient
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private List<CompatibilityScore.Reason> matchReasons;
 
     @PrePersist
     public void prePersist() {

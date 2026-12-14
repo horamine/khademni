@@ -98,8 +98,13 @@
               <p class="empty-sub">{{ 'PROJECT_DETAIL.NO_APPLICATIONS_SUB' | translate }}</p>
             </div>
           } @else {
+            <div class="sort-bar" role="group" [attr.aria-label]="'PROJECT_DETAIL.SORT_LABEL' | translate">
+              <span class="sort-label">{{ 'PROJECT_DETAIL.SORT_LABEL' | translate }}</span>
+              <button type="button" class="sort-option" [class.active]="sortBy() === 'score'" [attr.aria-pressed]="sortBy() === 'score'" (click)="sortBy.set('score')">{{ 'PROJECT_DETAIL.SORT_SCORE' | translate }}</button>
+              <button type="button" class="sort-option" [class.active]="sortBy() === 'date'" [attr.aria-pressed]="sortBy() === 'date'" (click)="sortBy.set('date')">{{ 'PROJECT_DETAIL.SORT_DATE' | translate }}</button>
+            </div>
             <div class="applications-list">
-              @for (app of applications(); track app.id) {
+              @for (app of sortedApplications(); track app.id) {
                 <div class="application-item" [class.accepted]="app.status === ApplicationStatus.ACCEPTED" [class.rejected]="app.status === ApplicationStatus.REJECTED">
                   <div class="applicant-info">
                     <div class="applicant-avatar">
@@ -112,7 +117,14 @@
                     <span class="status-pill" [attr.data-tone]="getStatusTone(app.status)">
                       {{ 'APPLICATION_STATUS.' + app.status | translate }}
                     </span>
+                    @if (app.matchScore != null) {
+                      <app-match-score-badge [score]="app.matchScore" />
+                    }
                   </div>
+
+                  @if (app.matchReasons?.length) {
+                    <app-match-reasons class="match-reasons" [reasons]="app.matchReasons" />
+                  }
 
                   @if (app.coverLetter) {
                     <div class="cover-letter">
@@ -189,10 +201,13 @@
                   </div>
                   <div class="fl-info">
                     <div class="fl-name">{{ fl.name || ('COMMON.FREELANCER_N' | translate: { id: fl.freelancerId }) }}</div>
-                    <div class="fl-exp">{{ 'COMMON.EXPERIENCE_YEARS' | translate: { count: fl.experienceYears } }}</div>
+                    @if (fl.dailyRate) {
+                      <div class="fl-exp">{{ 'PROJECT_DETAIL.DAILY_RATE' | translate: { amount: (fl.dailyRate | amount) } }}</div>
+                    }
                   </div>
-                  <app-match-score-badge [score]="fl.matchScore"></app-match-score-badge>
+                  <app-match-score-badge [score]="fl.matchScore" />
                 </div>
+                <app-match-reasons [reasons]="fl.reasons" />
                 @if (fl.skills?.length) {
                   <div class="fl-skills">
                     @for (skill of fl.skills.slice(0, 3); track skill) {

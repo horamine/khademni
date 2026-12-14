@@ -9,10 +9,14 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDatepickerIntl, MatDatepickerModule } from '@angular/material/datepicker';
+import { MatSelectModule } from '@angular/material/select';
 import { TranslatedDatepickerIntl } from '../../../core/adapters/translated-datepicker-intl';
 import { TranslateModule } from '@ngx-translate/core';
 import { NotifyService } from '../../../core/services/notify.service';
 import { ProjectService } from '../../../core/services/project.service';
+import { SelectionService } from '../../../core/services/selection.service';
+import { Trade } from '../../../core/models/selection.model';
+import { LocalizedPipe } from '../../../shared/pipes/localized.pipe';
 import { toLocalIsoDate } from '../../../core/adapters/dd-mm-yyyy-date-adapter';
 
 @Component({
@@ -21,7 +25,7 @@ import { toLocalIsoDate } from '../../../core/adapters/dd-mm-yyyy-date-adapter';
   imports: [
     CommonModule, ReactiveFormsModule, RouterLink,
     MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule,
-    MatIconModule, MatProgressSpinnerModule, MatDatepickerModule, TranslateModule
+    MatIconModule, MatProgressSpinnerModule, MatDatepickerModule, MatSelectModule, TranslateModule, LocalizedPipe
   ],
   // Provided here, not in app.config: the datepicker stays out of the initial bundle.
   providers: [{ provide: MatDatepickerIntl, useClass: TranslatedDatepickerIntl }],
@@ -34,6 +38,10 @@ export class CreateProjectComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly notify = inject(NotifyService);
+  private readonly selection = inject(SelectionService);
+
+  /** Active métiers of Khademni, for the métier of the project. */
+  readonly trades = signal<Trade[]>([]);
 
   readonly loading = signal(false);
   readonly isEdit = signal(false);
@@ -46,10 +54,12 @@ export class CreateProjectComponent implements OnInit {
     description: ['', [Validators.required, Validators.minLength(20)]],
     budget: [null as number | null, [Validators.required, Validators.min(1)]],
     deadline: [null as Date | null],
-    requiredSkills: ['']
+    requiredSkills: [''],
+    tradeCode: [null as string | null]
   });
 
   ngOnInit(): void {
+    this.selection.trades().subscribe({ next: list => this.trades.set(list.filter(t => t.active)), error: () => this.trades.set([]) });
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.isEdit.set(true);
@@ -61,7 +71,8 @@ export class CreateProjectComponent implements OnInit {
             description: project.description,
             budget: project.budget,
             deadline: project.deadline ? fromIsoDate(project.deadline) : null,
-            requiredSkills: project.requiredSkills?.join(', ') ?? ''
+            requiredSkills: project.requiredSkills?.join(', ') ?? '',
+            tradeCode: project.tradeCode ?? null
           });
         },
         error: () => {
@@ -81,7 +92,8 @@ export class CreateProjectComponent implements OnInit {
       description: raw.description!,
       budget: raw.budget!,
       deadline: raw.deadline ? toLocalIsoDate(raw.deadline) : undefined,
-      requiredSkills: this.parseSkills(raw.requiredSkills ?? '')
+      requiredSkills: this.parseSkills(raw.requiredSkills ?? ''),
+      tradeCode: raw.tradeCode ?? null
     };
 
     const request$ = this.isEdit()

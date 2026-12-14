@@ -1,16 +1,11 @@
 package com.freelance.projectservice.dto;
 
-import lombok.Data;
+import com.freelance.projectservice.match.CompatibilityScore.Reason;
+
+import java.time.LocalDate;
 import java.util.List;
 
-@Data
-public class RecommendedProjectDto {
-    private Long projectId;
-    private String title;
-    private Double budget;
-    private List<String> requiredSkills;
-    private Double matchScore;
-    private Double skillMatch;
-    private Double experienceFactor;
-    private Double availabilityFactor;
+/** An open project recommended to a freelancer, with its compatibility. */
+public record RecommendedProjectDto(Long projectId, String title, Double budget, List<String> requiredSkills,
+                                    String tradeCode, LocalDate deadline, int matchScore, List<Reason> reasons) {
 }

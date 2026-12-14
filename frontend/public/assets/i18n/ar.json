@@ -167,7 +167,10 @@
     "SKILLS": "المهارات المطلوبة",
     "SKILLS_PLACEHOLDER": "مثال: Java، Spring Boot، Angular، Docker",
     "UPDATE": "تحديث",
-    "PUBLISH": "نشر المشروع"
+    "PUBLISH": "نشر المشروع",
+    "TRADE": "المهنة",
+    "TRADE_NONE": "كلّ المهن",
+    "TRADE_HINT": "يرى أعضاء هذه المهنة المشروع أوّلًا."
   },
   "PROJECT_DETAIL": {
     "DETAILS": "تفاصيل المشروع",
@@ -176,7 +179,11 @@
     "NO_APPLICATIONS": "لا توجد ترشّحات حاليًا.",
     "NO_APPLICATIONS_SUB": "شاركوا مشروعكم لتصلكم الترشّحات.",
     "ACCEPT_CONFIRM": "قبول هذا الترشّح؟ سيصبح المشروع « قيد الإنجاز ».",
-    "REJECT_CONFIRM": "رفض هذا الترشّح؟"
+    "REJECT_CONFIRM": "رفض هذا الترشّح؟",
+    "SORT_LABEL": "الترتيب حسب",
+    "SORT_SCORE": "التوافق",
+    "SORT_DATE": "التاريخ",
+    "DAILY_RATE": "{{amount}} / اليوم"
   },
   "BROWSE": {
     "TITLE": "المشاريع المتاحة",
@@ -195,7 +202,9 @@
     "DEADLINE_ON": "الموعد النهائي: {{date}}",
     "JOIN": "انضمّ إلى خدمني",
     "JOIN_HINT": "وحدهم الأعضاء المقبولون عبر الانتقاء يترشّحون للمهام. أثبت مستواك وفق معيار مهنتك، وستعرف المؤسسات ما تنتظره منك.",
-    "SEE_STANDARD": "عرض المعيار"
+    "SEE_STANDARD": "عرض المعيار",
+    "MY_TRADE": "في مهنتك: {{trade}}",
+    "OTHER_PROJECTS": "مشاريع أخرى"
   },
   "APPLICATIONS": {
     "MY_APPLICATIONS": "ترشّحاتي",
@@ -378,10 +387,20 @@
     "RECOMMENDATIONS_DESC": "أقرب 5 مشاريع إلى ملفّك",
     "NO_RECOMMENDATIONS": "لا توجد اقتراحات حاليًا.",
     "VIEW_PROJECT": "عرض المشروع",
-    "SCORE_LABEL": "النتيجة",
-    "SKILLS": "المهارات",
-    "EXPERIENCE": "الخبرة",
-    "AVAILABILITY": "التوفّر"
+    "SCORE_ARIA": "التوافق: {{score}} من 100",
+    "REASONS_LABEL": "أسباب النتيجة",
+    "REASONS": {
+      "SKILLS": "المهارات المطلوبة: {{matched}} من {{total}}",
+      "SKILLS_ONE": "المهارات المطلوبة: {{matched}} من {{total}}",
+      "TRADE_MATCH": "مهنة المشروع",
+      "TRADE_OTHER": "مهنة أخرى",
+      "RATE_IN_BUDGET": "التعريفة ضمن الميزانية",
+      "RATE_TIGHT": "الميزانية ضيّقة لهذه التعريفة",
+      "RATE_OVER": "التعريفة أعلى من الميزانية",
+      "AVAILABLE": "متاح",
+      "AVAILABLE_SOON": "متاح قريبًا",
+      "UNAVAILABLE": "غير متاح"
+    }
   },
   "RATING": {
     "LABEL": "التقييم من 5",

@@ -58,6 +58,7 @@ public class ProjectService {
         existing.setBudget(updated.getBudget());
         checkDeadline(updated.getDeadline(), existing.getDeadline());
         existing.setDeadline(updated.getDeadline());
+        existing.setTradeCode(updated.getTradeCode());
         return projectRepository.save(existing);
     }
 

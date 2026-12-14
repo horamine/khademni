@@ -163,8 +163,9 @@
               <div class="rec-card">
                 <div class="rec-header">
                   <div dir="auto" class="rec-title">{{ rec.title }}</div>
-                  <app-match-score-badge [score]="rec.matchScore"></app-match-score-badge>
+                  <app-match-score-badge [score]="rec.matchScore" />
                 </div>
+                <app-match-reasons class="rec-reasons" [reasons]="rec.reasons" />
                 <div class="rec-budget">
                   <mat-icon>monetization_on</mat-icon> {{ rec.budget | amount }}
                 </div>

@@ -18,6 +18,7 @@ import { MatchService } from '../../../core/services/match.service';
 import { Application, ApplicationStatus } from '../../../core/models/application.model';
 import { RecommendedProject } from '../../../core/models/match.model';
 import { MatchScoreBadgeComponent } from '../../../shared/components/match-score-badge/match-score-badge';
+import { MatchReasonsComponent } from '../../../shared/components/match-reasons/match-reasons';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 import { BRAND, statusTone } from '../../../shared/utils/brand-colors';
@@ -25,7 +26,7 @@ import { BRAND, statusTone } from '../../../shared/utils/brand-colors';
 @Component({
   selector: 'app-freelancer-dashboard',
   standalone: true,
-  imports: [AmountPipe, LocalDatePipe, CommonModule, RouterLink, MatCardModule, MatIconModule, MatButtonModule, MatProgressSpinnerModule, MatChipsModule, TranslateModule, BaseChartDirective, MatchScoreBadgeComponent],
+  imports: [AmountPipe, LocalDatePipe, CommonModule, RouterLink, MatCardModule, MatIconModule, MatButtonModule, MatProgressSpinnerModule, MatChipsModule, TranslateModule, BaseChartDirective, MatchScoreBadgeComponent, MatchReasonsComponent],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })

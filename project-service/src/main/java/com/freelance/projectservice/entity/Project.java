@@ -3,6 +3,7 @@ package com.freelance.projectservice.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
@@ -40,6 +41,14 @@ public class Project {
 
     /** Date limite de la mission (optionnelle), au format AAAA-MM-JJ. */
     private LocalDate deadline;
+
+    /**
+     * Métier of the project (code of a selection trade, e.g. FRONTEND_DEV), optional: it orders
+     * "Parcourir les projets" for the members of that métier and counts in the compatibility score.
+     */
+    @Pattern(regexp = "^[A-Z][A-Z0-9_]{1,39}$", message = "Le métier n'est pas valide.")
+    @Column(length = 40)
+    private String tradeCode;
 
     @Enumerated(EnumType.STRING)
     private ProjectStatus status;

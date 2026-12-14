@@ -247,3 +247,27 @@
 .fl-name { font-weight: 600; font-size: 14px; }
 .fl-exp { font-size: 12px; color: var(--text-secondary, var(--text-muted)); }
 .fl-skills { display: flex; flex-wrap: wrap; gap: 4px; }
+
+// Order of the applications received
+.sort-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.sort-label { color: var(--k-texte-2); font-size: 13px; }
+.sort-option {
+  border: 1px solid var(--k-bordure);
+  background: transparent;
+  color: var(--k-encre);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  &.active { background: var(--k-encre); border-color: var(--k-encre); color: var(--k-creme); }
+  &:focus-visible { outline: 2px solid var(--k-cobalt); outline-offset: 2px; }
+}
+.match-reasons { margin: 4px 0 12px; }
+.freelancer-rec-card app-match-reasons { margin-top: 10px; }
