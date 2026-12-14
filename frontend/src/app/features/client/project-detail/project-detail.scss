@@ -158,6 +158,7 @@
 
 .applicant-info {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   margin-bottom: 8px;
@@ -177,6 +178,7 @@
 
 .applicant-details {
   flex: 1;
+  min-width: 0;
   .applicant-name { font-weight: 600; font-size: 0.95rem; }
   .applicant-date { font-size: 0.8rem; color: var(--text-muted); }
 }
@@ -271,3 +273,8 @@
 }
 .match-reasons { margin: 4px 0 12px; }
 .freelancer-rec-card app-match-reasons { margin-top: 10px; }
+
+// On a phone the name keeps its line; status and score go underneath.
+@media (max-width: 600px) {
+  .applicant-details { flex-basis: calc(100% - 52px); }
+}

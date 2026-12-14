@@ -1,3 +1,9 @@
+.page-container {
+  padding: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
 .lead { color: var(--k-texte-2); margin: 0 0 16px; }
 
 .invitations {
@@ -73,6 +79,7 @@ blockquote {
 }
 
 @media (max-width: 600px) {
+  .page-container { padding: 16px; }
   .invitation { padding: 16px; }
   .head { flex-direction: column-reverse; gap: 8px; }
   .actions .k-btn { flex: 1; justify-content: center; }

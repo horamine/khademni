@@ -69,7 +69,7 @@ export function invitableProjects(projects: Project[], sent: Invitation[]): Invi
           <span>{{ 'INVITATIONS.MESSAGE_LABEL' | translate }}</span>
           <textarea dir="auto" rows="4" [maxLength]="max" [(ngModel)]="message"
                     [placeholder]="'INVITATIONS.MESSAGE_PLACEHOLDER' | translate"></textarea>
-          <small class="count">{{ message.length }} / {{ max }}</small>
+          <small class="count" dir="ltr">{{ message.length }} / {{ max }}</small>
         </label>
       }
     </mat-dialog-content>
