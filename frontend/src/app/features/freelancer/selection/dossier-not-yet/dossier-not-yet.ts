@@ -6,7 +6,7 @@ import { SelectionService } from '../../../../core/services/selection.service';
 import { Dossier, Promotion } from '../../../../core/models/selection.model';
 import { LocalizedPipe } from '../../../../shared/pipes/localized.pipe';
 import { LocalDatePipe } from '../../../../shared/pipes/local-date.pipe';
-import { criterionVerdict } from '../dossier-steps';
+import { criterionVerdict, feedbackComments } from '../dossier-steps';
 
 /**
  * « Pas encore »: what the examiners said on each criterion, frankly and without names,
@@ -28,7 +28,7 @@ export class DossierNotYetComponent implements OnInit {
   readonly next = signal<Promotion | null>(null);
 
   readonly items = computed(() => {
-    const rows = this.dossier().items.map(item => ({ item, verdict: criterionVerdict(item) }));
+    const rows = this.dossier().items.map(item => ({ item, verdict: criterionVerdict(item), comments: feedbackComments(item) }));
     // To work on first, then reached
     return [...rows.filter(r => r.verdict !== 'ATTEINT'), ...rows.filter(r => r.verdict === 'ATTEINT')];
   });

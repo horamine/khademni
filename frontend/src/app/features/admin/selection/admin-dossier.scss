@@ -23,8 +23,6 @@
 .warn { color: var(--k-brun); font-weight: 600; }
 :host-context([data-theme="dark"]) .warn { color: var(--k-safran-clair); }
 
-.k-choice[aria-pressed="true"] { background: var(--k-encre); border-color: var(--k-encre); color: var(--k-creme); }
-:host-context([data-theme="dark"]) .k-choice[aria-pressed="true"] { background: var(--k-creme); border-color: var(--k-creme); color: var(--k-encre); }
 
 .examiners { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .examiners li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }

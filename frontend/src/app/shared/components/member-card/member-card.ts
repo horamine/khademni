@@ -19,10 +19,7 @@ import { TradeRef } from '../../../core/models/selection.model';
       <div class="body">
         <app-logo [size]="15" [link]="false" />
         <div class="name" dir="auto">{{ name() }}</div>
-        <div class="role">
-          @if (trade()) { {{ trade() | localized:'name' }} } @else { {{ 'SELECTION.CARD.FOUNDER' | translate }} }
-          @if (city()) { <span aria-hidden="true">,</span> {{ 'CITIES.' + city() | translate }} }
-        </div>
+        <div class="role">{{ (trade() ? (trade() | localized:'name') : ('SELECTION.CARD.FOUNDER' | translate)) }}@if (city()) {<span>{{ 'SELECTION.CARD.CITY_SEPARATOR' | translate }}</span>{{ 'CITIES.' + city() | translate }}}</div>
         <div class="foot">
           <span class="k-hand promo">
             @if (promotion()) { {{ 'SELECTION.PROMOTION_NAME' | translate: { name: promotion() } }} }

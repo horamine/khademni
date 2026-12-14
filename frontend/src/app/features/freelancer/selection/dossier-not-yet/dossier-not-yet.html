@@ -29,12 +29,10 @@
           <span class="criterion-title">{{ row.item.criterion | localized:'title' }}</span>
           <span class="verdict">{{ (row.verdict === 'ATTEINT' ? 'SELECTION.NOT_YET.REACHED' : 'SELECTION.NOT_YET.TO_WORK') | translate }}</span>
         </div>
-        @if (row.item.feedback?.length) {
+        @if (row.comments.length) {
           <ul class="comments">
-            @for (f of row.item.feedback!; track $index) {
-              @if (f.comment) {
-                <li dir="auto">« {{ f.comment }} »</li>
-              }
+            @for (c of row.comments; track c) {
+              <li dir="auto">« {{ c }} »</li>
             }
           </ul>
         }

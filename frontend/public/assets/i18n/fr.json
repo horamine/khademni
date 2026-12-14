@@ -932,7 +932,8 @@
       "DOWNLOAD": "Télécharger ma carte (image)",
       "DOWNLOAD_ERROR": "L'image n'a pas pu être créée. Réessaie.",
       "TAGLINE": "Membre de Khademni",
-      "SHARE_HINT": "Une image prête à publier sur LinkedIn : ta carte, ta promotion, ton numéro."
+      "SHARE_HINT": "Une image prête à publier sur LinkedIn : ta carte, ta promotion, ton numéro.",
+      "CITY_SEPARATOR": ", "
     },
     "ADMITTED": {
       "TITLE": "Mabrouk !",
@@ -1053,7 +1054,8 @@
       "DECIDE_ADMIS_CONFIRM": "Admettre ce candidat ? Il recevra sa carte de membre et ses codes de parrainage.",
       "DECIDE_NOT_YET_CONFIRM": "Rendre la décision « Pas encore » ? Le candidat verra les commentaires des examinateurs.",
       "DECIDED": "Décision envoyée au candidat.",
-      "DECISION_WAIT": "La décision se prend quand les 2 avis sont arrivés ({{count}} / 2)."
+      "DECISION_WAIT": "La décision se prend quand les 2 avis sont arrivés ({{count}} / 2).",
+      "REASSIGN": "Changer les examinateurs"
     }
   }
 }

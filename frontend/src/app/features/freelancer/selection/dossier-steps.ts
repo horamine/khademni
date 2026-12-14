@@ -86,3 +86,13 @@ export function trackingStage(status: DossierStatus): number {
     default: return 2;
   }
 }
+
+/** The examiners' comments on a criterion, each written text once. */
+export function feedbackComments(item: DossierItem): string[] {
+  const seen = new Set<string>();
+  for (const f of item.feedback ?? []) {
+    const c = f.comment?.trim();
+    if (c) seen.add(c);
+  }
+  return [...seen];
+}

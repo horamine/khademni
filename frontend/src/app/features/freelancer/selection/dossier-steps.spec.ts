@@ -65,3 +65,15 @@ describe('Dossier steps', () => {
       .toBe('PAS_ENCORE');
   });
 });
+
+describe('feedbackComments', () => {
+  it('keeps each written comment once', async () => {
+    const { feedbackComments } = await import('./dossier-steps');
+    const it = { criterion: {} as never, feedback: [
+      { verdict: 'PAS_ENCORE' as const, comment: 'Filme sur un vrai mobile.' },
+      { verdict: 'PAS_ENCORE' as const, comment: ' Filme sur un vrai mobile. ' },
+      { verdict: 'ATTEINT' as const }
+    ] };
+    expect(feedbackComments(it)).toEqual(['Filme sur un vrai mobile.']);
+  });
+});
