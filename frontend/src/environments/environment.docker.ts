@@ -1,6 +1,7 @@
-// Used by the Docker image (ng build --configuration production,docker):
-// production build, API served by the gateway published on localhost:8080.
+// Used by the Docker image (ng build --configuration production,docker).
+// apiUrl is empty: the browser calls /api and /ws on the same address as the site,
+// and nginx (frontend/nginx.conf) forwards them to the gateway.
 export const environment = {
   production: true,
-  apiUrl: 'http://localhost:8080'
+  apiUrl: ''
 };

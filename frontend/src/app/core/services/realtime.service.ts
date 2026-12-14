@@ -21,8 +21,15 @@ const loadStomp: StompFactory = async (config) => {
   return new Client(config);
 };
 
-/** ws://localhost:8080/ws: the gateway forwards it to project-service. */
-export function websocketUrl(apiUrl: string): string {
+/**
+ * WebSocket address. With an API on another origin (http://localhost:8080) it is ws://localhost:8080/ws;
+ * with an API on the same origin (apiUrl = '', served through nginx or the dev proxy) it is
+ * ws(s)://<current host>/ws.
+ */
+export function websocketUrl(apiUrl: string, location: Pick<Location, 'protocol' | 'host'> = window.location): string {
+  if (!apiUrl) {
+    return `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`;
+  }
   return apiUrl.replace(/^http/, 'ws').replace(/\/$/, '') + '/ws';
 }
 

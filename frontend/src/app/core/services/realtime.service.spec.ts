@@ -49,13 +49,16 @@ describe('RealtimeService', () => {
   it('goes through the gateway: http → ws, /ws', () => {
     expect(websocketUrl('http://localhost:8080')).toBe('ws://localhost:8080/ws');
     expect(websocketUrl('https://api.khademni.com/')).toBe('wss://api.khademni.com/ws');
+    // Same origin (Docker nginx or the dev proxy): the current host, ws or wss.
+    expect(websocketUrl('', { protocol: 'http:', host: 'localhost:4200' })).toBe('ws://localhost:4200/ws');
+    expect(websocketUrl('', { protocol: 'https:', host: 'khademni.tn' })).toBe('wss://khademni.tn/ws');
   });
 
   it('connects with the JWT in the STOMP CONNECT frame and retries when the connection drops', async () => {
     const { service, client } = setup();
     await service.start();
     expect(client().activated).toBe(true);
-    expect(client().config.brokerURL).toBe('ws://localhost:8080/ws');
+    expect(client().config.brokerURL).toBe(websocketUrl(''));
     expect(client().config.reconnectDelay).toBeGreaterThan(0);
     client().connect();
     expect(client().connectHeaders['Authorization']).toBe('Bearer jeton-abc');
