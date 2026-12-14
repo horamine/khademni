@@ -38,6 +38,7 @@ public class MigrationOrderConfig {
                     dependsOn.addAll(Arrays.asList(definition.getDependsOn()));
                 }
                 dependsOn.add(ProjectClientIdSchemaMigration.BEAN_NAME);
+                dependsOn.add(NotificationTypeCheckMigration.BEAN_NAME);
                 definition.setDependsOn(dependsOn.toArray(String[]::new));
             }
         };
