@@ -1,0 +1,109 @@
+<div class="k-page">
+  <a class="back" [routerLink]="['/admin/selection']">
+    <mat-icon class="k-flip-rtl" aria-hidden="true">arrow_back</mat-icon>{{ 'SELECTION.ADMIN.BACK' | translate }}
+  </a>
+
+  @if (loading()) {
+    <div class="loading-center"><mat-spinner diameter="40"></mat-spinner></div>
+  } @else if (dossier(); as d) {
+    <header class="head">
+      <p class="k-kicker">{{ 'SELECTION.PROMOTION_NAME' | translate: { name: d.promotion.name } }} · {{ d.trade | localized:'name' }}</p>
+      <h1 class="k-page-title" dir="auto">{{ d.freelancer.name }}</h1>
+      <div class="facts">
+        <app-dossier-status [status]="d.status" />
+        @if (d.submittedAt) { <span class="muted">{{ 'SELECTION.EXAM.SUBMITTED_ON' | translate: { date: (d.submittedAt | localDate:'long') } }}</span> }
+        @if (d.sponsored) { <span class="sponsored">{{ 'SELECTION.EXAM.SPONSORED_HINT' | translate }}</span> }
+        <a class="profile" [routerLink]="['/freelancers', d.freelancer.id]">{{ 'SELECTION.ADMIN.SEE_PROFILE' | translate }}</a>
+      </div>
+    </header>
+
+    <!-- 1. Examinateurs -->
+    <section class="k-panel step">
+      <h2 class="k-section-title">{{ 'SELECTION.ADMIN.EXAMINERS' | translate }}</h2>
+      @if (canAssign()) {
+        <p class="muted">{{ 'SELECTION.ADMIN.EXAMINERS_HINT' | translate }}</p>
+        @if (eligible().length < 2) {
+          <p class="warn">{{ 'SELECTION.ADMIN.NOT_ENOUGH_EXAMINERS' | translate }}</p>
+        }
+        <div class="k-choice-group" role="group" [attr.aria-label]="'SELECTION.ADMIN.EXAMINERS' | translate">
+          @for (p of eligible(); track p.id) {
+            <button type="button" class="k-choice" role="checkbox" dir="auto" [attr.aria-checked]="chosen().includes(p.id)" (click)="toggle(p.id)"
+              [disabled]="!chosen().includes(p.id) && chosen().length >= 2">{{ p.name }}</button>
+          }
+        </div>
+        <div class="k-actions">
+          <button type="button" class="k-btn k-btn-primary k-btn-sm" (click)="assign()" [disabled]="busy() || chosen().length !== 2">
+            {{ (reviews().length ? 'SELECTION.ADMIN.REASSIGN' : 'SELECTION.ADMIN.ASSIGN') | translate }}
+          </button>
+          <span class="muted">{{ 'SELECTION.ADMIN.CHOSEN' | translate: { count: chosen().length } }}</span>
+        </div>
+      } @else {
+        <ul class="examiners">
+          @for (r of reviews(); track r.examiner.id) {
+            <li>
+              <strong dir="auto">{{ r.examiner.name }}</strong>
+              <span class="muted">
+                @if (r.submittedAt) {
+                  {{ 'SELECTION.ADMIN.REVIEW_ON' | translate: { date: (r.submittedAt | localDate:'short') } }} ·
+                  {{ 'SELECTION.ADMIN.RECOMMENDS' | translate }} <b>{{ 'SELECTION.DECISION.' + r.recommendation | translate }}</b>
+                } @else {
+                  {{ 'SELECTION.ADMIN.WAITING_REVIEW' | translate }}
+                }
+              </span>
+              @if (r.comment) { <q dir="auto">{{ r.comment }}</q> }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <!-- 2. Critères, preuves et avis -->
+    <ol class="criteria">
+      @for (it of d.items; track it.criterion.id; let i = $index) {
+        <li class="k-panel criterion">
+          <h3 class="c-title"><span class="num">{{ i + 1 }}</span>{{ it.criterion | localized:'title' }}</h3>
+          <app-proof-view [proof]="it.proof" />
+          @if (sent().length) {
+            <ul class="opinions">
+              @for (r of sent(); track r.examiner.id) {
+                @let v = verdict(r, it.criterion.id);
+                <li>
+                  <span class="verdict" [attr.data-v]="v">{{ 'SELECTION.VERDICT.' + v | translate }}</span>
+                  <span dir="auto" class="by">{{ r.examiner.name }}</span>
+                  @if (opinionComment(r, it.criterion.id); as c) { <p dir="auto">{{ c }}</p> }
+                </li>
+              }
+            </ul>
+          }
+        </li>
+      }
+    </ol>
+
+    <!-- 3. Décision -->
+    <section class="k-panel step">
+      <h2 class="k-section-title">{{ 'SELECTION.ADMIN.DECISION' | translate }}</h2>
+      @if (d.status === 'ADMIS' || d.status === 'PAS_ENCORE') {
+        <p><app-dossier-status [status]="d.status" />
+          @if (d.decidedAt) { <span class="muted"> {{ d.decidedAt | localDate:'long' }}</span> }</p>
+        @if (d.decisionComment) { <q dir="auto">{{ d.decisionComment }}</q> }
+      } @else if (canDecide()) {
+        <div class="k-choice-group" role="radiogroup" [attr.aria-label]="'SELECTION.ADMIN.DECISION' | translate">
+          @for (x of decisions; track x) {
+            <button type="button" class="k-choice" role="radio" [attr.aria-checked]="decision() === x" (click)="decision.set(x)">
+              {{ 'SELECTION.DECISION.' + x | translate }}
+            </button>
+          }
+        </div>
+        <label class="k-field"><span>{{ 'SELECTION.ADMIN.DECISION_COMMENT' | translate }}</span>
+          <textarea rows="3" maxlength="2000" dir="auto" [ngModel]="comment()" (ngModelChange)="comment.set($event)"></textarea></label>
+        <div class="k-actions">
+          <button type="button" class="k-btn k-btn-primary k-btn-sm" (click)="decide()" [disabled]="busy() || !decision()">
+            {{ 'SELECTION.ADMIN.DECIDE' | translate }}
+          </button>
+        </div>
+      } @else {
+        <p class="muted">{{ 'SELECTION.ADMIN.DECISION_WAIT' | translate: { count: sent().length } }}</p>
+      }
+    </section>
+  }
+</div>

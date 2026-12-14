@@ -358,7 +358,142 @@ button:focus-visible {
 [data-theme="dark"] .k-exchange .k-line.k-voice .k-who,
 [data-theme="dark"] .k-exchange .k-line.k-voice .k-said { color: #8FA6F0; }
 
+/* ─── Pages de la sélection : une idée forte par écran ─── */
+.k-page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+}
+
+.k-kicker {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: calc(0.08em * var(--k-track));
+}
+
+.k-page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.08;
+  letter-spacing: calc(-0.04em * var(--k-track));
+}
+
+.k-lead {
+  margin: 16px 0 0;
+  max-width: 620px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.k-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 28px;
+}
+
+.k-section-title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: calc(-0.03em * var(--k-track));
+}
+
+/* Pastilles de choix (métiers, avis) */
+.k-choice-group { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.k-choice {
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: 600 15px/1.2 var(--font-body);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+
+  &:hover { border-color: var(--text); }
+  &.selected,
+  &[aria-pressed="true"],
+  &[aria-checked="true"] {
+    background: var(--k-encre);
+    border-color: var(--k-encre);
+    color: var(--k-creme);
+  }
+}
+
+[data-theme="dark"] .k-choice.selected,
+[data-theme="dark"] .k-choice[aria-pressed="true"],
+[data-theme="dark"] .k-choice[aria-checked="true"] {
+  background: var(--k-creme);
+  border-color: var(--k-creme);
+  color: var(--k-encre);
+}
+
+.muted { color: var(--text-muted); }
+
+/* Champs simples des écrans de la sélection */
+.k-select,
+.k-field input,
+.k-field select,
+.k-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 15px/1.4 var(--font-body);
+
+  &:focus { outline: none; border-color: var(--k-cobalt); box-shadow: 0 0 0 3px rgba(35, 64, 168, 0.15); }
+}
+
+.k-select { width: auto; min-width: 180px; }
+
+.k-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+
+  > span { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+  textarea { resize: vertical; }
+}
+
+.k-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px 18px;
+}
+
+.k-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.k-btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+@media (max-width: 767.98px) {
+  .k-page { padding: 24px 16px 56px; }
+  .k-panel { padding: 20px 18px; }
+}
+
 /* ─── Utility Classes ─── */
+
+/* Read by screen readers, hidden on screen */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
 .glass {
   background: rgba(255, 255, 255, 0.1);
@@ -471,15 +606,27 @@ a[mat-flat-button]:active {
   text-transform: uppercase;
   white-space: nowrap;
 
-  &.open    { background: rgba(0, 184, 148, 0.15); color: #00B894; }
+  &.open    { background: rgba(35, 64, 168, 0.12); color: var(--k-cobalt); }
   &.in_progress { background: rgba(232, 163, 32, 0.18); color: var(--k-brun); }
   &.closed,
-  &.completed { background: rgba(99, 110, 114, 0.15); color: #636E72; }
-  &.cancelled { background: rgba(231, 76, 60, 0.12); color: #E74C3C; }
-  &.pending   { background: rgba(253, 203, 110, 0.2); color: #c9a030; }
-  &.accepted  { background: rgba(0, 184, 148, 0.15); color: #00B894; }
-  &.rejected  { background: rgba(231, 76, 60, 0.12); color: #E74C3C; }
+  &.completed { background: rgba(14, 21, 48, 0.08); color: var(--text-muted); }
+  &.cancelled { background: rgba(192, 57, 43, 0.12); color: var(--error); }
+  &.pending   { background: rgba(232, 163, 32, 0.18); color: var(--k-brun); }
+  &.accepted  { background: rgba(46, 125, 91, 0.14); color: var(--success); }
+  &.rejected  { background: rgba(192, 57, 43, 0.12); color: var(--error); }
 }
+
+/* Statuts colorés par ton (shared/utils/brand-colors.ts : statusTone, roleTone) */
+html :is(.status-chip, .status-pill, .role-pill)[data-tone] {
+  &[data-tone="pending"] { background: var(--k-safran); color: var(--k-encre); }
+  &[data-tone="open"]    { background: var(--k-cobalt); color: #fff; }
+  &[data-tone="active"]  { background: var(--k-encre); color: var(--k-creme); }
+  &[data-tone="success"] { background: var(--success); color: #fff; }
+  &[data-tone="danger"]  { background: var(--error); color: #fff; }
+  &[data-tone="neutral"] { background: var(--k-papier); color: var(--k-encre); }
+}
+
+[data-theme="dark"] :is(.status-chip, .status-pill, .role-pill)[data-tone="active"] { background: var(--k-creme); color: var(--k-encre); }
 
 /* ─── Skill tag ─── */
 .skill-tag {
@@ -525,6 +672,13 @@ a[mat-flat-button]:active {
     flex-shrink: 0;
 
     mat-icon { color: white; font-size: 24px; width: 24px; height: 24px; }
+
+    background: var(--k-encre);
+    &[data-kpi="cobalt"]  { background: var(--k-cobalt); }
+    &[data-kpi="safran"]  { background: var(--k-safran); mat-icon { color: var(--k-encre); } }
+    &[data-kpi="brun"]    { background: var(--k-brun); }
+    &[data-kpi="success"] { background: var(--success); }
+    &[data-kpi="error"]   { background: var(--error); }
   }
 
   .kpi-info {

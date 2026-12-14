@@ -24,12 +24,12 @@
               <span class="conv-avatar" aria-hidden="true">{{ otherName(c).charAt(0).toUpperCase() }}</span>
               <span class="conv-main">
                 <span class="conv-line">
-                  <span class="conv-name">{{ otherName(c) }}</span>
+                  <span dir="auto" class="conv-name">{{ otherName(c) }}</span>
                   @if (c.lastMessageAt) {
                     <span class="conv-date">{{ c.lastMessageAt | localDate:'short' }}</span>
                   }
                 </span>
-                <span class="conv-project">{{ c.projectTitle }}</span>
+                <span dir="auto" class="conv-project">{{ c.projectTitle }}</span>
                 <span class="conv-line">
                   <span class="conv-preview" dir="auto">
                     @if (c.lastMessagePreview) {
@@ -60,7 +60,7 @@
           <mat-icon class="k-flip-rtl">arrow_back</mat-icon>
         </a>
         <div class="thread-who">
-          <h2 class="thread-name">{{ otherName(c) }}</h2>
+          <h2 dir="auto" class="thread-name">{{ otherName(c) }}</h2>
           <p class="thread-project">
             {{ 'MESSAGES.ABOUT' | translate: { title: c.projectTitle ?? '' } }}
             @if (c.contractId) {
@@ -101,7 +101,7 @@
 
       <form class="composer" (ngSubmit)="send()">
         <label class="sr-only" for="message-input">{{ 'MESSAGES.INPUT_LABEL' | translate }}</label>
-        <textarea id="message-input" name="content" rows="2"
+        <textarea id="message-input" dir="auto" name="content" rows="2"
           [ngModel]="draft()" (ngModelChange)="draft.set($event)"
           (keydown)="onKeydown($event)"
           [attr.maxlength]="maxLength"

@@ -1,6 +1,7 @@
 import { Routes, UrlMatchResult, UrlSegment } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
+import { examinerGuard } from './core/guards/examiner.guard';
 import { Role } from './core/models/user.model';
 import { MainLayout } from './layouts/main-layout/main-layout';
 
@@ -34,6 +35,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/auth/register/register').then((m) => m.RegisterComponent)
       },
+      // The standard of each métier and the promotion in progress, readable without an account
+      {
+        path: 'standard',
+        loadComponent: () =>
+          import('./features/selection/standard/standard').then((m) => m.StandardComponent)
+      },
       // Public profile of a freelancer, readable without an account (the CV stays for companies)
       {
         path: 'freelancers/:id',
@@ -48,6 +55,23 @@ export const routes: Routes = [
         canActivate: [authGuard],
         loadComponent: () =>
           import('./features/messages/messages').then((m) => m.MessagesComponent)
+      },
+      // Examiner space: admins and admitted members (the API checks each assignment)
+      {
+        path: 'selection/examens',
+        canActivate: [authGuard, examinerGuard],
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import('./features/selection/examinations/examinations').then((m) => m.ExaminationsComponent)
+          },
+          {
+            path: ':id',
+            loadComponent: () =>
+              import('./features/selection/examination/examination').then((m) => m.ExaminationComponent)
+          }
+        ]
       },
       // Freelancer routes
       {
@@ -64,6 +88,17 @@ export const routes: Routes = [
             loadComponent: () =>
               import('./features/freelancer/profile/profile').then((m) => m.FreelancerProfileComponent)
           },
+          // Selection: the dossiers of the freelancer; /dossiers/:id is the link of the notifications
+          {
+            path: 'selection',
+            loadComponent: () =>
+              import('./features/freelancer/selection/selection-home/selection-home').then((m) => m.SelectionHomeComponent)
+          },
+          {
+            path: 'selection/dossiers/:id',
+            loadComponent: () =>
+              import('./features/freelancer/selection/dossier-page/dossier-page').then((m) => m.DossierPageComponent)
+          },
           {
             path: 'projects',
             loadComponent: () =>
@@ -73,6 +108,11 @@ export const routes: Routes = [
             path: 'applications',
             loadComponent: () =>
               import('./features/freelancer/applications/applications').then((m) => m.FreelancerApplicationsComponent)
+          },
+          {
+            path: 'invitations',
+            loadComponent: () =>
+              import('./features/freelancer/invitations/invitations').then((m) => m.FreelancerInvitationsComponent)
           },
           {
             path: 'contracts',
@@ -159,6 +199,16 @@ export const routes: Routes = [
             path: 'contracts',
             loadComponent: () =>
               import('./features/admin/contracts/contracts').then((m) => m.AdminContractsComponent)
+          },
+          {
+            path: 'selection',
+            loadComponent: () =>
+              import('./features/admin/selection/admin-selection').then((m) => m.AdminSelectionComponent)
+          },
+          {
+            path: 'selection/dossiers/:id',
+            loadComponent: () =>
+              import('./features/admin/selection/admin-dossier').then((m) => m.AdminDossierComponent)
           },
           { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
         ]

@@ -1,0 +1,55 @@
+@let d = dossier();
+<section class="not-yet">
+  <header class="head">
+    <h2 class="big">{{ 'SELECTION.NOT_YET.TITLE' | translate }}</h2>
+    <div class="k-exchange">
+      <div class="k-line">
+        <span class="k-who">{{ 'HOME.WHO_YOU' | translate }}</span>
+        <span class="k-said">{{ 'SELECTION.NOT_YET.YOU' | translate }}</span>
+      </div>
+      <div class="k-line k-voice">
+        <span class="k-who">{{ 'HOME.WHO_KHADEMNI' | translate }}</span>
+        <span class="k-said">{{ 'SELECTION.NOT_YET.KHADEMNI' | translate: { reached: reached(), total: items().length } }}</span>
+      </div>
+    </div>
+    <p class="lead">{{ 'SELECTION.NOT_YET.LEAD' | translate }}</p>
+    @if (d.decisionComment) {
+      <blockquote class="word" dir="auto">
+        <span class="word-label">{{ 'SELECTION.NOT_YET.WORD' | translate }}</span>
+        <span dir="auto">{{ d.decisionComment }}</span>
+      </blockquote>
+    }
+  </header>
+
+  <ol class="criteria">
+    @for (row of items(); track row.item.criterion.id) {
+      <li class="criterion" [attr.data-verdict]="row.verdict ?? 'NONE'">
+        <div class="criterion-head">
+          <mat-icon aria-hidden="true">{{ row.verdict === 'ATTEINT' ? 'check_circle' : 'construction' }}</mat-icon>
+          <span class="criterion-title">{{ row.item.criterion | localized:'title' }}</span>
+          <span class="verdict">{{ (row.verdict === 'ATTEINT' ? 'SELECTION.NOT_YET.REACHED' : 'SELECTION.NOT_YET.TO_WORK') | translate }}</span>
+        </div>
+        @if (row.comments.length) {
+          <ul class="comments">
+            @for (c of row.comments; track c) {
+              <li dir="auto">« {{ c }} »</li>
+            }
+          </ul>
+        }
+      </li>
+    }
+  </ol>
+
+  <footer class="next">
+    <p class="next-text">
+      @if (next(); as n) {
+        {{ (n.open ? 'SELECTION.NOT_YET.NEXT_OPEN' : 'SELECTION.NOT_YET.NEXT_PLANNED') | translate: { name: n.name, date: (n.opensOn | localDate:'long') } }}
+      } @else {
+        {{ 'SELECTION.NOT_YET.NEXT_UNKNOWN' | translate }}
+      }
+    </p>
+    <a class="k-btn k-btn-primary" routerLink="/standard" [queryParams]="{ metier: d.trade.code }">
+      {{ 'SELECTION.NOT_YET.PREPARE' | translate }}
+    </a>
+  </footer>
+</section>

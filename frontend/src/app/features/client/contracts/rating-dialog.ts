@@ -44,7 +44,7 @@ import { Contract } from '../../../core/models/application.model';
   styles: [`
     .rating-section { display: flex; flex-direction: column; gap: 16px; padding: 8px 0; }
     .stars-wrapper { display: flex; align-items: center; gap: 12px; }
-    .score-label { font-size: 16px; font-weight: 600; color: var(--primary-color, #FF6B35); }
+    .score-label { font-size: 16px; font-weight: 600; color: var(--primary); }
     .full-width { width: 100%; }
   `]
 })

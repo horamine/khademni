@@ -1,0 +1,151 @@
+:host { display: block; color: var(--text); }
+
+img { display: block; max-width: 100%; height: auto; }
+
+.standard-page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 32px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ═══ Intro : le phare ═══ */
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px 56px;
+}
+
+.intro-text {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: calc(0.08em * var(--k-track));
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(32px, 4.6vw, 50px);
+  line-height: 1.04;
+  letter-spacing: calc(-0.045em * var(--k-track));
+}
+
+.lead {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 560px;
+}
+
+.k-exchange { max-width: 520px; background: var(--surface); }
+
+.intro-art {
+  flex: 0 1 320px;
+  margin: 0 auto;
+  position: relative;
+
+  img { border-radius: var(--radius-lg); }
+
+  figcaption {
+    margin-top: 6px;
+    font-size: 24px;
+    text-align: center;
+  }
+}
+
+/* ═══ Promotion ═══ */
+.promotion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  padding: 24px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--k-encre);
+  color: var(--k-creme);
+
+  &.closed { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+}
+
+.promo-main { display: flex; flex-direction: column; gap: 4px; }
+
+.promo-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--k-safran);
+  text-transform: uppercase;
+  letter-spacing: calc(0.08em * var(--k-track));
+}
+
+.promo-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: calc(-0.04em * var(--k-track));
+}
+
+.promo-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  margin: 0;
+
+  dt { font-size: 13px; opacity: 0.75; }
+  dd { margin: 2px 0 0; font-weight: 600; font-size: 16px; }
+}
+
+.promo-none { margin: 0; font-size: 16px; }
+
+/* ═══ Métiers ═══ */
+.section-title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: calc(-0.03em * var(--k-track));
+}
+
+/* ═══ Je candidate ═══ */
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 16px;
+  padding-top: 8px;
+}
+
+.cta-text {
+  flex: 1 1 100%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: calc(-0.025em * var(--k-track));
+}
+
+.center { text-align: center; }
+
+@media (max-width: 767.98px) {
+  .standard-page { padding: 24px 16px 64px; gap: 36px; }
+  .intro-art { flex-basis: 100%; max-width: 300px; }
+  .promotion { padding: 20px; }
+  .promo-name { font-size: 24px; }
+  .cta .k-btn { flex: 1 1 100%; }
+}

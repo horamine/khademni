@@ -17,7 +17,7 @@
         <mat-form-field appearance="outline" class="search-field">
           <mat-label>{{ 'COMMON.SEARCH' | translate }}</mat-label>
           <mat-icon matPrefix>search</mat-icon>
-          <input matInput [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()" [placeholder]="'PROJECTS.SEARCH_PLACEHOLDER' | translate" />
+          <input matInput dir="auto" [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()" [placeholder]="'PROJECTS.SEARCH_PLACEHOLDER' | translate" />
         </mat-form-field>
         <mat-form-field appearance="outline" class="status-field">
           <mat-label>{{ 'COMMON.STATUS' | translate }}</mat-label>
@@ -47,7 +47,7 @@
       @for (project of filteredProjects(); track project.id) {
         <mat-card class="project-card">
           <mat-card-header>
-            <mat-card-title>{{ project.title }}</mat-card-title>
+            <mat-card-title dir="auto">{{ project.title }}</mat-card-title>
             <mat-card-subtitle>
               {{ 'PROJECTS.CREATED_ON' | translate: { date: (project.createdAt | localDate:'long') } }}
               @if (project.deadline) {
@@ -55,7 +55,7 @@
               }
             </mat-card-subtitle>
             <div class="card-badge">
-              <span class="status-pill" [style.background]="getStatusColor(project.status)">
+              <span class="status-pill" [attr.data-tone]="getStatusTone(project.status)">
                 {{ 'STATUS.' + project.status | translate }}
               </span>
             </div>
@@ -70,7 +70,7 @@
             @if (project.requiredSkills?.length) {
               <div class="skills-row">
                 @for (skill of project.requiredSkills.slice(0,4); track skill) {
-                  <span class="skill-chip">{{ skill }}</span>
+                  <span dir="auto" class="skill-chip">{{ skill }}</span>
                 }
                 @if (project.requiredSkills.length > 4) {
                   <span class="skill-chip more">+{{ project.requiredSkills.length - 4 }}</span>

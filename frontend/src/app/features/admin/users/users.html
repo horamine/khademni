@@ -13,7 +13,7 @@
         <mat-form-field appearance="outline" class="search-field">
           <mat-label>{{ 'COMMON.SEARCH' | translate }}</mat-label>
           <mat-icon matPrefix>search</mat-icon>
-          <input matInput [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()" [placeholder]="'USERS.SEARCH_PLACEHOLDER' | translate" />
+          <input matInput dir="auto" [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()" [placeholder]="'USERS.SEARCH_PLACEHOLDER' | translate" />
         </mat-form-field>
         <mat-form-field appearance="outline" class="role-field">
           <mat-label>{{ 'USERS.ROLE' | translate }}</mat-label>
@@ -49,7 +49,7 @@
               <td mat-cell *matCellDef="let user" [attr.data-label]="'USERS.NAME' | translate">
                 <div class="user-name-cell">
                   <div class="user-avatar">{{ user.name.charAt(0).toUpperCase() }}</div>
-                  {{ user.name }}
+                  <span dir="auto">{{ user.name }}</span>
                 </div>
               </td>
             </ng-container>
@@ -64,7 +64,7 @@
             <ng-container matColumnDef="role">
               <th mat-header-cell *matHeaderCellDef>{{ 'USERS.ROLE' | translate }}</th>
               <td mat-cell *matCellDef="let user" [attr.data-label]="'USERS.ROLE' | translate">
-                <span class="role-pill" [style.background]="getRoleColor(user.role)">
+                <span class="role-pill" [attr.data-tone]="getRoleTone(user.role)">
                   {{ 'ROLES.' + user.role | translate }}
                 </span>
               </td>

@@ -1,0 +1,108 @@
+<div class="standard-page">
+  <!-- ═══ Le phare : ce que Khademni demande ═══ -->
+  <section class="intro">
+    <div class="intro-text">
+      <p class="kicker">{{ 'SELECTION.STANDARD.KICKER' | translate }}</p>
+      <h1 class="title">{{ 'SELECTION.STANDARD.TITLE' | translate }}</h1>
+      <p class="lead">{{ 'SELECTION.STANDARD.LEAD' | translate }}</p>
+      <div class="k-exchange">
+        <div class="k-line">
+          <span class="k-who">{{ 'HOME.WHO_YOU' | translate }}</span>
+          <span class="k-said">{{ 'SELECTION.STANDARD.YOU' | translate }}</span>
+        </div>
+        <div class="k-line k-voice">
+          <span class="k-who">{{ 'HOME.WHO_KHADEMNI' | translate }}</span>
+          <span class="k-said">{{ 'SELECTION.STANDARD.KHADEMNI' | translate }}</span>
+        </div>
+      </div>
+    </div>
+    <figure class="intro-art" dir="ltr">
+      <img src="assets/illustrations/etape-2-standard.svg" width="320" height="280"
+        [alt]="'HOME.STEP2.ALT' | translate" />
+      <figcaption class="k-hand">{{ 'HOME.STEP2.NOTE' | translate }}</figcaption>
+    </figure>
+  </section>
+
+  @if (loading()) {
+    <div class="loading-center"><mat-spinner diameter="40"></mat-spinner></div>
+  } @else if (failed()) {
+    <p class="muted center">{{ 'SELECTION.STANDARD.LOAD_ERROR' | translate }}</p>
+  } @else {
+    <!-- ═══ Promotion en cours ═══ -->
+    <section class="promotion" [class.closed]="!promotion()" aria-live="polite">
+      @if (promotion(); as p) {
+        <div class="promo-main">
+          <span class="promo-label">{{ 'SELECTION.STANDARD.PROMOTION_OPEN' | translate }}</span>
+          <span class="promo-name">{{ 'SELECTION.PROMOTION_NAME' | translate: { name: p.name } }}</span>
+        </div>
+        <dl class="promo-facts">
+          <div>
+            <dt>{{ 'SELECTION.STANDARD.CLOSES_ON' | translate }}</dt>
+            <dd>{{ p.closesOn | localDate:'long' }}</dd>
+          </div>
+          <div>
+            <dt>{{ 'SELECTION.STANDARD.PLACES_LEFT' | translate }}</dt>
+            <dd>
+              @if (placesLeft() !== null) {
+                {{ 'SELECTION.STANDARD.PLACES_FOR' | translate: { count: placesLeft(), trade: (selected() | localized:'name') } }}
+              } @else {
+                {{ 'SELECTION.STANDARD.NOT_IN_PROMOTION' | translate }}
+              }
+            </dd>
+          </div>
+        </dl>
+      } @else {
+        <p class="promo-none">{{ 'SELECTION.STANDARD.NO_PROMOTION' | translate }}</p>
+      }
+    </section>
+
+    <!-- ═══ Choix du métier ═══ -->
+    <section class="trades" [attr.aria-label]="'SELECTION.STANDARD.CHOOSE_TRADE' | translate">
+      <h2 class="section-title">{{ 'SELECTION.STANDARD.CHOOSE_TRADE' | translate }}</h2>
+      <div class="k-choice-group" role="group">
+        @for (t of trades(); track t.id) {
+          <button type="button" class="k-choice" [class.selected]="t.id === selectedId()"
+            [attr.aria-pressed]="t.id === selectedId()" (click)="select(t)">
+            {{ t | localized:'name' }}
+          </button>
+        }
+      </div>
+    </section>
+
+    <!-- ═══ Critères ═══ -->
+    <section class="criteria">
+      @if (selected(); as t) {
+        <h2 class="section-title">{{ 'SELECTION.STANDARD.CRITERIA_OF' | translate: { trade: (t | localized:'name') } }}</h2>
+      }
+      @if (loadingStandard() && !standard()) {
+        <div class="loading-center"><mat-spinner diameter="32"></mat-spinner></div>
+      } @else if (standard(); as s) {
+        <app-standard-checklist [criteria]="s.criteria" />
+      }
+    </section>
+
+    <!-- ═══ Je candidate ═══ -->
+    <section class="cta">
+      @switch (visitor()) {
+        @case ('anonymous') {
+          <p class="cta-text">{{ 'SELECTION.STANDARD.CTA_ANONYMOUS' | translate }}</p>
+          <a class="k-btn k-btn-primary" routerLink="/register">{{ 'SELECTION.STANDARD.APPLY' | translate }}</a>
+          <a class="k-btn k-btn-outline" routerLink="/login">{{ 'NAV.LOGIN' | translate }}</a>
+        }
+        @case ('freelancer') {
+          <p class="cta-text">{{ 'SELECTION.STANDARD.CTA_FREELANCER' | translate }}</p>
+          @if (promotion() && placesLeft() !== null) {
+            <a class="k-btn k-btn-primary" routerLink="/freelancer/selection"
+              [queryParams]="{ metier: selected()?.code }">{{ 'SELECTION.STANDARD.APPLY' | translate }}</a>
+          } @else {
+            <a class="k-btn k-btn-outline" routerLink="/freelancer/selection">{{ 'SELECTION.STANDARD.MY_SELECTION' | translate }}</a>
+          }
+        }
+        @case ('member') {
+          <p class="cta-text">{{ 'SELECTION.STANDARD.CTA_MEMBER' | translate }}</p>
+          <a class="k-btn k-btn-outline" routerLink="/freelancer/selection">{{ 'SELECTION.STANDARD.MY_CARD' | translate }}</a>
+        }
+      }
+    </section>
+  }
+</div>

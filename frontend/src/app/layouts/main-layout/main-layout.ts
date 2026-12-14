@@ -20,6 +20,7 @@ import { NotificationBellComponent } from '../../shared/components/notification-
 import { RealtimeService } from '../../core/services/realtime.service';
 import { NotificationsService } from '../../core/services/notifications.service';
 import { MessagingService } from '../../core/services/messaging.service';
+import { SelectionService } from '../../core/services/selection.service';
 
 /** Phones: the sidebar becomes a drawer over the page. */
 export const MOBILE_QUERY = '(max-width: 767.98px)';
@@ -56,6 +57,7 @@ export class MainLayout {
   private readonly realtime = inject(RealtimeService);
   private readonly notifications = inject(NotificationsService);
   protected readonly messaging = inject(MessagingService);
+  protected readonly selection = inject(SelectionService);
 
   constructor() {
     // Signed in: one live connection, the notifications and the unread messages count
@@ -66,10 +68,16 @@ export class MainLayout {
           void this.realtime.start();
           this.notifications.start();
           this.refreshUnreadMessages();
+          const userId = this.authService.userId();
+          if (this.authService.role() === Role.FREELANCER && userId) {
+            // Membership: the « Examens » item and the « Rejoindre Khademni » buttons depend on it
+            this.selection.loadMyMembership(userId).subscribe();
+          }
         } else {
           this.realtime.stop();
           this.notifications.stop();
           this.messaging.unreadTotal.set(0);
+          this.selection.clearMyMembership();
         }
       });
     });
@@ -135,14 +143,24 @@ export class MainLayout {
     ];
   }
 
+  /** Admitted members (not founders, who have no métier) examine dossiers. */
+  private isExaminer(): boolean {
+    const m = this.selection.myMembership();
+    return !!m && !m.founder;
+  }
+
   get freelancerNavItems() {
     return [
       { labelKey: 'SIDEBAR.DASHBOARD', icon: 'dashboard', route: '/freelancer/dashboard' },
+      { labelKey: 'SIDEBAR.SELECTION', icon: 'verified', route: '/freelancer/selection' },
       { labelKey: 'SIDEBAR.BROWSE_PROJECTS', icon: 'work', route: '/freelancer/projects' },
+      { labelKey: 'SIDEBAR.MY_INVITATIONS', icon: 'mail', route: '/freelancer/invitations' },
       { labelKey: 'SIDEBAR.MY_APPLICATIONS', icon: 'list_alt', route: '/freelancer/applications' },
       { labelKey: 'SIDEBAR.MY_PROFILE', icon: 'person', route: '/freelancer/profile' },
       { labelKey: 'SIDEBAR.MY_CONTRACTS', icon: 'description', route: '/freelancer/contracts' },
       { labelKey: 'SIDEBAR.MESSAGES', icon: 'forum', route: '/messages' },
+      // Admitted members examine the dossiers of their métier
+      ...(this.isExaminer() ? [{ labelKey: 'SIDEBAR.EXAMINATIONS', icon: 'rule', route: '/selection/examens' }] : []),
     ];
   }
 
@@ -153,6 +171,8 @@ export class MainLayout {
       { labelKey: 'SIDEBAR.PROJECTS', icon: 'folder', route: '/admin/projects' },
       { labelKey: 'SIDEBAR.APPLICATIONS', icon: 'list_alt', route: '/admin/applications' },
       { labelKey: 'SIDEBAR.CONTRACTS', icon: 'description', route: '/admin/contracts' },
+      { labelKey: 'SIDEBAR.ADMIN_SELECTION', icon: 'verified', route: '/admin/selection' },
+      { labelKey: 'SIDEBAR.EXAMINATIONS', icon: 'rule', route: '/selection/examens' },
       { labelKey: 'SIDEBAR.MESSAGES', icon: 'forum', route: '/messages' },
     ];
   }

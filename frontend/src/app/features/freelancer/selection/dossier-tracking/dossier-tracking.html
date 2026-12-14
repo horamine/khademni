@@ -1,0 +1,68 @@
+@let d = dossier();
+<section class="tracking">
+  <ol class="stages" [attr.aria-label]="'SELECTION.TRACKING.LABEL' | translate">
+    @for (s of stages; track s.key; let i = $index) {
+      <li class="stage" [class.done]="i < current()" [class.current]="i === current()" [class.upcoming]="i > current()"
+        [attr.aria-current]="i === current() ? 'step' : null">
+        <figure class="art" dir="ltr">
+          <img [src]="'assets/illustrations/' + s.img" width="320" height="280" [alt]="s.alt | translate" />
+          <figcaption class="k-hand" dir="auto">{{ s.note | translate }}</figcaption>
+        </figure>
+        <div class="stage-text">
+          <span class="dot" aria-hidden="true">
+            @if (i < current()) { <mat-icon>check</mat-icon> } @else { {{ i + 1 }} }
+          </span>
+          <span class="stage-name">{{ 'SELECTION.TRACKING.' + s.key | translate }}</span>
+          <span class="sr-only">
+            {{ (i < current() ? 'SELECTION.TRACKING.STATE_DONE' : i === current() ? 'SELECTION.TRACKING.STATE_CURRENT' : 'SELECTION.TRACKING.STATE_UPCOMING') | translate }}
+          </span>
+          @if (s.key === 'DEPOSE' && d.submittedAt) {
+            <span class="stage-date">{{ d.submittedAt | localDate:'long' }}</span>
+          }
+          @if (s.key === 'DECISION' && d.decidedAt) {
+            <span class="stage-date">{{ d.decidedAt | localDate:'long' }}</span>
+          }
+        </div>
+      </li>
+    }
+  </ol>
+
+  @if (current() < 2) {
+    <div class="k-exchange now">
+      @if (current() === 0) {
+        <div class="k-line">
+          <span class="k-who">{{ 'HOME.WHO_YOU' | translate }}</span>
+          <span class="k-said">{{ 'HOME.STEP2.YOU' | translate }}</span>
+        </div>
+        <div class="k-line k-voice">
+          <span class="k-who">{{ 'HOME.WHO_KHADEMNI' | translate }}</span>
+          <span class="k-said">{{ 'SELECTION.TRACKING.SAID_DEPOSE' | translate }}</span>
+        </div>
+      } @else {
+        <div class="k-line">
+          <span class="k-who">{{ 'HOME.WHO_YOU' | translate }}</span>
+          <span class="k-said">{{ 'SELECTION.TRACKING.YOU_EXAMEN' | translate }}</span>
+        </div>
+        <div class="k-line k-voice">
+          <span class="k-who">{{ 'HOME.WHO_KHADEMNI' | translate }}</span>
+          <span class="k-said">{{ 'SELECTION.TRACKING.SAID_EXAMEN' | translate }}</span>
+        </div>
+      }
+    </div>
+    <p class="next muted">{{ 'SELECTION.TRACKING.NEXT_' + (current() === 0 ? 'DEPOSE' : 'EXAMEN') | translate: { date: (d.promotion.closesOn | localDate:'long') } }}</p>
+  }
+
+  @if (showProofs()) {
+    <details class="sent">
+      <summary>{{ 'SELECTION.TRACKING.SENT' | translate: { count: d.items.length } }}</summary>
+      <ol class="sent-list">
+        @for (it of d.items; track it.criterion.id) {
+          <li>
+            <span class="sent-title">{{ it.criterion | localized:'title' }}</span>
+            <app-proof-view [proof]="it.proof" />
+          </li>
+        }
+      </ol>
+    </details>
+  }
+</section>

@@ -1,0 +1,74 @@
+<div class="k-page admin-selection">
+  <p class="k-kicker">{{ 'SELECTION.ADMIN.KICKER' | translate }}</p>
+  <h1 class="k-page-title">{{ 'SELECTION.ADMIN.TITLE' | translate }}</h1>
+
+  <div class="tabs" role="tablist">
+    @for (t of tabs; track t) {
+      <button type="button" role="tab" class="tab" [attr.aria-selected]="tab() === t" [id]="'tab-' + t"
+        [attr.aria-controls]="'panel-' + t" (click)="show(t)">
+        {{ 'SELECTION.ADMIN.TAB_' + t.toUpperCase() | translate }}
+      </button>
+    }
+  </div>
+
+  @switch (tab()) {
+    @case ('dossiers') {
+      <section role="tabpanel" id="panel-dossiers" aria-labelledby="tab-dossiers">
+        <div class="filters">
+          <label>
+            <span>{{ 'SELECTION.ADMIN.FILTER_STATUS' | translate }}</span>
+            <select class="k-select" [ngModel]="status()" (ngModelChange)="status.set($event); load()">
+              <option value="">{{ 'SELECTION.ADMIN.ALL' | translate }}</option>
+              @for (s of statuses; track s) { <option [value]="s">{{ 'SELECTION.STATUS.' + s | translate }}</option> }
+            </select>
+          </label>
+          <label>
+            <span>{{ 'SELECTION.ADMIN.FILTER_PROMOTION' | translate }}</span>
+            <select class="k-select" [ngModel]="promotionId()" (ngModelChange)="promotionId.set($event ? +$event : ''); load()">
+              <option value="">{{ 'SELECTION.ADMIN.ALL' | translate }}</option>
+              @for (p of promotions(); track p.id) { <option dir="auto" [value]="p.id">{{ p.name }}</option> }
+            </select>
+          </label>
+          <div class="counts" aria-live="polite">
+            @for (s of statuses; track s) {
+              @if (counts()[s]) { <span class="count"><app-dossier-status [status]="s" /> {{ counts()[s] }}</span> }
+            }
+          </div>
+        </div>
+
+        @if (loading()) {
+          <div class="loading-center"><mat-spinner diameter="36"></mat-spinner></div>
+        } @else if (visible().length === 0) {
+          <div class="empty-state"><mat-icon>inbox</mat-icon><p>{{ 'SELECTION.ADMIN.NO_DOSSIER' | translate }}</p></div>
+        } @else {
+          <ul class="rows">
+            @for (d of visible(); track d.id) {
+              <li>
+                <a class="k-panel row" [routerLink]="['/admin/selection/dossiers', d.id]">
+                  <div class="main">
+                    <span class="who" dir="auto">{{ d.freelancer.name }}</span>
+                    <span class="meta">{{ d.trade | localized:'name' }} · {{ 'SELECTION.PROMOTION_NAME' | translate: { name: d.promotion.name } }}
+                      @if (d.submittedAt) { · {{ d.submittedAt | localDate:'short' }} }</span>
+                  </div>
+                  @if (d.sponsored) { <span class="tag">{{ 'SELECTION.EXAM.SPONSORED' | translate }}</span> }
+                  <span class="reviews">{{ 'SELECTION.ADMIN.REVIEWS_SENT' | translate: { count: sent(d) } }}</span>
+                  <app-dossier-status [status]="d.status" />
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    }
+    @case ('promotions') {
+      <section role="tabpanel" id="panel-promotions" aria-labelledby="tab-promotions">
+        <app-admin-promotions (changed)="promotions.set($event)" />
+      </section>
+    }
+    @case ('metiers') {
+      <section role="tabpanel" id="panel-metiers" aria-labelledby="tab-metiers">
+        <app-admin-trades />
+      </section>
+    }
+  }
+</div>

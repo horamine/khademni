@@ -18,13 +18,15 @@ import { MatchService } from '../../../core/services/match.service';
 import { Application, ApplicationStatus } from '../../../core/models/application.model';
 import { RecommendedProject } from '../../../core/models/match.model';
 import { MatchScoreBadgeComponent } from '../../../shared/components/match-score-badge/match-score-badge';
+import { MatchReasonsComponent } from '../../../shared/components/match-reasons/match-reasons';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
+import { BRAND, statusTone } from '../../../shared/utils/brand-colors';
 
 @Component({
   selector: 'app-freelancer-dashboard',
   standalone: true,
-  imports: [AmountPipe, LocalDatePipe, CommonModule, RouterLink, MatCardModule, MatIconModule, MatButtonModule, MatProgressSpinnerModule, MatChipsModule, TranslateModule, BaseChartDirective, MatchScoreBadgeComponent],
+  imports: [AmountPipe, LocalDatePipe, CommonModule, RouterLink, MatCardModule, MatIconModule, MatButtonModule, MatProgressSpinnerModule, MatChipsModule, TranslateModule, BaseChartDirective, MatchScoreBadgeComponent, MatchReasonsComponent],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })
@@ -106,11 +108,11 @@ export class FreelancerDashboardComponent implements OnInit {
       datasets: [{
         data: perMonth.data,
         label: t('DASHBOARD.CHART_APPLICATIONS'),
-        borderColor: '#004E89',
-        backgroundColor: 'rgba(0,78,137,0.1)',
+        borderColor: BRAND.cobalt,
+        backgroundColor: 'rgba(35,64,168,0.1)',
         fill: true,
         tension: 0.4,
-        pointBackgroundColor: '#004E89',
+        pointBackgroundColor: BRAND.cobalt,
       }]
     };
     this.barChartData = {
@@ -118,18 +120,11 @@ export class FreelancerDashboardComponent implements OnInit {
       datasets: [{
         data: [this.acceptedApplications, this.pendingApplications, this.rejectedApplications],
         label: t('DASHBOARD.CHART_APPLICATIONS'),
-        backgroundColor: ['#00B894', '#FDCB6E', '#E74C3C']
+        backgroundColor: [BRAND.success, BRAND.safran, BRAND.error]
       }]
     };
   }
 
-  getStatusColor(status?: string): string {
-    switch (status) {
-      case 'PENDING': return '#FDCB6E';
-      case 'ACCEPTED': return '#00B894';
-      case 'REJECTED': return '#E74C3C';
-      default: return '#636E72';
-    }
-  }
+  readonly getStatusTone = statusTone;
 }
 

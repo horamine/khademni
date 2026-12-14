@@ -15,6 +15,7 @@ import { ChartConfiguration, ChartData } from 'chart.js';
 import { countByMonth, withDirection } from '../../../core/utils/chart-utils';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
+import { BRAND, statusTone } from '../../../shared/utils/brand-colors';
 
 @Component({
   selector: 'app-client-dashboard',
@@ -82,29 +83,22 @@ export class ClientDashboardComponent implements OnInit {
       datasets: [{
         data: perMonth.data,
         label: t('DASHBOARD.CHART_PROJECTS'),
-        borderColor: '#FF6B35',
-        backgroundColor: 'rgba(255,107,53,0.1)',
+        borderColor: BRAND.cobalt,
+        backgroundColor: 'rgba(35,64,168,0.1)',
         fill: true,
         tension: 0.4,
-        pointBackgroundColor: '#FF6B35',
+        pointBackgroundColor: BRAND.cobalt,
       }]
     };
     this.donutChartData = {
       labels: [t('STATUS.OPEN'), t('STATUS.IN_PROGRESS'), t('STATUS.COMPLETED')],
       datasets: [{
         data: [this.openProjects, this.inProgressProjects, this.closedProjects],
-        backgroundColor: ['#00B894', '#FF6B35', '#636E72'],
+        backgroundColor: [BRAND.cobalt, BRAND.encre, BRAND.bordure],
         borderWidth: 0
       }]
     };
   }
 
-  getStatusColor(status?: string): string {
-    switch (status) {
-      case 'OPEN': return '#00B894';
-      case 'IN_PROGRESS': return '#FF6B35';
-      case 'CLOSED': case 'COMPLETED': return '#636E72';
-      default: return '#636E72';
-    }
-  }
+  readonly getStatusTone = statusTone;
 }

@@ -1,0 +1,66 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1 class="page-title">
+      <mat-icon>mail</mat-icon>
+      {{ 'INVITATIONS.TITLE' | translate }}
+    </h1>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-center"><mat-spinner diameter="48" /></div>
+  } @else if (list().length === 0) {
+    <div class="empty-state">
+      <mat-icon>drafts</mat-icon>
+      <h3>{{ 'INVITATIONS.EMPTY' | translate }}</h3>
+      <p>{{ 'INVITATIONS.EMPTY_SUB' | translate }}</p>
+      <a class="k-btn k-btn-outline k-btn-sm" routerLink="/freelancer/projects">{{ 'SIDEBAR.BROWSE_PROJECTS' | translate }}</a>
+    </div>
+  } @else {
+    @if (pendingCount()) {
+      <p class="lead">{{ 'INVITATIONS.PENDING_COUNT' | translate: { count: pendingCount() } }}</p>
+    }
+    <ul class="invitations">
+      @for (i of list(); track i.id) {
+        <li class="invitation" [attr.data-status]="i.status">
+          <div class="head">
+            <p class="who">
+              <strong dir="auto">{{ i.companyName || ('INVITATIONS.A_COMPANY' | translate) }}</strong>
+              {{ 'INVITATIONS.INVITES_YOU' | translate }}
+            </p>
+            <span class="status-pill" [attr.data-tone]="tone(i.status)">{{ 'INVITATIONS.STATUS.' + i.status | translate }}</span>
+          </div>
+          <h2 dir="auto">{{ i.projectTitle }}</h2>
+          <p class="facts">
+            @if (i.projectBudget) { <span>{{ i.projectBudget | amount }}</span> }
+            @if (i.projectDeadline) {
+              <span>{{ 'BROWSE.DEADLINE_ON' | translate: { date: (i.projectDeadline | localDate:'long') } }}</span>
+            }
+            <span class="muted">{{ 'INVITATIONS.RECEIVED_ON' | translate: { date: (i.createdAt | localDate:'long') } }}</span>
+          </p>
+          @if (i.message) {
+            <blockquote dir="auto">{{ i.message }}</blockquote>
+          }
+
+          @if (canAnswer(i)) {
+            <div class="actions">
+              <button type="button" class="k-btn k-btn-primary k-btn-sm" (click)="accept(i)" [disabled]="answering() === i.id" data-accept>
+                <mat-icon>check</mat-icon>{{ 'INVITATIONS.ACCEPT' | translate }}
+              </button>
+              <button type="button" class="k-btn k-btn-outline k-btn-sm" (click)="decline(i)" [disabled]="answering() === i.id" data-decline>
+                {{ 'INVITATIONS.DECLINE' | translate }}
+              </button>
+            </div>
+            <p class="hint">{{ 'INVITATIONS.ACCEPT_HINT' | translate }}</p>
+          } @else if (i.status === 'PENDING') {
+            <p class="hint">{{ 'INVITATIONS.PROJECT_CLOSED' | translate }}</p>
+          } @else if (i.status === 'ACCEPTED' && i.applicationId) {
+            <div class="actions">
+              <app-write-button [applicationId]="i.applicationId" />
+              <a class="k-btn k-btn-outline k-btn-sm" routerLink="/freelancer/applications">{{ 'SIDEBAR.MY_APPLICATIONS' | translate }}</a>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  }
+</div>

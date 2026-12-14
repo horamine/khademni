@@ -1,4 +1,12 @@
-import { checkFile } from './profile';
+import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
+import { AuthService } from '../../../core/services/auth.service';
+import { NotifyService } from '../../../core/services/notify.service';
+import { environment } from '../../../../environments/environment';
+import { checkFile, FreelancerProfileComponent } from './profile';
 
 const MB = 1024 * 1024;
 const file = (type: string, size: number) => {
@@ -24,5 +32,59 @@ describe('checkFile (before upload)', () => {
     expect(checkFile(file('application/pdf', 5 * MB), 'cv')).toBeNull();
     expect(checkFile(file('application/msword', 10), 'cv')).toBe('ERRORS.CV_TYPE_INVALID');
     expect(checkFile(file('application/pdf', 5 * MB + 1), 'cv')).toBe('ERRORS.CV_TOO_LARGE');
+  });
+});
+
+describe('FreelancerProfileComponent: the city', () => {
+  const api = environment.apiUrl;
+  const profile = {
+    id: 31, name: 'Yasmine Trabelsi', email: 'y@example.tn', role: 'FREELANCER', skills: ['Angular'],
+    experienceYears: 3, availability: 40, city: null, jobTitle: null, dailyRate: null,
+    availabilityStatus: 'AVAILABLE', bio: null, githubUrl: null, behanceUrl: null, linkedinUrl: null,
+    websiteUrl: null, photoUrl: null, hasCv: false, ratingAverage: null, ratingCount: 0
+  };
+
+  async function open() {
+    TestBed.configureTestingModule({
+      imports: [FreelancerProfileComponent],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([]), provideTranslateService(),
+        { provide: AuthService, useValue: { userId: () => 31 } },
+        { provide: NotifyService, useValue: { success: () => undefined, error: () => undefined } }]
+    });
+    const fixture = TestBed.createComponent(FreelancerProfileComponent);
+    fixture.detectChanges();
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne(`${api}/api/freelancers/31`).flush(profile);
+    http.expectOne(`${api}/api/freelancers/31/realisations`).flush([]);
+    http.match(`${api}/api/freelancers/31/completion`).forEach(r => r.flush({ percent: 80, missing: ['CITY'] }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    return { fixture, http, el: fixture.nativeElement as HTMLElement };
+  }
+
+  it('saves the city chosen in the list', async () => {
+    const { fixture, http, el } = await open();
+    (el.querySelector('mat-select[formcontrolname=city] .mat-mdc-select-trigger') as HTMLElement).click();
+    fixture.detectChanges();
+    const options = Array.from(document.querySelectorAll('mat-option')) as HTMLElement[];
+    expect(options.length).toBe(25); // "—" and the 24 governorates
+    options.find(o => o.textContent?.includes('CITIES.SFAX'))!.click();
+    fixture.detectChanges();
+
+    (el.querySelector('form.main-form button[type=submit]') as HTMLElement).click();
+    const put = http.expectOne(r => r.method === 'PUT' && r.url === `${api}/api/freelancers/31`);
+    expect(put.request.body.city).toBe('SFAX');
+    put.flush({ ...profile, city: 'SFAX' });
+    expect(fixture.componentInstance.form.controls.city.value).toBe('SFAX');
+  });
+
+  it('sends no city when "—" is chosen', async () => {
+    const { fixture, http, el } = await open();
+    fixture.componentInstance.form.controls.city.setValue('SFAX');
+    (el.querySelector('mat-select[formcontrolname=city] .mat-mdc-select-trigger') as HTMLElement).click();
+    fixture.detectChanges();
+    (document.querySelector('mat-option') as HTMLElement).click();
+    (el.querySelector('form.main-form button[type=submit]') as HTMLElement).click();
+    expect(http.expectOne(r => r.method === 'PUT').request.body.city).toBeNull();
   });
 });

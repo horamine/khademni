@@ -1,3 +1,5 @@
+import { MatchReason } from './match.model';
+
 export enum ApplicationStatus {
   PENDING = 'PENDING',
   ACCEPTED = 'ACCEPTED',
@@ -23,6 +25,9 @@ export interface Application {
   /** Filled by the backend on read. */
   projectTitle?: string;
   freelancerName?: string;
+  /** Compatibility with the project (0 to 100), on the applications a company receives. */
+  matchScore?: number | null;
+  matchReasons?: MatchReason[];
 }
 
 export interface Contract {

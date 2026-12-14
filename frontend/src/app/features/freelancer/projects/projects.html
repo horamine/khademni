@@ -6,12 +6,19 @@
     </h1>
   </div>
 
+  @if (member() === false) {
+    <aside class="join-banner" data-join-banner>
+      <p>{{ 'BROWSE.JOIN_HINT' | translate }}</p>
+      <a class="k-btn k-btn-primary k-btn-sm" routerLink="/standard">{{ 'BROWSE.SEE_STANDARD' | translate }}</a>
+    </aside>
+  }
+
   <mat-card class="filters-card">
     <mat-card-content>
       <mat-form-field appearance="outline" class="search-field">
         <mat-label>{{ 'BROWSE.SEARCH' | translate }}</mat-label>
         <mat-icon matPrefix>search</mat-icon>
-        <input matInput [(ngModel)]="searchTerm" (ngModelChange)="applyFilter()"
+        <input matInput dir="auto" [(ngModel)]="searchTerm" (ngModelChange)="applyFilter()"
           [placeholder]="'BROWSE.SEARCH_PLACEHOLDER' | translate" />
       </mat-form-field>
     </mat-card-content>
@@ -28,100 +35,124 @@
       <p>{{ 'BROWSE.EMPTY_SUB' | translate }}</p>
     </div>
   } @else {
+    @if (groups().mine.length) {
+      <h2 class="group-title" data-group="mine">{{ 'BROWSE.MY_TRADE' | translate: { trade: (myTrade() | localized:'name') } }}</h2>
+      <div class="projects-list">
+        @for (project of groups().mine; track project.id) {
+          <ng-container *ngTemplateOutlet="projectCard; context: { $implicit: project }" />
+        }
+      </div>
+      @if (groups().others.length) {
+        <h2 class="group-title" data-group="others">{{ 'BROWSE.OTHER_PROJECTS' | translate }}</h2>
+      }
+    }
     <div class="projects-list">
-      @for (project of filtered(); track project.id) {
-        <mat-card class="project-card">
-          <mat-card-header>
-            <mat-card-title>{{ project.title }}</mat-card-title>
-            <mat-card-subtitle>
-              {{ 'BROWSE.PUBLISHED_ON' | translate: { date: (project.createdAt | localDate:'long') } }}
-            </mat-card-subtitle>
-            <div class="budget-badge">
-              <mat-icon>monetization_on</mat-icon>
-              {{ project.budget | amount }}
-            </div>
-            @if (getRecommendation(project.id!)) {
-              <div class="match-badge-corner">
-                <app-match-score-badge [score]="getRecommendation(project.id!)!.matchScore"></app-match-score-badge>
-              </div>
-            }
-          </mat-card-header>
-
-          <mat-card-content>
-            <p class="project-description" dir="auto">
-              {{ project.description | slice:0:200 }}{{ (project.description?.length ?? 0) > 200 ? '...' : '' }}
-            </p>
-
-            @if (project.requiredSkills?.length) {
-              <div class="skills-row">
-                @for (skill of project.requiredSkills; track skill) {
-                  <span class="skill-chip">{{ skill }}</span>
-                }
-              </div>
-            }
-
-            <!-- Apply Form (inline) -->
-            @if (activeApplyProjectId() === project.id) {
-              <div class="apply-form-container">
-                <h3>{{ 'BROWSE.APPLY_TITLE' | translate }}</h3>
-                <form [formGroup]="applyForm" (ngSubmit)="submitApplication(project)">
-                  <mat-form-field appearance="outline" class="full-width">
-                    <mat-label>{{ 'APPLICATIONS.COVER_LETTER' | translate }}</mat-label>
-                    <textarea matInput dir="auto" formControlName="coverLetter" rows="4"
-                      [placeholder]="'BROWSE.COVER_PLACEHOLDER' | translate"></textarea>
-                    @if (applyForm.get('coverLetter')?.touched && applyForm.get('coverLetter')?.hasError('required')) {
-                      <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
-                    }
-                    @if (applyForm.get('coverLetter')?.touched && applyForm.get('coverLetter')?.hasError('minlength')) {
-                      <mat-error>{{ 'VALIDATION.MIN_LENGTH' | translate: { count: 20 } }}</mat-error>
-                    }
-                  </mat-form-field>
-                  <mat-form-field appearance="outline" class="budget-field">
-                    <mat-label>{{ 'BROWSE.PROPOSED_BUDGET_DT' | translate }}</mat-label>
-                    <mat-icon matPrefix>monetization_on</mat-icon>
-                    <input matInput type="number" formControlName="proposedBudget" [placeholder]="'BROWSE.BUDGET_PLACEHOLDER' | translate" min="1" />
-                    @if (applyForm.get('proposedBudget')?.touched && applyForm.get('proposedBudget')?.hasError('required')) {
-                      <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
-                    }
-                  </mat-form-field>
-                  <div class="apply-actions">
-                    <button mat-raised-button color="primary" type="submit"
-                      [disabled]="applyForm.invalid || applyingTo() === project.id">
-                      @if (applyingTo() === project.id) {
-                        <mat-spinner diameter="20"></mat-spinner>
-                      } @else {
-                        <mat-icon class="k-flip-rtl">send</mat-icon>
-                        {{ 'BROWSE.SEND' | translate }}
-                      }
-                    </button>
-                    <button mat-stroked-button type="button" (click)="cancelApply()">{{ 'COMMON.CANCEL' | translate }}</button>
-                  </div>
-                </form>
-              </div>
-            }
-          </mat-card-content>
-
-          <mat-card-actions>
-            @if (appliedIds().has(project.id!)) {
-              <button mat-button disabled>
-                <mat-icon>check_circle</mat-icon>
-                {{ 'BROWSE.SENT' | translate }}
-              </button>
-            } @else if (activeApplyProjectId() !== project.id) {
-              <button mat-raised-button color="primary" (click)="showApplyForm(project.id!)">
-                <mat-icon class="k-flip-rtl">send</mat-icon>
-                {{ 'BROWSE.APPLY' | translate }}
-              </button>
-            }
-            @if (project.deadline) {
-              <span class="deadline">
-                <mat-icon>event</mat-icon>
-                {{ 'BROWSE.DEADLINE_ON' | translate: { date: (project.deadline | localDate:'long') } }}
-              </span>
-            }
-          </mat-card-actions>
-        </mat-card>
+      @for (project of groups().others; track project.id) {
+        <ng-container *ngTemplateOutlet="projectCard; context: { $implicit: project }" />
       }
     </div>
   }
 </div>
+
+<ng-template #projectCard let-project>
+  <mat-card class="project-card">
+    <mat-card-header>
+      <mat-card-title dir="auto">{{ project.title }}</mat-card-title>
+      <mat-card-subtitle>
+        {{ 'BROWSE.PUBLISHED_ON' | translate: { date: (project.createdAt | localDate:'long') } }}
+      </mat-card-subtitle>
+      <div class="budget-badge">
+        <mat-icon>monetization_on</mat-icon>
+        {{ project.budget | amount }}
+      </div>
+      @if (getRecommendation(project.id!)) {
+        <div class="match-badge-corner">
+          <app-match-score-badge [score]="getRecommendation(project.id!)!.matchScore" />
+        </div>
+      }
+    </mat-card-header>
+
+    <mat-card-content>
+      <p class="project-description" dir="auto">
+        {{ project.description | slice:0:200 }}{{ (project.description?.length ?? 0) > 200 ? '...' : '' }}
+      </p>
+
+      @if (getRecommendation(project.id!)?.reasons?.length) {
+        <app-match-reasons class="match-reasons" [reasons]="getRecommendation(project.id!)!.reasons" />
+      }
+
+      @if (project.requiredSkills?.length) {
+        <div class="skills-row">
+          @for (skill of project.requiredSkills; track skill) {
+            <span dir="auto" class="skill-chip">{{ skill }}</span>
+          }
+        </div>
+      }
+
+      <!-- Apply Form (inline) -->
+      @if (activeApplyProjectId() === project.id) {
+        <div class="apply-form-container">
+          <h3>{{ 'BROWSE.APPLY_TITLE' | translate }}</h3>
+          <form [formGroup]="applyForm" (ngSubmit)="submitApplication(project)">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'APPLICATIONS.COVER_LETTER' | translate }}</mat-label>
+              <textarea matInput dir="auto" formControlName="coverLetter" rows="4"
+                [placeholder]="'BROWSE.COVER_PLACEHOLDER' | translate"></textarea>
+              @if (applyForm.get('coverLetter')?.touched && applyForm.get('coverLetter')?.hasError('required')) {
+                <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
+              }
+              @if (applyForm.get('coverLetter')?.touched && applyForm.get('coverLetter')?.hasError('minlength')) {
+                <mat-error>{{ 'VALIDATION.MIN_LENGTH' | translate: { count: 20 } }}</mat-error>
+              }
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="budget-field">
+              <mat-label>{{ 'BROWSE.PROPOSED_BUDGET_DT' | translate }}</mat-label>
+              <mat-icon matPrefix>monetization_on</mat-icon>
+              <input matInput type="number" formControlName="proposedBudget" [placeholder]="'BROWSE.BUDGET_PLACEHOLDER' | translate" min="1" />
+              @if (applyForm.get('proposedBudget')?.touched && applyForm.get('proposedBudget')?.hasError('required')) {
+                <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
+              }
+            </mat-form-field>
+            <div class="apply-actions">
+              <button mat-raised-button color="primary" type="submit"
+                [disabled]="applyForm.invalid || applyingTo() === project.id">
+                @if (applyingTo() === project.id) {
+                  <mat-spinner diameter="20"></mat-spinner>
+                } @else {
+                  <mat-icon class="k-flip-rtl">send</mat-icon>
+                  {{ 'BROWSE.SEND' | translate }}
+                }
+              </button>
+              <button mat-stroked-button type="button" (click)="cancelApply()">{{ 'COMMON.CANCEL' | translate }}</button>
+            </div>
+          </form>
+        </div>
+      }
+    </mat-card-content>
+
+    <mat-card-actions>
+      @if (appliedIds().has(project.id!)) {
+        <button mat-button disabled>
+          <mat-icon>check_circle</mat-icon>
+          {{ 'BROWSE.SENT' | translate }}
+        </button>
+      } @else if (member() === false) {
+        <a class="k-btn k-btn-primary k-btn-sm join-btn" routerLink="/freelancer/selection" data-join>
+          <mat-icon>verified</mat-icon>
+          {{ 'BROWSE.JOIN' | translate }}
+        </a>
+      } @else if (member() && activeApplyProjectId() !== project.id) {
+        <button mat-raised-button color="primary" (click)="showApplyForm(project.id!)">
+          <mat-icon class="k-flip-rtl">send</mat-icon>
+          {{ 'BROWSE.APPLY' | translate }}
+        </button>
+      }
+      @if (project.deadline) {
+        <span class="deadline">
+          <mat-icon>event</mat-icon>
+          {{ 'BROWSE.DEADLINE_ON' | translate: { date: (project.deadline | localDate:'long') } }}
+        </span>
+      }
+    </mat-card-actions>
+  </mat-card>
+</ng-template>

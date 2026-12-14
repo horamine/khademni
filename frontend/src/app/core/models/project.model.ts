@@ -13,6 +13,8 @@ export interface Project {
   requiredSkills: string[];
   budget: number;
   deadline?: string;
+  /** Métier of the project (code of a selection trade, e.g. FRONTEND_DEV), optional. */
+  tradeCode?: string | null;
   status?: ProjectStatus;
   /** Numeric id of the client in user-service. */
   clientId?: number;

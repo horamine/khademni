@@ -5,6 +5,9 @@ import com.freelance.projectservice.exception.ErrorCode;
 import com.freelance.projectservice.entity.Application;
 import com.freelance.projectservice.security.CurrentUser;
 import com.freelance.projectservice.service.ApplicationService;
+import com.freelance.projectservice.service.MatchScoreService;
+import com.freelance.projectservice.service.ProjectService;
+import org.springframework.http.HttpHeaders;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -21,6 +24,8 @@ import java.util.Map;
 public class ApplicationController {
 
     private final ApplicationService applicationService;
+    private final ProjectService projectService;
+    private final MatchScoreService matchScoreService;
 
     @PostMapping
     @PreAuthorize("hasRole('FREELANCER')")
@@ -29,11 +34,15 @@ public class ApplicationController {
         return ResponseEntity.ok(applicationService.applyToProject(application, CurrentUser.id(authentication)));
     }
 
+    /** Applications received for a project, each with its compatibility (0 to 100) and the reasons. */
     @GetMapping("/project/{projectId}")
     public ResponseEntity<List<Application>> getApplicationsByProject(@PathVariable Long projectId,
-                                                                      Authentication authentication) {
-        return ResponseEntity.ok(applicationService.getApplicationsByProject(projectId,
-                CurrentUser.id(authentication), CurrentUser.isAdmin(authentication)));
+                                                                      Authentication authentication,
+                                                                      @RequestHeader(value = HttpHeaders.AUTHORIZATION, required = false) String authHeader) {
+        List<Application> applications = applicationService.getApplicationsByProject(projectId,
+                CurrentUser.id(authentication), CurrentUser.isAdmin(authentication));
+        matchScoreService.attachScores(projectService.getProjectById(projectId), applications, authHeader);
+        return ResponseEntity.ok(applications);
     }
 
     @GetMapping("/freelancer/{freelancerId}")

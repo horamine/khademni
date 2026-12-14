@@ -17,6 +17,12 @@ public enum NotificationType {
     NEW_RATING,
     /** To the other participant of a conversation (one unread notification per conversation). */
     NEW_MESSAGE,
+    /** To the freelancer: a company invites them to one of its projects. */
+    INVITATION_RECEIVED,
+    /** To the company: the freelancer accepted (an application was created). */
+    INVITATION_ACCEPTED,
+    /** To the company: the freelancer declined. */
+    INVITATION_DECLINED,
     /** To the freelancer, sent by user-service: their admission dossier was received (deposited). */
     ADMISSION_RECEIVED,
     /** To the freelancer: 2 examiners are examining the dossier. */

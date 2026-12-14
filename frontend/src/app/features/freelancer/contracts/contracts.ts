@@ -12,6 +12,7 @@ import { ContractService } from '../../../core/services/contract.service';
 import { Contract, ContractStatus } from '../../../core/models/application.model';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
+import { statusTone } from '../../../shared/utils/brand-colors';
 
 @Component({
   selector: 'app-freelancer-contracts',
@@ -88,14 +89,5 @@ export class FreelancerContractsComponent implements OnInit {
     });
   }
 
-  getStatusColor(status?: string): string {
-    switch (status) {
-      case 'PENDING': return '#FDCB6E';
-      case 'ACTIVE': return '#004E89';
-      case 'COMPLETED': return '#00B894';
-      case 'CANCELLED': return '#E74C3C';
-      case 'REJECTED': return '#636E72';
-      default: return '#636E72';
-    }
-  }
+  readonly getStatusTone = statusTone;
 }

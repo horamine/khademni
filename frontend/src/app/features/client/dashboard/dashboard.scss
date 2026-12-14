@@ -2,14 +2,14 @@
 /* Component-specific additions */
 
 .header-cta {
-  background: linear-gradient(135deg, var(--primary) 0%, #e05a2a 100%) !important;
+  background: var(--k-encre) !important;
   color: white !important;
   border-radius: var(--radius-md) !important;
   font-weight: 600 !important;
 }
 
 .action-primary {
-  background: linear-gradient(135deg, var(--primary) 0%, #e05a2a 100%) !important;
+  background: var(--k-encre) !important;
   color: white !important;
   border-radius: var(--radius-md) !important;
 }

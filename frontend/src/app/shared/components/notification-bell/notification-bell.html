@@ -24,7 +24,7 @@
     <button mat-menu-item class="notif-item" [class.unread]="!n.readAt" (click)="open(n)">
       <span class="notif-dot" aria-hidden="true"></span>
       <span class="notif-body">
-        <span class="notif-text">{{ text(n) }}</span>
+        <span dir="auto" class="notif-text">{{ text(n) }}</span>
         <span class="notif-date">{{ n.createdAt | localDate:'dateTime' }}</span>
       </span>
       @if (!n.readAt) {

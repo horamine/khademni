@@ -1,0 +1,37 @@
+@let d = dossier();
+<section class="admitted">
+  <div class="text">
+    <h2 class="mabrouk">
+      <span lang="fr" class="latin">{{ 'SELECTION.ADMITTED.TITLE' | translate }}</span>
+      <span class="k-arabic-name" lang="ar">مبروك</span>
+    </h2>
+    <div class="k-exchange">
+      <div class="k-line">
+        <span class="k-who">{{ 'HOME.WHO_YOU' | translate }}</span>
+        <span class="k-said">{{ 'HOME.STEP1.YOU' | translate }}</span>
+      </div>
+      <div class="k-line k-voice">
+        <span class="k-who">{{ 'HOME.WHO_KHADEMNI' | translate }}</span>
+        <span class="k-said">{{ 'HOME.STEP3.KHADEMNI' | translate }}</span>
+      </div>
+    </div>
+    <p class="lead">{{ 'SELECTION.ADMITTED.LEAD' | translate: { name: d.promotion.name } }}</p>
+    @if (d.decisionComment) {
+      <blockquote class="word" dir="auto">{{ d.decisionComment }}</blockquote>
+    }
+    <div class="actions">
+      <a class="k-btn k-btn-primary" routerLink="/freelancer/projects">{{ 'SELECTION.ADMITTED.MISSIONS' | translate }}</a>
+      <a class="k-btn k-btn-outline" routerLink="/freelancer/selection">{{ 'SELECTION.ADMITTED.MY_CARD' | translate }}</a>
+    </div>
+  </div>
+
+  <div class="card">
+    @if (membership(); as m) {
+      <app-member-card [name]="d.freelancer.name" [number]="m.memberNumber" [trade]="m.trade ?? d.trade"
+        [city]="city()" [promotion]="m.promotion?.name ?? d.promotion.name" [tilted]="true" />
+      <app-member-card-download class="download" [name]="d.freelancer.name" [membership]="m" [city]="city()" />
+    }
+  </div>
+</section>
+
+<app-referral-codes class="codes" />

@@ -1,17 +1,9 @@
 package com.freelance.projectservice.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import com.freelance.projectservice.match.CompatibilityScore.Reason;
 
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class MatchScoreDto {
-    private Double score;
-    private Double skillMatch;
-    private Double experienceFactor;
-    private Double availabilityFactor;
-    private Long freelancerId;
-    private Long projectId;
+import java.util.List;
+
+/** Compatibility of a freelancer with a project: 0 to 100, with the reasons. */
+public record MatchScoreDto(Long freelancerId, Long projectId, int score, List<Reason> reasons) {
 }

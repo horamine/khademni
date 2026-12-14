@@ -1,0 +1,190 @@
+@if (dossier(); as d) {
+  <div class="wizard">
+    <!-- ═══ En-tête : promotion, métier, progression ═══ -->
+    <header class="wizard-head">
+      <p class="k-kicker">{{ 'SELECTION.PROMOTION_NAME' | translate: { name: d.promotion.name } }}</p>
+      <h1 class="k-page-title">{{ 'SELECTION.DOSSIER.TITLE' | translate }}</h1>
+      <p class="k-lead">{{ 'SELECTION.DOSSIER.LEAD' | translate: { trade: (d.trade | localized:'name'), date: (d.promotion.closesOn | localDate:'long') } }}</p>
+
+      <div class="progress" role="group" [attr.aria-label]="'SELECTION.DOSSIER.PROGRESS_LABEL' | translate">
+        <div class="progress-text">
+          <strong>{{ 'SELECTION.DOSSIER.PROGRESS' | translate: { done: progress().done, total: progress().total } }}</strong>
+          <span class="autosave" aria-live="polite">
+            @if (busy()) {
+              <mat-icon aria-hidden="true">sync</mat-icon>{{ 'SELECTION.DOSSIER.SAVING' | translate }}
+            } @else if (lastSavedAt()) {
+              <mat-icon aria-hidden="true">cloud_done</mat-icon>{{ 'SELECTION.DOSSIER.SAVED_AT' | translate: { time: (lastSavedAt() | localDate:'dateTime') } }}
+            } @else {
+              <mat-icon aria-hidden="true">cloud_done</mat-icon>{{ 'SELECTION.DOSSIER.AUTOSAVE' | translate }}
+            }
+          </span>
+        </div>
+        <div class="bar" role="progressbar" [attr.aria-valuenow]="progress().percent" aria-valuemin="0" aria-valuemax="100"
+          [attr.aria-valuetext]="'SELECTION.DOSSIER.PROGRESS' | translate: { done: progress().done, total: progress().total }">
+          <span class="fill" [style.width.%]="progress().percent"></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="wizard-body">
+      <!-- ═══ Les étapes (checklist du standard) ═══ -->
+      <nav class="wizard-nav" [attr.aria-label]="'SELECTION.DOSSIER.STEPS' | translate">
+        <button type="button" class="nav-step" [class.active]="stepIndex() === 0" (click)="go(0)"
+          [attr.aria-current]="stepIndex() === 0 ? 'step' : null">
+          <mat-icon aria-hidden="true">work_outline</mat-icon>{{ 'SELECTION.DOSSIER.STEP_TRADE' | translate }}
+        </button>
+        <app-standard-checklist [criteria]="criteria()" [done]="done()" [compact]="true" [selectable]="true"
+          [active]="item()?.criterion?.id ?? null" (picked)="goToCriterion($event)" />
+        <button type="button" class="nav-step" [class.active]="step()?.kind === 'SUBMIT'" (click)="go(steps().length - 1)"
+          [attr.aria-current]="step()?.kind === 'SUBMIT' ? 'step' : null">
+          <mat-icon aria-hidden="true">send</mat-icon>{{ 'SELECTION.DOSSIER.STEP_SUBMIT' | translate }}
+        </button>
+      </nav>
+
+      <!-- ═══ L'étape en cours ═══ -->
+      <section class="k-panel step-panel" aria-live="polite">
+        <p class="step-count">{{ 'SELECTION.DOSSIER.STEP_OF' | translate: { current: stepIndex() + 1, total: steps().length } }}</p>
+
+        @switch (step()?.kind) {
+          @case ('TRADE') {
+            <h2 class="step-title">{{ 'SELECTION.DOSSIER.TRADE_TITLE' | translate }}</h2>
+            <div class="trade-line">
+              <span class="trade-name">{{ d.trade | localized:'name' }}</span>
+              <button mat-button type="button" (click)="changeTrade()">
+                <mat-icon>swap_horiz</mat-icon>{{ 'SELECTION.DOSSIER.CHANGE_TRADE' | translate }}
+              </button>
+            </div>
+            <p class="muted">{{ 'SELECTION.DOSSIER.TRADE_HINT' | translate: { count: d.items.length } }}</p>
+
+            <h3 class="sub-title">{{ 'SELECTION.DOSSIER.REFERRAL_TITLE' | translate }}</h3>
+            @if (sponsorship()?.sponsored) {
+              <p class="sponsored"><mat-icon aria-hidden="true">handshake</mat-icon>
+                {{ 'SELECTION.DOSSIER.SPONSORED_BY' | translate: { name: sponsorship()?.sponsorName ?? '' } }}</p>
+            } @else {
+              <p class="muted">{{ 'SELECTION.DOSSIER.REFERRAL_HINT' | translate }}</p>
+              <form class="referral" (ngSubmit)="redeem()">
+                <label class="sr-only" for="referral-code">{{ 'SELECTION.DOSSIER.REFERRAL_LABEL' | translate }}</label>
+                <input id="referral-code" dir="ltr" name="code" class="k-input code-input" autocomplete="off" maxlength="20"
+                  [placeholder]="'SELECTION.DOSSIER.REFERRAL_PLACEHOLDER' | translate"
+                  [ngModel]="referralCode()" (ngModelChange)="referralCode.set($event)" dir="ltr" />
+                <button mat-stroked-button type="submit" [disabled]="!referralCode().trim() || redeeming()">
+                  {{ 'SELECTION.DOSSIER.REFERRAL_USE' | translate }}
+                </button>
+              </form>
+              @if (referralError()) { <p class="field-error" role="alert">{{ referralError()! | translate }}</p> }
+            }
+          }
+
+          @case ('CRITERION') {
+            @if (item(); as it) {
+              @let c = it.criterion;
+              <h2 class="step-title">{{ c | localized:'title' }}</h2>
+              @if (c | localized:'description') { <p class="step-desc">{{ c | localized:'description' }}</p> }
+              <p class="proof-kind">
+                <mat-icon aria-hidden="true">{{ c.proofType | proofTypeIcon }}</mat-icon>
+                {{ 'SELECTION.DOSSIER.EXPECTED' | translate: { kind: ('SELECTION.PROOF_TYPES.' + c.proofType | translate) } }}
+              </p>
+
+              @switch (c.proofType) {
+                @case ('TEXT') {
+                  <label class="field-label" [for]="'proof-' + c.id">{{ 'SELECTION.DOSSIER.YOUR_TEXT' | translate }}</label>
+                  <textarea [id]="'proof-' + c.id" class="k-input text-input" rows="9" [attr.maxlength]="maxText" dir="auto"
+                    [placeholder]="'SELECTION.DOSSIER.TEXT_PLACEHOLDER' | translate"
+                    [ngModel]="value(c.id)" (ngModelChange)="onInput(c, $event)"></textarea>
+                  <p class="hint">{{ 'SELECTION.DOSSIER.CHARS' | translate: { count: value(c.id).length, max: maxText } }}</p>
+                }
+                @case ('FILE') {
+                  @if (it.proof?.fileUrl) {
+                    <div class="file-line">
+                      <mat-icon aria-hidden="true">description</mat-icon>
+                      <button type="button" class="link-btn" (click)="openFile(it.proof!.fileUrl!)">{{ 'SELECTION.DOSSIER.SEE_FILE' | translate }}</button>
+                      <span class="muted">{{ it.proof!.updatedAt | localDate:'dateTime' }}</span>
+                      <button mat-button type="button" (click)="removeFile(c)" [disabled]="uploading() === c.id">
+                        <mat-icon>delete_outline</mat-icon>{{ 'SELECTION.DOSSIER.REMOVE_FILE' | translate }}
+                      </button>
+                    </div>
+                  }
+                  <label class="file-drop" [class.disabled]="uploading() === c.id">
+                    <input type="file" class="sr-only" accept="application/pdf,image/jpeg,image/png,image/webp"
+                      (change)="onFile(c, $event)" [disabled]="uploading() === c.id" />
+                    @if (uploading() === c.id) {
+                      <mat-spinner diameter="22"></mat-spinner>{{ 'SELECTION.DOSSIER.UPLOADING' | translate }}
+                    } @else {
+                      <mat-icon aria-hidden="true">upload_file</mat-icon>
+                      {{ (it.proof ? 'SELECTION.DOSSIER.REPLACE_FILE' : 'SELECTION.DOSSIER.CHOOSE_FILE') | translate }}
+                    }
+                  </label>
+                  <p class="hint">{{ 'SELECTION.DOSSIER.FILE_HINT' | translate }}</p>
+                }
+                @default {
+                  <label class="field-label" [for]="'proof-' + c.id">
+                    {{ (c.proofType === 'VIDEO' ? 'SELECTION.DOSSIER.YOUR_VIDEO' : 'SELECTION.DOSSIER.YOUR_LINK') | translate }}
+                  </label>
+                  <input [id]="'proof-' + c.id" type="url" class="k-input" dir="ltr" inputmode="url" autocomplete="url"
+                    [placeholder]="(c.proofType === 'VIDEO' ? 'SELECTION.DOSSIER.VIDEO_PLACEHOLDER' : 'SELECTION.DOSSIER.LINK_PLACEHOLDER') | translate"
+                    [attr.aria-invalid]="!!problem(c)" [attr.aria-describedby]="'proof-hint-' + c.id"
+                    [ngModel]="value(c.id)" (ngModelChange)="onInput(c, $event)" />
+                  @if (problem(c)) {
+                    <p class="field-error" role="alert" [id]="'proof-hint-' + c.id">{{ 'SELECTION.DOSSIER.PROBLEM_' + problem(c) | translate }}</p>
+                  } @else {
+                    <p class="hint" [id]="'proof-hint-' + c.id">
+                      {{ (c.proofType === 'VIDEO' ? 'SELECTION.DOSSIER.VIDEO_HINT' : 'SELECTION.DOSSIER.LINK_HINT') | translate }}
+                    </p>
+                  }
+                }
+              }
+
+              <p class="save-state" [attr.data-state]="state(c.id)">
+                @switch (state(c.id)) {
+                  @case ('pending') { {{ 'SELECTION.DOSSIER.STATE_PENDING' | translate }} }
+                  @case ('saving') { {{ 'SELECTION.DOSSIER.SAVING' | translate }} }
+                  @case ('saved') { <mat-icon aria-hidden="true">check</mat-icon>{{ 'SELECTION.DOSSIER.STATE_SAVED' | translate }} }
+                  @case ('error') { {{ 'SELECTION.DOSSIER.STATE_ERROR' | translate }} }
+                }
+              </p>
+            }
+          }
+
+          @case ('SUBMIT') {
+            <h2 class="step-title">{{ 'SELECTION.DOSSIER.SUBMIT_TITLE' | translate }}</h2>
+            @if (missing().length) {
+              <p>{{ 'SELECTION.DOSSIER.MISSING' | translate: { count: missing().length } }}</p>
+              <ul class="missing">
+                @for (c of missing(); track c.id) {
+                  <li><button type="button" class="link-btn" (click)="goToCriterion(c.id)">{{ c | localized:'title' }}</button></li>
+                }
+              </ul>
+            } @else {
+              <div class="k-exchange">
+                <div class="k-line">
+                  <span class="k-who">{{ 'HOME.WHO_YOU' | translate }}</span>
+                  <span class="k-said">{{ 'HOME.STEP2.YOU' | translate }}</span>
+                </div>
+                <div class="k-line k-voice">
+                  <span class="k-who">{{ 'HOME.WHO_KHADEMNI' | translate }}</span>
+                  <span class="k-said">{{ 'SELECTION.DOSSIER.SUBMIT_KHADEMNI' | translate }}</span>
+                </div>
+              </div>
+              <p class="muted">{{ 'SELECTION.DOSSIER.SUBMIT_HINT' | translate }}</p>
+            }
+            <button type="button" class="k-btn k-btn-primary submit" (click)="submit()" [disabled]="!canSubmit()">
+              @if (submitting()) { <mat-spinner diameter="20"></mat-spinner> }
+              {{ 'SELECTION.DOSSIER.SUBMIT' | translate }}
+            </button>
+          }
+        }
+
+        <div class="step-actions">
+          <button mat-button type="button" (click)="go(stepIndex() - 1)" [disabled]="stepIndex() === 0">
+            <mat-icon class="k-flip-rtl">arrow_back</mat-icon>{{ 'SELECTION.DOSSIER.PREVIOUS' | translate }}
+          </button>
+          @if (step()?.kind !== 'SUBMIT') {
+            <button mat-flat-button type="button" (click)="go(stepIndex() + 1)">
+              {{ 'SELECTION.DOSSIER.NEXT' | translate }}<mat-icon iconPositionEnd class="k-flip-rtl">arrow_forward</mat-icon>
+            </button>
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+}
