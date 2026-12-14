@@ -64,7 +64,7 @@
               <p class="muted">{{ 'SELECTION.DOSSIER.REFERRAL_HINT' | translate }}</p>
               <form class="referral" (ngSubmit)="redeem()">
                 <label class="sr-only" for="referral-code">{{ 'SELECTION.DOSSIER.REFERRAL_LABEL' | translate }}</label>
-                <input id="referral-code" name="code" class="k-input code-input" autocomplete="off" maxlength="20"
+                <input id="referral-code" dir="ltr" name="code" class="k-input code-input" autocomplete="off" maxlength="20"
                   [placeholder]="'SELECTION.DOSSIER.REFERRAL_PLACEHOLDER' | translate"
                   [ngModel]="referralCode()" (ngModelChange)="referralCode.set($event)" dir="ltr" />
                 <button mat-stroked-button type="submit" [disabled]="!referralCode().trim() || redeeming()">

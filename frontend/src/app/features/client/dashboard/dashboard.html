@@ -106,7 +106,7 @@
             @for (project of recentProjects(); track project.id) {
               <div class="project-item">
                 <div class="project-main">
-                  <div class="project-title">{{ project.title }}</div>
+                  <div dir="auto" class="project-title">{{ project.title }}</div>
                   <div class="project-budget">{{ project.budget | amount }}</div>
                 </div>
                 <div class="project-meta">

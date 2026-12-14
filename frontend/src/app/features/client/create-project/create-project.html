@@ -16,7 +16,7 @@
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>{{ 'PROJECT_FORM.TITLE' | translate }}</mat-label>
           <mat-icon matPrefix>title</mat-icon>
-          <input matInput formControlName="title" [placeholder]="'PROJECT_FORM.TITLE_PLACEHOLDER' | translate" />
+          <input matInput dir="auto" formControlName="title" [placeholder]="'PROJECT_FORM.TITLE_PLACEHOLDER' | translate" />
           @if (form.get('title')?.touched && form.get('title')?.hasError('required')) {
             <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
           }
@@ -62,7 +62,7 @@
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>{{ 'PROJECT_FORM.SKILLS' | translate }}</mat-label>
           <mat-icon matPrefix>psychology</mat-icon>
-          <input matInput formControlName="requiredSkills" [placeholder]="'PROJECT_FORM.SKILLS_PLACEHOLDER' | translate" />
+          <input matInput dir="auto" formControlName="requiredSkills" [placeholder]="'PROJECT_FORM.SKILLS_PLACEHOLDER' | translate" />
           <mat-hint>{{ 'COMMON.SKILLS_HINT' | translate }}</mat-hint>
         </mat-form-field>
 

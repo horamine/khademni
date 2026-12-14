@@ -162,7 +162,7 @@
             @for (rec of recommendations(); track rec.projectId) {
               <div class="rec-card">
                 <div class="rec-header">
-                  <div class="rec-title">{{ rec.title }}</div>
+                  <div dir="auto" class="rec-title">{{ rec.title }}</div>
                   <app-match-score-badge [score]="rec.matchScore"></app-match-score-badge>
                 </div>
                 <div class="rec-budget">
@@ -171,7 +171,7 @@
                 @if (rec.requiredSkills?.length) {
                   <div class="rec-skills">
                     @for (skill of rec.requiredSkills.slice(0, 3); track skill) {
-                      <span class="skill-chip">{{ skill }}</span>
+                      <span dir="auto" class="skill-chip">{{ skill }}</span>
                     }
                   </div>
                 }

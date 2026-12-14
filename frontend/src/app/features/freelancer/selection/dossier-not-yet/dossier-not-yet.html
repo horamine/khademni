@@ -16,7 +16,7 @@
     @if (d.decisionComment) {
       <blockquote class="word" dir="auto">
         <span class="word-label">{{ 'SELECTION.NOT_YET.WORD' | translate }}</span>
-        {{ d.decisionComment }}
+        <span dir="auto">{{ d.decisionComment }}</span>
       </blockquote>
     }
   </header>

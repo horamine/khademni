@@ -26,7 +26,7 @@
             <span>{{ 'SELECTION.ADMIN.FILTER_PROMOTION' | translate }}</span>
             <select class="k-select" [ngModel]="promotionId()" (ngModelChange)="promotionId.set($event ? +$event : ''); load()">
               <option value="">{{ 'SELECTION.ADMIN.ALL' | translate }}</option>
-              @for (p of promotions(); track p.id) { <option [value]="p.id">{{ p.name }}</option> }
+              @for (p of promotions(); track p.id) { <option dir="auto" [value]="p.id">{{ p.name }}</option> }
             </select>
           </label>
           <div class="counts" aria-live="polite">

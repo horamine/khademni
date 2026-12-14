@@ -18,7 +18,7 @@
       <mat-form-field appearance="outline" class="search-field">
         <mat-label>{{ 'BROWSE.SEARCH' | translate }}</mat-label>
         <mat-icon matPrefix>search</mat-icon>
-        <input matInput [(ngModel)]="searchTerm" (ngModelChange)="applyFilter()"
+        <input matInput dir="auto" [(ngModel)]="searchTerm" (ngModelChange)="applyFilter()"
           [placeholder]="'BROWSE.SEARCH_PLACEHOLDER' | translate" />
       </mat-form-field>
     </mat-card-content>
@@ -39,7 +39,7 @@
       @for (project of filtered(); track project.id) {
         <mat-card class="project-card">
           <mat-card-header>
-            <mat-card-title>{{ project.title }}</mat-card-title>
+            <mat-card-title dir="auto">{{ project.title }}</mat-card-title>
             <mat-card-subtitle>
               {{ 'BROWSE.PUBLISHED_ON' | translate: { date: (project.createdAt | localDate:'long') } }}
             </mat-card-subtitle>
@@ -62,7 +62,7 @@
             @if (project.requiredSkills?.length) {
               <div class="skills-row">
                 @for (skill of project.requiredSkills; track skill) {
-                  <span class="skill-chip">{{ skill }}</span>
+                  <span dir="auto" class="skill-chip">{{ skill }}</span>
                 }
               </div>
             }

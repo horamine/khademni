@@ -29,7 +29,7 @@
       <div class="form-group">
         <label>{{ 'AUTH.NAME' | translate }}</label>
         <mat-form-field appearance="outline" class="full-width">
-          <input matInput formControlName="name" [placeholder]="'AUTH.NAME_PLACEHOLDER' | translate" />
+          <input matInput dir="auto" formControlName="name" [placeholder]="'AUTH.NAME_PLACEHOLDER' | translate" />
           <mat-icon matPrefix>person</mat-icon>
           @if (form.get('name')?.touched && form.get('name')?.hasError('required')) {
             <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>

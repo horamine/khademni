@@ -27,7 +27,7 @@
         }
         <div class="k-choice-group" role="group" [attr.aria-label]="'SELECTION.ADMIN.EXAMINERS' | translate">
           @for (p of eligible(); track p.id) {
-            <button type="button" class="k-choice" role="checkbox" [attr.aria-checked]="chosen().includes(p.id)" (click)="toggle(p.id)"
+            <button type="button" class="k-choice" role="checkbox" dir="auto" [attr.aria-checked]="chosen().includes(p.id)" (click)="toggle(p.id)"
               [disabled]="!chosen().includes(p.id) && chosen().length >= 2">{{ p.name }}</button>
           }
         </div>
@@ -41,7 +41,7 @@
         <ul class="examiners">
           @for (r of reviews(); track r.examiner.id) {
             <li>
-              <strong>{{ r.examiner.name }}</strong>
+              <strong dir="auto">{{ r.examiner.name }}</strong>
               <span class="muted">
                 @if (r.submittedAt) {
                   {{ 'SELECTION.ADMIN.REVIEW_ON' | translate: { date: (r.submittedAt | localDate:'short') } }} ·
@@ -69,7 +69,7 @@
                 @let v = verdict(r, it.criterion.id);
                 <li>
                   <span class="verdict" [attr.data-v]="v">{{ 'SELECTION.VERDICT.' + v | translate }}</span>
-                  <span class="by">{{ r.examiner.name }}</span>
+                  <span dir="auto" class="by">{{ r.examiner.name }}</span>
                   @if (opinionComment(r, it.criterion.id); as c) { <p dir="auto">{{ c }}</p> }
                 </li>
               }

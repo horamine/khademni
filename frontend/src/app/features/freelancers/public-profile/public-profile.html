@@ -13,7 +13,7 @@
     <section class="identity">
       <app-freelancer-avatar class="photo" [name]="p.name" [photoUrl]="p.photoUrl" [size]="168" />
       <div class="identity-text">
-        <h1 class="name">{{ p.name }}</h1>
+        <h1 dir="auto" class="name">{{ p.name }}</h1>
         <p class="role">
           @if (p.jobTitle) { <span dir="auto">{{ p.jobTitle }}</span> }
           @if (p.jobTitle && p.city) { <span class="sep" aria-hidden="true">·</span> }

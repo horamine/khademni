@@ -11,7 +11,7 @@
           <mat-icon class="k-flip-rtl">arrow_back</mat-icon>
         </a>
         <div>
-          <h1 class="page-title">{{ project()!.title }}</h1>
+          <h1 dir="auto" class="page-title">{{ project()!.title }}</h1>
           <div class="header-meta">
             <span class="status-pill" [attr.data-tone]="getStatusTone(project()!.status)">
               {{ 'STATUS.' + project()!.status | translate }}
@@ -71,7 +71,7 @@
               <h3>{{ 'PROJECTS.SKILLS' | translate }}</h3>
               <div class="skills-row">
                 @for (skill of project()!.requiredSkills; track skill) {
-                  <span class="skill-chip">{{ skill }}</span>
+                  <span dir="auto" class="skill-chip">{{ skill }}</span>
                 }
               </div>
             </div>
@@ -196,7 +196,7 @@
                 @if (fl.skills?.length) {
                   <div class="fl-skills">
                     @for (skill of fl.skills.slice(0, 3); track skill) {
-                      <span class="skill-chip">{{ skill }}</span>
+                      <span dir="auto" class="skill-chip">{{ skill }}</span>
                     }
                   </div>
                 }

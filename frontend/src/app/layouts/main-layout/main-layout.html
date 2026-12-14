@@ -26,7 +26,7 @@
             {{ (authService.currentUser()?.name ?? 'U').charAt(0).toUpperCase() }}
           </div>
           <div class="user-details">
-            <div class="user-name">{{ authService.currentUser()?.name }}</div>
+            <div dir="auto" class="user-name">{{ authService.currentUser()?.name }}</div>
             <div class="user-role">{{ 'ROLES.' + authService.currentUser()?.role | translate }}</div>
           </div>
         </div>
@@ -114,7 +114,7 @@
           <span class="toolbar-avatar">
             {{ (authService.currentUser()?.name ?? 'U').charAt(0).toUpperCase() }}
           </span>
-          <span class="user-name-text">{{ authService.currentUser()?.name }}</span>
+          <span dir="auto" class="user-name-text">{{ authService.currentUser()?.name }}</span>
           <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
         </button>
         <mat-menu #userMenu="matMenu">

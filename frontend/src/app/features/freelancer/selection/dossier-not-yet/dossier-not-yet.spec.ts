@@ -36,6 +36,9 @@ describe('DossierNotYetComponent', () => {
     expect(rows[0].textContent).toContain('La vidéo ne montre pas le téléphone.');
     expect(fixture.componentInstance.reached()).toBe(3);
     expect(el.textContent).toContain('Reviens avec un projet en équipe.');
+    // Texts written by examiners and admins follow their own direction (Arabic or French)
+    rows[0].querySelectorAll('.comments li').forEach(li => expect(li.getAttribute('dir')).toBe('auto'));
+    expect(el.querySelector('.word span[dir=auto]')?.textContent).toContain('Reviens avec un projet en équipe.');
     expect(fixture.componentInstance.next()?.name).toBe('Carthage');
     expect(el.querySelector('a.k-btn')?.getAttribute('href')).toContain('/standard?metier=FRONTEND_DEV');
   });
