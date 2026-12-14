@@ -58,7 +58,7 @@ describe('RealtimeService', () => {
     const { service, client } = setup();
     await service.start();
     expect(client().activated).toBe(true);
-    expect(client().config.brokerURL).toBe('ws://localhost:8080/ws');
+    expect(client().config.brokerURL).toBe(websocketUrl(''));
     expect(client().config.reconnectDelay).toBeGreaterThan(0);
     client().connect();
     expect(client().connectHeaders['Authorization']).toBe('Bearer jeton-abc');
