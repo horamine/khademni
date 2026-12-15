@@ -33,6 +33,12 @@ const offer: Offer = {
   level: 'CONFIRMED', ratingAverage: 4.9, ratingCount: 23, imageUrl: null, createdAt: '2026-12-01T10:00:00', mine: false
 };
 
+/** Name of the first engraved icon inside an element. */
+function icon(root: HTMLElement, selector?: string): string | null {
+  const host = (selector ? root.querySelector(selector) : root)?.querySelector('kh-icone') as HTMLElement | null;
+  return host?.dataset['nom'] ?? null;
+}
+
 function providers() {
   return [provideHttpClient(), provideHttpClientTesting(), provideRouter([]), provideTranslateService(), provideToastr()];
 }
@@ -89,6 +95,12 @@ describe('OfferCardComponent', () => {
     expect(contacted).toBe(3);
   });
 
+  it('draws the level with the engraved seal and « Contacter » with the engraved message', () => {
+    const { el } = render(true);
+    expect(icon(el, '.level')).toBe('seal');
+    expect(icon(el, '.contact')).toBe('message');
+  });
+
   it('offers to join Khademni to a visitor instead of contacting', () => {
     const { el } = render(false);
     expect(el.querySelector('button')).toBeNull();
@@ -119,6 +131,14 @@ describe('PostCardComponent', () => {
     (el.querySelector('.actions button') as HTMLButtonElement).click();
     expect(changed?.liked).toBe(true);
     http.expectOne(r => r.method === 'PUT' && r.url === `${api}/api/feed/7/like`).flush({ liked: true });
+  });
+
+  it('uses the engraved icons for the actions of a post and « Suivre »', () => {
+    const { el } = render(true);
+    const actions = [...el.querySelectorAll('.actions .action')].map(a => icon(a as HTMLElement));
+    expect(actions).toEqual(['heart', 'comment', 'sail', 'message']);
+    expect(icon(el, 'button.follow')).toBe('plus');
+    expect(el.querySelector('.actions mat-icon')).toBeNull();
   });
 
   it('sends a visitor to the sign-up instead of liking, following or writing', () => {

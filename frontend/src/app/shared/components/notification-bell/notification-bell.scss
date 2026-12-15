@@ -6,6 +6,8 @@
   &:hover { color: var(--text); }
 }
 
+:host(.gravee) .bell-btn { color: var(--k-encre); }
+
 .bell-count {
   position: absolute;
   top: 4px;

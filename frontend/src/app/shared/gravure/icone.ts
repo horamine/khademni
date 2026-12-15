@@ -19,6 +19,7 @@ const MIRRORED: ReadonlySet<IconeNom> = new Set(['message', 'comment']);
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    '[attr.data-nom]': 'nom()',
     '[class.k-flip-rtl]': 'mirrored()',
     '[style.width.px]': 'taille()',
     '[style.height.px]': 'taille()'

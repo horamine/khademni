@@ -10,6 +10,7 @@ import { SocialService } from '../../core/services/social.service';
 import { NotifyService } from '../../core/services/notify.service';
 import { ConfirmService } from '../../shared/components/confirm-dialog/confirm-dialog';
 import { FreelancerAvatarComponent } from '../../shared/components/freelancer-avatar/freelancer-avatar';
+import { IconeComponent } from '../../shared/gravure/icone';
 import { LocalDatePipe } from '../../shared/pipes/local-date.pipe';
 
 /**
@@ -20,7 +21,7 @@ import { LocalDatePipe } from '../../shared/pipes/local-date.pipe';
 @Component({
   selector: 'app-post-card',
   standalone: true,
-  imports: [FormsModule, RouterLink, MatIconModule, MatMenuModule, TranslateModule, FreelancerAvatarComponent, LocalDatePipe],
+  imports: [FormsModule, RouterLink, MatIconModule, MatMenuModule, TranslateModule, FreelancerAvatarComponent, LocalDatePipe, IconeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './post-card.html',
   styleUrl: './post-card.scss'

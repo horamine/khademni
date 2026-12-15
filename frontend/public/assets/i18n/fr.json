@@ -1409,7 +1409,6 @@
     "COMPANY": "Entreprise",
     "MEMBER": "Membre",
     "MESSAGE_TO": "Envoyer un message à {{name}}",
-    "FOLLOW": "+ Suivre",
     "FOLLOWING": "Suivi",
     "FOLLOW_SHORT": "Suivre",
     "MEMBER_SINCE": "Membre depuis {{date}}",
