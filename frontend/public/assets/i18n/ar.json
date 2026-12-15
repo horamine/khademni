@@ -137,7 +137,39 @@
     "EMPTY_PROJECTS": "لا توجد مشاريع حاليًا.",
     "EMPTY_PROJECTS_CTA": "إنشاء أوّل مشروع",
     "EMPTY_APPLICATIONS": "لم تترشّح لأيّ مشروع بعد.",
-    "EMPTY_APPLICATIONS_CTA": "إيجاد مشاريع"
+    "EMPTY_APPLICATIONS_CTA": "إيجاد مشاريع",
+    "ACTIONS": {
+      "PORTFOLIO": "ملف أعمالي",
+      "DOSSIER": "ملفّي",
+      "BROWSE": "تصفّح المهمّات",
+      "MESSAGES": "الرسائل",
+      "PUBLISH": "انشر مشروعًا",
+      "FIND": "ابحث عن مستقلّ",
+      "CONTRACTS": "عقودي"
+    },
+    "PERIOD": {
+      "7d": "7 أيّام",
+      "30d": "30 يومًا",
+      "6m": "6 أشهر"
+    },
+    "FILTER_PERIOD": "الفترة",
+    "FILTER_STATUS": "الحالة",
+    "ALL_STATUSES": "كلّ الحالات",
+    "APPLICATIONS_IN_PERIOD": "{{count}} ترشّح خلال الفترة",
+    "PROJECTS_IN_PERIOD": "{{count}} مشروع خلال الفترة",
+    "KEY_FIGURES": "في لمحة",
+    "RING": {
+      "ACCEPTANCE": "نسبة القبول",
+      "ACCEPTANCE_HINT": "من {{count}} ترشّح",
+      "PORTFOLIO": "اكتمال ملف الأعمال",
+      "PORTFOLIO_HINT": "عمومي ابتداءً من 80 %",
+      "MISSIONS_DONE": "المهمّات المنجزة",
+      "MISSIONS_HINT": "من {{count}} مهمّة",
+      "INVITATIONS_ACCEPTED": "نسبة القبول",
+      "INVITATIONS_HINT": "من {{count}} دعوة",
+      "PROJECTS_FILLED": "مشاريع وجدت مستقلًّا",
+      "PROJECTS_HINT": "من {{count}} مشروع"
+    }
   },
   "PROJECTS": {
     "MY_PROJECTS": "مشاريعي",

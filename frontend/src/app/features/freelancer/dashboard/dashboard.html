@@ -4,11 +4,9 @@
       <mat-icon>dashboard</mat-icon>
       {{ 'DASHBOARD.FREELANCER_TITLE' | translate }}
     </h1>
-    <a mat-raised-button routerLink="/freelancer/projects" class="header-cta">
-      <mat-icon>search</mat-icon>
-      {{ 'DASHBOARD.BROWSE_PROJECTS' | translate }}
-    </a>
   </div>
+
+  <app-quick-actions [actions]="actions()" />
 
   @if (checklist(); as steps) {
     <app-start-checklist [steps]="steps" prefix="CHECKLIST.FREELANCER." />
@@ -19,74 +17,19 @@
       <mat-spinner diameter="48"></mat-spinner>
     </div>
   } @else {
-    <!-- KPI Cards -->
-    <div class="stats-grid">
-      <div class="kpi-card">
-        <div class="kpi-icon" data-kpi="safran">
-          <mat-icon class="k-flip-rtl">send</mat-icon>
-        </div>
-        <div class="kpi-info">
-          <div class="kpi-value">{{ totalApplications }}</div>
-          <div class="kpi-label">{{ 'DASHBOARD.TOTAL_APPLICATIONS' | translate }}</div>
-        </div>
-      </div>
+    <div class="stats-row">
+      <app-activity-chart [items]="chartItems()" titleKey="DASHBOARD.CHART_APPLICATIONS_TIME"
+        totalKey="DASHBOARD.APPLICATIONS_IN_PERIOD" [statusFilters]="statusFilters" />
 
-      <div class="kpi-card">
-        <div class="kpi-icon" data-kpi="brun">
-          <mat-icon>pending</mat-icon>
-        </div>
-        <div class="kpi-info">
-          <div class="kpi-value">{{ pendingApplications }}</div>
-          <div class="kpi-label">{{ 'DASHBOARD.PENDING_APPLICATIONS' | translate }}</div>
-        </div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-icon" data-kpi="success">
-          <mat-icon>check_circle</mat-icon>
-        </div>
-        <div class="kpi-info">
-          <div class="kpi-value">{{ acceptedApplications }}</div>
-          <div class="kpi-label">{{ 'DASHBOARD.ACCEPTED_APPLICATIONS' | translate }}</div>
-        </div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-icon" data-kpi="error">
-          <mat-icon>cancel</mat-icon>
-        </div>
-        <div class="kpi-info">
-          <div class="kpi-value">{{ rejectedApplications }}</div>
-          <div class="kpi-label">{{ 'DASHBOARD.REJECTED_APPLICATIONS' | translate }}</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Charts -->
-    <div class="charts-grid">
-      <div class="chart-card" data-guide="chart">
-        <div class="chart-title">{{ 'DASHBOARD.CHART_APPLICATIONS_TIME' | translate }}</div>
-        <div class="chart-subtitle">{{ 'DASHBOARD.LAST_6_MONTHS' | translate }}</div>
-        <div style="height:200px">
-          <canvas baseChart
-            [data]="lineChartData"
-            [options]="lineChartOptions"
-            type="line">
-          </canvas>
-        </div>
-      </div>
-
-      <div class="chart-card">
-        <div class="chart-title">{{ 'DASHBOARD.CHART_APP_STATUS' | translate }}</div>
-        <div class="chart-subtitle">{{ 'DASHBOARD.APPLICATIONS_COUNT' | translate: { count: totalApplications } }}</div>
-        <div style="height:200px">
-          <canvas baseChart
-            [data]="barChartData"
-            [options]="barChartOptions"
-            type="bar">
-          </canvas>
-        </div>
-      </div>
+      <section class="chart-card rings" [attr.aria-label]="'DASHBOARD.KEY_FIGURES' | translate">
+        <h2 class="chart-title">{{ 'DASHBOARD.KEY_FIGURES' | translate }}</h2>
+        <app-stat-ring [value]="acceptanceRate()" labelKey="DASHBOARD.RING.ACCEPTANCE"
+          hintKey="DASHBOARD.RING.ACCEPTANCE_HINT" [hintParams]="{ count: applications().length }" />
+        <app-stat-ring [value]="portfolioPercent()" labelKey="DASHBOARD.RING.PORTFOLIO"
+          hintKey="DASHBOARD.RING.PORTFOLIO_HINT" color="var(--k-safran)" />
+        <app-stat-ring [value]="completedRate()" labelKey="DASHBOARD.RING.MISSIONS_DONE"
+          hintKey="DASHBOARD.RING.MISSIONS_HINT" [hintParams]="{ count: startedMissions().length }" color="var(--success)" />
+      </section>
     </div>
 
     <!-- Recent Applications -->
@@ -121,29 +64,6 @@
             }
           </div>
         }
-      </mat-card-content>
-    </mat-card>
-
-    <!-- Quick Actions -->
-    <mat-card class="actions-card" data-guide="quick-actions">
-      <mat-card-header>
-        <mat-card-title>{{ 'DASHBOARD.QUICK_ACTIONS' | translate }}</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <div class="quick-actions">
-          <a mat-raised-button routerLink="/freelancer/projects" class="header-cta">
-            <mat-icon>search</mat-icon>
-            {{ 'DASHBOARD.BROWSE_PROJECTS' | translate }}
-          </a>
-          <a mat-stroked-button routerLink="/freelancer/applications">
-            <mat-icon>list_alt</mat-icon>
-            {{ 'DASHBOARD.MY_APPLICATIONS' | translate }}
-          </a>
-          <a mat-stroked-button routerLink="/freelancer/portfolio">
-            <mat-icon>person</mat-icon>
-            {{ 'DASHBOARD.MY_PROFILE' | translate }}
-          </a>
-        </div>
       </mat-card-content>
     </mat-card>
 
@@ -191,4 +111,3 @@
     </mat-card>
   }
 </div>
-

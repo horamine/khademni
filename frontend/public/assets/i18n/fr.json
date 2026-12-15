@@ -137,7 +137,39 @@
     "EMPTY_PROJECTS": "Aucun projet pour l'instant.",
     "EMPTY_PROJECTS_CTA": "Créer mon premier projet",
     "EMPTY_APPLICATIONS": "Tu n'as encore postulé à aucun projet.",
-    "EMPTY_APPLICATIONS_CTA": "Trouver des projets"
+    "EMPTY_APPLICATIONS_CTA": "Trouver des projets",
+    "ACTIONS": {
+      "PORTFOLIO": "Mon portfolio",
+      "DOSSIER": "Mon dossier",
+      "BROWSE": "Parcourir les missions",
+      "MESSAGES": "Messages",
+      "PUBLISH": "Publier un projet",
+      "FIND": "Trouver un freelance",
+      "CONTRACTS": "Mes contrats"
+    },
+    "PERIOD": {
+      "7d": "7 j",
+      "30d": "30 j",
+      "6m": "6 mois"
+    },
+    "FILTER_PERIOD": "Période",
+    "FILTER_STATUS": "Statut",
+    "ALL_STATUSES": "Tous les statuts",
+    "APPLICATIONS_IN_PERIOD": "{{count}} candidature(s) sur la période",
+    "PROJECTS_IN_PERIOD": "{{count}} projet(s) sur la période",
+    "KEY_FIGURES": "En un coup d'œil",
+    "RING": {
+      "ACCEPTANCE": "Taux d'acceptation",
+      "ACCEPTANCE_HINT": "sur {{count}} candidature(s)",
+      "PORTFOLIO": "Portfolio complété",
+      "PORTFOLIO_HINT": "public à partir de 80 %",
+      "MISSIONS_DONE": "Missions terminées",
+      "MISSIONS_HINT": "sur {{count}} mission(s)",
+      "INVITATIONS_ACCEPTED": "Taux d'acceptation",
+      "INVITATIONS_HINT": "sur {{count}} invitation(s)",
+      "PROJECTS_FILLED": "Projets pourvus",
+      "PROJECTS_HINT": "sur {{count}} projet(s)"
+    }
   },
   "PROJECTS": {
     "MY_PROJECTS": "Mes projets",
