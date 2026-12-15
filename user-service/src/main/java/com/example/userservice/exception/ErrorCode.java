@@ -38,6 +38,7 @@ public enum ErrorCode {
     // Realisations
     REALISATION_NOT_FOUND(HttpStatus.NOT_FOUND, "Réalisation introuvable."),
     REALISATION_LIMIT_REACHED(HttpStatus.CONFLICT, "6 réalisations au maximum."),
+    PROGRESS_KEY_INVALID(HttpStatus.BAD_REQUEST, "Clé de guide invalide."),
 
     // Files
     FILE_REQUIRED(HttpStatus.BAD_REQUEST, "Aucun fichier reçu."),

@@ -22,11 +22,19 @@ import { MatchReasonsComponent } from '../../../shared/components/match-reasons/
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 import { BRAND, statusTone } from '../../../shared/utils/brand-colors';
+import { forkJoin, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { ProfileService } from '../../../core/services/profile.service';
+import { SelectionService } from '../../../core/services/selection.service';
+import { ContractService } from '../../../core/services/contract.service';
+import { ChecklistStep, freelancerChecklist } from '../../../core/onboarding/start-checklist';
+import { StartChecklistComponent } from '../../../shared/components/start-checklist/start-checklist';
+import { ContractStatus } from '../../../core/models/application.model';
 
 @Component({
   selector: 'app-freelancer-dashboard',
   standalone: true,
-  imports: [AmountPipe, LocalDatePipe, CommonModule, RouterLink, MatCardModule, MatIconModule, MatButtonModule, MatProgressSpinnerModule, MatChipsModule, TranslateModule, BaseChartDirective, MatchScoreBadgeComponent, MatchReasonsComponent],
+  imports: [AmountPipe, LocalDatePipe, CommonModule, RouterLink, MatCardModule, MatIconModule, MatButtonModule, MatProgressSpinnerModule, MatChipsModule, TranslateModule, BaseChartDirective, MatchScoreBadgeComponent, MatchReasonsComponent, StartChecklistComponent],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })
@@ -36,6 +44,12 @@ export class FreelancerDashboardComponent implements OnInit {
   private readonly matchService = inject(MatchService);
   private readonly translate = inject(TranslateService);
   private readonly theme = inject(ThemeService);
+  private readonly profiles = inject(ProfileService);
+  private readonly selection = inject(SelectionService);
+  private readonly contracts = inject(ContractService);
+
+  /** null until the facts are loaded; hidden once every step is done. */
+  readonly checklist = signal<ChecklistStep[] | null>(null);
 
   readonly loading = signal(true);
   readonly applications = signal<Application[]>([]);
@@ -81,9 +95,27 @@ export class FreelancerDashboardComponent implements OnInit {
         error: () => this.loading.set(false)
       });
       this.loadRecommendations(userId);
+      this.loadChecklist(userId);
     } else {
       this.loading.set(false);
     }
+  }
+
+  private loadChecklist(userId: number): void {
+    forkJoin({
+      completion: this.profiles.completion(userId).pipe(catchError(() => of({ percent: 0, missing: [] }))),
+      dossiers: this.selection.myDossiers().pipe(catchError(() => of([]))),
+      membership: this.selection.loadMyMembership(userId),
+      contracts: this.contracts.getByFreelancer(userId).pipe(catchError(() => of([])))
+    }).subscribe(({ completion, dossiers, membership, contracts }) => {
+      const steps = freelancerChecklist({
+        portfolioPercent: completion.percent,
+        dossierSubmitted: dossiers.some(d => d.status !== 'BROUILLON'),
+        member: !!membership,
+        firstMission: contracts.some(c => c.status === ContractStatus.ACTIVE || c.status === ContractStatus.COMPLETED)
+      });
+      this.checklist.set(steps.every(s => s.state === 'done') ? null : steps);
+    });
   }
 
   private loadRecommendations(userId: number): void {

@@ -10,6 +10,10 @@
     </a>
   </div>
 
+  @if (checklist(); as steps) {
+    <app-start-checklist [steps]="steps" prefix="CHECKLIST.FREELANCER." />
+  }
+
   @if (loading()) {
     <div class="loading-center">
       <mat-spinner diameter="48"></mat-spinner>

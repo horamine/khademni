@@ -12,4 +12,6 @@ public interface InvitationRepository extends JpaRepository<Invitation, Long> {
     List<Invitation> findByFreelancerIdOrderByIdDesc(Long freelancerId);
 
     List<Invitation> findByClientIdAndFreelancerIdOrderByIdDesc(Long clientId, Long freelancerId);
+
+    List<Invitation> findByClientIdOrderByIdDesc(Long clientId);
 }

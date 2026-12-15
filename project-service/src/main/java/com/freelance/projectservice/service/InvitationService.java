@@ -95,9 +95,14 @@ public class InvitationService {
         return toDtos(invitationRepository.findByFreelancerIdOrderByIdDesc(freelancerId));
     }
 
-    /** The invitations a company sent to one freelancer (to know which projects are left). */
+    /**
+     * The invitations a company sent to one freelancer (to know which projects are left),
+     * or to everyone when no freelancer is given (its start checklist and dashboard).
+     */
     public List<InvitationDto> sentTo(Long clientId, Long freelancerId) {
-        return toDtos(invitationRepository.findByClientIdAndFreelancerIdOrderByIdDesc(clientId, freelancerId));
+        return toDtos(freelancerId == null
+                ? invitationRepository.findByClientIdOrderByIdDesc(clientId)
+                : invitationRepository.findByClientIdAndFreelancerIdOrderByIdDesc(clientId, freelancerId));
     }
 
     @Transactional

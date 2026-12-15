@@ -16,11 +16,20 @@ import { countByMonth, withDirection } from '../../../core/utils/chart-utils';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 import { BRAND, statusTone } from '../../../shared/utils/brand-colors';
+import { forkJoin, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { AuthService } from '../../../core/services/auth.service';
+import { InvitationService } from '../../../core/services/invitation.service';
+import { ContractService } from '../../../core/services/contract.service';
+import { ProgressService } from '../../../core/services/progress.service';
+import { ContractStatus } from '../../../core/models/application.model';
+import { ChecklistStep, clientChecklist, SHORTLIST_SEEN_KEY } from '../../../core/onboarding/start-checklist';
+import { StartChecklistComponent } from '../../../shared/components/start-checklist/start-checklist';
 
 @Component({
   selector: 'app-client-dashboard',
   standalone: true,
-  imports: [AmountPipe, LocalDatePipe, CommonModule, RouterLink, MatCardModule, MatIconModule, MatButtonModule, MatProgressSpinnerModule, TranslateModule, BaseChartDirective],
+  imports: [AmountPipe, LocalDatePipe, CommonModule, RouterLink, MatCardModule, MatIconModule, MatButtonModule, MatProgressSpinnerModule, TranslateModule, BaseChartDirective, StartChecklistComponent],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })
@@ -28,6 +37,13 @@ export class ClientDashboardComponent implements OnInit {
   private readonly projectService = inject(ProjectService);
   private readonly translate = inject(TranslateService);
   private readonly theme = inject(ThemeService);
+  private readonly auth = inject(AuthService);
+  private readonly invitations = inject(InvitationService);
+  private readonly contracts = inject(ContractService);
+  private readonly progress = inject(ProgressService);
+
+  /** null until the facts are loaded; hidden once every step is done. */
+  readonly checklist = signal<ChecklistStep[] | null>(null);
 
   readonly loading = signal(true);
   readonly projects = signal<Project[]>([]);
@@ -67,8 +83,28 @@ export class ClientDashboardComponent implements OnInit {
         this.recentProjects.set(projects.slice(0, 5));
         this.buildCharts();
         this.loading.set(false);
+        this.loadChecklist(projects);
       },
       error: () => this.loading.set(false)
+    });
+  }
+
+  private loadChecklist(projects: Project[]): void {
+    const clientId = this.auth.userId();
+    if (!clientId) return;
+    forkJoin({
+      seen: this.progress.load(),
+      invitations: this.invitations.sentByMe().pipe(catchError(() => of([]))),
+      contracts: this.contracts.getByClient(clientId).pipe(catchError(() => of([])))
+    }).subscribe(({ seen, invitations, contracts }) => {
+      const steps = clientChecklist({
+        hasProject: projects.length > 0,
+        firstProjectId: projects[0]?.id ?? null,
+        shortlistSeen: seen.has(SHORTLIST_SEEN_KEY),
+        hasInvitation: invitations.length > 0,
+        hasContract: contracts.some(c => c.status !== ContractStatus.CANCELLED && c.status !== ContractStatus.REJECTED)
+      });
+      this.checklist.set(steps.every(s => s.state === 'done') ? null : steps);
     });
   }
 

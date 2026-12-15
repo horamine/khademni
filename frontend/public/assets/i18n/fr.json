@@ -490,6 +490,7 @@
     "NOTIFICATION_NOT_FOUND": "Notification introuvable.",
     "REALISATION_NOT_FOUND": "Réalisation introuvable.",
     "REALISATION_LIMIT_REACHED": "Tu peux montrer 6 réalisations au maximum. Supprimes-en une pour en ajouter une autre.",
+    "PROGRESS_KEY_INVALID": "Cette étape du guide n'existe pas.",
     "FILE_REQUIRED": "Aucun fichier reçu. Choisis un fichier.",
     "FILE_NOT_FOUND": "Fichier introuvable.",
     "UPLOAD_TOO_LARGE": "Fichier trop volumineux.",
@@ -1114,6 +1115,56 @@
       "PENDING": "En attente",
       "ACCEPTED": "Acceptée",
       "DECLINED": "Refusée"
+    }
+  },
+  "CHECKLIST": {
+    "TITLE": "Pour bien démarrer",
+    "PROGRESS": "{{done}} sur {{total}}",
+    "LOCKED": "Se débloque après l'étape d'avant.",
+    "DONE": "Fait",
+    "FREELANCER": {
+      "PORTFOLIO": {
+        "TITLE": "Compléter ton portfolio",
+        "TEXT": "Atteins 80 % : ton profil devient public.",
+        "CTA": "Mon portfolio"
+      },
+      "DOSSIER": {
+        "TITLE": "Déposer ton dossier",
+        "TEXT": "Une preuve par critère du standard de ton métier.",
+        "CTA": "Mon dossier"
+      },
+      "FOLLOW": {
+        "TITLE": "Suivre ta candidature",
+        "TEXT": "Deux membres de ton métier examinent ton dossier.",
+        "CTA": "Voir où j'en suis"
+      },
+      "MISSION": {
+        "TITLE": "Décrocher ta première mission",
+        "TEXT": "Tu es membre : postule aux projets de ton métier.",
+        "CTA": "Parcourir les missions"
+      }
+    },
+    "CLIENT": {
+      "NEED": {
+        "TITLE": "Décrire votre besoin",
+        "TEXT": "Un projet, un métier, un budget en dinars.",
+        "CTA": "Publier un projet"
+      },
+      "SHORTLIST": {
+        "TITLE": "Voir la shortlist",
+        "TEXT": "Les membres les plus proches de votre projet.",
+        "CTA": "Voir la shortlist"
+      },
+      "INVITE": {
+        "TITLE": "Inviter un membre",
+        "TEXT": "Invitez celui ou celle qui vous convient.",
+        "CTA": "Trouver un freelance"
+      },
+      "CONTRACT": {
+        "TITLE": "Signer le contrat",
+        "TEXT": "Acceptez sa candidature, puis créez le contrat.",
+        "CTA": "Mes contrats"
+      }
     }
   }
 }
