@@ -1407,6 +1407,43 @@
       "SAVE": "Enregistrer",
       "PUBLISHED": "Ton escale est dans le fil.",
       "SAVED": "Ton escale est corrigée."
+    },
+    "PHARE": {
+      "LABEL": "Le mot du phare",
+      "RIVAGE": {
+        "S1": "Un portfolio n'est pas une vitrine : c'est la preuve que tu sais finir ce que tu commences.",
+        "S2": "Choisis une seule réalisation dont tu es fier, et raconte-la jusqu'au bout.",
+        "S3": "Le phare ne regarde pas d'où tu viens. Il regarde ce que tu montres.",
+        "S4": "Une capture vaut mieux qu'une promesse. Ajoute celle de ton dernier travail.",
+        "S5": "Prends ton temps sur le rivage : le standard se prépare, il ne s'improvise pas.",
+        "ACTION": "Continuer mon portfolio"
+      },
+      "PHARE": {
+        "S1": "Ton dossier est entre les mains de deux membres de ton métier. Ils le lisent avec attention.",
+        "S2": "Pendant l'examen, rien de plus à faire. Lis les escales de ceux qui sont passés avant toi.",
+        "S3": "Quelle que soit la réponse, elle viendra avec des mots précis sur chaque critère.",
+        "S4": "Attendre fait partie du voyage. Le phare prend le temps de bien regarder.",
+        "S5": "Ce que tu as déposé parle pour toi. Laisse-le parler.",
+        "ACTION": "Suivre mon dossier"
+      },
+      "ILE": {
+        "S1": "Tu as passé le phare. La prochaine île t'attend peut-être parmi les missions ouvertes.",
+        "S2": "Une mission bien faite se raconte. Quand tu en termines une, pense à ton escale.",
+        "S3": "Ceux qui arrivent après toi lisent tes escales. Écris pour eux.",
+        "S4": "Réponds aux invitations, même quand c'est non : une entreprise s'en souvient.",
+        "S5": "Ta carte ouvre des portes. Ce que tu fais derrière, c'est toi qui le décides.",
+        "ACTION": "Voir les missions"
+      },
+      "ENTREPRISE": {
+        "S1": "Une demande claire attire des réponses claires. Relisez votre mission avant de choisir.",
+        "S2": "Chaque freelance ici a passé le standard de son métier. Jugez sur ses preuves.",
+        "S3": "Un message envoyé à temps évite bien des malentendus pendant une mission.",
+        "S4": "Quand une mission se termine, quelques mots honnêtes aident le freelance à grandir.",
+        "S5": "Derrière chaque candidature, quelqu'un a dit « khademni ». Prenez le temps de répondre.",
+        "ACTION_CONTRACT": "Suivre le contrat en cours",
+        "ACTION_PROJECT": "Voir ma mission ouverte",
+        "ACTION_PUBLISH": "Publier une mission"
+      }
     }
   }
 }

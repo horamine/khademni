@@ -2,14 +2,21 @@ import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } 
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslateModule } from '@ngx-translate/core';
+import { catchError, forkJoin, of } from 'rxjs';
 import { Escale, FeedItem } from '../../core/models/escale.model';
 import { Role } from '../../core/models/user.model';
 import { AuthService } from '../../core/services/auth.service';
 import { EscaleService } from '../../core/services/escale.service';
+import { ProjectService } from '../../core/services/project.service';
+import { ContractService } from '../../core/services/contract.service';
+import { ContractStatus } from '../../core/models/application.model';
+import { ProjectStatus } from '../../core/models/project.model';
 import { SelectionService } from '../../core/services/selection.service';
 import { ConfirmService } from '../../shared/components/confirm-dialog/confirm-dialog';
 import { EscaleStoryComponent } from '../../shared/components/escale-story/escale-story';
 import { EscaleComposerComponent } from './escale-composer';
+import { PhareWordComponent } from './phare/phare-word';
+import { CompanyContext, PhareStage, PhareWord, phareWord } from './phare/phare';
 
 /**
  * « Les escales », the feed of Khademni: stories of missions told by the members,
@@ -18,7 +25,7 @@ import { EscaleComposerComponent } from './escale-composer';
 @Component({
   selector: 'app-escales',
   standalone: true,
-  imports: [MatIconModule, MatProgressSpinnerModule, TranslateModule, EscaleStoryComponent, EscaleComposerComponent],
+  imports: [MatIconModule, MatProgressSpinnerModule, TranslateModule, EscaleStoryComponent, EscaleComposerComponent, PhareWordComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './escales.html',
   styleUrl: './escales.scss'
@@ -28,9 +35,13 @@ export class EscalesComponent implements OnInit {
   private readonly escales = inject(EscaleService);
   private readonly selection = inject(SelectionService);
   private readonly confirm = inject(ConfirmService);
+  private readonly projects = inject(ProjectService);
+  private readonly contracts = inject(ContractService);
 
   readonly items = signal<FeedItem[]>([]);
   readonly loading = signal(true);
+  /** « Le mot du phare », once the stage is known (never for an admin). */
+  readonly phare = signal<PhareWord | null>(null);
   /** The composer is open: a new escale (null) or the one being corrected. */
   readonly composing = signal<{ escale: Escale | null } | null>(null);
 
@@ -39,6 +50,36 @@ export class EscalesComponent implements OnInit {
 
   ngOnInit(): void {
     this.load();
+    this.loadPhare();
+  }
+
+  private loadPhare(): void {
+    this.escales.phare().subscribe({
+      next: ({ stage }) => {
+        if (!stage) return;
+        if (stage !== 'ENTREPRISE') {
+          this.setPhare(stage, null);
+          return;
+        }
+        // A company: its button points to its contract, else its open project, else a new mission
+        forkJoin({
+          projects: this.projects.getMyProjects().pipe(catchError(() => of([]))),
+          contracts: this.contracts.getMine().pipe(catchError(() => of([])))
+        }).subscribe(({ projects, contracts }) => {
+          const open = projects.filter(p => p.status === ProjectStatus.OPEN && p.id)
+            .sort((a, b) => (b.id ?? 0) - (a.id ?? 0))[0];
+          this.setPhare(stage, {
+            contractInProgress: contracts.some(c => c.status === ContractStatus.PENDING || c.status === ContractStatus.ACTIVE),
+            openProjectId: open?.id ?? null
+          });
+        });
+      },
+      error: () => undefined
+    });
+  }
+
+  private setPhare(stage: PhareStage, company: CompanyContext | null): void {
+    this.phare.set(phareWord(stage, new Date(), company));
   }
 
   load(): void {

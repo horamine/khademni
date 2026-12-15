@@ -2,7 +2,9 @@ package com.example.userservice.escale.controller;
 
 import com.example.userservice.escale.dto.EscaleView;
 import com.example.userservice.escale.dto.FeedPage;
+import com.example.userservice.escale.dto.PhareView;
 import com.example.userservice.escale.service.EscaleService;
+import com.example.userservice.escale.service.PhareService;
 import com.example.userservice.selection.service.SelectionUsers;
 import com.example.userservice.entity.User;
 import io.swagger.v3.oas.annotations.Operation;
@@ -25,12 +27,21 @@ import java.time.Duration;
 public class EscaleController {
 
     private final EscaleService escaleService;
+    private final PhareService phareService;
     private final SelectionUsers users;
 
     @Operation(summary = "Le fil (connecté)", description = "Les escales les plus récentes, par 5.")
     @GetMapping("/feed")
     public FeedPage feed(Authentication authentication) {
         return escaleService.feed(users.current(authentication));
+    }
+
+    @Operation(summary = "Étape du voyage pour le mot du phare (connecté)",
+            description = "RIVAGE (portfolio en cours), PHARE (dossier en examen), ILE (membre), ENTREPRISE ; "
+                    + "absente pour un admin.")
+    @GetMapping("/phare")
+    public PhareView phare(Authentication authentication) {
+        return phareService.phare(users.current(authentication));
     }
 
     @Operation(summary = "Raconter une escale (membre admis)",

@@ -5,6 +5,10 @@
     <p class="k-lead">{{ 'ESCALES.LEAD' | translate }}</p>
   </header>
 
+  @if (phare(); as word) {
+    <app-phare-word [word]="word" />
+  }
+
   @if (isMember()) {
     @if (composing(); as c) {
       <app-escale-composer [editing]="c.escale" (saved)="onSaved($event)" (cancelled)="composing.set(null)" />

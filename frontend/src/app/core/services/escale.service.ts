@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Escale, EscaleDraft, FeedPage } from '../models/escale.model';
+import { PhareStage } from '../../features/escales/phare/phare';
 
 /** The escales API of user-service (/api/escales). */
 @Injectable({ providedIn: 'root' })
@@ -20,6 +21,11 @@ export class EscaleService {
     let params = new HttpParams();
     if (before) params = params.set('before', before);
     return this.http.get<FeedPage>(`${this.url}/feed`, { params });
+  }
+
+  /** Stage of the journey of the signed-in user, for the word of the lighthouse (none for an admin). */
+  phare(): Observable<{ stage?: PhareStage }> {
+    return this.http.get<{ stage?: PhareStage }>(`${this.url}/phare`);
   }
 
   create(draft: EscaleDraft, image: File): Observable<Escale> {
