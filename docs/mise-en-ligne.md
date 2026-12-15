@@ -1,6 +1,7 @@
 # Mettre Khademni en ligne
 
-Le site tourne sur un serveur loué chez Hetzner, 24 h/24, même quand ton PC est éteint.
+Le site tourne sur un VPS OVHcloud (VPS-2 : 4 vCores, 8 Go), 24 h/24, même quand ton PC est éteint.
+En ligne depuis le 15/12/2026 sur https://khademni.net (domaine chez Cloudflare).
 
 ```
 Navigateur ──HTTPS──► Caddy (80/443) ──► frontend (nginx) ──► /api et /ws ──► gateway ──► services ──► PostgreSQL
@@ -10,7 +11,7 @@ Navigateur ──HTTPS──► Caddy (80/443) ──► frontend (nginx) ──
 ## Ce qu'il te faut
 
 - Un nom de domaine (ex. `khademni.tn` ou `khademni.com`), acheté chez un registrar.
-- Un compte Hetzner Cloud (carte bancaire), serveur x86 **2 vCPU / 4 Go** sous **Ubuntu 24.04** (quelques euros par mois).
+- Un VPS OVHcloud d'au moins **4 Go** sous **Ubuntu 24.04 ou plus récent**, facturé au mois sans engagement.
 
 ## 1. Créer ta clé SSH (une fois, sur ton PC)
 
@@ -26,17 +27,19 @@ Appuie sur Entrée à chaque question. Puis affiche la clé publique et copie to
 type $env:USERPROFILE\.ssh\id_ed25519.pub
 ```
 
-## 2. Créer le serveur chez Hetzner
+## 2. Commander le VPS chez OVHcloud
 
-1. Sur console.hetzner.com, crée un projet « Khademni », puis **Add server**.
-2. Emplacement : Allemagne ou Finlande. Image : **Ubuntu 24.04**.
-3. Type : **Shared vCPU, x86, 2 vCPU, 4 Go** (le moins cher avec 4 Go).
-4. **SSH keys** : colle la ligne copiée à l'étape 1.
-5. **Create & Buy now**, puis note l'adresse IPv4 du serveur.
+1. Sur ovhcloud.com/fr/vps, choisis un VPS d'au moins 4 Go (VPS-1 ou VPS-2), image **Ubuntu**.
+2. Localisation : Europe si disponible (plus rapide depuis la Tunisie), sinon la plus proche en stock.
+3. Clé SSH si proposée ; sinon OVH envoie un mot de passe pour l'utilisateur `ubuntu`.
+4. Pas d'option payante. Facturation **mensuelle sans engagement**.
+5. Note l'adresse IPv4 (e-mail OVH ou espace client, Bare Metal Cloud > Serveurs privés virtuels).
+
+À la première connexion, Ubuntu oblige à changer le mot de passe puis déconnecte : reconnecte-toi.
 
 ## 3. Brancher le domaine
 
-Chez ton registrar, dans la zone DNS du domaine, crée deux enregistrements **A** :
+Chez Cloudflare (DNS > Records), crée deux enregistrements **A** en **DNS only (nuage gris)**, sinon le certificat HTTPS peut échouer :
 
 | Nom | Type | Valeur |
 |---|---|---|
@@ -50,13 +53,13 @@ La prise en compte prend de quelques minutes à quelques heures.
 Dans PowerShell (remplace l'IP) :
 
 ```
-ssh root@12.34.56.78
+ssh ubuntu@12.34.56.78
 ```
 
-Puis, sur le serveur :
+Puis, sur le serveur (`sudo` devant `bash`, l'utilisateur OVH n'est pas root) :
 
 ```
-curl -fsSL https://raw.githubusercontent.com/horamine/khademni/main/deploy/installer.sh | bash
+curl -fsSL https://raw.githubusercontent.com/horamine/khademni/main/deploy/installer.sh | sudo bash
 ```
 
 Le script demande ton domaine et l'e-mail admin, génère tous les mots de passe et secrets,
@@ -68,15 +71,15 @@ Ouvre ensuite `https://ton-domaine` : le certificat HTTPS arrive tout seul en 1 
 ## Mettre à jour le site après un merge
 
 ```
-ssh root@12.34.56.78 /opt/khademni/deploy/mettre-a-jour.sh
+ssh -t ubuntu@12.34.56.78 sudo /opt/khademni/deploy/mettre-a-jour.sh
 ```
 
 ## En cas de souci
 
 ```
 cd /opt/khademni
-docker compose -f docker-compose.yml -f docker-compose.prod.yml ps        # état des services
-docker compose -f docker-compose.yml -f docker-compose.prod.yml logs -f caddy user-service   # journaux
+sudo docker compose -f docker-compose.yml -f docker-compose.prod.yml ps        # état des services
+sudo docker compose -f docker-compose.yml -f docker-compose.prod.yml logs -f caddy user-service   # journaux
 ```
 
 - **Le site ne s'ouvre pas en HTTPS** : le domaine ne pointe pas encore vers le serveur (étape 3), attends puis
@@ -93,5 +96,5 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml logs -f caddy us
 - Swagger désactivé en ligne.
 - Connexion au serveur par clé SSH uniquement.
 
-À prévoir ensuite : sauvegardes de la base (option *Backups* de Hetzner ou `pg_dump` régulier),
+À prévoir ensuite : sauvegardes de la base (sauvegarde hebdomadaire OVH incluse, plus un `pg_dump` régulier),
 et ne pas activer les données de démo en ligne.
