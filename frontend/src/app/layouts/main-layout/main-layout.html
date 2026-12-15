@@ -1,4 +1,8 @@
-@if (authService.isAuthenticated()) {
+@if (bare()) {
+  <!-- ═══════════ Accueil plateforme : la page dessine son propre en-tête ═══════════ -->
+  <router-outlet />
+  @if (authService.isAuthenticated()) { <app-guide-bubble /> }
+} @else if (authService.isAuthenticated()) {
   <!-- ═══════════ Espace connecté : barre latérale encre ═══════════ -->
   <mat-sidenav-container class="sidenav-container">
     <mat-sidenav

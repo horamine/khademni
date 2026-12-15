@@ -30,6 +30,9 @@ import { GuideService } from '../../core/services/guide.service';
 /** Phones: the sidebar becomes a drawer over the page. */
 export const MOBILE_QUERY = '(max-width: 767.98px)';
 
+/** Pages with their own header (see docs/design/khademni-plateforme.html). */
+export const BARE_PATHS = ['/accueil'];
+
 @Component({
   selector: 'app-main-layout',
   standalone: true,
@@ -71,6 +74,8 @@ export class MainLayout {
   readonly hasTour = computed(() => this.guide.hasTour(this.path()));
   /** Path of the page shown, without query nor fragment. */
   readonly path = signal(this.router.url.split(/[?#]/)[0]);
+  /** Pages that draw their own header (the platform home): no sidebar, no top bar, no footer. */
+  readonly bare = computed(() => BARE_PATHS.includes(this.path()));
   /** The banner is everywhere except on the portfolio page, which shows the same thing in full. */
   readonly showPortfolioBanner = computed(() =>
     this.authService.role() === Role.FREELANCER && this.path() !== '/freelancer/portfolio');
@@ -170,6 +175,7 @@ export class MainLayout {
 
   get clientNavItems() {
     return [
+      { labelKey: 'SIDEBAR.HOME', icon: 'home', route: '/accueil' },
       { labelKey: 'SIDEBAR.DASHBOARD', icon: 'dashboard', route: '/client/dashboard' },
       { labelKey: 'SIDEBAR.MY_PROJECTS', icon: 'folder', route: '/client/projects' },
       { labelKey: 'SIDEBAR.NEW_PROJECT', icon: 'add_circle', route: '/client/create-project' },
@@ -187,6 +193,7 @@ export class MainLayout {
 
   get freelancerNavItems() {
     return [
+      { labelKey: 'SIDEBAR.HOME', icon: 'home', route: '/accueil' },
       { labelKey: 'SIDEBAR.DASHBOARD', icon: 'dashboard', route: '/freelancer/dashboard' },
       { labelKey: 'SIDEBAR.SELECTION', icon: 'verified', route: '/freelancer/selection' },
       { labelKey: 'SIDEBAR.BROWSE_PROJECTS', icon: 'work', route: '/freelancer/projects' },

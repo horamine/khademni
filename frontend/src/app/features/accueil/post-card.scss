@@ -1,0 +1,103 @@
+:host { display: block; }
+
+.post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  scroll-margin-top: 90px;
+}
+
+.post-head { display: flex; gap: 12px; align-items: center; }
+.avatar-link { display: inline-flex; flex: none; }
+.who { min-width: 0; flex: 1; }
+.name {
+  font-weight: 600; font-size: 15px; color: var(--text); text-decoration: none;
+}
+a.name:hover { text-decoration: underline; }
+.meta {
+  font-size: 13px; color: var(--text-muted);
+  display: flex; flex-wrap: wrap; gap: 2px 10px;
+  span + span::before, span + time::before { content: '·'; margin-inline-end: 10px; }
+}
+
+.follow {
+  flex: none; background: none; cursor: pointer; text-decoration: none; font: inherit;
+  color: var(--primary); border: 1.5px solid var(--primary); border-radius: 999px;
+  padding: 6px 14px; font-weight: 600; font-size: 13px; white-space: nowrap;
+  &.on { background: var(--primary); color: var(--surface); }
+  &:disabled { opacity: 0.6; cursor: default; }
+}
+
+.more {
+  flex: none; display: inline-flex; background: none; border: 0; cursor: pointer;
+  color: var(--text-muted); padding: 4px; border-radius: 50%;
+  &:hover { background: var(--surface-2); }
+}
+
+.text { margin: 12px 0 0; font-size: 15px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+
+.actions {
+  display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center;
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+  font-size: 14px; color: var(--text-muted);
+}
+.action {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: 0; padding: 4px 0; font: inherit; color: inherit; cursor: pointer; text-decoration: none;
+  mat-icon { font-size: 18px; width: 18px; height: 18px; }
+  &:hover { color: var(--text); }
+  &.on { color: #C0392B; }
+  &.message { margin-inline-start: auto; color: var(--primary); font-weight: 600; }
+}
+
+.comments {
+  margin-top: 12px; display: flex; flex-direction: column; gap: 10px;
+}
+.older {
+  align-self: flex-start; background: none; border: 0; padding: 0; cursor: pointer; font: inherit;
+  font-size: 13px; color: var(--primary); font-weight: 600;
+}
+.comment { display: flex; gap: 8px; align-items: flex-start; }
+.bubble {
+  min-width: 0; flex: 1; background: var(--surface-2); border-radius: 12px; padding: 8px 12px;
+  p { margin: 2px 0 0; font-size: 14px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+}
+.comment-head {
+  display: flex; align-items: baseline; gap: 8px; font-size: 12px; color: var(--text-muted);
+}
+.comment-name { font-weight: 600; font-size: 13px; color: var(--text); }
+.comment-delete {
+  margin-inline-start: auto; background: none; border: 0; cursor: pointer; color: var(--text-muted);
+  display: inline-flex; padding: 0;
+  mat-icon { font-size: 16px; width: 16px; height: 16px; }
+}
+
+.comment-form {
+  display: flex; gap: 8px;
+  input {
+    flex: 1; min-width: 0; font: inherit; font-size: 14px; color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; outline: none;
+    &:focus { border-color: var(--primary); }
+  }
+  button {
+    border: 0; border-radius: 999px; padding: 0 16px; cursor: pointer; font: inherit; font-weight: 600; font-size: 13px;
+    background: var(--k-encre); color: var(--k-creme);
+    &:disabled { opacity: 0.5; cursor: default; }
+  }
+}
+
+@media (max-width: 600px) {
+  .post { padding: 14px; }
+  .actions { gap: 6px 16px; }
+}
+
+// Phone: the name and the menu stay on the first line, « + Suivre » goes under the name
+@media (max-width: 480px) {
+  .post { padding: 16px; }
+  .post-head { flex-wrap: wrap; row-gap: 8px; }
+  .who { flex: 1 1 0; }
+  .more { order: 2; }
+  .follow { order: 3; margin-inline-start: 54px; padding: 4px 12px; }
+  .post-head::after { content: ""; order: 2; flex-basis: 100%; }
+}

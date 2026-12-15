@@ -51,7 +51,7 @@ export class LoginComponent {
       next: () => {
         this.loading.set(false);
         this.notify.success('TOAST.LOGIN_SUCCESS');
-        this.router.navigate([this.authService.getDashboardRoute()]);
+        this.router.navigate([this.authService.getHomeRoute()]);
       },
       error: (err) => {
         this.loading.set(false);

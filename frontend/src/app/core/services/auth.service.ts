@@ -56,6 +56,13 @@ export class AuthService {
     return '/';
   }
 
+  /** Where a signed-in person lands: the platform home (feed, offers, missions); the admin keeps its dashboard. */
+  getHomeRoute(): string {
+    const r = this.role();
+    if (r === Role.FREELANCER || r === Role.CLIENT) return '/accueil';
+    return this.getDashboardRoute();
+  }
+
   private saveToStorage(auth: AuthResponse): void {
     localStorage.setItem('auth', JSON.stringify(auth));
   }
