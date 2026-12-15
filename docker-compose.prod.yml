@@ -15,7 +15,10 @@ x-java: &java
 services:
   postgres:
     restart: unless-stopped
-    ports: !reset []
+    # Joignable seulement depuis le serveur lui-même (127.0.0.1), jamais depuis Internet.
+    # Pour la consulter depuis ton PC : tunnel SSH (voir docs/mise-en-ligne.md).
+    ports: !override
+      - "127.0.0.1:5432:5432"
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant dans .env}
 

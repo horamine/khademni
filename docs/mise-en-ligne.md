@@ -71,6 +71,40 @@ Ouvre ensuite `https://ton-domaine` : le certificat HTTPS arrive tout seul en 1 
 ssh root@12.34.56.78 /opt/khademni/deploy/mettre-a-jour.sh
 ```
 
+## Voir la base de données en direct
+
+La base n'est pas ouverte sur Internet. On passe par un **tunnel SSH** : ton PC parle au serveur par SSH,
+et le serveur transmet à PostgreSQL.
+
+```
+Ton PC (IntelliJ / DBeaver) ──► localhost:5433 ══ tunnel SSH ══► serveur ──► PostgreSQL :5432
+```
+
+1. Récupère le mot de passe de la base (une fois) :
+
+   ```
+   ssh -t ubuntu@12.34.56.78 "sudo grep POSTGRES_PASSWORD /opt/khademni/.env"
+   ```
+
+2. Ouvre le tunnel (laisse cette fenêtre PowerShell ouverte tant que tu consultes) :
+
+   ```
+   ssh -N -L 5433:127.0.0.1:5432 ubuntu@12.34.56.78
+   ```
+
+3. Dans IntelliJ (Database > + > Data Source > PostgreSQL) ou DBeaver :
+   hôte `localhost`, port `5433`, utilisateur `postgres`, mot de passe de l'étape 1,
+   bases `user_db` (comptes, profils, sélection) et `project_db` (projets, contrats, messages).
+
+Pour une requête rapide sans logiciel :
+
+```
+ssh -t ubuntu@12.34.56.78 "sudo docker exec -it khademni-postgres psql -U postgres -d user_db"
+```
+
+Consulte en lecture : une modification à la main peut casser l'application. Pour corriger des données,
+passe par l'interface admin ou fais d'abord une sauvegarde.
+
 ## En cas de souci
 
 ```
