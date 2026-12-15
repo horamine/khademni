@@ -35,6 +35,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/auth/register/register').then((m) => m.RegisterComponent)
       },
+      // « À propos »: the problem, the answer and how it works, readable without an account
+      {
+        path: 'a-propos',
+        loadComponent: () =>
+          import('./features/about/about').then((m) => m.AboutComponent)
+      },
       // The standard of each métier and the promotion in progress, readable without an account
       {
         path: 'standard',

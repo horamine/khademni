@@ -13,7 +13,10 @@
     "COMPANIES": "Entreprises",
     "APPLY": "Candidater",
     "MENU": "Menu",
-    "CLOSE_MENU": "Fermer le menu"
+    "CLOSE_MENU": "Fermer le menu",
+    "ABOUT": "À propos",
+    "FOOTER": "Pied de page",
+    "FOOTER_NOTE": "Khademni, la sélection des jeunes talents tunisiens."
   },
   "SIDEBAR": {
     "DASHBOARD": "Tableau de bord",
@@ -1297,5 +1300,69 @@
       "CONTRACT": "créer le contrat",
       "SIGNATURE": "la signature du freelance"
     }
+  },
+  "ABOUT": {
+    "KICKER": "À propos",
+    "TITLE": "« Khademni » veut dire « embauche-moi ».",
+    "LEAD": "C'est ce que chaque jeune diplômé dit aux entreprises. Ici, quelqu'un répond.",
+    "PROBLEM_TITLE": "Le problème",
+    "PROBLEM": {
+      "YOUTH": {
+        "TITLE": "Des jeunes compétents, mais invisibles",
+        "TEXT": "Tu as le diplôme et le niveau. Sans réseau, ton CV se perd dans la pile."
+      },
+      "COMPANIES": {
+        "TITLE": "Des entreprises qui ne savent pas à qui faire confiance",
+        "TEXT": "Un CV ne dit pas si le travail sera bien fait. Vous recrutez à l'aveugle."
+      },
+      "PLATFORMS": {
+        "TITLE": "Des plateformes étrangères",
+        "TEXT": "Payées en dollars, ouvertes à tous, sans sélection : le bon travail se noie dans le nombre."
+      }
+    },
+    "ANSWER_TITLE": "Notre réponse",
+    "ANSWER": {
+      "STANDARD": {
+        "TITLE": "Un standard public par métier",
+        "TEXT": "Ce qu'on attend d'un développeur, d'un designer, d'un monteur : écrit noir sur blanc, lisible par tous."
+      },
+      "PEERS": {
+        "TITLE": "Une sélection par des pairs",
+        "TEXT": "Deux membres de ton métier examinent ton dossier, critère par critère, et te disent ce qui manque."
+      },
+      "DINARS": {
+        "TITLE": "Des missions en dinars",
+        "TEXT": "Des entreprises d'ici, des budgets en dinars, des membres déjà sélectionnés."
+      },
+      "CARD": {
+        "TITLE": "Une carte de membre",
+        "TEXT": "Admis·e, tu reçois ta carte numérotée : la preuve que ton travail a passé le standard."
+      }
+    },
+    "SEE_STANDARD": "Lire le standard",
+    "HOW_TITLE": "Comment ça marche",
+    "HOW": {
+      "STEP1": {
+        "TITLE": "Tu montres ton travail",
+        "TEXT": "Tu complètes ton portfolio et tu déposes ton dossier : une preuve par critère du standard.",
+        "NOTE": "le bateau, c'est toi",
+        "ALT": "Gravure : le bateau est encore au rivage, le phare éclaire la route"
+      },
+      "STEP2": {
+        "TITLE": "Tes pairs l'examinent",
+        "TEXT": "Deux membres de ton métier lisent ton dossier. Admis·e, ou un retour précis pour la prochaine promotion.",
+        "NOTE": "le phare, c'est le standard",
+        "ALT": "Gravure : le bateau passe le phare, à mi-chemin de l'île"
+      },
+      "STEP3": {
+        "TITLE": "Les entreprises t'invitent",
+        "TEXT": "Elles publient leurs projets, voient la shortlist des membres et invitent celui ou celle qui convient.",
+        "NOTE": "l'île à la porte bleue : ta première mission",
+        "ALT": "Gravure : le bateau arrive à l'île, devant la maison à porte bleue"
+      }
+    },
+    "CTA_TITLE": "On commence ?",
+    "CTA_FREELANCER": "Yalla, je candidate",
+    "CTA_COMPANY": "Je recrute"
   }
 }

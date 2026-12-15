@@ -1,0 +1,58 @@
+<article class="about">
+  <header class="intro">
+    <p class="kicker">{{ 'ABOUT.KICKER' | translate }}</p>
+    <h1 class="title">{{ 'ABOUT.TITLE' | translate }}</h1>
+    <p class="lead">{{ 'ABOUT.LEAD' | translate }}</p>
+  </header>
+
+  <section class="block" aria-labelledby="about-problem">
+    <h2 id="about-problem" class="section-title">{{ 'ABOUT.PROBLEM_TITLE' | translate }}</h2>
+    <ul class="cards">
+      @for (p of problems; track p.key) {
+        <li class="card" [attr.data-problem]="p.key">
+          <mat-icon aria-hidden="true">{{ p.icon }}</mat-icon>
+          <h3>{{ 'ABOUT.PROBLEM.' + p.key + '.TITLE' | translate }}</h3>
+          <p>{{ 'ABOUT.PROBLEM.' + p.key + '.TEXT' | translate }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="block answer" aria-labelledby="about-answer">
+    <h2 id="about-answer" class="section-title">{{ 'ABOUT.ANSWER_TITLE' | translate }}</h2>
+    <ul class="cards four">
+      @for (a of answers; track a.key) {
+        <li class="card" [attr.data-answer]="a.key">
+          <mat-icon aria-hidden="true">{{ a.icon }}</mat-icon>
+          <h3>{{ 'ABOUT.ANSWER.' + a.key + '.TITLE' | translate }}</h3>
+          <p>{{ 'ABOUT.ANSWER.' + a.key + '.TEXT' | translate }}</p>
+        </li>
+      }
+    </ul>
+    <a class="k-btn k-btn-outline k-btn-sm" routerLink="/standard">{{ 'ABOUT.SEE_STANDARD' | translate }}</a>
+  </section>
+
+  <section class="block" aria-labelledby="about-how">
+    <h2 id="about-how" class="section-title">{{ 'ABOUT.HOW_TITLE' | translate }}</h2>
+    <ol class="steps">
+      @for (s of steps; track s.key; let i = $index) {
+        <li class="step">
+          <figure>
+            <img [src]="'assets/illustrations/' + s.img" width="320" height="280" [alt]="'ABOUT.HOW.' + s.key + '.ALT' | translate" loading="lazy" />
+            <figcaption class="k-hand">{{ 'ABOUT.HOW.' + s.key + '.NOTE' | translate }}</figcaption>
+          </figure>
+          <h3><span class="n">{{ i + 1 }}</span>{{ 'ABOUT.HOW.' + s.key + '.TITLE' | translate }}</h3>
+          <p>{{ 'ABOUT.HOW.' + s.key + '.TEXT' | translate }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section class="cta" aria-labelledby="about-cta">
+    <h2 id="about-cta">{{ 'ABOUT.CTA_TITLE' | translate }}</h2>
+    <div class="cta-actions">
+      <a class="k-btn k-btn-primary" routerLink="/register">{{ 'ABOUT.CTA_FREELANCER' | translate }}</a>
+      <a class="k-btn k-btn-safran" routerLink="/register" [queryParams]="{ role: 'CLIENT' }">{{ 'ABOUT.CTA_COMPANY' | translate }}</a>
+    </div>
+  </section>
+</article>
