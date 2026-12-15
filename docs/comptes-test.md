@@ -28,3 +28,15 @@ Créés par Claude Code pendant les parcours Playwright ou en SQL. Leur mot de p
 | Yasmine Trabelsi (n° 31) | `yasmine.e2e@khademni.test` | Membre admise (KH-2026-0036) |
 | Karim Ben Salah (n° 32) | `karim.e2e@khademni.test` | Dossier « Pas encore » |
 | Ines, Mehdi, Yasmine | `*.mxhoy7fm@khademni.test` | Comptes de tests plus anciens |
+
+## Comptes des parcours guidés (branche guide-et-portfolio)
+
+Créés le 15/12/2026 par la vérification Playwright du guide en bulles, mot de passe `Test@12345`.
+Guides déjà vus (mémorisés côté serveur), portfolios vides.
+
+| Rôle | Langue | E-mail |
+|---|---|---|
+| Freelance (Nour Guide) | FR | `guide.fr.freelance.mxp2dq9r@khademni.test` |
+| Entreprise (Atelier Guide) | FR | `guide.fr.entreprise.mxp2dq9r@khademni.test` |
+| Freelance (Nour Guide) | AR | `guide.ar.freelance.mxp2dq9r@khademni.test` |
+| Entreprise (Atelier Guide) | AR | `guide.ar.entreprise.mxp2dq9r@khademni.test` |
