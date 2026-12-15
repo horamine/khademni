@@ -38,7 +38,8 @@
     "ADMIN_SELECTION": "الانتقاء",
     "MY_INVITATIONS": "دعواتي",
     "MY_PORTFOLIO": "ملف أعمالي",
-    "HOME": "الرئيسية"
+    "HOME": "الرئيسية",
+    "LIVE": "مباشر"
   },
   "ROLES": {
     "FREELANCER": "مستقلّ",
@@ -598,7 +599,8 @@
     "OFFER_NOT_FOUND": "هذا العرض لم يعد موجودًا.",
     "OFFER_NOT_YOURS": "هذا العرض ليس لك.",
     "OFFER_LIMIT_REACHED": "5 عروض كحدّ أقصى: احذف عرضًا لتقترح عرضًا آخر.",
-    "OFFER_TITLE_INVALID": "يبدأ عنوان العرض بـ « أنا »: « أنا أصمّم… »، « أنا أكتب… »."
+    "OFFER_TITLE_INVALID": "يبدأ عنوان العرض بـ « أنا »: « أنا أصمّم… »، « أنا أكتب… ».",
+    "PERIOD_INVALID": "فترة غير صالحة: اختر 7 أيام أو 30 يومًا أو 6 أشهر."
   },
   "COMMON": {
     "SAVE": "حفظ",
@@ -1465,5 +1467,86 @@
       "EMPTY": "لا محادثة بعد.",
       "ALL": "كلّ الرسائل"
     }
+  },
+  "LIVE": {
+    "TITLE": "خدمني مباشرة",
+    "LOADING": "جارٍ تحميل الأرقام…",
+    "UPDATED_AT": "آخر تحديث {{time}} · يُحدَّث كل 30 ثانية",
+    "LOAD_FAILED": "تعذّر تحميل الأرقام.",
+    "RETRY": "إعادة المحاولة",
+    "PROJECTS_UNAVAILABLE": "أرقام المشاريع والعقود غير متاحة مؤقتًا: البقية محدّثة.",
+    "PERIOD_LABEL": "الفترة",
+    "PERIOD": {
+      "7J": "7 أيام",
+      "30J": "30 يومًا",
+      "6M": "6 أشهر"
+    },
+    "TILES": "أرقام اللحظة",
+    "CONNECTED": "المتّصلون الآن",
+    "CONNECTED_SUB": "تحديث مباشر",
+    "UNAVAILABLE": "غير متاح حاليًا",
+    "SIGNUPS_TODAY": "المسجّلون اليوم",
+    "SIGNUPS_TODAY_SUB": "{{freelances}} مستقلّ، {{companies}} مؤسسة",
+    "MEMBERS": "الأعضاء المقبولون",
+    "MEMBERS_SUB": "بمن فيهم المؤسّسون",
+    "DOSSIERS": "ملفّات للتقييم",
+    "DOSSIERS_SUB": "منها {{count}} منذ أكثر من 48 ساعة",
+    "OPEN_PROJECTS": "مشاريع مفتوحة",
+    "OPEN_PROJECTS_SUB": "مفتوحة للترشّحات",
+    "CONTRACTS": "عقود جارية",
+    "CONTRACTS_SUB": "دفع تجريبي",
+    "SIGNUPS_TITLE": "التسجيلات يوميًا",
+    "SIGNUPS_SUB": {
+      "7J": "المستقلّون والمؤسسات، يومًا بيوم، على 7 أيام.",
+      "30J": "المستقلّون والمؤسسات، يومًا بيوم، على 30 يومًا.",
+      "6M": "المستقلّون والمؤسسات، يومًا بيوم، على 6 أشهر."
+    },
+    "SIGNUPS_ARIA": "التسجيلات يوميًا على {{days}} يومًا: المستقلّون والمؤسسات",
+    "DAY": "اليوم",
+    "FREELANCES": "المستقلّون",
+    "COMPANIES": "المؤسسات",
+    "ACTIVITY": "النشاط الأخير",
+    "LIVE": "مباشر",
+    "NO_ACTIVITY": "لا نشاط بعد.",
+    "SOMEONE": "شخص ما",
+    "JUST_NOW": "الآن",
+    "EVENT": {
+      "SIGNUP_FREELANCER": "سجّل كمستقلّ",
+      "SIGNUP_COMPANY": "سجّل مؤسسته",
+      "DOSSIER_DEPOSITED": "أودع ملفّه ({{detail}})",
+      "MEMBER_ADMITTED": "قُبل عضوًا ({{detail}})",
+      "POST_REPORTED": "أبلغ عن منشور",
+      "PROJECT_PUBLISHED": "نشر مهمّة: {{detail}}",
+      "CONTRACT_PROPOSED": "اقترح عقدًا: {{detail}}"
+    },
+    "FUNNEL_TITLE": "مسار الانتقاء",
+    "FUNNEL_SUB": "المستقلّون المسجّلون خلال الفترة، وإلى أين وصل كلّ منهم.",
+    "FUNNEL": {
+      "SIGNED_UP": "مستقلّون مسجّلون",
+      "STARTED": "ملفّ قيد الإعداد",
+      "DEPOSITED": "ملفّ مودَع",
+      "ADMITTED": "مقبولون"
+    },
+    "OF_PREVIOUS": "{{percent}}٪ من المرحلة السابقة",
+    "TRADES_TITLE": "المشاريع المنشورة حسب المهنة",
+    "TRADES_SUB": "المهمّات المنشورة خلال الفترة.",
+    "TRADE_TOOLTIP": "{{name}}: {{count}} مشروع",
+    "NO_TRADE": "بلا مهنة",
+    "OTHER_TRADES": "مهن أخرى",
+    "NO_PROJECT": "لم تُنشر أيّ مهمّة خلال الفترة.",
+    "TODO": "للمعالجة",
+    "NOTHING_TODO": "لا شيء للمعالجة حاليًا.",
+    "ALERT_DOSSIERS": "للمتابعة: {{count}} ملفّ في الانتظار منذ أكثر من 48 ساعة",
+    "ALERT_DOSSIERS_TEXT": "المهلة الموعودة للمترشّحين هي 48 ساعة.",
+    "ASSIGN_EXAMINERS": "تعيين المقيّمين",
+    "ALERT_EXAMS": "تنبيه: {{count}} تقييم لم يُسلَّم",
+    "ALERT_EXAMS_TEXT": "{{names}}: تقييم مفتوح منذ أكثر من 48 ساعة.",
+    "OPEN_DOSSIER": "عرض الملفّ",
+    "ALERT_POSTS": "تنبيه: {{count}} منشور مُبلَّغ عنه",
+    "REPORTED_BY": "من {{author}} · {{count}} بلاغ",
+    "KEEP_POST": "إبقاء",
+    "CONFIRM_DELETE_POST": "حذف هذا المنشور من آخر الأخبار؟",
+    "POST_KEPT": "تمّ إبقاء المنشور ورفع البلاغات.",
+    "POST_DELETED": "تمّ حذف المنشور."
   }
 }

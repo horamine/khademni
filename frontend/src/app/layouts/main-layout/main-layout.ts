@@ -209,6 +209,7 @@ export class MainLayout {
 
   get adminNavItems() {
     return [
+      { labelKey: 'SIDEBAR.LIVE', icon: 'insights', route: '/admin/tableau-de-bord' },
       { labelKey: 'SIDEBAR.DASHBOARD', icon: 'dashboard', route: '/admin/dashboard' },
       { labelKey: 'SIDEBAR.USERS', icon: 'manage_accounts', route: '/admin/users' },
       { labelKey: 'SIDEBAR.PROJECTS', icon: 'folder', route: '/admin/projects' },
