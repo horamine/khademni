@@ -54,7 +54,8 @@ class FoundingMembersTest {
 
         Membership m = membershipRepository.findByUserId(existing.getId()).orElseThrow();
         assertThat(m.isFounder()).isTrue();
-        assertThat(m.getMemberNumber()).matches("KH-F-\\d{4,}");
+        assertThat(m.getMemberSeq()).isNotNull();
+        assertThat(m.getMemberNumber()).matches("KH-\\d{4}-\\d{4,}");
         assertThat(m.getTradeId()).isNull();
         mockMvc.perform(get("/api/selection/members/" + existing.getId()))
                 .andExpect(status().isOk())

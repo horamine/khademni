@@ -1,114 +1,146 @@
 <div class="platform">
-  <!-- ═══════════ En-tête blanc : logo, recherche, Missions, messages, notifications, langue, avatar ═══════════ -->
-  <header class="top">
-    <div class="top-inner">
-      <a routerLink="/accueil" class="logo" dir="ltr" aria-label="Khademni">khademni<span>.</span></a>
+  <!-- ═══════════ Le rivage : l'en-tête et le hero sont posés sur le ciel de la gravure ═══════════ -->
+  <div class="rivage">
+    <kh-scene-rivage />
 
-      <form role="search" class="search" (ngSubmit)="search()">
-        <label class="sr-only" for="platform-search">{{ 'PLATFORM.SEARCH_LABEL' | translate }}</label>
-        <input id="platform-search" name="q" dir="auto" [(ngModel)]="searchText"
-          [placeholder]="'PLATFORM.SEARCH_PLACEHOLDER' | translate" autocomplete="off" />
-        <button type="submit" [attr.aria-label]="'PLATFORM.SEARCH' | translate">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-        </button>
-      </form>
+    <header class="top">
+      <div class="top-inner">
+        <a routerLink="/accueil" class="logo" dir="ltr" aria-label="Khademni">khademni<span>.</span></a>
 
-      <nav class="top-nav" [attr.aria-label]="'NAV.MAIN' | translate">
-        <a [routerLink]="missionsRoute()" class="text-link missions-link">{{ 'PLATFORM.MISSIONS' | translate }}</a>
-        @if (signedIn()) {
-          <a routerLink="/messages" class="icon-link"
-            [attr.aria-label]="'PLATFORM.MESSAGES_UNREAD' | translate: { count: messaging.unreadTotal() }">
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="k-flip-rtl"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-            @if (messaging.unreadTotal() > 0) {
-              <span class="badge" aria-hidden="true">{{ messaging.unreadTotal() > 99 ? '99+' : messaging.unreadTotal() }}</span>
-            }
+        <form role="search" class="search" (ngSubmit)="search()">
+          <label class="sr-only" for="platform-search">{{ 'PLATFORM.SEARCH_LABEL' | translate }}</label>
+          <input id="platform-search" name="q" dir="auto" [(ngModel)]="searchText"
+            [placeholder]="'PLATFORM.SEARCH_PLACEHOLDER' | translate" autocomplete="off" />
+          <button type="submit" [attr.aria-label]="'PLATFORM.SEARCH' | translate">
+            <kh-icone nom="search" [taille]="20" />
+          </button>
+        </form>
+
+        <nav class="top-nav" [attr.aria-label]="'NAV.MAIN' | translate">
+          <a [routerLink]="missionsRoute()" class="text-link missions-link">
+            <kh-icone nom="island" [taille]="20" />{{ 'PLATFORM.MISSIONS' | translate }}
           </a>
-          <app-notification-bell class="bell" />
-        }
-        <button type="button" class="text-link lang" (click)="theme.toggleLang()"
-          [attr.lang]="theme.lang() === 'fr' ? 'ar' : 'fr'">{{ 'COMMON.OTHER_LANGUAGE' | translate }}</button>
-        @if (signedIn()) {
-          <button type="button" class="avatar" [matMenuTriggerFor]="userMenu"
-            [attr.aria-label]="'PLATFORM.ACCOUNT_MENU' | translate">{{ initials() }}</button>
-          <mat-menu #userMenu="matMenu" xPosition="before">
-            <div class="menu-name" dir="auto">{{ auth.currentUser()?.name }}</div>
-            <a mat-menu-item [routerLink]="auth.getDashboardRoute()"><mat-icon>dashboard</mat-icon>{{ 'NAV.DASHBOARD' | translate }}</a>
-            @if (isFreelancer()) {
-              <a mat-menu-item routerLink="/freelancer/portfolio"><mat-icon>collections</mat-icon>{{ 'SIDEBAR.MY_PORTFOLIO' | translate }}</a>
-            }
-            <button mat-menu-item type="button" (click)="theme.toggleTheme()">
-              <mat-icon>{{ theme.theme() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
-              {{ (theme.theme() === 'dark' ? 'COMMON.LIGHT_MODE' : 'COMMON.DARK_MODE') | translate }}
-            </button>
-            <mat-divider />
-            <button mat-menu-item type="button" (click)="logout()"><mat-icon class="k-flip-rtl">logout</mat-icon>{{ 'NAV.LOGOUT' | translate }}</button>
-          </mat-menu>
-        } @else {
-          <a routerLink="/login" class="text-link">{{ 'NAV.LOGIN' | translate }}</a>
-          <a routerLink="/register" class="join-btn">{{ 'PLATFORM.JOIN' | translate }}</a>
+          @if (signedIn()) {
+            <a routerLink="/messages" class="icon-link"
+              [attr.aria-label]="'PLATFORM.MESSAGES_UNREAD' | translate: { count: messaging.unreadTotal() }">
+              <kh-icone nom="message" [taille]="24" />
+              @if (messaging.unreadTotal() > 0) {
+                <span class="badge" aria-hidden="true">{{ messaging.unreadTotal() > 99 ? '99+' : messaging.unreadTotal() }}</span>
+              }
+            </a>
+            <app-notification-bell class="bell" [gravee]="true" />
+          }
+          <button type="button" class="text-link lang" (click)="theme.toggleLang()"
+            [attr.lang]="theme.lang() === 'fr' ? 'ar' : 'fr'">{{ 'COMMON.OTHER_LANGUAGE' | translate }}</button>
+          @if (signedIn()) {
+            <button type="button" class="avatar" [matMenuTriggerFor]="userMenu"
+              [attr.aria-label]="'PLATFORM.ACCOUNT_MENU' | translate">{{ initials() }}</button>
+            <mat-menu #userMenu="matMenu" xPosition="before">
+              <div class="menu-name" dir="auto">{{ auth.currentUser()?.name }}</div>
+              <a mat-menu-item [routerLink]="auth.getDashboardRoute()"><mat-icon>dashboard</mat-icon>{{ 'NAV.DASHBOARD' | translate }}</a>
+              @if (isFreelancer()) {
+                <a mat-menu-item routerLink="/freelancer/portfolio"><mat-icon>collections</mat-icon>{{ 'SIDEBAR.MY_PORTFOLIO' | translate }}</a>
+              }
+              <button mat-menu-item type="button" (click)="theme.toggleTheme()">
+                <mat-icon>{{ theme.theme() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+                {{ (theme.theme() === 'dark' ? 'COMMON.LIGHT_MODE' : 'COMMON.DARK_MODE') | translate }}
+              </button>
+              <mat-divider />
+              <button mat-menu-item type="button" (click)="logout()"><mat-icon class="k-flip-rtl">logout</mat-icon>{{ 'NAV.LOGOUT' | translate }}</button>
+            </mat-menu>
+          } @else {
+            <a routerLink="/login" class="text-link">{{ 'NAV.LOGIN' | translate }}</a>
+            <a routerLink="/register" class="join-btn">{{ 'PLATFORM.JOIN' | translate }}</a>
+          }
+        </nav>
+      </div>
+
+      <!-- Barre des métiers : soulignement safran sous le métier actif -->
+      <nav class="trades" [attr.aria-label]="'PLATFORM.TRADES' | translate">
+        <button type="button" [class.active]="!activeTrade()" [attr.aria-current]="!activeTrade() ? 'true' : null"
+          (click)="selectTrade(null)">{{ 'PLATFORM.ALL' | translate }}</button>
+        @for (t of trades(); track t.id) {
+          <button type="button" [class.active]="activeTrade() === t.code"
+            [attr.aria-current]="activeTrade() === t.code ? 'true' : null"
+            (click)="selectTrade(t.code)">{{ t | localized:'name' }}</button>
         }
       </nav>
-    </div>
+    </header>
 
-    <!-- Barre des métiers : soulignement safran sous le métier actif -->
-    <nav class="trades" [attr.aria-label]="'PLATFORM.TRADES' | translate">
-      <button type="button" [class.active]="!activeTrade()" [attr.aria-current]="!activeTrade() ? 'true' : null"
-        (click)="selectTrade(null)">{{ 'PLATFORM.ALL' | translate }}</button>
-      @for (t of trades(); track t.id) {
-        <button type="button" [class.active]="activeTrade() === t.code"
-          [attr.aria-current]="activeTrade() === t.code ? 'true' : null"
-          (click)="selectTrade(t.code)">{{ t | localized:'name' }}</button>
-      }
-    </nav>
-  </header>
-
-  <!-- ═══════════ Bannière encre ═══════════ -->
-  <section class="wrap banner-wrap">
-    <div class="banner">
-      <div class="banner-text">
-        <h1 class="banner-title">
-          <span class="latin" dir="ltr">Khademni<span class="dot">.</span></span>
-          <span class="arabic" lang="ar">خدمني</span>
-        </h1>
-        <p>{{ 'PLATFORM.BANNER_TEXT' | translate }}</p>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-title">
+        <h1 id="hero-title" dir="ltr">Khademni<span class="dot">.</span></h1>
+        <span class="arabic" lang="ar" aria-hidden="true">خدمني</span>
       </div>
-      @if (isClient()) {
-        <a routerLink="/client/create-project" class="publish-btn">{{ 'PLATFORM.PUBLISH_MISSION' | translate }}</a>
-      } @else if (!signedIn()) {
-        <a routerLink="/register" class="publish-btn">{{ 'PLATFORM.JOIN' | translate }}</a>
-      }
-    </div>
-  </section>
-
-  <!-- ═══════════ Offres des membres ═══════════ -->
-  <section class="wrap offers-section" id="offres" aria-labelledby="offers-title">
-    <div class="section-head">
-      <h2 id="offers-title">{{ 'PLATFORM.OFFERS_TITLE' | translate }}</h2>
-      @if (offersRoute()) {
-        <a [routerLink]="offersRoute()" class="see-all">{{ 'PLATFORM.SEE_ALL' | translate }}</a>
-      }
-    </div>
-    @if (query()) {
-      <p class="filter-note">
-        {{ 'PLATFORM.RESULTS_FOR' | translate: { q: query() } }}
-        <button type="button" (click)="searchText = ''; search()">{{ 'PLATFORM.CLEAR_SEARCH' | translate }}</button>
-      </p>
-    }
-    <div class="offers">
-      @for (o of offers(); track o.id) {
-        <app-offer-card [offer]="o" [signedIn]="signedIn()" (contact)="contact($event)" />
-      } @empty {
-        @if (offersLoaded()) {
-          <p class="empty-card">{{ ((query() || activeTrade()) ? 'PLATFORM.NO_OFFER_FOUND' : 'PLATFORM.NO_OFFER') | translate }}</p>
+      <p class="hero-text">{{ 'RECIT.HERO_TEXT' | translate }}</p>
+      <p class="salut" dir="auto">
+        @if (firstName()) {
+          {{ 'RECIT.WELCOME_BACK' | translate: { name: firstName() } }}
+        } @else {
+          {{ 'RECIT.WELCOME' | translate }}
         }
+      </p>
+      <div class="hero-actions">
+        @if (isClient()) {
+          <a routerLink="/client/create-project" class="btn btn-ink"><kh-icone nom="island" [taille]="18" />{{ 'PLATFORM.PUBLISH_MISSION' | translate }}</a>
+        }
+        @if (isFreelancer()) {
+          <a href="#carte" class="btn btn-ink" (click)="seeCard($event)"><kh-icone nom="card" [taille]="18" />{{ 'RECIT.SEE_CARD' | translate }}</a>
+        }
+        @if (!signedIn()) {
+          <a routerLink="/register" class="btn btn-ink"><kh-icone nom="card" [taille]="18" />{{ 'RECIT.OPEN_MY_CARD' | translate }}</a>
+          <a href="#carte" class="btn btn-line" (click)="seeCard($event)">{{ 'RECIT.SEE_CARD' | translate }}</a>
+        }
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════════ Les offres posées sur la mer ═══════════ -->
+  <section class="mer" id="offres" aria-labelledby="offers-title">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div class="chapter">
+          <kh-motif nom="phare" class="sur-mer" />
+          <div>
+            <div class="kicker">{{ 'RECIT.OFFERS_KICKER' | translate }}</div>
+            <h2 id="offers-title">{{ 'PLATFORM.OFFERS_TITLE' | translate }}</h2>
+          </div>
+        </div>
+        @if (offersRoute()) {
+          <a [routerLink]="offersRoute()" class="see-all">{{ 'PLATFORM.SEE_ALL' | translate }}</a>
+        }
+      </div>
+      @if (query()) {
+        <p class="filter-note">
+          {{ 'PLATFORM.RESULTS_FOR' | translate: { q: query() } }}
+          <button type="button" (click)="searchText = ''; search()">{{ 'PLATFORM.CLEAR_SEARCH' | translate }}</button>
+        </p>
       }
+      <div class="offers">
+        @for (o of offers(); track o.id) {
+          <app-offer-card [offer]="o" [signedIn]="signedIn()" (contact)="contact($event)" />
+        } @empty {
+          @if (offersLoaded()) {
+            <p class="empty-card">{{ ((query() || activeTrade()) ? 'PLATFORM.NO_OFFER_FOUND' : 'PLATFORM.NO_OFFER') | translate }}</p>
+          }
+        }
+      </div>
     </div>
   </section>
 
+  <kh-vague />
+
+  <!-- ═══════════ La traversée ═══════════ -->
   <div class="wrap columns">
-    <!-- ═══════════ Fil d'actualité ═══════════ -->
     <section class="feed" aria-labelledby="feed-title">
-      <h2 id="feed-title">{{ 'PLATFORM.FEED.TITLE' | translate }}</h2>
+      <div class="chapter">
+        <kh-motif nom="bateau" />
+        <div>
+          <div class="kicker">{{ 'RECIT.FEED_KICKER' | translate }}</div>
+          <h2 id="feed-title">{{ 'PLATFORM.FEED.TITLE' | translate }}</h2>
+          <p class="subtitle">{{ 'RECIT.FEED_SUBTITLE' | translate }}</p>
+        </div>
+      </div>
 
       @if (signedIn()) {
         <form class="composer" (ngSubmit)="publish()">
@@ -116,9 +148,9 @@
           <label class="sr-only" for="composer-text">{{ 'PLATFORM.FEED.PLACEHOLDER' | translate }}</label>
           <textarea id="composer-text" name="draft" dir="auto" rows="1" [(ngModel)]="draft" [maxlength]="maxPost"
             [placeholder]="'PLATFORM.FEED.PLACEHOLDER' | translate"></textarea>
-          @if (draft.trim()) {
-            <button type="submit" [disabled]="publishing()">{{ 'PLATFORM.FEED.PUBLISH' | translate }}</button>
-          }
+          <button type="submit" [disabled]="!draft.trim() || publishing()">
+            <kh-icone nom="sail" [taille]="16" />{{ 'PLATFORM.FEED.PUBLISH' | translate }}
+          </button>
         </form>
       } @else {
         <div class="join-card">
@@ -146,8 +178,62 @@
       }
     </section>
 
-    <!-- ═══════════ Colonne droite ═══════════ -->
+    <!-- ═══════════ Colonne droite : la carte d'abord ═══════════ -->
     <aside class="side">
+      @if (carte(); as etat) {
+        <section class="carte-section" id="carte" tabindex="-1" aria-labelledby="carte-title">
+          <div class="kicker">{{ 'RECIT.CARD_KICKER' | translate }}</div>
+          <h2 id="carte-title">{{ 'RECIT.CARD_TITLE' | translate }}</h2>
+          <kh-carte-membre [etat]="etat" [membership]="membership() ?? null" [nom]="auth.currentUser()?.name ?? ''" />
+
+          @switch (etat) {
+            @case ('membre') {
+              <h3 class="opens-title">{{ 'RECIT.CARD_OPENS' | translate }}</h3>
+              <ul class="perks">
+                @for (perk of perks; track perk.key) {
+                  <li>
+                    <kh-icone [nom]="perk.icon" [taille]="26" />
+                    <div>
+                      <div class="perk-title">{{ 'RECIT.PERKS.' + perk.key + '.TITLE' | translate }}</div>
+                      <div class="perk-text">{{ 'RECIT.PERKS.' + perk.key + '.TEXT' | translate }}</div>
+                    </div>
+                  </li>
+                }
+              </ul>
+            }
+            @case ('candidat') {
+              @let c = candidacy();
+              @if (c.kind !== 'LOADING') {
+                <div class="dossier">
+                  <p class="muted">{{ 'PLATFORM.CANDIDACY.' + c.kind | translate }}</p>
+                  <div class="steps" role="img"
+                    [attr.aria-label]="'PLATFORM.CANDIDACY.PROGRESS' | translate: { done: c.done, total: 3 }">
+                    @for (i of [1, 2, 3]; track i) {
+                      <span [class.on]="i <= c.done"></span>
+                    }
+                  </div>
+                  <div class="step-names" aria-hidden="true">
+                    <span>{{ 'PLATFORM.CANDIDACY.STEP_DEPOSITED' | translate }}</span>
+                    <span>{{ 'PLATFORM.CANDIDACY.STEP_REVIEW' | translate }}</span>
+                    <span>{{ 'PLATFORM.CANDIDACY.STEP_DECISION' | translate }}</span>
+                  </div>
+                  @if (c.kind === 'NONE') {
+                    <a routerLink="/freelancer/selection" class="see-all block">{{ 'PLATFORM.CANDIDACY.START' | translate }}</a>
+                  } @else if (c.dossierId) {
+                    <a [routerLink]="['/freelancer/selection/dossiers', c.dossierId]" class="see-all block">
+                      {{ 'PLATFORM.CANDIDACY.OPEN' | translate }}</a>
+                  }
+                </div>
+              }
+            }
+            @default {
+              <p class="muted visitor-text">{{ 'RECIT.VISITOR_CARD_TEXT' | translate }}</p>
+              <a routerLink="/register" class="btn btn-ink"><kh-icone nom="card" [taille]="18" />{{ 'RECIT.OPEN_MY_CARD' | translate }}</a>
+            }
+          }
+        </section>
+      }
+
       <section class="card" aria-labelledby="missions-title">
         <div class="card-head">
           <h2 id="missions-title">{{ 'PLATFORM.OPEN_MISSIONS' | translate }}</h2>
@@ -190,49 +276,38 @@
               @if (signedIn()) {
                 <button type="button" class="icon-btn" (click)="contact(a.id)"
                   [attr.aria-label]="'PLATFORM.MESSAGE_TO' | translate: { name: a.name }">
-                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" class="k-flip-rtl"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  <kh-icone nom="message" [taille]="18" />
                 </button>
               }
-              <button type="button" class="follow-sm" (click)="follow(a)">{{ 'PLATFORM.FOLLOW_SHORT' | translate }}</button>
+              <button type="button" class="follow-sm" (click)="follow(a)">
+                <kh-icone nom="plus" [taille]="16" />{{ 'PLATFORM.FOLLOW_SHORT' | translate }}
+              </button>
             </div>
           }
         </section>
       }
-
-      @if (isFreelancer()) {
-        @let c = candidacy();
-        @if (c.kind !== 'LOADING') {
-          <section class="card" aria-labelledby="candidacy-title">
-            <h2 id="candidacy-title">{{ 'PLATFORM.CANDIDACY.TITLE' | translate }}</h2>
-            <p class="muted">
-              @if (c.kind === 'MEMBER') {
-                {{ 'PLATFORM.CANDIDACY.MEMBER' | translate: { number: membership()?.memberNumber ?? '' } }}
-              } @else {
-                {{ 'PLATFORM.CANDIDACY.' + c.kind | translate }}
-              }
-            </p>
-            <div class="steps" role="img"
-              [attr.aria-label]="'PLATFORM.CANDIDACY.PROGRESS' | translate: { done: c.done, total: 3 }">
-              @for (i of [1, 2, 3]; track i) {
-                <span [class.on]="i <= c.done"></span>
-              }
-            </div>
-            <div class="step-names" aria-hidden="true">
-              <span>{{ 'PLATFORM.CANDIDACY.STEP_DEPOSITED' | translate }}</span>
-              <span>{{ 'PLATFORM.CANDIDACY.STEP_REVIEW' | translate }}</span>
-              <span>{{ 'PLATFORM.CANDIDACY.STEP_DECISION' | translate }}</span>
-            </div>
-            @if (c.kind === 'NONE') {
-              <a routerLink="/freelancer/selection" class="see-all block">{{ 'PLATFORM.CANDIDACY.START' | translate }}</a>
-            } @else if (c.dossierId && c.kind !== 'MEMBER') {
-              <a [routerLink]="['/freelancer/selection/dossiers', c.dossierId]" class="see-all block">
-                {{ 'PLATFORM.CANDIDACY.OPEN' | translate }}</a>
-            }
-          </section>
-        }
-      }
     </aside>
   </div>
+
+  <!-- ═══════════ L'île ═══════════ -->
+  <section class="ile" aria-labelledby="ile-title">
+    <kh-scene-ile />
+    <div class="wrap ile-inner">
+      <div class="ile-head">
+        <div class="kicker big">{{ 'RECIT.ISLAND_KICKER' | translate }}</div>
+        <h2 id="ile-title">{{ 'RECIT.ISLAND_TITLE' | translate }}</h2>
+      </div>
+      <ol class="etapes" [attr.aria-label]="'RECIT.STEPS_LABEL' | translate">
+        @for (s of etapes; track s.key) {
+          <li>
+            <kh-icone [nom]="s.icon" [taille]="34" />
+            <span class="etape-title">{{ 'RECIT.STEPS.' + s.key + '.TITLE' | translate }}</span>
+            <span class="etape-text">{{ 'RECIT.STEPS.' + s.key + '.TEXT' | translate }}</span>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
 
   @if (signedIn()) {
     <app-messages-dock [startOpen]="wide()" />

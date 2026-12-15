@@ -20,7 +20,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.UUID;
 
 /**
  * Decision of the admin once both examiners have sent their review.
@@ -39,6 +38,7 @@ public class DecisionService {
     private final PromotionRepository promotionRepository;
     private final PromotionService promotionService;
     private final ReferralService referralService;
+    private final MemberNumbers memberNumbers;
     private final ApplicationEventPublisher events;
 
     @Transactional
@@ -83,16 +83,9 @@ public class DecisionService {
         membership.setDossierId(dossier.getId());
         membership.setFounder(false);
         membership.setAdmittedOn(today);
-        membership.setMemberNumber("TMP-" + UUID.randomUUID().toString().substring(0, 24));
-        membership = membershipRepository.saveAndFlush(membership);
-        membership.setMemberNumber(memberNumber(today.getYear(), membership.getId()));
+        memberNumbers.assign(membership);
         membership = membershipRepository.save(membership);
         referralService.issue(membership.getUserId());
         return membership;
-    }
-
-    /** KH-2027-0042: year of admission and a number that never repeats. */
-    static String memberNumber(int year, long id) {
-        return String.format("KH-%d-%04d", year, id);
     }
 }

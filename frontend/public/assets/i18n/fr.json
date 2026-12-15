@@ -1409,7 +1409,6 @@
     "COMPANY": "Entreprise",
     "MEMBER": "Membre",
     "MESSAGE_TO": "Envoyer un message à {{name}}",
-    "FOLLOW": "+ Suivre",
     "FOLLOWING": "Suivi",
     "FOLLOW_SHORT": "Suivre",
     "MEMBER_SINCE": "Membre depuis {{date}}",
@@ -1548,5 +1547,68 @@
     "CONFIRM_DELETE_POST": "Supprimer cette publication du fil ?",
     "POST_KEPT": "Publication gardée : les signalements sont levés.",
     "POST_DELETED": "Publication supprimée."
+  },
+  "GRAVURE": {
+    "RIVAGE": "Gravure : un bateau quitte le rivage, le phare de Khademni éclaire la route en pointillés vers une île où l'attend une maison à porte bleue",
+    "ILE": "Gravure : le bateau est arrivé à l'île, devant la maison à porte bleue"
+  },
+  "CARTE": {
+    "MEMBER_SINCE": "Membre depuis",
+    "PROMOTION": "Promotion {{name}}",
+    "FOUNDER": "Membre fondateur",
+    "WAITING": "Ta carte t'attend",
+    "OPEN_YOURS": "Ouvre ta carte Khademni",
+    "LABEL_MEMBER": "Carte de membre Khademni de {{name}}, numéro {{number}}, {{promotion}}, membre depuis {{date}}",
+    "LABEL_CANDIDATE": "Carte Khademni grisée : elle t'attend, le temps que ton dossier soit examiné",
+    "LABEL_VISITOR": "Carte Khademni vide : rejoins Khademni pour ouvrir la tienne"
+  },
+  "RECIT": {
+    "HERO_TEXT": "Tu montres ton travail, des membres du métier l'examinent, et la route s'ouvre vers tes premières missions. Payées en dinars.",
+    "WELCOME_BACK": "Bon retour à bord, {{name}}.",
+    "WELCOME": "Bienvenue à bord.",
+    "SEE_CARD": "Voir ma carte",
+    "OFFERS_KICKER": "Ils ont passé le phare",
+    "FEED_KICKER": "La traversée",
+    "FEED_SUBTITLE": "Ce que les membres et les entreprises construisent, en ce moment.",
+    "CARD_KICKER": "Ton compte",
+    "CARD_TITLE": "Ta carte Khademni",
+    "CARD_OPENS": "Ce que ta carte t'ouvre",
+    "PERKS": {
+      "RESERVED": {
+        "TITLE": "Les missions réservées aux membres",
+        "TEXT": "Les entreprises publient ici pour des talents déjà vérifiés."
+      },
+      "PROTECTED": {
+        "TITLE": "Ton paiement est protégé",
+        "TEXT": "L'argent est mis de côté avant le début, et versé à la livraison."
+      },
+      "REPUTATION": {
+        "TITLE": "Ta réputation te suit",
+        "TEXT": "Chaque mission livrée et chaque avis restent sur ta carte, comme un historique de compte."
+      },
+      "DIRECT": {
+        "TITLE": "Une ligne directe",
+        "TEXT": "Les entreprises peuvent te contacter, toi, sans intermédiaire."
+      }
+    },
+    "VISITOR_CARD_TEXT": "Dépose ton travail, deux membres du métier l'examinent, et ta carte s'ouvre.",
+    "OPEN_MY_CARD": "Ouvrir ma carte",
+    "ISLAND_KICKER": "L'île",
+    "ISLAND_TITLE": "Chaque mission livrée est une île atteinte.",
+    "STEPS_LABEL": "Les trois étapes vers ta carte",
+    "STEPS": {
+      "WORK": {
+        "TITLE": "Dépose ton travail",
+        "TEXT": "Tes meilleurs projets, pas un CV."
+      },
+      "REVIEW": {
+        "TITLE": "Deux membres l'examinent",
+        "TEXT": "Des gens du métier, avec un standard clair."
+      },
+      "CARD": {
+        "TITLE": "Ta carte est ouverte",
+        "TEXT": "Ton numéro de membre, ta promotion, et la route est libre."
+      }
+    }
   }
 }

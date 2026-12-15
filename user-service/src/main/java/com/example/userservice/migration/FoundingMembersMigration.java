@@ -4,6 +4,7 @@ import com.example.userservice.entity.Freelancer;
 import com.example.userservice.repository.FreelancerRepository;
 import com.example.userservice.selection.entity.Membership;
 import com.example.userservice.selection.repository.MembershipRepository;
+import com.example.userservice.selection.service.MemberNumbers;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
@@ -15,11 +16,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 /**
  * Selection, once: the freelancer accounts that existed before it become "founding" members
- * (number KH-F-0001...), so they keep applying to missions. Accounts created later go through
+ * (numbered like the others, in the order of their account creation), so they keep applying to missions. Accounts created later go through
  * the selection. Applied migrations are recorded in app_migrations.
  */
 @Slf4j
@@ -33,6 +33,7 @@ public class FoundingMembersMigration implements ApplicationRunner {
     private final JdbcTemplate jdbc;
     private final FreelancerRepository freelancerRepository;
     private final MembershipRepository membershipRepository;
+    private final MemberNumbers memberNumbers;
 
     @Override
     public void run(ApplicationArguments args) {
@@ -59,9 +60,7 @@ public class FoundingMembersMigration implements ApplicationRunner {
             m.setUserId(freelancer.getId());
             m.setFounder(true);
             m.setAdmittedOn(freelancer.getCreatedAt() != null ? freelancer.getCreatedAt().toLocalDate() : LocalDate.now());
-            m.setMemberNumber("TMP-" + UUID.randomUUID().toString().substring(0, 24));
-            m = membershipRepository.saveAndFlush(m);
-            m.setMemberNumber(String.format("KH-F-%04d", m.getId()));
+            memberNumbers.assign(m);
             membershipRepository.save(m);
             created++;
         }

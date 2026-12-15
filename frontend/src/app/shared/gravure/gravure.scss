@@ -1,0 +1,51 @@
+// Shared by the scenes: full width, no border, the paper of the page as sky.
+:host {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+// In Arabic the scene is mirrored; the text laid on it is HTML and stays readable.
+:host-context([dir='rtl']) svg {
+  transform: scaleX(-1);
+}
+
+.bateau {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: kh-roulis 7s ease-in-out infinite;
+}
+
+.route {
+  animation: kh-route 2.4s linear infinite;
+}
+
+.faisceau {
+  animation: kh-phare 5s ease-in-out infinite;
+}
+
+@keyframes kh-roulis {
+  0%, 100% { transform: rotate(-1.4deg) translateY(0); }
+  50% { transform: rotate(1.4deg) translateY(3px); }
+}
+
+@keyframes kh-route {
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes kh-phare {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bateau, .route, .faisceau { animation: none; }
+}

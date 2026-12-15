@@ -7,6 +7,7 @@ import { ThemeService } from '../../core/services/theme.service';
 import { FreelancerAvatarComponent } from '../../shared/components/freelancer-avatar/freelancer-avatar';
 import { AmountPipe } from '../../shared/pipes/amount.pipe';
 import { LocalizedPipe } from '../../shared/pipes/localized.pipe';
+import { IconeComponent } from '../../shared/gravure/icone';
 
 /** Background of the thumbnail when the member has no capture yet: one tone per métier. */
 const TONES = ['#2340A8', '#8A4B2A', '#0E1530', '#4C6B3C', '#9A5B12', '#1E2A55'];
@@ -18,7 +19,7 @@ const TONES = ['#2340A8', '#8A4B2A', '#0E1530', '#4C6B3C', '#9A5B12', '#1E2A55']
 @Component({
   selector: 'app-offer-card',
   standalone: true,
-  imports: [RouterLink, TranslateModule, FreelancerAvatarComponent, AmountPipe, LocalizedPipe],
+  imports: [RouterLink, TranslateModule, FreelancerAvatarComponent, AmountPipe, LocalizedPipe, IconeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let o = offer();
@@ -41,7 +42,7 @@ const TONES = ['#2340A8', '#8A4B2A', '#0E1530', '#4C6B3C', '#9A5B12', '#1E2A55']
           <app-freelancer-avatar [name]="o.freelancer.name" [photoUrl]="o.freelancer.photoUrl ?? null" [size]="26"
             style="--avatar-radius: 50%" />
           <a dir="auto" class="name" [routerLink]="['/freelancers', o.freelancer.id]">{{ o.freelancer.name }}</a>
-          <span class="level">{{ 'PLATFORM.LEVEL.' + o.level | translate }}</span>
+          <span class="level"><kh-icone nom="seal" [taille]="16" />{{ 'PLATFORM.LEVEL.' + o.level | translate }}</span>
         </div>
         <a dir="auto" class="title" [routerLink]="['/freelancers', o.freelancer.id]">{{ o.title }}</a>
         <div class="rating">
@@ -59,7 +60,9 @@ const TONES = ['#2340A8', '#8A4B2A', '#0E1530', '#4C6B3C', '#9A5B12', '#1E2A55']
           @if (o.mine) {
             <span class="mine">{{ 'PLATFORM.YOUR_OFFER' | translate }}</span>
           } @else if (signedIn()) {
-            <button type="button" class="contact" (click)="contact.emit(o.freelancer.id)">{{ 'PLATFORM.CONTACT' | translate }}</button>
+            <button type="button" class="contact" (click)="contact.emit(o.freelancer.id)">
+              <kh-icone nom="message" [taille]="16" />{{ 'PLATFORM.CONTACT' | translate }}
+            </button>
           } @else {
             <a class="contact" routerLink="/register">{{ 'PLATFORM.JOIN' | translate }}</a>
           }
@@ -79,8 +82,8 @@ const TONES = ['#2340A8', '#8A4B2A', '#0E1530', '#4C6B3C', '#9A5B12', '#1E2A55']
     .who { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .name { font-size: 13px; font-weight: 600; color: var(--text); text-decoration: none;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .level { margin-inline-start: auto; flex: none; padding: 3px 9px; border-radius: 999px;
-      background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); font-size: 12px; font-weight: 600; }
+    .level { margin-inline-start: auto; flex: none; display: inline-flex; align-items: center; gap: 4px;
+      color: var(--primary); font-size: 12px; font-weight: 600; }
     .title { color: var(--text); text-decoration: none; font-size: 15px; line-height: 1.4; font-weight: 500; }
     .title:hover { text-decoration: underline; }
     .rating { font-size: 13px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
@@ -91,9 +94,10 @@ const TONES = ['#2340A8', '#8A4B2A', '#0E1530', '#4C6B3C', '#9A5B12', '#1E2A55']
       display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .price { font-size: 13px; color: var(--text-muted); }
     .price b { color: var(--text); font-size: 16px; }
-    .contact { background: none; border: 0; padding: 4px 0; font: inherit; cursor: pointer; text-decoration: none;
-      color: var(--primary); font-weight: 600; font-size: 13px; }
-    .contact:hover { text-decoration: underline; }
+    .contact { display: inline-flex; align-items: center; gap: 8px; background: none; font: inherit; cursor: pointer;
+      text-decoration: none; white-space: nowrap; color: var(--primary); border: 1.5px solid var(--primary);
+      border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: 13px; }
+    .contact:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); }
     .mine { font-size: 12px; color: var(--text-muted); }
   `]
 })

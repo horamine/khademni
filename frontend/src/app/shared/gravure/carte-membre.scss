@@ -1,0 +1,80 @@
+:host { display: block; }
+
+.carte {
+  position: relative;
+  aspect-ratio: 1.586;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #FAF6EF;
+  background: #0E1530;
+  box-shadow: 0 24px 40px -22px rgba(14, 21, 48, 0.65);
+  container-type: inline-size;
+}
+
+.gravure {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+:host-context([dir='rtl']) .gravure { transform: scaleX(-1); }
+
+.face {
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.haut { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.logo {
+  font-family: var(--font-logo, 'Unbounded', sans-serif);
+  font-weight: 800; font-size: 16px; letter-spacing: -0.05em;
+  span { color: #E8A320; }
+}
+.promo { font-size: 11px; letter-spacing: 0.04em; opacity: 0.85; text-align: end; }
+
+.puce {
+  margin-top: 14px; width: 36px; height: 27px; border-radius: 5px;
+  background: linear-gradient(135deg, #F2C14E, #E8A320 55%, #B97A0C);
+  box-shadow: inset 0 0 0 1px rgba(14, 21, 48, 0.35);
+}
+
+.numero {
+  margin-top: auto; font-size: 15px; letter-spacing: 0.14em; font-variant-numeric: tabular-nums;
+  &.vide { opacity: 0.55; }
+}
+
+.bas { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 6px; gap: 8px; min-width: 0; }
+.qui { min-width: 0; }
+.nom {
+  font-weight: 600; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.metier { font-size: 11px; opacity: 0.8; }
+.depuis { flex: none; text-align: end; font-size: 11px; opacity: 0.85; b { font-size: 12px; } }
+.attente { font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: -0.02em; }
+
+// Candidate: the card is there, greyed, until the admission
+.candidat {
+  .gravure { filter: grayscale(1) brightness(0.9); opacity: 0.7; }
+  .puce { filter: grayscale(1); opacity: 0.6; }
+  background: #3B3F4E;
+}
+
+// Visitor: an empty card, the outline of what Khademni opens
+.visiteur {
+  background: #2A3150;
+  .gravure { opacity: 0.35; filter: grayscale(0.6); }
+  .puce { opacity: 0.45; }
+}
+
+@container (max-width: 300px) {
+  .face { padding: 12px 14px; }
+  .numero { font-size: 13px; }
+  .puce { margin-top: 8px; }
+}

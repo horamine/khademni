@@ -1,7 +1,11 @@
 <button mat-icon-button class="bell-btn" [matMenuTriggerFor]="panel"
   [attr.aria-label]="'NOTIFICATIONS.OPEN' | translate: { count: notifications.unreadCount() }"
   [matTooltip]="'NOTIFICATIONS.TITLE' | translate">
-  <mat-icon>{{ notifications.unreadCount() > 0 ? 'notifications_active' : 'notifications_none' }}</mat-icon>
+  @if (gravee()) {
+    <kh-icone nom="bell" [taille]="24" />
+  } @else {
+    <mat-icon>{{ notifications.unreadCount() > 0 ? 'notifications_active' : 'notifications_none' }}</mat-icon>
+  }
   @if (notifications.unreadCount() > 0) {
     <span class="bell-count" aria-hidden="true">{{ notifications.unreadCount() > 99 ? '99+' : notifications.unreadCount() }}</span>
   }

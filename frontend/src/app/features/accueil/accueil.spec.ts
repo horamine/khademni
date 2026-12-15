@@ -2,7 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
+import { TranslateService, provideTranslateService } from '@ngx-translate/core';
+import fr from '../../../../public/assets/i18n/fr.json';
 import { provideToastr } from 'ngx-toastr';
 import { AccueilComponent } from './accueil';
 import { candidacyStep } from './candidacy';
@@ -32,6 +33,12 @@ const offer: Offer = {
   id: 1, title: 'Je crée ton site vitrine bilingue', priceFrom: 4800, trade: null, freelancer: yasmine,
   level: 'CONFIRMED', ratingAverage: 4.9, ratingCount: 23, imageUrl: null, createdAt: '2026-12-01T10:00:00', mine: false
 };
+
+/** Name of the first engraved icon inside an element. */
+function icon(root: HTMLElement, selector?: string): string | null {
+  const host = (selector ? root.querySelector(selector) : root)?.querySelector('kh-icone') as HTMLElement | null;
+  return host?.dataset['nom'] ?? null;
+}
 
 function providers() {
   return [provideHttpClient(), provideHttpClientTesting(), provideRouter([]), provideTranslateService(), provideToastr()];
@@ -89,6 +96,12 @@ describe('OfferCardComponent', () => {
     expect(contacted).toBe(3);
   });
 
+  it('draws the level with the engraved seal and « Contacter » with the engraved message', () => {
+    const { el } = render(true);
+    expect(icon(el, '.level')).toBe('seal');
+    expect(icon(el, '.contact')).toBe('message');
+  });
+
   it('offers to join Khademni to a visitor instead of contacting', () => {
     const { el } = render(false);
     expect(el.querySelector('button')).toBeNull();
@@ -121,6 +134,14 @@ describe('PostCardComponent', () => {
     http.expectOne(r => r.method === 'PUT' && r.url === `${api}/api/feed/7/like`).flush({ liked: true });
   });
 
+  it('uses the engraved icons for the actions of a post and « Suivre »', () => {
+    const { el } = render(true);
+    const actions = [...el.querySelectorAll('.actions .action')].map(a => icon(a as HTMLElement));
+    expect(actions).toEqual(['heart', 'comment', 'sail', 'message']);
+    expect(icon(el, 'button.follow')).toBe('plus');
+    expect(el.querySelector('.actions mat-icon')).toBeNull();
+  });
+
   it('sends a visitor to the sign-up instead of liking, following or writing', () => {
     const { el } = render(false);
     expect(el.querySelector('.actions button[aria-pressed]')).toBeNull();
@@ -145,5 +166,65 @@ describe('AccueilComponent', () => {
     expect(el.querySelector('.composer')).toBeNull();
     expect(el.querySelector('.join-card')).not.toBeNull();
     expect(el.querySelector('app-messages-dock')).toBeNull();
+  });
+
+  /** The page as a freelancer, the membership answered by the server (null: not a member yet). */
+  function asFreelancer(membership: Membership | null) {
+    localStorage.setItem('auth', JSON.stringify({
+      token: 't', userId: 7, email: 'salma@example.test', role: Role.FREELANCER, name: 'Salma Ben Ali'
+    }));
+    TestBed.configureTestingModule({ imports: [AccueilComponent], providers: providers() });
+    const t = TestBed.inject(TranslateService);
+    t.setTranslation('fr', fr);
+    t.use('fr');
+    const fixture = TestBed.createComponent(AccueilComponent);
+    fixture.detectChanges();
+    const http = TestBed.inject(HttpTestingController);
+    const call = http.expectOne(r => r.url.endsWith('/api/selection/members/7'));
+    if (membership) call.flush(membership); else call.flush({}, { status: 404, statusText: 'Not Found' });
+    http.match(r => r.url.includes('/dossiers')).forEach(r => r.flush([]));
+    fixture.detectChanges();
+    return fixture.nativeElement as HTMLElement;
+  }
+
+  it('tells the voyage: the shore, the offers on the sea, the wave, the crossing, the island', () => {
+    TestBed.configureTestingModule({ imports: [AccueilComponent], providers: providers() });
+    const fixture = TestBed.createComponent(AccueilComponent);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const order = [...el.querySelectorAll('kh-scene-rivage, .mer, kh-vague, .feed, kh-scene-ile')].map(e =>
+      e.tagName.toLowerCase().startsWith('kh-') ? e.tagName.toLowerCase() : e.className.split(' ')[0]);
+    expect(order).toEqual(['kh-scene-rivage', 'mer', 'kh-vague', 'feed', 'kh-scene-ile']);
+    expect(el.querySelectorAll('.etapes li').length).toBe(3);
+    // The header sits on the sky of the gravure, inside the shore
+    expect(el.querySelector('.rivage > .top')).not.toBeNull();
+  });
+
+  it('shows a visitor an empty card to open, with a way to sign up', () => {
+    TestBed.configureTestingModule({ imports: [AccueilComponent], providers: providers() });
+    const fixture = TestBed.createComponent(AccueilComponent);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('#carte kh-carte-membre .carte.visiteur')).not.toBeNull();
+    expect(el.querySelector('#carte a[href="/register"]')).not.toBeNull();
+  });
+
+  it('puts the open card first in the right column of a member, with what it opens', () => {
+    const el = asFreelancer({
+      userId: 7, memberNumber: 'KH-2026-0058', founder: false, admittedOn: '2026-12-04',
+      promotion: { id: 2, name: 'Djerba' }
+    });
+    expect(el.querySelector('.side')!.firstElementChild!.id).toBe('carte');
+    expect(el.querySelector('#carte .carte.membre')).not.toBeNull();
+    expect(el.querySelector('#carte')!.textContent).toContain('KH 2026 · 0058');
+    expect(el.querySelectorAll('.perks li').length).toBe(4);
+    expect(el.querySelector('.salut')!.textContent!.trim()).toBe('Bon retour à bord, Salma.');
+  });
+
+  it('greys the card of a candidate and shows the progress of the dossier', () => {
+    const el = asFreelancer(null);
+    expect(el.querySelector('#carte .carte.candidat')).not.toBeNull();
+    expect(el.querySelector('#carte .steps')).not.toBeNull();
+    expect(el.querySelector('.perks')).toBeNull();
   });
 });

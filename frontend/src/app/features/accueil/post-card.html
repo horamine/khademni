@@ -32,10 +32,11 @@
       @if (signedIn()) {
         <button type="button" class="follow" [class.on]="p.following" [disabled]="busy()" (click)="toggleFollow()"
           [attr.aria-pressed]="p.following">
-          {{ (p.following ? 'PLATFORM.FOLLOWING' : 'PLATFORM.FOLLOW') | translate }}
+          @if (!p.following) { <kh-icone nom="plus" [taille]="16" /> }
+          {{ (p.following ? 'PLATFORM.FOLLOWING' : 'PLATFORM.FOLLOW_SHORT') | translate }}
         </button>
       } @else {
-        <a class="follow" routerLink="/register">{{ 'PLATFORM.FOLLOW' | translate }}</a>
+        <a class="follow" routerLink="/register"><kh-icone nom="plus" [taille]="16" />{{ 'PLATFORM.FOLLOW_SHORT' | translate }}</a>
       }
     }
     @if (signedIn()) {
@@ -62,25 +63,27 @@
   <div class="actions">
     @if (signedIn()) {
       <button type="button" class="action" [class.on]="p.liked" (click)="toggleLike()" [attr.aria-pressed]="p.liked">
-        <mat-icon aria-hidden="true">{{ p.liked ? 'favorite' : 'favorite_border' }}</mat-icon>{{ 'PLATFORM.FEED.LIKE' | translate }}
+        <kh-icone nom="heart" [taille]="18" />{{ 'PLATFORM.FEED.LIKE' | translate }}
       </button>
       <button type="button" class="action" (click)="openComments()">
-        <mat-icon aria-hidden="true">chat_bubble_outline</mat-icon>{{ 'PLATFORM.FEED.COMMENT' | translate }}
+        <kh-icone nom="comment" [taille]="18" />{{ 'PLATFORM.FEED.COMMENT' | translate }}
       </button>
     } @else {
       <a class="action" routerLink="/register">
-        <mat-icon aria-hidden="true">favorite_border</mat-icon>{{ 'PLATFORM.FEED.LIKE' | translate }}
+        <kh-icone nom="heart" [taille]="18" />{{ 'PLATFORM.FEED.LIKE' | translate }}
       </a>
       <a class="action" routerLink="/register">
-        <mat-icon aria-hidden="true">chat_bubble_outline</mat-icon>{{ 'PLATFORM.FEED.COMMENT' | translate }}
+        <kh-icone nom="comment" [taille]="18" />{{ 'PLATFORM.FEED.COMMENT' | translate }}
       </a>
     }
     <button type="button" class="action" (click)="share()">
-      <mat-icon aria-hidden="true" class="k-flip-rtl">share</mat-icon>{{ 'PLATFORM.FEED.SHARE' | translate }}
+      <kh-icone nom="sail" [taille]="18" />{{ 'PLATFORM.FEED.SHARE' | translate }}
     </button>
     @if (!p.mine) {
       @if (signedIn()) {
-        <button type="button" class="action message" (click)="message.emit(p.author.id)">{{ 'PLATFORM.FEED.MESSAGE' | translate }}</button>
+        <button type="button" class="action message" (click)="message.emit(p.author.id)">
+          <kh-icone nom="message" [taille]="18" />{{ 'PLATFORM.FEED.MESSAGE' | translate }}
+        </button>
       } @else {
         <a class="action message" routerLink="/register">{{ 'PLATFORM.JOIN' | translate }}</a>
       }
