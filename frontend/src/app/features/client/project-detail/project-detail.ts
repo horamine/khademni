@@ -25,6 +25,8 @@ import { MatchReasonsComponent } from '../../../shared/components/match-reasons/
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 import { statusTone } from '../../../shared/utils/brand-colors';
+import { ProgressService } from '../../../core/services/progress.service';
+import { SHORTLIST_SEEN_KEY } from '../../../core/onboarding/start-checklist';
 
 export type ApplicationSort = 'score' | 'date';
 
@@ -56,6 +58,7 @@ export class ClientProjectDetailComponent implements OnInit {
   private readonly matchService = inject(MatchService);
   private readonly notify = inject(NotifyService);
   private readonly confirm = inject(ConfirmService);
+  private readonly progress = inject(ProgressService);
   private readonly dialog = inject(MatDialog);
 
   readonly loading = signal(true);
@@ -97,7 +100,11 @@ export class ClientProjectDetailComponent implements OnInit {
 
   private loadRecommendedFreelancers(projectId: number): void {
     this.matchService.getRecommendedFreelancers(projectId, 5).subscribe({
-      next: (recs) => this.recommendedFreelancers.set(recs),
+      next: (recs) => {
+        this.recommendedFreelancers.set(recs);
+        // The start checklist of the company: the shortlist has been seen
+        if (recs.length > 0) this.progress.mark(SHORTLIST_SEEN_KEY);
+      },
       error: () => {}
     });
   }
@@ -113,7 +120,7 @@ export class ClientProjectDetailComponent implements OnInit {
       next: () => {
         this.applications.update(apps => apps.map(a => a.id === app.id ? { ...a, status: ApplicationStatus.ACCEPTED } : a));
         this.processingId.set(null);
-        this.notify.success('TOAST.APPLICATION_ACCEPTED');
+        this.notify.next('NEXT.DONE.ACCEPTED', 'NEXT.STEP.CONTRACT');
         this.projectService.updateStatus(this.project()!.id!, ProjectStatus.IN_PROGRESS).subscribe({
           next: (updated) => this.project.set(updated)
         });
@@ -156,7 +163,7 @@ export class ClientProjectDetailComponent implements OnInit {
           endDate: result.endDate,
           payment: result.payment
         }).subscribe({
-          next: () => this.notify.success('TOAST.CONTRACT_CREATED'),
+          next: () => this.notify.next('NEXT.DONE.CONTRACT', 'NEXT.STEP.SIGNATURE'),
           error: () => {} // message shown by errorInterceptor
         });
       }

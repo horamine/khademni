@@ -6,7 +6,7 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../../core/services/auth.service';
 import { NotifyService } from '../../../core/services/notify.service';
 import { environment } from '../../../../environments/environment';
-import { checkFile, FreelancerProfileComponent } from './profile';
+import { checkFile, FreelancerProfileComponent, portfolioNextStep } from './profile';
 
 const MB = 1024 * 1024;
 const file = (type: string, size: number) => {
@@ -49,7 +49,7 @@ describe('FreelancerProfileComponent: the city', () => {
       imports: [FreelancerProfileComponent],
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([]), provideTranslateService(),
         { provide: AuthService, useValue: { userId: () => 31 } },
-        { provide: NotifyService, useValue: { success: () => undefined, error: () => undefined } }]
+        { provide: NotifyService, useValue: { success: () => undefined, error: () => undefined, next: () => undefined } }]
     });
     const fixture = TestBed.createComponent(FreelancerProfileComponent);
     fixture.detectChanges();
@@ -86,5 +86,18 @@ describe('FreelancerProfileComponent: the city', () => {
     (document.querySelector('mat-option') as HTMLElement).click();
     (el.querySelector('form.main-form button[type=submit]') as HTMLElement).click();
     expect(http.expectOne(r => r.method === 'PUT').request.body.city).toBeNull();
+  });
+});
+
+describe('After saving the portfolio: the next step', () => {
+  const at = (percent: number, missing: string[]) => ({ percent, missing, threshold: 80, publicProfile: percent >= 80 });
+
+  it('under 80 %, the first thing missing', () => {
+    expect(portfolioNextStep(at(60, ['PHOTO', 'CV']), false)).toEqual({ key: 'NEXT.STEP.ADD', item: 'PHOTO' });
+  });
+
+  it('from 80 %, the dossier; once a member, the missions', () => {
+    expect(portfolioNextStep(at(80, ['CV', 'LINKS']), false)).toEqual({ key: 'NEXT.STEP.DOSSIER' });
+    expect(portfolioNextStep(at(100, []), true)).toEqual({ key: 'NEXT.STEP.MISSIONS' });
   });
 });

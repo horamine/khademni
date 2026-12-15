@@ -132,6 +132,12 @@ class InvitationFlowTest {
                         .header(HttpHeaders.AUTHORIZATION, bearer(company, "CLIENT")))
                 .andExpect(jsonPath("$[0].status").value("ACCEPTED"))
                 .andExpect(jsonPath("$[0].applicationId").value(applications.get(0).getId()));
+        // ...and, without a freelancer, everything it sent (its start checklist)
+        mockMvc.perform(get("/api/invitations/sent")
+                        .header(HttpHeaders.AUTHORIZATION, bearer(company, "CLIENT")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].freelancerId").value(member));
     }
 
     @Test

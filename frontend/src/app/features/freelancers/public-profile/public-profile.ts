@@ -18,6 +18,9 @@ import { AvailabilityPillComponent } from '../../../shared/components/availabili
 import { MemberCardComponent } from '../../../shared/components/member-card/member-card';
 import { MemberCardDownloadComponent } from '../../../shared/components/member-card/member-card-download';
 import { openInviteDialog } from '../../../shared/components/invite-dialog/invite-dialog';
+import { RealisationStoryComponent } from '../../../shared/components/realisation-story/realisation-story';
+import { PresentationVideoComponent } from '../../../shared/components/presentation-video/presentation-video';
+import { HttpErrorResponse } from '@angular/common/http';
 
 /** Public profile of a freelancer (/freelancers/:id), seen by companies and by the freelancer. */
 @Component({
@@ -26,7 +29,7 @@ import { openInviteDialog } from '../../../shared/components/invite-dialog/invit
   imports: [
     RouterLink, MatIconModule, MatProgressSpinnerModule, TranslateModule,
     AmountPipe, LocalDatePipe, RatingStarsComponent, FreelancerAvatarComponent, AvailabilityPillComponent,
-    MemberCardComponent, MemberCardDownloadComponent
+    MemberCardComponent, MemberCardDownloadComponent, RealisationStoryComponent, PresentationVideoComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './public-profile.html',
@@ -42,6 +45,8 @@ export class PublicProfileComponent implements OnInit {
 
   readonly loading = signal(true);
   readonly notFound = signal(false);
+  /** The portfolio is under 80 %: the profile is not public yet (visitors without an account). */
+  readonly notPublic = signal(false);
   readonly downloading = signal(false);
   readonly profile = signal<FreelancerProfile | null>(null);
   readonly realisations = signal<Realisation[]>([]);
@@ -63,7 +68,7 @@ export class PublicProfileComponent implements OnInit {
   ngOnInit(): void {
     const id = this.id;
     forkJoin({
-      profile: this.profiles.get(id),
+      profile: this.profiles.get(id, true),
       realisations: this.profiles.realisations(id).pipe(catchError(() => of([] as Realisation[]))),
       reviews: this.profiles.reviews(id).pipe(catchError(() => of([] as Review[])))
     }).subscribe({
@@ -73,7 +78,8 @@ export class PublicProfileComponent implements OnInit {
         this.reviews.set(reviews);
         this.loading.set(false);
       },
-      error: () => {
+      error: (e: HttpErrorResponse) => {
+        this.notPublic.set(e?.error?.code === 'PROFILE_NOT_PUBLIC');
         this.notFound.set(true);
         this.loading.set(false);
       }

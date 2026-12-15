@@ -1,7 +1,9 @@
 package com.example.userservice.support;
 
+import com.example.userservice.entity.AvailabilityStatus;
 import com.example.userservice.entity.Client;
 import com.example.userservice.entity.Freelancer;
+import com.example.userservice.entity.Governorate;
 import com.example.userservice.entity.Role;
 import com.example.userservice.entity.User;
 import com.example.userservice.repository.UserRepository;
@@ -32,6 +34,23 @@ public final class TestUsers {
         User u = new User();
         fill(u, name, Role.ADMIN);
         return repo.save(u);
+    }
+
+    /**
+     * Fills 9 of the 10 items of the portfolio (all but the realisations): 90 %, so the profile
+     * is public. The file names stand for stored files; no file is read.
+     */
+    public static Freelancer fillPortfolio(UserRepository repo, Freelancer f) {
+        f.setPhotoFile("0123abcd-photo.jpg");
+        f.setJobTitle("Développeuse web");
+        f.setCity(Governorate.SFAX);
+        f.setBio("Je fais des sites rapides.");
+        f.setSkills(new java.util.ArrayList<>(java.util.List.of("Angular")));
+        f.setDailyRate(250);
+        f.setAvailabilityStatus(AvailabilityStatus.AVAILABLE);
+        f.setGithubUrl("https://github.com/exemple");
+        f.setCvFile("0123abcd-cv.pdf");
+        return repo.save(f);
     }
 
     public static String bearer(JwtService jwt, User user) {

@@ -1,6 +1,12 @@
 <div class="profile-page">
   @if (loading()) {
     <div class="loading-center"><mat-spinner diameter="48"></mat-spinner></div>
+  } @else if (notPublic()) {
+    <div class="empty-state" data-not-public>
+      <mat-icon>lock_clock</mat-icon>
+      <h3>{{ 'PUBLIC_PROFILE.NOT_PUBLIC' | translate }}</h3>
+      <p>{{ 'PUBLIC_PROFILE.NOT_PUBLIC_HINT' | translate }}</p>
+    </div>
   } @else if (notFound() || !profile()) {
     <div class="empty-state">
       <mat-icon>person_off</mat-icon>
@@ -44,7 +50,7 @@
             </button>
           }
           @if (isOwner()) {
-            <a class="k-btn k-btn-outline" routerLink="/freelancer/profile">
+            <a class="k-btn k-btn-outline" routerLink="/freelancer/portfolio">
               <mat-icon>edit</mat-icon>{{ 'PUBLIC_PROFILE.EDIT_MINE' | translate }}
             </a>
           }
@@ -92,6 +98,14 @@
       </section>
     }
 
+    <!-- The video of the dossier -->
+    @if (p.presentationVideo; as video) {
+      <section class="block video-block">
+        <h2>{{ 'PUBLIC_PROFILE.VIDEO' | translate }}</h2>
+        <app-presentation-video [video]="video" />
+      </section>
+    }
+
     <!-- Realisations -->
     <section class="block">
       <h2>{{ 'PUBLIC_PROFILE.REALISATIONS' | translate }}</h2>
@@ -100,23 +114,7 @@
       } @else {
         <div class="realisations">
           @for (r of realisations(); track r.id) {
-            <article class="realisation">
-              @if (r.imageUrl) {
-                <img [src]="imageUrl(r.imageUrl)" [alt]="r.title" loading="lazy" />
-              } @else {
-                <div class="no-image" aria-hidden="true"><mat-icon>image</mat-icon></div>
-              }
-              <div class="realisation-text">
-                <h3 dir="auto">{{ r.title }}</h3>
-                @if (r.description) { <p dir="auto">{{ r.description }}</p> }
-                @if (r.link) {
-                  <a [href]="r.link" target="_blank" rel="noopener noreferrer nofollow">
-                    {{ 'PUBLIC_PROFILE.SEE_PROJECT' | translate }}
-                    <mat-icon class="k-flip-rtl">north_east</mat-icon>
-                  </a>
-                }
-              </div>
-            </article>
+            <app-realisation-story [realisation]="r" />
           }
         </div>
       }

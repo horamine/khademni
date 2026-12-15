@@ -10,6 +10,33 @@
 
 .public-content { flex: 1; }
 
+/* Pied de page du site public */
+.k-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.k-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+}
+.k-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  a { color: var(--text-soft); text-decoration: none; font-weight: 500; }
+  a:hover { color: var(--text); text-decoration: underline; }
+}
+.k-footer-note { margin: 0; margin-inline-start: auto; font-size: 14px; color: var(--text-muted); }
+@media (max-width: 600px) {
+  .k-footer-inner { padding: 20px 16px; flex-direction: column; align-items: flex-start; }
+  .k-footer-note { margin-inline-start: 0; }
+}
+
 .k-nav-inner {
   max-width: 1304px;
   margin: 0 auto;

@@ -139,7 +139,7 @@ export class InviteDialogComponent implements OnInit {
     const text = this.message.trim();
     this.invitations.invite(projectId, this.data.freelancerId, text || null).subscribe({
       next: invitation => {
-        this.notify.success('INVITATIONS.SENT_TOAST', { name: this.data.freelancerName });
+        this.notify.next('NEXT.DONE.INVITATION', 'NEXT.STEP.ANSWER', { name: this.data.freelancerName });
         this.dialogRef.close(invitation);
       },
       error: () => this.sending.set(false)

@@ -7,6 +7,7 @@ import com.example.userservice.dto.ProfileCompletion;
 import com.example.userservice.exception.ApiException;
 import com.example.userservice.exception.ErrorCode;
 import com.example.userservice.entity.Freelancer;
+import com.example.userservice.entity.Realisation;
 import com.example.userservice.repository.FreelancerRepository;
 import com.example.userservice.repository.RealisationRepository;
 import lombok.RequiredArgsConstructor;
@@ -89,6 +90,18 @@ public class FreelancerService {
         return completion(getFreelancerById(id));
     }
 
+    /** The profile is public (readable without an account) from 80 % of the portfolio. */
+    public boolean isPublic(Freelancer freelancer) {
+        return completion(freelancer).publicProfile();
+    }
+
+    /** Without an account, a portfolio under 80 % is not shown: PROFILE_NOT_PUBLIC. */
+    public void checkReadable(Long id, org.springframework.security.core.Authentication authentication) {
+        if (authentication == null && !isPublic(getFreelancerById(id))) {
+            throw new ApiException(ErrorCode.PROFILE_NOT_PUBLIC);
+        }
+    }
+
     /** Each item weighs the same; the list says what is left to fill in. */
     ProfileCompletion completion(Freelancer f) {
         List<String> missing = new ArrayList<>();
@@ -101,7 +114,14 @@ public class FreelancerService {
         if (f.getAvailabilityStatus() == null) missing.add("AVAILABILITY");
         if (f.getGithubUrl() == null && f.getBehanceUrl() == null
                 && f.getLinkedinUrl() == null && f.getWebsiteUrl() == null) missing.add("LINKS");
-        if (f.getId() == null || realisationRepository.countByFreelancerId(f.getId()) == 0) missing.add("REALISATIONS");
+        List<Realisation> realisations = f.getId() == null ? List.of()
+                : realisationRepository.findByFreelancerIdOrderByCreatedAtAsc(f.getId());
+        if (realisations.isEmpty()) {
+            missing.add("REALISATIONS");
+        } else if (realisations.stream().noneMatch(Realisation::isContextComplete)) {
+            // A title alone says little: objective, what was done, result and a screenshot
+            missing.add("REALISATION_CONTEXT");
+        }
         if (f.getCvFile() == null) missing.add("CV");
         int total = 10;
         int percent = Math.round(100f * (total - missing.size()) / total);

@@ -33,10 +33,10 @@ public class InvitationController {
         return ResponseEntity.ok(invitationService.received(CurrentUser.id(authentication)));
     }
 
-    /** The invitations the current company sent to a freelancer. */
+    /** The invitations the current company sent to a freelancer, or all of them without freelancerId. */
     @GetMapping("/sent")
     @PreAuthorize("hasRole('CLIENT')")
-    public ResponseEntity<List<InvitationDto>> sent(@RequestParam Long freelancerId, Authentication authentication) {
+    public ResponseEntity<List<InvitationDto>> sent(@RequestParam(required = false) Long freelancerId, Authentication authentication) {
         return ResponseEntity.ok(invitationService.sentTo(CurrentUser.id(authentication), freelancerId));
     }
 

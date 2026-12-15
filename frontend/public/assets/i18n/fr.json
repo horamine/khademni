@@ -13,7 +13,10 @@
     "COMPANIES": "Entreprises",
     "APPLY": "Candidater",
     "MENU": "Menu",
-    "CLOSE_MENU": "Fermer le menu"
+    "CLOSE_MENU": "Fermer le menu",
+    "ABOUT": "À propos",
+    "FOOTER": "Pied de page",
+    "FOOTER_NOTE": "Khademni, la sélection des jeunes talents tunisiens."
   },
   "SIDEBAR": {
     "DASHBOARD": "Tableau de bord",
@@ -33,7 +36,8 @@
     "SELECTION": "Ma sélection",
     "EXAMINATIONS": "Examens",
     "ADMIN_SELECTION": "Sélection",
-    "MY_INVITATIONS": "Mes invitations"
+    "MY_INVITATIONS": "Mes invitations",
+    "MY_PORTFOLIO": "Mon portfolio"
   },
   "ROLES": {
     "FREELANCER": "Freelance",
@@ -136,7 +140,39 @@
     "EMPTY_PROJECTS": "Aucun projet pour l'instant.",
     "EMPTY_PROJECTS_CTA": "Créer mon premier projet",
     "EMPTY_APPLICATIONS": "Tu n'as encore postulé à aucun projet.",
-    "EMPTY_APPLICATIONS_CTA": "Trouver des projets"
+    "EMPTY_APPLICATIONS_CTA": "Trouver des projets",
+    "ACTIONS": {
+      "PORTFOLIO": "Mon portfolio",
+      "DOSSIER": "Mon dossier",
+      "BROWSE": "Parcourir les missions",
+      "MESSAGES": "Messages",
+      "PUBLISH": "Publier un projet",
+      "FIND": "Trouver un freelance",
+      "CONTRACTS": "Mes contrats"
+    },
+    "PERIOD": {
+      "7d": "7 j",
+      "30d": "30 j",
+      "6m": "6 mois"
+    },
+    "FILTER_PERIOD": "Période",
+    "FILTER_STATUS": "Statut",
+    "ALL_STATUSES": "Tous les statuts",
+    "APPLICATIONS_IN_PERIOD": "{{count}} candidature(s) sur la période",
+    "PROJECTS_IN_PERIOD": "{{count}} projet(s) sur la période",
+    "KEY_FIGURES": "En un coup d'œil",
+    "RING": {
+      "ACCEPTANCE": "Taux d'acceptation",
+      "ACCEPTANCE_HINT": "sur {{count}} candidature(s)",
+      "PORTFOLIO": "Portfolio complété",
+      "PORTFOLIO_HINT": "public à partir de 80 %",
+      "MISSIONS_DONE": "Missions terminées",
+      "MISSIONS_HINT": "sur {{count}} mission(s)",
+      "INVITATIONS_ACCEPTED": "Taux d'acceptation",
+      "INVITATIONS_HINT": "sur {{count}} invitation(s)",
+      "PROJECTS_FILLED": "Projets pourvus",
+      "PROJECTS_HINT": "sur {{count}} projet(s)"
+    }
   },
   "PROJECTS": {
     "MY_PROJECTS": "Mes projets",
@@ -490,6 +526,9 @@
     "NOTIFICATION_NOT_FOUND": "Notification introuvable.",
     "REALISATION_NOT_FOUND": "Réalisation introuvable.",
     "REALISATION_LIMIT_REACHED": "Tu peux montrer 6 réalisations au maximum. Supprimes-en une pour en ajouter une autre.",
+    "PROGRESS_KEY_INVALID": "Cette étape du guide n'existe pas.",
+    "REALISATION_CAPTURES_FULL": "3 captures au maximum par réalisation. Supprimes-en une pour en ajouter une autre.",
+    "PROFILE_NOT_PUBLIC": "Ce profil n'est pas encore public.",
     "FILE_REQUIRED": "Aucun fichier reçu. Choisis un fichier.",
     "FILE_NOT_FOUND": "Fichier introuvable.",
     "UPLOAD_TOO_LARGE": "Fichier trop volumineux.",
@@ -684,7 +723,7 @@
     "RATE_PER_DAY": "{{amount}} / jour",
     "REVIEWS_COUNT": "{{count}} avis",
     "DOWNLOAD_CV": "Télécharger le CV",
-    "EDIT_MINE": "Modifier mon profil",
+    "EDIT_MINE": "Modifier mon portfolio",
     "LINKS": {
       "GITHUB": "GitHub",
       "BEHANCE": "Behance",
@@ -701,7 +740,10 @@
     "A_COMPANY": "Une entreprise",
     "MEMBER_TITLE": "Membre de Khademni",
     "MEMBER_SINCE": "Admis·e dans la promotion {{name}}, le {{date}}.",
-    "MEMBER_FOUNDER": "Membre fondateur depuis le {{date}}."
+    "MEMBER_FOUNDER": "Membre fondateur depuis le {{date}}.",
+    "NOT_PUBLIC": "Ce profil n'est pas encore public.",
+    "NOT_PUBLIC_HINT": "Il le sera quand son portfolio sera complet à 80 %.",
+    "VIDEO": "En vidéo"
   },
   "PROFILE_EDIT": {
     "TITLE": "Mon profil",
@@ -720,7 +762,8 @@
       "AVAILABILITY": "ta disponibilité",
       "LINKS": "un lien",
       "REALISATIONS": "une réalisation",
-      "CV": "ton CV"
+      "CV": "ton CV",
+      "REALISATION_CONTEXT": "le contexte d'une réalisation"
     },
     "PHOTO_ADD": "Ajouter une photo",
     "PHOTO_CHANGE": "Changer la photo",
@@ -1115,5 +1158,212 @@
       "ACCEPTED": "Acceptée",
       "DECLINED": "Refusée"
     }
+  },
+  "CHECKLIST": {
+    "TITLE": "Pour bien démarrer",
+    "PROGRESS": "{{done}} sur {{total}}",
+    "LOCKED": "Se débloque après l'étape d'avant.",
+    "DONE": "Fait",
+    "FREELANCER": {
+      "PORTFOLIO": {
+        "TITLE": "Compléter ton portfolio",
+        "TEXT": "Atteins 80 % : ton profil devient public.",
+        "CTA": "Mon portfolio"
+      },
+      "DOSSIER": {
+        "TITLE": "Déposer ton dossier",
+        "TEXT": "Une preuve par critère du standard de ton métier.",
+        "CTA": "Mon dossier"
+      },
+      "FOLLOW": {
+        "TITLE": "Suivre ta candidature",
+        "TEXT": "Deux membres de ton métier examinent ton dossier.",
+        "CTA": "Voir où j'en suis"
+      },
+      "MISSION": {
+        "TITLE": "Décrocher ta première mission",
+        "TEXT": "Tu es membre : postule aux projets de ton métier.",
+        "CTA": "Parcourir les missions"
+      }
+    },
+    "CLIENT": {
+      "NEED": {
+        "TITLE": "Décrire votre besoin",
+        "TEXT": "Un projet, un métier, un budget en dinars.",
+        "CTA": "Publier un projet"
+      },
+      "SHORTLIST": {
+        "TITLE": "Voir la shortlist",
+        "TEXT": "Les membres les plus proches de votre projet.",
+        "CTA": "Voir la shortlist"
+      },
+      "INVITE": {
+        "TITLE": "Inviter un membre",
+        "TEXT": "Invitez celui ou celle qui vous convient.",
+        "CTA": "Trouver un freelance"
+      },
+      "CONTRACT": {
+        "TITLE": "Signer le contrat",
+        "TEXT": "Acceptez sa candidature, puis créez le contrat.",
+        "CTA": "Mes contrats"
+      }
+    }
+  },
+  "PORTFOLIO": {
+    "TITLE": "Mon portfolio",
+    "SUBTITLE": "Ce que les entreprises voient de toi. À 80 %, ton profil devient public.",
+    "IS_PUBLIC": "Ton profil est public",
+    "PUBLIC_AT": "Ton profil devient public à {{threshold}} %",
+    "BANNER_TITLE": "Ton portfolio est à {{percent}} % : il devient public à {{threshold}} %.",
+    "BANNER_MISSING": "Ce qui te manque :",
+    "BANNER_MORE": "et {{count}} autres",
+    "BANNER_CTA": "Compléter mon portfolio",
+    "VIDEO": "Ta vidéo",
+    "VIDEO_NONE": "La vidéo de ton dossier de candidature s'affichera ici et sur ton profil public.",
+    "VIDEO_TITLE": "Vidéo de présentation",
+    "VIDEO_OPEN": "Voir la vidéo",
+    "VIDEO_CAPTION": "La vidéo de ton dossier : {{criterion}}",
+    "REALISATIONS_HINT": "Raconte chaque réalisation : l'objectif, ce que tu as fait, le résultat, avec des captures et un lien.",
+    "OBJECTIVE": "Objectif",
+    "OBJECTIVE_PLACEHOLDER": "Ce dont le client ou le projet avait besoin",
+    "WHAT_I_DID": "Ce que j'ai fait",
+    "WHAT_I_DID_PLACEHOLDER": "Ta part du travail, tes choix, tes outils",
+    "RESULT": "Résultat",
+    "RESULT_PLACEHOLDER": "Ce qui a changé, en chiffres si possible",
+    "CAPTURE_ADD": "Ajouter une capture",
+    "CAPTURE_REMOVE": "Supprimer la capture {{n}}",
+    "CAPTURE_ALT": "{{title}}, capture {{n}}",
+    "CONTEXT_MISSING": "Pour une réalisation complète, ajoute :",
+    "PART": {
+      "OBJECTIVE": "l'objectif",
+      "WHAT_I_DID": "ce que tu as fait",
+      "RESULT": "le résultat",
+      "CAPTURE": "une capture"
+    },
+    "LIST_SEPARATOR": ", "
+  },
+  "GUIDE": {
+    "NEXT": "Suivant",
+    "SKIP": "Passer",
+    "DONE": "C'est parti",
+    "COUNT": "{{n}} / {{total}}",
+    "REPLAY": "Revoir le guide de cette page",
+    "freelancer-dashboard": {
+      "quick-actions": "Tes raccourcis : portfolio, dossier, missions et messages.",
+      "checklist": "Tes 4 étapes, dans l'ordre. Chacune ouvre la suivante.",
+      "chart": "Tes candidatures dans le temps. Filtre par période ou par statut.",
+      "help": "Un doute ? Ce bouton rejoue le guide de la page."
+    },
+    "portfolio": {
+      "completion": "Ta complétion. À 80 %, ton profil devient public.",
+      "realisations": "Raconte tes réalisations : objectif, ce que tu as fait, résultat.",
+      "public-link": "Regarde ce que voient les entreprises."
+    },
+    "selection": {
+      "selection-trade": "Choisis ton métier et ouvre ton dossier.",
+      "selection-standard": "Le standard : ce que tes pairs attendent, critère par critère."
+    },
+    "freelancer-projects": {
+      "project-list": "Les missions de ton métier passent en premier."
+    },
+    "client-dashboard": {
+      "quick-actions": "Vos raccourcis : publier, trouver, contrats et messages.",
+      "checklist": "Vos 4 étapes, dans l'ordre. Chacune ouvre la suivante.",
+      "chart": "Vos projets dans le temps. Filtrez par période ou par statut.",
+      "help": "Ce bouton rejoue le guide de la page."
+    },
+    "client-project": {
+      "shortlist": "La shortlist : les membres les plus proches de votre projet.",
+      "applications": "Les candidatures reçues. Acceptez-en une pour créer le contrat."
+    },
+    "client-freelancers": {
+      "freelancer-filters": "Filtrez par métier, ville, tarif ou note."
+    }
+  },
+  "NEXT": {
+    "FORMAT": "{{done}} — prochaine étape : {{next}}",
+    "DONE": {
+      "PORTFOLIO": "Portfolio enregistré",
+      "REALISATION": "Réalisation enregistrée",
+      "DOSSIER": "Dossier déposé",
+      "PROJECT": "Projet publié",
+      "INVITATION": "Invitation envoyée à {{name}}",
+      "ACCEPTED": "Candidature acceptée",
+      "CONTRACT": "Contrat créé"
+    },
+    "STEP": {
+      "ADD": "ajouter {{item}}",
+      "DOSSIER": "déposer ton dossier",
+      "MISSIONS": "parcourir les missions",
+      "FOLLOW": "suivre ta candidature",
+      "SHORTLIST": "voir la shortlist",
+      "ANSWER": "attendre sa réponse",
+      "CONTRACT": "créer le contrat",
+      "SIGNATURE": "la signature du freelance"
+    }
+  },
+  "ABOUT": {
+    "KICKER": "À propos",
+    "TITLE": "« Khademni » veut dire « embauche-moi ».",
+    "LEAD": "C'est ce que chaque jeune diplômé dit aux entreprises. Ici, quelqu'un répond.",
+    "PROBLEM_TITLE": "Le problème",
+    "PROBLEM": {
+      "YOUTH": {
+        "TITLE": "Des jeunes compétents, mais invisibles",
+        "TEXT": "Tu as le diplôme et le niveau. Sans réseau, ton CV se perd dans la pile."
+      },
+      "COMPANIES": {
+        "TITLE": "Des entreprises qui ne savent pas à qui faire confiance",
+        "TEXT": "Un CV ne dit pas si le travail sera bien fait. Vous recrutez à l'aveugle."
+      },
+      "PLATFORMS": {
+        "TITLE": "Des plateformes étrangères",
+        "TEXT": "Payées en dollars, ouvertes à tous, sans sélection : le bon travail se noie dans le nombre."
+      }
+    },
+    "ANSWER_TITLE": "Notre réponse",
+    "ANSWER": {
+      "STANDARD": {
+        "TITLE": "Un standard public par métier",
+        "TEXT": "Ce qu'on attend d'un développeur, d'un designer, d'un monteur : écrit noir sur blanc, lisible par tous."
+      },
+      "PEERS": {
+        "TITLE": "Une sélection par des pairs",
+        "TEXT": "Deux membres de ton métier examinent ton dossier, critère par critère, et te disent ce qui manque."
+      },
+      "DINARS": {
+        "TITLE": "Des missions en dinars",
+        "TEXT": "Des entreprises d'ici, des budgets en dinars, des membres déjà sélectionnés."
+      },
+      "CARD": {
+        "TITLE": "Une carte de membre",
+        "TEXT": "Admis·e, tu reçois ta carte numérotée : la preuve que ton travail a passé le standard."
+      }
+    },
+    "SEE_STANDARD": "Lire le standard",
+    "HOW_TITLE": "Comment ça marche",
+    "HOW": {
+      "STEP1": {
+        "TITLE": "Tu montres ton travail",
+        "TEXT": "Tu complètes ton portfolio et tu déposes ton dossier : une preuve par critère du standard.",
+        "NOTE": "le bateau, c'est toi",
+        "ALT": "Gravure : le bateau est encore au rivage, le phare éclaire la route"
+      },
+      "STEP2": {
+        "TITLE": "Tes pairs l'examinent",
+        "TEXT": "Deux membres de ton métier lisent ton dossier. Admis·e, ou un retour précis pour la prochaine promotion.",
+        "NOTE": "le phare, c'est le standard",
+        "ALT": "Gravure : le bateau passe le phare, à mi-chemin de l'île"
+      },
+      "STEP3": {
+        "TITLE": "Les entreprises t'invitent",
+        "TEXT": "Elles publient leurs projets, voient la shortlist des membres et invitent celui ou celle qui convient.",
+        "NOTE": "l'île à la porte bleue : ta première mission",
+        "ALT": "Gravure : le bateau arrive à l'île, devant la maison à porte bleue"
+      }
+    },
+    "CTA_TITLE": "On commence ?",
+    "CTA_FREELANCER": "Yalla, je candidate",
+    "CTA_COMPANY": "Je recrute"
   }
 }

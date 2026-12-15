@@ -35,6 +35,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/auth/register/register').then((m) => m.RegisterComponent)
       },
+      // « À propos »: the problem, the answer and how it works, readable without an account
+      {
+        path: 'a-propos',
+        loadComponent: () =>
+          import('./features/about/about').then((m) => m.AboutComponent)
+      },
       // The standard of each métier and the promotion in progress, readable without an account
       {
         path: 'standard',
@@ -83,11 +89,13 @@ export const routes: Routes = [
             loadComponent: () =>
               import('./features/freelancer/dashboard/dashboard').then((m) => m.FreelancerDashboardComponent)
           },
+          // « Mon portfolio »: where a new freelancer lands after signing up
           {
-            path: 'profile',
+            path: 'portfolio',
             loadComponent: () =>
               import('./features/freelancer/profile/profile').then((m) => m.FreelancerProfileComponent)
           },
+          { path: 'profile', redirectTo: 'portfolio', pathMatch: 'full' },
           // Selection: the dossiers of the freelancer; /dossiers/:id is the link of the notifications
           {
             path: 'selection',

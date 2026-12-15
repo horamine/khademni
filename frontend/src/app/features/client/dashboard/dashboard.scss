@@ -14,3 +14,20 @@
   border-radius: var(--radius-md) !important;
 }
 
+
+/* The histogram and, beside it, the key percentages as rings */
+.stats-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.rings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  h2 { margin: 0 0 4px; }
+}
+@media (max-width: 900px) {
+  .stats-row { grid-template-columns: 1fr; }
+}

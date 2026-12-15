@@ -1,6 +1,7 @@
 package com.example.userservice.entity;
 
 import com.example.userservice.selection.dto.MembershipView;
+import com.example.userservice.selection.dto.PresentationVideo;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -77,6 +78,12 @@ public class Freelancer extends User {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private MembershipView membership;
+
+    /** The video of the admission dossier, shown again on the profile. Not stored here. */
+    @Transient
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private PresentationVideo presentationVideo;
 
     /** Relative URL of the photo; the file name changes at each upload, so caches stay correct. */
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)

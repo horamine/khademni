@@ -14,6 +14,14 @@ import { AuthService } from '../../../core/services/auth.service';
 import { LogoComponent } from '../../../shared/components/logo/logo';
 import { Role } from '../../../core/models/user.model';
 
+/**
+ * Where a new account lands: a freelancer starts with « Mon portfolio » (completion bar and
+ * what is missing), the other roles on their dashboard.
+ */
+export function afterRegisterRoute(role: Role | string | null | undefined, dashboard: string): string {
+  return role === Role.FREELANCER ? '/freelancer/portfolio' : dashboard;
+}
+
 @Component({
   selector: 'app-register',
   standalone: true,
@@ -96,7 +104,7 @@ export class RegisterComponent {
         this.loading.set(false);
         this.notify.success('TOAST.REGISTER_SUCCESS');
         this.authService.setAuth(authResponse);
-        this.router.navigate([this.authService.getDashboardRoute()]);
+        this.router.navigate([afterRegisterRoute(authResponse.role, this.authService.getDashboardRoute())]);
       },
       error: (err) => {
         this.loading.set(false);

@@ -1,7 +1,7 @@
 import { Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { NavigationStart, Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { NavigationEnd, NavigationStart, Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
@@ -21,6 +21,11 @@ import { RealtimeService } from '../../core/services/realtime.service';
 import { NotificationsService } from '../../core/services/notifications.service';
 import { MessagingService } from '../../core/services/messaging.service';
 import { SelectionService } from '../../core/services/selection.service';
+import { PortfolioStatusService } from '../../core/services/portfolio-status.service';
+import { ProgressService } from '../../core/services/progress.service';
+import { PortfolioBannerComponent } from '../../shared/components/portfolio-banner/portfolio-banner';
+import { GuideBubbleComponent } from '../../shared/components/guide-bubble/guide-bubble';
+import { GuideService } from '../../core/services/guide.service';
 
 /** Phones: the sidebar becomes a drawer over the page. */
 export const MOBILE_QUERY = '(max-width: 767.98px)';
@@ -33,7 +38,7 @@ export const MOBILE_QUERY = '(max-width: 767.98px)';
     MatButtonModule, MatIconModule, MatMenuModule,
     MatSidenavModule, MatListModule, MatDividerModule, MatTooltipModule,
     TranslateModule,
-    LogoComponent, NotificationBellComponent
+    LogoComponent, NotificationBellComponent, PortfolioBannerComponent, GuideBubbleComponent
   ],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss'
@@ -58,6 +63,17 @@ export class MainLayout {
   private readonly notifications = inject(NotificationsService);
   protected readonly messaging = inject(MessagingService);
   protected readonly selection = inject(SelectionService);
+  private readonly portfolio = inject(PortfolioStatusService);
+  private readonly progress = inject(ProgressService);
+  private readonly router = inject(Router);
+  protected readonly guide = inject(GuideService);
+  /** The "?" button replays the tour of the page, when it has one. */
+  readonly hasTour = computed(() => this.guide.hasTour(this.path()));
+  /** Path of the page shown, without query nor fragment. */
+  readonly path = signal(this.router.url.split(/[?#]/)[0]);
+  /** The banner is everywhere except on the portfolio page, which shows the same thing in full. */
+  readonly showPortfolioBanner = computed(() =>
+    this.authService.role() === Role.FREELANCER && this.path() !== '/freelancer/portfolio');
 
   constructor() {
     // Signed in: one live connection, the notifications and the unread messages count
@@ -72,18 +88,26 @@ export class MainLayout {
           if (this.authService.role() === Role.FREELANCER && userId) {
             // Membership: the « Examens » item and the « Rejoindre Khademni » buttons depend on it
             this.selection.loadMyMembership(userId).subscribe();
+            // Under 80 %, the « Ce qui te manque » banner follows the freelancer everywhere
+            this.portfolio.load(userId).subscribe();
           }
         } else {
           this.realtime.stop();
           this.notifications.stop();
           this.messaging.unreadTotal.set(0);
           this.selection.clearMyMembership();
+          this.portfolio.clear();
+          this.progress.clear();
         }
       });
     });
     const destroyRef = inject(DestroyRef);
     // Any navigation closes the drawer at once, without waiting for a lazy page to load
-    inject(Router).events.pipe(
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd),
+      takeUntilDestroyed(destroyRef)
+    ).subscribe(event => this.path.set((event as NavigationEnd).urlAfterRedirects.split(/[?#]/)[0]));
+    this.router.events.pipe(
       filter(event => event instanceof NavigationStart),
       takeUntilDestroyed(destroyRef)
     ).subscribe(() => this.drawerOpen.set(false));
@@ -96,6 +120,14 @@ export class MainLayout {
         this.refreshUnreadMessages();
       }
     });
+    // First visit of a key page: its bubble tour starts (once per user, remembered by the server)
+    effect(() => {
+      const path = this.path();
+      const signedIn = this.authService.isAuthenticated();
+      untracked(() => {
+        if (signedIn) this.guide.visit(path); else this.guide.stop();
+      });
+    });
     this.realtime.connected$.pipe(takeUntilDestroyed(destroyRef)).subscribe(() => this.refreshUnreadMessages());
   }
 
@@ -103,6 +135,10 @@ export class MainLayout {
     if (this.authService.isAuthenticated()) {
       this.messaging.list().subscribe({ error: () => undefined });
     }
+  }
+
+  replayGuide(): void {
+    this.guide.replay(this.path());
   }
 
   logout(): void {
@@ -156,7 +192,7 @@ export class MainLayout {
       { labelKey: 'SIDEBAR.BROWSE_PROJECTS', icon: 'work', route: '/freelancer/projects' },
       { labelKey: 'SIDEBAR.MY_INVITATIONS', icon: 'mail', route: '/freelancer/invitations' },
       { labelKey: 'SIDEBAR.MY_APPLICATIONS', icon: 'list_alt', route: '/freelancer/applications' },
-      { labelKey: 'SIDEBAR.MY_PROFILE', icon: 'person', route: '/freelancer/profile' },
+      { labelKey: 'SIDEBAR.MY_PORTFOLIO', icon: 'collections', route: '/freelancer/portfolio' },
       { labelKey: 'SIDEBAR.MY_CONTRACTS', icon: 'description', route: '/freelancer/contracts' },
       { labelKey: 'SIDEBAR.MESSAGES', icon: 'forum', route: '/messages' },
       // Admitted members examine the dossiers of their métier

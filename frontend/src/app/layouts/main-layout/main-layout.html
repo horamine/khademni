@@ -68,6 +68,13 @@
             <span matListItemTitle>{{ (themeService.theme() === 'dark' ? 'COMMON.LIGHT_MODE' : 'COMMON.DARK_MODE') | translate }}</span>
           </button>
         }
+        <a mat-list-item routerLink="/a-propos" routerLinkActive="active-link" (click)="closeDrawer()" class="nav-item"
+          [matTooltip]="rail() ? ('NAV.ABOUT' | translate) : ''" matTooltipPosition="after">
+          <mat-icon matListItemIcon>info</mat-icon>
+          @if (!rail()) {
+            <span matListItemTitle>{{ 'NAV.ABOUT' | translate }}</span>
+          }
+        </a>
         <a mat-list-item (click)="logout()" class="nav-item logout-item"
           [matTooltip]="rail() ? ('SIDEBAR.LOGOUT' | translate) : ''"
           matTooltipPosition="after">
@@ -101,6 +108,13 @@
         </button>
         }
 
+        @if (hasTour()) {
+          <button mat-icon-button type="button" class="icon-btn help-btn" (click)="replayGuide()" data-guide="help"
+            [attr.aria-label]="'GUIDE.REPLAY' | translate" [matTooltip]="'GUIDE.REPLAY' | translate">
+            <mat-icon>help_outline</mat-icon>
+          </button>
+        }
+
         <app-notification-bell />
 
         @if (!isMobile()) {
@@ -132,10 +146,12 @@
       </header>
 
       <main class="page-content">
+        @if (showPortfolioBanner()) { <app-portfolio-banner /> }
         <router-outlet />
       </main>
     </mat-sidenav-content>
   </mat-sidenav-container>
+  <app-guide-bubble />
 } @else {
   <!-- ═══════════ Site public : barre de navigation de la référence ═══════════ -->
   <div class="public-shell">
@@ -147,6 +163,7 @@
           <a routerLink="/standard" routerLinkActive="current">{{ 'NAV.STANDARD' | translate }}</a>
           <a routerLink="/" fragment="membres">{{ 'NAV.MEMBERS' | translate }}</a>
           <a routerLink="/" fragment="entreprises">{{ 'NAV.COMPANIES' | translate }}</a>
+          <a routerLink="/a-propos" routerLinkActive="current">{{ 'NAV.ABOUT' | translate }}</a>
         </div>
 
         <div class="k-nav-actions">
@@ -172,6 +189,7 @@
             <a mat-menu-item routerLink="/standard">{{ 'NAV.STANDARD' | translate }}</a>
             <a mat-menu-item routerLink="/" fragment="membres">{{ 'NAV.MEMBERS' | translate }}</a>
             <a mat-menu-item routerLink="/" fragment="entreprises">{{ 'NAV.COMPANIES' | translate }}</a>
+            <a mat-menu-item routerLink="/a-propos">{{ 'NAV.ABOUT' | translate }}</a>
             <mat-divider></mat-divider>
             <a mat-menu-item routerLink="/login">{{ 'NAV.LOGIN' | translate }}</a>
             @if (isMobile()) {
@@ -196,5 +214,18 @@
     <main class="public-content">
       <router-outlet />
     </main>
+
+    <footer class="k-footer">
+      <div class="k-footer-inner">
+        <app-logo [size]="20" />
+        <nav class="k-footer-links" [attr.aria-label]="'NAV.FOOTER' | translate">
+          <a routerLink="/a-propos">{{ 'NAV.ABOUT' | translate }}</a>
+          <a routerLink="/standard">{{ 'NAV.STANDARD' | translate }}</a>
+          <a routerLink="/register">{{ 'NAV.APPLY' | translate }}</a>
+          <a routerLink="/login">{{ 'NAV.LOGIN' | translate }}</a>
+        </nav>
+        <p class="k-footer-note">{{ 'NAV.FOOTER_NOTE' | translate }}</p>
+      </div>
+    </footer>
   </div>
 }

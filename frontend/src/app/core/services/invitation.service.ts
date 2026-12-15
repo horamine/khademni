@@ -19,6 +19,11 @@ export class InvitationService {
     return this.http.get<Invitation[]>(`${this.url}/sent`, { params: { freelancerId } });
   }
 
+  /** Every invitation the current company sent, newest first. */
+  sentByMe(): Observable<Invitation[]> {
+    return this.http.get<Invitation[]>(`${this.url}/sent`);
+  }
+
   /** The invitations of the current freelancer, newest first. */
   mine(): Observable<Invitation[]> {
     return this.http.get<Invitation[]>(`${this.url}/mine`);

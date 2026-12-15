@@ -29,7 +29,8 @@ function render(role: 'CLIENT' | 'FREELANCER', userId: number, extra: object = {
   const http = TestBed.inject(HttpTestingController);
   http.expectOne(`${api}/api/freelancers/5`).flush({ ...profile, ...extra });
   http.expectOne(`${api}/api/freelancers/5/realisations`).flush([
-    { id: 1, freelancerId: 5, title: 'Boutique en ligne', description: null, link: 'https://shop.tn', imageUrl: null }
+    { id: 1, freelancerId: 5, title: 'Boutique en ligne', objective: 'Vendre en ligne', description: null,
+      result: '120 commandes', link: 'https://shop.tn', imageUrl: null, captureUrls: [], contextComplete: false }
   ]);
   http.expectOne(`${api}/api/ratings/freelancer/5`).flush([
     { id: 9, contractId: 3, score: 5, comment: 'Parfait', createdAt: '2026-11-02T10:00:00',
@@ -41,6 +42,31 @@ function render(role: 'CLIENT' | 'FREELANCER', userId: number, extra: object = {
 
 describe('PublicProfileComponent', () => {
   afterEach(() => localStorage.clear());
+
+  it('tells visitors that a portfolio under 80 % is not public yet', () => {
+    TestBed.configureTestingModule({
+      imports: [PublicProfileComponent],
+      providers: [
+        provideHttpClient(), provideHttpClientTesting(), provideRouter([]), provideTranslateService(), provideToastr(),
+        { provide: ActivatedRoute, useValue: { snapshot: { paramMap: convertToParamMap({ id: '5' }) } } }
+      ]
+    });
+    const fixture = TestBed.createComponent(PublicProfileComponent);
+    fixture.detectChanges();
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne(`${api}/api/freelancers/5`)
+      .flush({ code: 'PROFILE_NOT_PUBLIC' }, { status: 404, statusText: 'Not Found' });
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('[data-not-public]')?.textContent).toContain('PUBLIC_PROFILE.NOT_PUBLIC');
+  });
+
+  it('tells each realisation with its objective and result, and shows the video of the dossier', () => {
+    const { el } = render('CLIENT', 8, { presentationVideo: { url: 'https://vimeo.com/123456789', criterionFr: 'Une bande démo', criterionAr: 'شريط' } });
+    expect(el.textContent).toContain('Vendre en ligne');
+    expect(el.textContent).toContain('120 commandes');
+    expect(el.querySelector('[data-presentation-video] iframe')?.getAttribute('src')).toBe('https://player.vimeo.com/video/123456789');
+  });
 
   it('shows the profile, realisations and reviews', () => {
     const { el } = render('CLIENT', 8);

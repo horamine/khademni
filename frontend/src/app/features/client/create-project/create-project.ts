@@ -103,7 +103,8 @@ export class CreateProjectComponent implements OnInit {
     request$.subscribe({
       next: (saved) => {
         this.loading.set(false);
-        this.notify.success(this.isEdit() ? 'TOAST.PROJECT_UPDATED' : 'TOAST.PROJECT_CREATED');
+        if (this.isEdit()) this.notify.success('TOAST.PROJECT_UPDATED');
+        else this.notify.next('NEXT.DONE.PROJECT', 'NEXT.STEP.SHORTLIST');
         this.router.navigate(['/client/projects', saved.id]);
       },
       error: () => {

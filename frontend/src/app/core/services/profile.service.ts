@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
+import { HANDLED_STATUSES } from '../interceptors/error.interceptor';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
@@ -18,8 +19,13 @@ export class ProfileService {
     return path ? `${this.api}${path}` : null;
   }
 
-  get(id: number): Observable<FreelancerProfile> {
-    return this.http.get<FreelancerProfile>(`${this.api}/api/freelancers/${id}`);
+  /**
+   * The profile; `quietNotFound` lets the page answer a 404 itself (no toast): an unknown
+   * profile, or one not public yet (PROFILE_NOT_PUBLIC, under 80 % and read without an account).
+   */
+  get(id: number, quietNotFound = false): Observable<FreelancerProfile> {
+    const context = quietNotFound ? new HttpContext().set(HANDLED_STATUSES, [404]) : undefined;
+    return this.http.get<FreelancerProfile>(`${this.api}/api/freelancers/${id}`, { context });
   }
 
   update(id: number, profile: FreelancerProfileUpdate): Observable<FreelancerProfile> {
@@ -76,9 +82,16 @@ export class ProfileService {
     return this.http.delete<void>(`${this.api}/api/freelancers/${id}/realisations/${realisationId}`);
   }
 
-  uploadRealisationImage(id: number, realisationId: number, file: File): Observable<Realisation> {
+
+  /** Adds a screenshot to a realisation (the first one becomes the main image). */
+  addCapture(id: number, realisationId: number, file: File): Observable<Realisation> {
     return this.http.post<Realisation>(
-      `${this.api}/api/freelancers/${id}/realisations/${realisationId}/image`, formData(file));
+      `${this.api}/api/freelancers/${id}/realisations/${realisationId}/captures`, formData(file));
+  }
+
+  deleteCapture(id: number, realisationId: number, index: number): Observable<Realisation> {
+    return this.http.delete<Realisation>(
+      `${this.api}/api/freelancers/${id}/realisations/${realisationId}/captures/${index}`);
   }
 
   // ---- reviews (project-service) ----

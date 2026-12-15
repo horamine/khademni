@@ -7,7 +7,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { SelectionService } from '../../../core/services/selection.service';
 import { Observable } from 'rxjs';
 import { filter, switchMap } from 'rxjs/operators';
 import { NotifyService } from '../../../core/services/notify.service';
@@ -18,6 +19,21 @@ import {
   AVAILABILITY_STATUSES, FreelancerProfile, GOVERNORATES, ProfileCompletion, Realisation
 } from '../../../core/models/profile.model';
 import { FreelancerAvatarComponent } from '../../../shared/components/freelancer-avatar/freelancer-avatar';
+import { RealisationStoryComponent } from '../../../shared/components/realisation-story/realisation-story';
+import { PresentationVideoComponent } from '../../../shared/components/presentation-video/presentation-video';
+import { PortfolioStatusService } from '../../../core/services/portfolio-status.service';
+import { PORTFOLIO_THRESHOLD } from '../../../core/onboarding/start-checklist';
+
+/**
+ * What to do after saving the portfolio: the first missing item while under 80 %,
+ * then the dossier, then the missions (keys NEXT.STEP.<…>).
+ */
+export function portfolioNextStep(c: ProfileCompletion, member: boolean): { key: string; item?: string } {
+  if (c.percent < (c.threshold || PORTFOLIO_THRESHOLD) && c.missing.length) {
+    return { key: 'NEXT.STEP.ADD', item: c.missing[0] };
+  }
+  return { key: member ? 'NEXT.STEP.MISSIONS' : 'NEXT.STEP.DOSSIER' };
+}
 
 /** Same rules as the backend (FreelancerProfileRequest): links start with http:// or https://. */
 const URL_PATTERN = /^https?:\/\/[^\s<>"]{1,290}$/;
@@ -36,14 +52,18 @@ export function checkFile(file: File, kind: 'image' | 'cv'): string | null {
   return null;
 }
 
-/** "Mon profil": the freelancer edits their profile, photo, CV and realisations. */
+/**
+ * « Mon portfolio »: the freelancer edits their profile, photo, CV and realisations (each told with
+ * its objective, what was done, the result, screenshots and a link), sees the completion bar and
+ * what is missing, and the video of the dossier. The profile becomes public at 80 %.
+ */
 @Component({
   selector: 'app-freelancer-profile',
   standalone: true,
   imports: [
     ReactiveFormsModule, RouterLink,
     MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatProgressSpinnerModule,
-    TranslateModule, FreelancerAvatarComponent
+    TranslateModule, FreelancerAvatarComponent, RealisationStoryComponent, PresentationVideoComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './profile.html',
@@ -55,10 +75,14 @@ export class FreelancerProfileComponent implements OnInit {
   private readonly notify = inject(NotifyService);
   private readonly confirm = inject(ConfirmService);
   private readonly fb = inject(FormBuilder);
+  private readonly status = inject(PortfolioStatusService);
+  private readonly selection = inject(SelectionService);
+  private readonly translate = inject(TranslateService);
 
   readonly governorates = GOVERNORATES;
   readonly statuses = AVAILABILITY_STATUSES;
   readonly maxRealisations = MAX_REALISATIONS;
+  readonly threshold = PORTFOLIO_THRESHOLD;
 
   readonly userId = this.auth.userId();
   readonly loading = signal(true);
@@ -86,7 +110,9 @@ export class FreelancerProfileComponent implements OnInit {
 
   readonly realisationForm = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.maxLength(100)]],
+    objective: ['', [Validators.maxLength(500)]],
     description: ['', [Validators.maxLength(1000)]],
+    result: ['', [Validators.maxLength(500)]],
     link: ['', [Validators.pattern(URL_PATTERN)]]
   });
 
@@ -141,9 +167,9 @@ export class FreelancerProfileComponent implements OnInit {
       websiteUrl: text(v.websiteUrl)
     }).subscribe({
       next: (p) => {
-        this.setProfile(p);
+        this.profile.set(p);
         this.saving.set(false);
-        this.notify.success('TOAST.PROFILE_UPDATED');
+        this.refreshCompletion(c => this.announce('NEXT.DONE.PORTFOLIO', c));
       },
       error: () => this.saving.set(false)
     });
@@ -203,7 +229,10 @@ export class FreelancerProfileComponent implements OnInit {
 
   startRealisation(r?: Realisation): void {
     this.editing.set(r ? r.id : 0);
-    this.realisationForm.reset({ title: r?.title ?? '', description: r?.description ?? '', link: r?.link ?? '' });
+    this.realisationForm.reset({
+      title: r?.title ?? '', objective: r?.objective ?? '', description: r?.description ?? '',
+      result: r?.result ?? '', link: r?.link ?? ''
+    });
   }
 
   cancelRealisation(): void {
@@ -219,7 +248,9 @@ export class FreelancerProfileComponent implements OnInit {
     const v = this.realisationForm.getRawValue();
     const input = {
       title: v.title.trim(),
+      objective: v.objective.trim() || null,
       description: v.description.trim() || null,
+      result: v.result.trim() || null,
       link: v.link.trim() || null
     };
     const request = id === 0
@@ -228,7 +259,7 @@ export class FreelancerProfileComponent implements OnInit {
     request.subscribe(saved => {
       this.replaceRealisation(saved);
       this.editing.set(null);
-      this.refreshCompletion();
+      this.refreshCompletion(c => this.announce('NEXT.DONE.REALISATION', c));
     });
   }
 
@@ -242,23 +273,30 @@ export class FreelancerProfileComponent implements OnInit {
       });
   }
 
-  onRealisationImage(event: Event, r: Realisation): void {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-    input.value = '';
-    if (!file || !this.userId) return;
+  /** A screenshot more (3 at most): the first one becomes the main image. */
+  addCapture(r: Realisation, file: File): void {
+    if (!this.userId) return;
     const problem = checkFile(file, 'image');
     if (problem) {
       this.notify.error(problem);
       return;
     }
     this.uploading.set('realisation-' + r.id);
-    this.profiles.uploadRealisationImage(this.userId, r.id, file).subscribe({
+    this.profiles.addCapture(this.userId, r.id, file).subscribe({
       next: (saved) => {
         this.replaceRealisation(saved);
         this.uploading.set(null);
+        this.refreshCompletion();
       },
       error: () => this.uploading.set(null)
+    });
+  }
+
+  removeCapture(r: Realisation, index: number): void {
+    if (!this.userId) return;
+    this.profiles.deleteCapture(this.userId, r.id, index).subscribe(saved => {
+      this.replaceRealisation(saved);
+      this.refreshCompletion();
     });
   }
 
@@ -277,9 +315,21 @@ export class FreelancerProfileComponent implements OnInit {
     this.refreshCompletion();
   }
 
-  private refreshCompletion(): void {
+  private refreshCompletion(then?: (c: ProfileCompletion) => void): void {
     if (this.userId) {
-      this.profiles.completion(this.userId).subscribe(c => this.completion.set(c));
+      this.profiles.completion(this.userId).subscribe(c => {
+        this.completion.set(c);
+        // The banner and the checklist follow at once
+        this.status.set(c);
+        then?.(c);
+      });
     }
+  }
+
+  /** « Portfolio enregistré — prochaine étape : … » */
+  private announce(doneKey: string, c: ProfileCompletion): void {
+    const next = portfolioNextStep(c, !!this.selection.myMembership());
+    const item = next.item ? this.translate.instant('PROFILE_EDIT.MISSING.' + next.item) : '';
+    this.notify.next(doneKey, next.key, { item });
   }
 }
