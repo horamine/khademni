@@ -1548,5 +1548,9 @@
     "CONFIRM_DELETE_POST": "Supprimer cette publication du fil ?",
     "POST_KEPT": "Publication gardée : les signalements sont levés.",
     "POST_DELETED": "Publication supprimée."
+  },
+  "GRAVURE": {
+    "RIVAGE": "Gravure : un bateau quitte le rivage, le phare de Khademni éclaire la route en pointillés vers une île où l'attend une maison à porte bleue",
+    "ILE": "Gravure : le bateau est arrivé à l'île, devant la maison à porte bleue"
   }
 }
