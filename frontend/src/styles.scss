@@ -559,7 +559,7 @@ button:focus-visible {
 
 /* ─── Route transitions ─── */
 router-outlet + * {
-  animation: fadeInUp 0.15s ease forwards;
+  animation: fadeInUp 0.15s ease backwards;
 }
 
 /* Button micro-interactions */
