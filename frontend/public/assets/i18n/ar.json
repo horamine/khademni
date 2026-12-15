@@ -1239,7 +1239,8 @@
       "WHAT_I_DID": "ما قمت به",
       "RESULT": "النتيجة",
       "CAPTURE": "صورة"
-    }
+    },
+    "LIST_SEPARATOR": "، "
   },
   "GUIDE": {
     "NEXT": "التالي",

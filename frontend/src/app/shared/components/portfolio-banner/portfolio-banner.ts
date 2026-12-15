@@ -18,7 +18,7 @@ import { PortfolioStatusService } from '../../../core/services/portfolio-status.
           <span class="missing">
             {{ 'PORTFOLIO.BANNER_MISSING' | translate }}
             @for (item of shown(); track item; let last = $last) {
-              <span class="item">{{ 'PROFILE_EDIT.MISSING.' + item | translate }}</span>{{ last ? '' : ', ' }}
+              <span class="item">{{ 'PROFILE_EDIT.MISSING.' + item | translate }}</span>{{ last ? '' : ('PORTFOLIO.LIST_SEPARATOR' | translate) }}
             }
             @if (more() > 0) { <span>{{ 'PORTFOLIO.BANNER_MORE' | translate: { count: more() } }}</span> }
           </span>

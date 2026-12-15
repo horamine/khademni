@@ -1239,7 +1239,8 @@
       "WHAT_I_DID": "ce que tu as fait",
       "RESULT": "le résultat",
       "CAPTURE": "une capture"
-    }
+    },
+    "LIST_SEPARATOR": ", "
   },
   "GUIDE": {
     "NEXT": "Suivant",
