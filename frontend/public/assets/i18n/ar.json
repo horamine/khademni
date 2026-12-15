@@ -586,7 +586,18 @@
     "INVITATION_NOT_FOUND": "الدعوة غير موجودة.",
     "INVITATION_NOT_YOURS": "هذه الدعوة لا تخصّك.",
     "INVITATION_ALREADY_ANSWERED": "لقد رددت على هذه الدعوة من قبل.",
-    "CONVERSATION_WITH_SELF": "لا يمكنك فتح محادثة مع نفسك."
+    "CONVERSATION_WITH_SELF": "لا يمكنك فتح محادثة مع نفسك.",
+    "POST_NOT_FOUND": "هذا المنشور لم يعد موجودًا.",
+    "POST_TOO_LONG": "يجب ألا يتجاوز المنشور 2000 حرف.",
+    "POST_NOT_YOURS": "هذا المنشور ليس لك.",
+    "COMMENT_NOT_FOUND": "هذا التعليق لم يعد موجودًا.",
+    "COMMENT_TOO_LONG": "يجب ألا يتجاوز التعليق 1000 حرف.",
+    "COMMENT_NOT_YOURS": "هذا التعليق ليس لك.",
+    "FOLLOW_SELF": "لا يمكنك متابعة نفسك.",
+    "OFFER_NOT_FOUND": "هذا العرض لم يعد موجودًا.",
+    "OFFER_NOT_YOURS": "هذا العرض ليس لك.",
+    "OFFER_LIMIT_REACHED": "5 عروض كحدّ أقصى: احذف عرضًا لتقترح عرضًا آخر.",
+    "OFFER_TITLE_INVALID": "يبدأ عنوان العرض بـ « أنا »: « أنا أصمّم… »، « أنا أكتب… »."
   },
   "COMMON": {
     "SAVE": "حفظ",
