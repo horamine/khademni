@@ -585,7 +585,8 @@
     "INVITEE_ALREADY_APPLIED": "هذا المستقلّ ترشّح لهذا المشروع من قبل.",
     "INVITATION_NOT_FOUND": "الدعوة غير موجودة.",
     "INVITATION_NOT_YOURS": "هذه الدعوة لا تخصّك.",
-    "INVITATION_ALREADY_ANSWERED": "لقد رددت على هذه الدعوة من قبل."
+    "INVITATION_ALREADY_ANSWERED": "لقد رددت على هذه الدعوة من قبل.",
+    "CONVERSATION_WITH_SELF": "لا يمكنك فتح محادثة مع نفسك."
   },
   "COMMON": {
     "SAVE": "حفظ",

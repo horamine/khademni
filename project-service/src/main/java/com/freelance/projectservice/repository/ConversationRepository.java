@@ -14,6 +14,8 @@ public interface ConversationRepository extends JpaRepository<Conversation, Long
 
     Optional<Conversation> findByApplicationId(Long applicationId);
 
+    Optional<Conversation> findByDirectKey(String directKey);
+
     /** Conversations of a user, the most recent exchange first. */
     @Query("select c from Conversation c where c.clientId = :userId or c.freelancerId = :userId "
             + "order by coalesce(c.lastMessageAt, c.createdAt) desc, c.id desc")
