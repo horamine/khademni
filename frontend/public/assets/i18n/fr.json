@@ -1551,5 +1551,15 @@
   "GRAVURE": {
     "RIVAGE": "Gravure : un bateau quitte le rivage, le phare de Khademni éclaire la route en pointillés vers une île où l'attend une maison à porte bleue",
     "ILE": "Gravure : le bateau est arrivé à l'île, devant la maison à porte bleue"
+  },
+  "CARTE": {
+    "MEMBER_SINCE": "Membre depuis",
+    "PROMOTION": "Promotion {{name}}",
+    "FOUNDER": "Membre fondateur",
+    "WAITING": "Ta carte t'attend",
+    "OPEN_YOURS": "Ouvre ta carte Khademni",
+    "LABEL_MEMBER": "Carte de membre Khademni de {{name}}, numéro {{number}}, {{promotion}}, membre depuis {{date}}",
+    "LABEL_CANDIDATE": "Carte Khademni grisée : elle t'attend, le temps que ton dossier soit examiné",
+    "LABEL_VISITOR": "Carte Khademni vide : rejoins Khademni pour ouvrir la tienne"
   }
 }

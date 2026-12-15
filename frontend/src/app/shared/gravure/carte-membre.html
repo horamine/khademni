@@ -1,0 +1,101 @@
+<div class="carte" [class.membre]="etat() === 'membre'" [class.candidat]="etat() === 'candidat'"
+  [class.visiteur]="etat() === 'visiteur'" role="img" [attr.aria-label]="label()">
+  <svg class="gravure" viewBox="0 0 340 214" preserveAspectRatio="xMidYMid slice" focusable="false" aria-hidden="true">
+    <defs>
+    <filter [attr.id]="grain">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0"/>
+    <feComponentTransfer/>
+    <feFuncA type="table" tableValues="0 0.4"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    </defs>
+    <rect width="340" height="214" fill="#0E1530"/>
+    <path d="M181.7 28.5 L235.6 28.4" stroke="#2A3560" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M226.8 34.2 L286.0 34.2" stroke="#2A3560" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M1.0 66.6 L31.3 66.2" stroke="#2A3560" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M252.7 75.6 L274.3 74.8" stroke="#2A3560" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M319.0 36.1 L339.2 36.8" stroke="#2A3560" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M9.9 108.0 L59.9 107.5" stroke="#2A3560" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M300.8 65.7 L324.8 65.3" stroke="#2A3560" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M34.9 27.3 L95.4 28.6" stroke="#2A3560" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M100.6 60.8 L147.3 60.7" stroke="#2A3560" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M277.1 30.9 L297.1 30.1" stroke="#2A3560" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M301.4 97.4 L330.3 98.6" stroke="#2A3560" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M164.0 94.5 L221.6 95.2" stroke="#2A3560" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M245.8 23.7 L288.6 22.8" stroke="#2A3560" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M113.0 113.4 L177.1 113.0" stroke="#2A3560" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M300.4 60.5 L338.4 60.2" stroke="#2A3560" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M227.7 13.0 L250.6 14.5" stroke="#2A3560" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M284.2 128.0 L283.1 137.8 L278.9 146.8 L271.7 153.7 L264.4 159.2 L254.9 161.0 L245.2 161.2 L235.8 159.0 L228.3 153.3 L221.7 146.8 L216.9 137.4 L215.5 128.0 L217.2 118.6 L222.1 109.3 L228.1 102.7 L235.5 96.5 L245.2 93.6 L254.8 94.0 L263.9 96.4 L272.5 101.7 L279.2 109.8 L282.4 118.6 Z" fill="#E8A320"/>
+    <path d="M276.6 128.0 L275.0 136.9 L270.7 145.4 L263.4 150.5 L254.6 153.8 L245.5 154.8 L236.3 150.3 L229.2 145.2 L225.3 137.0 L223.2 128.0 L224.8 118.8 L230.1 110.7 L236.4 104.4 L245.4 102.6 L254.5 102.5 L263.6 105.3 L270.2 110.5 L274.6 118.9 Z" fill="none" stroke="#F6D07A" stroke-width="2.2" opacity="0.9"/>
+    <path d="M269.0 128.0 L268.3 134.5 L264.6 140.3 L259.3 144.5 L253.3 147.1 L246.8 146.5 L240.7 144.8 L235.2 139.9 L231.6 134.7 L230.8 128.0 L232.5 121.7 L235.4 116.1 L240.7 111.8 L246.8 109.3 L253.3 108.9 L259.5 111.4 L264.6 115.6 L267.8 121.6 Z" fill="none" stroke="#F6D07A" stroke-width="2.2" opacity="0.9"/>
+    <path d="M261.5 128.0 L261.0 131.9 L258.6 135.4 L255.7 138.2 L252.0 139.5 L248.0 139.5 L244.3 138.0 L241.3 135.6 L239.4 132.0 L238.7 128.0 L239.2 124.1 L241.0 120.8 L244.4 117.7 L248.0 116.9 L252.1 116.3 L255.6 118.0 L258.7 120.7 L260.9 124.1 Z" fill="none" stroke="#F6D07A" stroke-width="2.2" opacity="0.9"/>
+    <path d="M270.0 130.0 L275.6 124.5 L291.0 121.0 L319.0 120.3 L333.0 123.8 L340.0 130.0 Z" fill="#0E1530"/>
+    <path d="M299.4 121.0 L320.4 121.0 L320.4 107.0 L299.4 107.0 Z" fill="#F1ECE3" stroke="#0E1530" stroke-width="1.6"/>
+    <path d="M309.3 107.0 A5.9 5.9 0 0 1 321.0 107.0 Z" fill="#F1ECE3" stroke="#0E1530" stroke-width="1.6"/>
+    <path d="M303.2 121.0 L303.2 114.6 A2.2 2.2 0 0 1 307.7 114.6 L307.7 121.0 Z" fill="#2340A8"/>
+    <path d="M313.7 112.3 L317.5 112.3 L317.5 115.4 L313.7 115.4 Z" fill="#2340A8"/>
+    <path d="M326.0 123.1 Q328.1 110.5 325.3 99.3" fill="none" stroke="#0E1530" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M325.3 99.3 Q319.4 95.8 313.5 99.9" fill="none" stroke="#0E1530" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M325.3 99.3 Q322.1 89.8 319.0 93.3" fill="none" stroke="#0E1530" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M325.3 99.3 Q328.5 89.8 331.6 93.3" fill="none" stroke="#0E1530" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M325.3 99.3 Q331.2 95.8 337.1 99.9" fill="none" stroke="#0E1530" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M325.3 99.3 Q331.2 95.8 337.1 108.5" fill="none" stroke="#0E1530" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M0.0 126.4 L34.0 125.6 L68.0 127.4 L102.0 125.9 L136.0 125.4 L170.0 127.4 L204.0 130.5 L238.0 129.8 L272.0 129.6 L306.0 126.3 L340.0 128.2 L340.0 214.0 L0.0 214.0 Z" fill="#2340A8"/>
+    <path d="M34.4 140.1 L102.4 140.7" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M308.9 137.5 L339.7 136.7" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M135.1 147.6 L177.0 147.5" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M25.0 139.5 L86.2 138.7" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M125.6 136.4 L157.5 137.6" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M81.7 142.8 L105.6 144.3" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M109.3 137.1 L159.5 137.6" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M142.3 142.1 L196.3 142.5" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M41.5 152.2 L89.7 150.9" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M57.5 153.0 L100.9 154.4" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M0.0 165.0 L34.0 165.9 L68.0 166.4 L102.0 167.5 L136.0 165.9 L170.0 167.4 L204.0 160.2 L238.0 163.7 L272.0 167.5 L306.0 165.2 L340.0 167.2 L340.0 214.0 L0.0 214.0 Z" fill="#172654"/>
+    <path d="M0.0 190.3 L34.0 190.6 L68.0 187.9 L102.0 186.1 L136.0 184.0 L170.0 189.3 L204.0 187.8 L238.0 190.1 L272.0 187.0 L306.0 190.2 L340.0 186.2 L340.0 214.0 L0.0 214.0 Z" fill="#0A1024"/>
+    <path d="M198.5 149.8 L209.3 137.3 L204.8 155.8 Z" fill="#F1ECE3" stroke="#0E1530" stroke-width="1.6"/>
+    <path d="M205.7 156.2 L205.7 140.0 L218.8 156.2 Z" fill="#F1ECE3" stroke="#0E1530" stroke-width="1.6"/>
+    <path d="M205.2 158 L205.2 139.2" stroke="#0E1530" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M197.8 149.8 L209.8 136.2" stroke="#0E1530" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M191.0 158.0 L221.0 158.0 L217.2 162.2 L194.0 162.2 Z" fill="#0E1530"/>
+    <rect width="340" height="214" fill="#3A2A18" [attr.filter]="'url(#' + grain + ')'" opacity="0.5"/>
+  </svg>
+  <div class="face" aria-hidden="true">
+    <div class="haut">
+      <span class="logo" dir="ltr">khademni<span>.</span></span>
+      @if (etat() === 'membre') {
+        <span class="promo" dir="auto">{{ promotion() }}</span>
+      }
+    </div>
+    <div class="puce"></div>
+    @switch (etat()) {
+      @case ('membre') {
+        <div class="numero"><span dir="ltr">{{ numero() }}</span></div>
+        <div class="bas">
+          <div class="qui">
+            <div class="nom" dir="auto">{{ nom() }}</div>
+            <div class="metier" dir="auto">{{ metier() }}</div>
+          </div>
+          <div class="depuis">{{ 'CARTE.MEMBER_SINCE' | translate }}<br><b>{{ depuis() }}</b></div>
+        </div>
+      }
+      @case ('candidat') {
+        <div class="numero vide"><span dir="ltr">KH ···· · ····</span></div>
+        <div class="bas">
+          <div class="qui">
+            @if (nom()) { <div class="nom" dir="auto">{{ nom() }}</div> }
+            <div class="attente">{{ 'CARTE.WAITING' | translate }}</div>
+          </div>
+        </div>
+      }
+      @default {
+        <div class="numero vide"><span dir="ltr">KH ···· · ····</span></div>
+        <div class="bas">
+          <div class="attente">{{ 'CARTE.OPEN_YOURS' | translate }}</div>
+        </div>
+      }
+    }
+  </div>
+</div>
