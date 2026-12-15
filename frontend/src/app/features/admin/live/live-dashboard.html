@@ -1,0 +1,170 @@
+<div class="live">
+  <header class="head">
+    <div>
+      <h1>{{ 'LIVE.TITLE' | translate }}</h1>
+      <p class="sub" aria-live="polite">
+        @if (stats()) {
+          {{ 'LIVE.UPDATED_AT' | translate: { time: updatedAt() } }}
+        } @else if (!failed()) {
+          {{ 'LIVE.LOADING' | translate }}
+        }
+      </p>
+    </div>
+    <div class="periods" role="group" [attr.aria-label]="'LIVE.PERIOD_LABEL' | translate">
+      @for (p of periods; track p) {
+        <button type="button" [class.on]="p === period()" [attr.aria-pressed]="p === period()" (click)="choose(p)">
+          {{ periodKey(p) | translate }}
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (failed()) {
+    <p class="notice error" role="alert">
+      {{ 'LIVE.LOAD_FAILED' | translate }}
+      <button type="button" (click)="load()">{{ 'LIVE.RETRY' | translate }}</button>
+    </p>
+  }
+
+  @if (stats(); as s) {
+    @if (!s.projectsAvailable) {
+      <p class="notice" role="status">{{ 'LIVE.PROJECTS_UNAVAILABLE' | translate }}</p>
+    }
+
+    <section class="tiles" [attr.aria-label]="'LIVE.TILES' | translate">
+      <div class="tile">
+        <div class="tile-label"><span class="live-dot" aria-hidden="true"></span>{{ 'LIVE.CONNECTED' | translate }}</div>
+        <div class="tile-value">{{ s.tiles.connectedNow ?? '—' }}</div>
+        <div class="tile-sub">{{ (s.tiles.connectedNow === null ? 'LIVE.UNAVAILABLE' : 'LIVE.CONNECTED_SUB') | translate }}</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">{{ 'LIVE.SIGNUPS_TODAY' | translate }}</div>
+        <div class="tile-value">{{ signupsToday() }}</div>
+        <div class="tile-sub">{{ 'LIVE.SIGNUPS_TODAY_SUB' | translate: { freelances: s.tiles.freelancersToday, companies: s.tiles.companiesToday } }}</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">{{ 'LIVE.MEMBERS' | translate }}</div>
+        <div class="tile-value">{{ s.tiles.admittedMembers }}</div>
+        <div class="tile-sub">{{ 'LIVE.MEMBERS_SUB' | translate }}</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">{{ 'LIVE.DOSSIERS' | translate }}</div>
+        <div class="tile-value">{{ s.tiles.dossiersToExamine }}</div>
+        <div class="tile-sub" [class.warn]="s.tiles.dossiersOver48h > 0">{{ 'LIVE.DOSSIERS_SUB' | translate: { count: s.tiles.dossiersOver48h } }}</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">{{ 'LIVE.OPEN_PROJECTS' | translate }}</div>
+        <div class="tile-value">{{ s.tiles.openProjects ?? '—' }}</div>
+        <div class="tile-sub">{{ (s.tiles.openProjects === null ? 'LIVE.UNAVAILABLE' : 'LIVE.OPEN_PROJECTS_SUB') | translate }}</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">{{ 'LIVE.CONTRACTS' | translate }}</div>
+        <div class="tile-value">{{ s.tiles.contractsInProgress ?? '—' }}</div>
+        <div class="tile-sub">{{ (s.tiles.contractsInProgress === null ? 'LIVE.UNAVAILABLE' : 'LIVE.CONTRACTS_SUB') | translate }}</div>
+      </div>
+    </section>
+
+    <div class="row">
+      <section class="card wide">
+        <h2>{{ 'LIVE.SIGNUPS_TITLE' | translate }}</h2>
+        <p class="card-sub">{{ 'LIVE.SIGNUPS_SUB.' + s.periode.toUpperCase() | translate }}</p>
+        <app-signup-chart [days]="s.signups" />
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>{{ 'LIVE.ACTIVITY' | translate }}</h2>
+          <span class="live-tag"><span class="live-dot small" aria-hidden="true"></span>{{ 'LIVE.LIVE' | translate }}</span>
+        </div>
+        @if (s.events.length) {
+          <ul class="events">
+            @for (e of s.events; track $index) {
+              <li>
+                <app-freelancer-avatar [name]="e.name ?? '?'" [photoUrl]="null" [size]="32" style="--avatar-radius: 50%" />
+                <span class="event-text">
+                  @if (e.link) {
+                    <a [routerLink]="e.link"><b dir="auto">{{ e.name ?? ('LIVE.SOMEONE' | translate) }}</b></a>
+                  } @else {
+                    <b dir="auto">{{ e.name ?? ('LIVE.SOMEONE' | translate) }}</b>
+                  }
+                  {{ 'LIVE.EVENT.' + e.type | translate: { detail: eventDetail(e) } }}
+                </span>
+                <span class="event-age">{{ eventAge(e) }}</span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="empty">{{ 'LIVE.NO_ACTIVITY' | translate }}</p>
+        }
+      </section>
+    </div>
+
+    <div class="row">
+      <section class="card">
+        <h2>{{ 'LIVE.FUNNEL_TITLE' | translate }}</h2>
+        <p class="card-sub">{{ 'LIVE.FUNNEL_SUB' | translate }}</p>
+        <app-funnel-chart [funnel]="s.funnel" />
+      </section>
+
+      <section class="card">
+        <h2>{{ 'LIVE.TRADES_TITLE' | translate }}</h2>
+        <p class="card-sub">{{ 'LIVE.TRADES_SUB' | translate }}</p>
+        @if (s.projectsByTrade.length) {
+          <app-trade-bars [trades]="s.projectsByTrade" />
+        } @else {
+          <p class="empty">{{ (s.projectsAvailable ? 'LIVE.NO_PROJECT' : 'LIVE.UNAVAILABLE') | translate }}</p>
+        }
+      </section>
+
+      <section class="card todo">
+        <h2>{{ 'LIVE.TODO' | translate }}</h2>
+        @if (nothingToDo()) {
+          <p class="empty">{{ 'LIVE.NOTHING_TODO' | translate }}</p>
+        }
+        @if (s.alerts.lateDossiers.length) {
+          <div class="alert">
+            <span class="mark high" aria-hidden="true">!!</span>
+            <div class="alert-body">
+              <div class="alert-title">{{ 'LIVE.ALERT_DOSSIERS' | translate: { count: s.tiles.dossiersOver48h } }}</div>
+              <div class="alert-text">{{ 'LIVE.ALERT_DOSSIERS_TEXT' | translate }}</div>
+              <ul class="alert-list">
+                @for (d of s.alerts.lateDossiers.slice(0, 3); track d.dossierId) {
+                  <li><a [routerLink]="['/admin/selection/dossiers', d.dossierId]" dir="auto">{{ d.candidate ?? ('LIVE.SOMEONE' | translate) }}</a></li>
+                }
+              </ul>
+              <a class="action" routerLink="/admin/selection">{{ 'LIVE.ASSIGN_EXAMINERS' | translate }}</a>
+            </div>
+          </div>
+        }
+        @if (s.alerts.lateExaminations.length) {
+          <div class="alert">
+            <span class="mark" aria-hidden="true">!</span>
+            <div class="alert-body">
+              <div class="alert-title">{{ 'LIVE.ALERT_EXAMS' | translate: { count: s.alerts.lateExaminations.length } }}</div>
+              <div class="alert-text">{{ 'LIVE.ALERT_EXAMS_TEXT' | translate: { names: examiners() } }}</div>
+              <a class="action" [routerLink]="['/admin/selection/dossiers', s.alerts.lateExaminations[0].dossierId]">{{ 'LIVE.OPEN_DOSSIER' | translate }}</a>
+            </div>
+          </div>
+        }
+        @if (s.alerts.reportedPosts.length) {
+          <div class="alert">
+            <span class="mark" aria-hidden="true">!</span>
+            <div class="alert-body">
+              <div class="alert-title">{{ 'LIVE.ALERT_POSTS' | translate: { count: s.alerts.reportedPosts.length } }}</div>
+              @for (p of s.alerts.reportedPosts; track p.postId) {
+                <div class="reported">
+                  <p class="excerpt" dir="auto">« {{ p.excerpt }} »</p>
+                  <div class="alert-text">{{ 'LIVE.REPORTED_BY' | translate: { author: p.author ?? '—', count: p.reports } }}</div>
+                  <div class="post-actions">
+                    <button type="button" class="action" [disabled]="busyPost() === p.postId" (click)="keepPost(p.postId)">{{ 'LIVE.KEEP_POST' | translate }}</button>
+                    <button type="button" class="action danger" [disabled]="busyPost() === p.postId" (click)="deletePost(p.postId)">{{ 'COMMON.DELETE' | translate }}</button>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </section>
+    </div>
+  }
+</div>

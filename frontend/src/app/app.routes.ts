@@ -191,6 +191,11 @@ export const routes: Routes = [
         canActivate: [authGuard, roleGuard([Role.ADMIN])],
         children: [
           {
+            path: 'tableau-de-bord',
+            loadComponent: () =>
+              import('./features/admin/live/live-dashboard').then((m) => m.LiveDashboardComponent)
+          },
+          {
             path: 'dashboard',
             loadComponent: () =>
               import('./features/admin/dashboard/dashboard').then((m) => m.AdminDashboardComponent)

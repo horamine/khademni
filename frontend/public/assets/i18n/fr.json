@@ -38,7 +38,8 @@
     "ADMIN_SELECTION": "Sélection",
     "MY_INVITATIONS": "Mes invitations",
     "MY_PORTFOLIO": "Mon portfolio",
-    "HOME": "Accueil"
+    "HOME": "Accueil",
+    "LIVE": "En direct"
   },
   "ROLES": {
     "FREELANCER": "Freelance",
@@ -1466,5 +1467,86 @@
       "EMPTY": "Pas encore de conversation.",
       "ALL": "Toute la messagerie"
     }
+  },
+  "LIVE": {
+    "TITLE": "Khademni en direct",
+    "LOADING": "Chargement des chiffres…",
+    "UPDATED_AT": "Mis à jour à {{time}} · actualisé toutes les 30 secondes",
+    "LOAD_FAILED": "Les chiffres n'ont pas pu être chargés.",
+    "RETRY": "Réessayer",
+    "PROJECTS_UNAVAILABLE": "Les chiffres des projets et des contrats sont momentanément indisponibles : le reste est à jour.",
+    "PERIOD_LABEL": "Période",
+    "PERIOD": {
+      "7J": "7 j",
+      "30J": "30 j",
+      "6M": "6 mois"
+    },
+    "TILES": "Chiffres du moment",
+    "CONNECTED": "Connectés en ce moment",
+    "CONNECTED_SUB": "mis à jour en direct",
+    "UNAVAILABLE": "indisponible pour l'instant",
+    "SIGNUPS_TODAY": "Inscrits aujourd'hui",
+    "SIGNUPS_TODAY_SUB": "{{freelances}} freelance(s), {{companies}} entreprise(s)",
+    "MEMBERS": "Membres admis",
+    "MEMBERS_SUB": "fondateurs compris",
+    "DOSSIERS": "Dossiers à examiner",
+    "DOSSIERS_SUB": "dont {{count}} depuis plus de 48 h",
+    "OPEN_PROJECTS": "Projets ouverts",
+    "OPEN_PROJECTS_SUB": "ouverts aux candidatures",
+    "CONTRACTS": "Contrats en cours",
+    "CONTRACTS_SUB": "paiement simulé",
+    "SIGNUPS_TITLE": "Inscriptions par jour",
+    "SIGNUPS_SUB": {
+      "7J": "Freelances et entreprises, jour par jour, sur 7 jours.",
+      "30J": "Freelances et entreprises, jour par jour, sur 30 jours.",
+      "6M": "Freelances et entreprises, jour par jour, sur 6 mois."
+    },
+    "SIGNUPS_ARIA": "Inscriptions par jour sur {{days}} jours : freelances et entreprises",
+    "DAY": "Jour",
+    "FREELANCES": "Freelances",
+    "COMPANIES": "Entreprises",
+    "ACTIVITY": "Activité récente",
+    "LIVE": "en direct",
+    "NO_ACTIVITY": "Pas encore d'activité.",
+    "SOMEONE": "Quelqu'un",
+    "JUST_NOW": "à l'instant",
+    "EVENT": {
+      "SIGNUP_FREELANCER": "s'est inscrit(e) comme freelance",
+      "SIGNUP_COMPANY": "a inscrit son entreprise",
+      "DOSSIER_DEPOSITED": "a déposé son dossier ({{detail}})",
+      "MEMBER_ADMITTED": "est admis(e) comme membre ({{detail}})",
+      "POST_REPORTED": "a signalé une publication",
+      "PROJECT_PUBLISHED": "a publié une mission : {{detail}}",
+      "CONTRACT_PROPOSED": "a proposé un contrat : {{detail}}"
+    },
+    "FUNNEL_TITLE": "Entonnoir de la sélection",
+    "FUNNEL_SUB": "Les freelances inscrits sur la période, et jusqu'où chacun est allé.",
+    "FUNNEL": {
+      "SIGNED_UP": "Inscrits freelances",
+      "STARTED": "Dossier commencé",
+      "DEPOSITED": "Dossier déposé",
+      "ADMITTED": "Admis"
+    },
+    "OF_PREVIOUS": "{{percent}} % de l'étape d'avant",
+    "TRADES_TITLE": "Projets publiés par métier",
+    "TRADES_SUB": "Missions publiées sur la période.",
+    "TRADE_TOOLTIP": "{{name}} : {{count}} projet(s)",
+    "NO_TRADE": "Sans métier",
+    "OTHER_TRADES": "Autres métiers",
+    "NO_PROJECT": "Aucune mission publiée sur la période.",
+    "TODO": "À traiter",
+    "NOTHING_TODO": "Rien à traiter pour l'instant.",
+    "ALERT_DOSSIERS": "À surveiller : {{count}} dossier(s) en attente depuis plus de 48 h",
+    "ALERT_DOSSIERS_TEXT": "Le délai promis aux candidats est de 48 h.",
+    "ASSIGN_EXAMINERS": "Assigner des examinateurs",
+    "ALERT_EXAMS": "Attention : {{count}} examen(s) non rendu(s)",
+    "ALERT_EXAMS_TEXT": "{{names}} : examen ouvert depuis plus de 48 h.",
+    "OPEN_DOSSIER": "Voir le dossier",
+    "ALERT_POSTS": "Attention : {{count}} publication(s) signalée(s)",
+    "REPORTED_BY": "De {{author}} · {{count}} signalement(s)",
+    "KEEP_POST": "Garder",
+    "CONFIRM_DELETE_POST": "Supprimer cette publication du fil ?",
+    "POST_KEPT": "Publication gardée : les signalements sont levés.",
+    "POST_DELETED": "Publication supprimée."
   }
 }
