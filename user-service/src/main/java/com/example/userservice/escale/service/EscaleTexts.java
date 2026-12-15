@@ -32,6 +32,14 @@ public final class EscaleTexts {
         return clean(text, false, LESSON_MIN, LESSON_MAX);
     }
 
+    /** Optional text of a piece of news: cleaned the same way, null when blank. */
+    public static String optional(String text, boolean oneLine, int max) {
+        if (text == null || text.isBlank()) {
+            return null;
+        }
+        return clean(text, oneLine, 1, max);
+    }
+
     static String clean(String text, boolean oneLine, int min, int max) {
         if (text == null) {
             throw new ApiException(ErrorCode.ESCALE_TEXT_INVALID);

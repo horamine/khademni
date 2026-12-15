@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { Escale, EscaleDraft, FeedPage } from '../models/escale.model';
+import { Escale, EscaleDraft, FeedPage, NewsRequest, PortNews } from '../models/escale.model';
 import { PhareStage } from '../../features/escales/phare/phare';
 
 /** The escales API of user-service (/api/escales). */
@@ -38,6 +38,20 @@ export class EscaleService {
 
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
+  }
+
+  // ---- news of the port (admin) ----
+
+  news(): Observable<PortNews[]> {
+    return this.http.get<PortNews[]>(`${this.url}/news`);
+  }
+
+  createNews(request: NewsRequest): Observable<PortNews> {
+    return this.http.post<PortNews>(`${this.url}/news`, request);
+  }
+
+  deleteNews(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.url}/news/${id}`);
   }
 
   private form(draft: EscaleDraft, image: File | null): FormData {

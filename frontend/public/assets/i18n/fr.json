@@ -589,7 +589,9 @@
     "INVITATION_ALREADY_ANSWERED": "Tu as déjà répondu à cette invitation.",
     "ESCALE_NOT_FOUND": "Cette escale n'existe plus.",
     "ESCALE_NOT_YOURS": "Seul l'auteur peut modifier cette escale.",
-    "ESCALE_TEXT_INVALID": "Chaque temps de l'escale doit être rempli : une phrase pour la demande, quelques lignes pour la réponse et pour ce que tu en gardes."
+    "ESCALE_TEXT_INVALID": "Chaque temps de l'escale doit être rempli : une phrase pour la demande, quelques lignes pour la réponse et pour ce que tu en gardes.",
+    "NEWS_NOT_FOUND": "Cette nouvelle n'existe plus.",
+    "NEWS_INVALID": "Une nouvelle a un titre en français et en arabe ; « Arrivés au port » a besoin de sa promotion."
   },
   "COMMON": {
     "SAVE": "Enregistrer",
@@ -1444,6 +1446,29 @@
         "ACTION_PROJECT": "Voir ma mission ouverte",
         "ACTION_PUBLISH": "Publier une mission"
       }
+    },
+    "NEWS": {
+      "KIND": {
+        "PROMOTION": "Une promotion s'ouvre",
+        "METIER": "Un nouveau métier",
+        "PARTENAIRE": "Un partenaire nous rejoint",
+        "ARRIVEES": "Arrivés au port"
+      },
+      "ARRIVALS_TITLE": "Ils arrivent avec la promotion {{name}}",
+      "SEE": "En savoir plus"
+    },
+    "ADMIN": {
+      "NEWS_TITLE": "Nouvelles du port",
+      "KIND": "Nature",
+      "PROMOTION": "Promotion",
+      "TITLE_FR": "Titre en français",
+      "TITLE_AR": "Titre en arabe",
+      "TEXT_FR": "Texte en français",
+      "TEXT_AR": "Texte en arabe",
+      "LINK": "Lien (une page du site ou une adresse https)",
+      "PUBLISH": "Publier dans le fil",
+      "PUBLISHED": "La nouvelle est dans le fil.",
+      "DELETE_CONFIRM": "Retirer cette nouvelle du fil ?"
     }
   }
 }

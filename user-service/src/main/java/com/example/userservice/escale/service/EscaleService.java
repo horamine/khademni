@@ -7,6 +7,7 @@ import com.example.userservice.escale.dto.EscaleView;
 import com.example.userservice.escale.dto.FeedItem;
 import com.example.userservice.escale.dto.FeedPage;
 import com.example.userservice.escale.entity.Escale;
+import com.example.userservice.escale.entity.PortNews;
 import com.example.userservice.escale.repository.EscaleRepository;
 import com.example.userservice.exception.ApiException;
 import com.example.userservice.exception.ErrorCode;
@@ -24,6 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 /** Writing and reading the escales of the members. */
@@ -39,6 +41,7 @@ public class EscaleService {
     private final MembershipService membershipService;
     private final UserRepository userRepository;
     private final FileStorageService storage;
+    private final PortNewsService newsService;
 
     // ---- writing ----
 
@@ -93,12 +96,32 @@ public class EscaleService {
         return escaleRepository.findById(id).orElseThrow(() -> new ApiException(ErrorCode.ESCALE_NOT_FOUND));
     }
 
-    /** The feed of a signed-in reader, newest first. */
+    /**
+     * The feed of a signed-in reader, newest first: the escales, and between them the news of
+     * the port published in the same period.
+     */
     public FeedPage feed(User viewer) {
-        List<FeedItem> items = escaleRepository.findByHiddenFalseOrderByIdDesc(PageRequest.of(0, PAGE_SIZE)).stream()
-                .map(e -> FeedItem.escale(view(e, viewer)))
-                .toList();
-        return new FeedPage(null, items, null);
+        List<Escale> escales = escaleRepository.findByHiddenFalseOrderByIdDesc(PageRequest.of(0, PAGE_SIZE));
+        boolean full = escales.size() == PAGE_SIZE;
+        LocalDateTime from = full ? escales.get(escales.size() - 1).getCreatedAt() : null;
+        List<PortNews> news = newsService.between(from, LocalDateTime.now().plusMinutes(1));
+        return new FeedPage(null, merge(escales, news, viewer), null);
+    }
+
+    /** Escales and news in one line, newest first. */
+    private List<FeedItem> merge(List<Escale> escales, List<PortNews> news, User viewer) {
+        List<FeedItem> items = new ArrayList<>();
+        int n = 0;
+        for (Escale e : escales) {
+            while (n < news.size() && news.get(n).getCreatedAt().isAfter(e.getCreatedAt())) {
+                items.add(FeedItem.news(newsService.view(news.get(n++))));
+            }
+            items.add(FeedItem.escale(view(e, viewer)));
+        }
+        while (n < news.size()) {
+            items.add(FeedItem.news(newsService.view(news.get(n++))));
+        }
+        return items;
     }
 
     /** The image of an escale; {@code key} comes from its URL, so only its readers know it. */

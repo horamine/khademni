@@ -2,6 +2,7 @@ package com.example.userservice.escale;
 
 import com.example.userservice.entity.Freelancer;
 import com.example.userservice.escale.repository.EscaleRepository;
+import com.example.userservice.escale.repository.PortNewsRepository;
 import com.example.userservice.repository.UserRepository;
 import com.example.userservice.selection.entity.Membership;
 import com.example.userservice.selection.repository.MembershipRepository;
@@ -36,6 +37,7 @@ final class EscaleData {
 
     void reset() {
         bean(EscaleRepository.class).deleteAll();
+        bean(PortNewsRepository.class).deleteAll();
     }
 
     /** A freelancer with a membership (an admitted member). */

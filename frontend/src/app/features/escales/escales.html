@@ -9,6 +9,10 @@
     <app-phare-word [word]="word" />
   }
 
+  @if (isAdmin()) {
+    <app-escales-admin (changed)="load()" />
+  }
+
   @if (isMember()) {
     @if (composing(); as c) {
       <app-escale-composer [editing]="c.escale" (saved)="onSaved($event)" (cancelled)="composing.set(null)" />
@@ -25,7 +29,7 @@
     <div class="loading-center"><mat-spinner diameter="36" /></div>
   } @else {
     <section class="feed" [attr.aria-label]="'ESCALES.FEED_LABEL' | translate">
-      @for (item of items(); track item.type + (item.escale?.id ?? $index)) {
+      @for (item of items(); track item.type + (item.escale?.id ?? item.news?.id)) {
         @if (item.escale; as e) {
           <app-escale-story [escale]="e">
             @if (e.mine || auth.role() === 'ADMIN') {
@@ -35,6 +39,8 @@
               <button type="button" class="link-btn" (click)="remove(e)">{{ 'ESCALES.DELETE' | translate }}</button>
             }
           </app-escale-story>
+        } @else if (item.news; as n) {
+          <app-port-news [news]="n" />
         }
       } @empty {
         <div class="empty">

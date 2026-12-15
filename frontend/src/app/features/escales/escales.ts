@@ -16,6 +16,8 @@ import { ConfirmService } from '../../shared/components/confirm-dialog/confirm-d
 import { EscaleStoryComponent } from '../../shared/components/escale-story/escale-story';
 import { EscaleComposerComponent } from './escale-composer';
 import { PhareWordComponent } from './phare/phare-word';
+import { PortNewsComponent } from './port-news';
+import { EscalesAdminComponent } from './escales-admin';
 import { CompanyContext, PhareStage, PhareWord, phareWord } from './phare/phare';
 
 /**
@@ -25,7 +27,8 @@ import { CompanyContext, PhareStage, PhareWord, phareWord } from './phare/phare'
 @Component({
   selector: 'app-escales',
   standalone: true,
-  imports: [MatIconModule, MatProgressSpinnerModule, TranslateModule, EscaleStoryComponent, EscaleComposerComponent, PhareWordComponent],
+  imports: [MatIconModule, MatProgressSpinnerModule, TranslateModule, EscaleStoryComponent, EscaleComposerComponent, PhareWordComponent,
+    PortNewsComponent, EscalesAdminComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './escales.html',
   styleUrl: './escales.scss'
@@ -46,6 +49,7 @@ export class EscalesComponent implements OnInit {
   readonly composing = signal<{ escale: Escale | null } | null>(null);
 
   /** Admitted members (founders included) tell their escales; the others read. */
+  readonly isAdmin = computed(() => this.auth.role() === Role.ADMIN);
   readonly isMember = computed(() => this.auth.role() === Role.FREELANCER && !!this.selection.myMembership());
 
   ngOnInit(): void {

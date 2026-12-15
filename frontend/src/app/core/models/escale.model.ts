@@ -34,10 +34,49 @@ export interface Escale {
   inspiredCount?: number;
 }
 
+export type NewsKind = 'PROMOTION' | 'METIER' | 'PARTENAIRE' | 'ARRIVEES';
+export const NEWS_KINDS: NewsKind[] = ['PROMOTION', 'METIER', 'PARTENAIRE', 'ARRIVEES'];
+
+/** Portrait of a new member, in « Arrivés au port ». */
+export interface Arrival {
+  userId: number;
+  name: string;
+  photoUrl?: string;
+  tradeFr?: string;
+  tradeAr?: string;
+  city?: string;
+}
+
+/** « Nouvelles du port », written by the admin in both languages. */
+export interface PortNews {
+  id: number;
+  kind: NewsKind;
+  titleFr?: string;
+  titleAr?: string;
+  textFr?: string;
+  textAr?: string;
+  /** A page of the site ("/standard") or an https address. */
+  link?: string;
+  promotion?: string;
+  createdAt: string;
+  /** ARRIVEES only. */
+  arrivals?: Arrival[];
+}
+
+export interface NewsRequest {
+  kind: NewsKind;
+  titleFr?: string | null;
+  titleAr?: string | null;
+  textFr?: string | null;
+  textAr?: string | null;
+  link?: string | null;
+  promotionId?: number | null;
+}
+
 export interface FeedItem {
   type: 'ESCALE' | 'NEWS';
   escale?: Escale;
-  news?: unknown;
+  news?: PortNews;
 }
 
 export interface FeedPage {
