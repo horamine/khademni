@@ -22,6 +22,15 @@ export class NotifyService {
     this.toastr.warning(this.text(key, params), undefined, this.options());
   }
 
+  /**
+   * After an action, a discreet word with what comes next: « Dossier déposé — prochaine étape : … ».
+   * Both parts are translation keys (NEXT.DONE.<…> and NEXT.STEP.<…>).
+   */
+  next(doneKey: string, nextKey: string, params?: Record<string, unknown>): void {
+    const text = this.text('NEXT.FORMAT', { done: this.text(doneKey, params), next: this.text(nextKey, params) });
+    this.toastr.success(text, undefined, { ...this.options(), timeOut: 7000 });
+  }
+
   error(key: string, params?: Record<string, unknown>): void {
     this.toastr.error(this.text(key, params), undefined, this.options());
   }

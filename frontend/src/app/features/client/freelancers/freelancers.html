@@ -4,7 +4,7 @@
     <p class="muted">{{ 'FREELANCERS.SUBTITLE' | translate }}</p>
   </header>
 
-  <form class="filters" [formGroup]="form" (ngSubmit)="$event.preventDefault()" role="search"
+  <form class="filters" data-guide="freelancer-filters" [formGroup]="form" (ngSubmit)="$event.preventDefault()" role="search"
         [attr.aria-label]="'FREELANCERS.FILTERS' | translate">
     <mat-form-field appearance="outline">
       <mat-label>{{ 'FREELANCERS.FILTER_JOB' | translate }}</mat-label>

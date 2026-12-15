@@ -80,7 +80,7 @@
       </mat-card>
 
       <!-- Applications -->
-      <mat-card class="applications-card">
+      <mat-card class="applications-card" data-guide="applications">
         <mat-card-header>
           <mat-card-title>
             {{ 'PROJECT_DETAIL.APPLICATIONS' | translate }}
@@ -183,7 +183,7 @@
 
     <!-- Recommended Freelancers (AI MatchScore) -->
     @if (recommendedFreelancers().length > 0) {
-      <mat-card class="recommended-card">
+      <mat-card class="recommended-card" data-guide="shortlist">
         <mat-card-header>
           <mat-card-title>
             <mat-icon>auto_awesome</mat-icon>

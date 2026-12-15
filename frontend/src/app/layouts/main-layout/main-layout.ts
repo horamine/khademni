@@ -24,6 +24,8 @@ import { SelectionService } from '../../core/services/selection.service';
 import { PortfolioStatusService } from '../../core/services/portfolio-status.service';
 import { ProgressService } from '../../core/services/progress.service';
 import { PortfolioBannerComponent } from '../../shared/components/portfolio-banner/portfolio-banner';
+import { GuideBubbleComponent } from '../../shared/components/guide-bubble/guide-bubble';
+import { GuideService } from '../../core/services/guide.service';
 
 /** Phones: the sidebar becomes a drawer over the page. */
 export const MOBILE_QUERY = '(max-width: 767.98px)';
@@ -36,7 +38,7 @@ export const MOBILE_QUERY = '(max-width: 767.98px)';
     MatButtonModule, MatIconModule, MatMenuModule,
     MatSidenavModule, MatListModule, MatDividerModule, MatTooltipModule,
     TranslateModule,
-    LogoComponent, NotificationBellComponent, PortfolioBannerComponent
+    LogoComponent, NotificationBellComponent, PortfolioBannerComponent, GuideBubbleComponent
   ],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss'
@@ -64,6 +66,9 @@ export class MainLayout {
   private readonly portfolio = inject(PortfolioStatusService);
   private readonly progress = inject(ProgressService);
   private readonly router = inject(Router);
+  protected readonly guide = inject(GuideService);
+  /** The "?" button replays the tour of the page, when it has one. */
+  readonly hasTour = computed(() => this.guide.hasTour(this.path()));
   /** Path of the page shown, without query nor fragment. */
   readonly path = signal(this.router.url.split(/[?#]/)[0]);
   /** The banner is everywhere except on the portfolio page, which shows the same thing in full. */
@@ -115,6 +120,14 @@ export class MainLayout {
         this.refreshUnreadMessages();
       }
     });
+    // First visit of a key page: its bubble tour starts (once per user, remembered by the server)
+    effect(() => {
+      const path = this.path();
+      const signedIn = this.authService.isAuthenticated();
+      untracked(() => {
+        if (signedIn) this.guide.visit(path); else this.guide.stop();
+      });
+    });
     this.realtime.connected$.pipe(takeUntilDestroyed(destroyRef)).subscribe(() => this.refreshUnreadMessages());
   }
 
@@ -122,6 +135,10 @@ export class MainLayout {
     if (this.authService.isAuthenticated()) {
       this.messaging.list().subscribe({ error: () => undefined });
     }
+  }
+
+  replayGuide(): void {
+    this.guide.replay(this.path());
   }
 
   logout(): void {

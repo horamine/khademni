@@ -101,6 +101,13 @@
         </button>
         }
 
+        @if (hasTour()) {
+          <button mat-icon-button type="button" class="icon-btn help-btn" (click)="replayGuide()" data-guide="help"
+            [attr.aria-label]="'GUIDE.REPLAY' | translate" [matTooltip]="'GUIDE.REPLAY' | translate">
+            <mat-icon>help_outline</mat-icon>
+          </button>
+        }
+
         <app-notification-bell />
 
         @if (!isMobile()) {
@@ -137,6 +144,7 @@
       </main>
     </mat-sidenav-content>
   </mat-sidenav-container>
+  <app-guide-bubble />
 } @else {
   <!-- ═══════════ Site public : barre de navigation de la référence ═══════════ -->
   <div class="public-shell">

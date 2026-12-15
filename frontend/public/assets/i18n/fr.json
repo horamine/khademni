@@ -1205,5 +1205,65 @@
       "RESULT": "le résultat",
       "CAPTURE": "une capture"
     }
+  },
+  "GUIDE": {
+    "NEXT": "Suivant",
+    "SKIP": "Passer",
+    "DONE": "C'est parti",
+    "COUNT": "{{n}} / {{total}}",
+    "REPLAY": "Revoir le guide de cette page",
+    "freelancer-dashboard": {
+      "quick-actions": "Tes raccourcis : portfolio, dossier, missions et messages.",
+      "checklist": "Tes 4 étapes, dans l'ordre. Chacune ouvre la suivante.",
+      "chart": "Tes candidatures dans le temps. Filtre par période ou par statut.",
+      "help": "Un doute ? Ce bouton rejoue le guide de la page."
+    },
+    "portfolio": {
+      "completion": "Ta complétion. À 80 %, ton profil devient public.",
+      "realisations": "Raconte tes réalisations : objectif, ce que tu as fait, résultat.",
+      "public-link": "Regarde ce que voient les entreprises."
+    },
+    "selection": {
+      "selection-trade": "Choisis ton métier et ouvre ton dossier.",
+      "selection-standard": "Le standard : ce que tes pairs attendent, critère par critère."
+    },
+    "freelancer-projects": {
+      "project-list": "Les missions de ton métier passent en premier."
+    },
+    "client-dashboard": {
+      "quick-actions": "Vos raccourcis : publier, trouver, contrats et messages.",
+      "checklist": "Vos 4 étapes, dans l'ordre. Chacune ouvre la suivante.",
+      "chart": "Vos projets dans le temps. Filtrez par période ou par statut.",
+      "help": "Ce bouton rejoue le guide de la page."
+    },
+    "client-project": {
+      "shortlist": "La shortlist : les membres les plus proches de votre projet.",
+      "applications": "Les candidatures reçues. Acceptez-en une pour créer le contrat."
+    },
+    "client-freelancers": {
+      "freelancer-filters": "Filtrez par métier, ville, tarif ou note."
+    }
+  },
+  "NEXT": {
+    "FORMAT": "{{done}} — prochaine étape : {{next}}",
+    "DONE": {
+      "PORTFOLIO": "Portfolio enregistré",
+      "REALISATION": "Réalisation enregistrée",
+      "DOSSIER": "Dossier déposé",
+      "PROJECT": "Projet publié",
+      "INVITATION": "Invitation envoyée à {{name}}",
+      "ACCEPTED": "Candidature acceptée",
+      "CONTRACT": "Contrat créé"
+    },
+    "STEP": {
+      "ADD": "ajouter {{item}}",
+      "DOSSIER": "déposer ton dossier",
+      "MISSIONS": "parcourir les missions",
+      "FOLLOW": "suivre ta candidature",
+      "SHORTLIST": "voir la shortlist",
+      "ANSWER": "attendre sa réponse",
+      "CONTRACT": "créer le contrat",
+      "SIGNATURE": "la signature du freelance"
+    }
   }
 }

@@ -285,7 +285,7 @@ export class DossierWizardComponent implements OnInit {
       )
       .subscribe({
         next: updated => {
-          this.notify.success('SELECTION.DOSSIER.SUBMITTED');
+          this.notify.next('NEXT.DONE.DOSSIER', 'NEXT.STEP.FOLLOW');
           this.apply(updated);
         },
         error: () => undefined

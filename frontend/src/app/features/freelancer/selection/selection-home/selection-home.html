@@ -44,7 +44,7 @@
       </a>
     } @else if (promotion(); as p) {
       <!-- ═══ Ouvrir un dossier : choix du métier ═══ -->
-      <section class="k-panel open-panel">
+      <section class="k-panel open-panel" data-guide="selection-trade">
         <h2 class="k-section-title">{{ 'SELECTION.HOME.CHOOSE_TRADE' | translate: { name: p.name } }}</h2>
         <p class="muted">{{ 'SELECTION.HOME.CLOSES' | translate: { date: (p.closesOn | localDate:'long') } }}</p>
         <div class="k-choice-group" role="radiogroup" [attr.aria-label]="'SELECTION.HOME.CHOOSE_TRADE' | translate: { name: p.name }">
@@ -60,13 +60,13 @@
           <button type="button" class="k-btn k-btn-primary" [disabled]="!chosenId() || creating()" (click)="open()">
             {{ 'SELECTION.HOME.OPEN' | translate }}
           </button>
-          <a class="k-btn k-btn-outline" routerLink="/standard">{{ 'SELECTION.HOME.SEE_STANDARD' | translate }}</a>
+          <a class="k-btn k-btn-outline" routerLink="/standard" data-guide="selection-standard">{{ 'SELECTION.HOME.SEE_STANDARD' | translate }}</a>
         </div>
       </section>
     } @else {
       <section class="k-panel">
         <p>{{ 'SELECTION.STANDARD.NO_PROMOTION' | translate }}</p>
-        <a class="k-btn k-btn-outline k-btn-sm" routerLink="/standard">{{ 'SELECTION.HOME.SEE_STANDARD' | translate }}</a>
+        <a class="k-btn k-btn-outline k-btn-sm" routerLink="/standard" data-guide="selection-standard">{{ 'SELECTION.HOME.SEE_STANDARD' | translate }}</a>
       </section>
     }
 

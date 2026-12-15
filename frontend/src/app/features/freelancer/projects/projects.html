@@ -37,7 +37,7 @@
   } @else {
     @if (groups().mine.length) {
       <h2 class="group-title" data-group="mine">{{ 'BROWSE.MY_TRADE' | translate: { trade: (myTrade() | localized:'name') } }}</h2>
-      <div class="projects-list">
+      <div class="projects-list" data-guide="project-list">
         @for (project of groups().mine; track project.id) {
           <ng-container *ngTemplateOutlet="projectCard; context: { $implicit: project }" />
         }
@@ -46,7 +46,7 @@
         <h2 class="group-title" data-group="others">{{ 'BROWSE.OTHER_PROJECTS' | translate }}</h2>
       }
     }
-    <div class="projects-list">
+    <div class="projects-list" data-guide="project-list">
       @for (project of groups().others; track project.id) {
         <ng-container *ngTemplateOutlet="projectCard; context: { $implicit: project }" />
       }

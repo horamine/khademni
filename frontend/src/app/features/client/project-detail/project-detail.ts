@@ -120,7 +120,7 @@ export class ClientProjectDetailComponent implements OnInit {
       next: () => {
         this.applications.update(apps => apps.map(a => a.id === app.id ? { ...a, status: ApplicationStatus.ACCEPTED } : a));
         this.processingId.set(null);
-        this.notify.success('TOAST.APPLICATION_ACCEPTED');
+        this.notify.next('NEXT.DONE.ACCEPTED', 'NEXT.STEP.CONTRACT');
         this.projectService.updateStatus(this.project()!.id!, ProjectStatus.IN_PROGRESS).subscribe({
           next: (updated) => this.project.set(updated)
         });
@@ -163,7 +163,7 @@ export class ClientProjectDetailComponent implements OnInit {
           endDate: result.endDate,
           payment: result.payment
         }).subscribe({
-          next: () => this.notify.success('TOAST.CONTRACT_CREATED'),
+          next: () => this.notify.next('NEXT.DONE.CONTRACT', 'NEXT.STEP.SIGNATURE'),
           error: () => {} // message shown by errorInterceptor
         });
       }

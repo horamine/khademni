@@ -7,7 +7,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { SelectionService } from '../../../core/services/selection.service';
 import { Observable } from 'rxjs';
 import { filter, switchMap } from 'rxjs/operators';
 import { NotifyService } from '../../../core/services/notify.service';
@@ -22,6 +23,17 @@ import { RealisationStoryComponent } from '../../../shared/components/realisatio
 import { PresentationVideoComponent } from '../../../shared/components/presentation-video/presentation-video';
 import { PortfolioStatusService } from '../../../core/services/portfolio-status.service';
 import { PORTFOLIO_THRESHOLD } from '../../../core/onboarding/start-checklist';
+
+/**
+ * What to do after saving the portfolio: the first missing item while under 80 %,
+ * then the dossier, then the missions (keys NEXT.STEP.<…>).
+ */
+export function portfolioNextStep(c: ProfileCompletion, member: boolean): { key: string; item?: string } {
+  if (c.percent < (c.threshold || PORTFOLIO_THRESHOLD) && c.missing.length) {
+    return { key: 'NEXT.STEP.ADD', item: c.missing[0] };
+  }
+  return { key: member ? 'NEXT.STEP.MISSIONS' : 'NEXT.STEP.DOSSIER' };
+}
 
 /** Same rules as the backend (FreelancerProfileRequest): links start with http:// or https://. */
 const URL_PATTERN = /^https?:\/\/[^\s<>"]{1,290}$/;
@@ -64,6 +76,8 @@ export class FreelancerProfileComponent implements OnInit {
   private readonly confirm = inject(ConfirmService);
   private readonly fb = inject(FormBuilder);
   private readonly status = inject(PortfolioStatusService);
+  private readonly selection = inject(SelectionService);
+  private readonly translate = inject(TranslateService);
 
   readonly governorates = GOVERNORATES;
   readonly statuses = AVAILABILITY_STATUSES;
@@ -153,9 +167,9 @@ export class FreelancerProfileComponent implements OnInit {
       websiteUrl: text(v.websiteUrl)
     }).subscribe({
       next: (p) => {
-        this.setProfile(p);
+        this.profile.set(p);
         this.saving.set(false);
-        this.notify.success('TOAST.PROFILE_UPDATED');
+        this.refreshCompletion(c => this.announce('NEXT.DONE.PORTFOLIO', c));
       },
       error: () => this.saving.set(false)
     });
@@ -245,7 +259,7 @@ export class FreelancerProfileComponent implements OnInit {
     request.subscribe(saved => {
       this.replaceRealisation(saved);
       this.editing.set(null);
-      this.refreshCompletion();
+      this.refreshCompletion(c => this.announce('NEXT.DONE.REALISATION', c));
     });
   }
 
@@ -301,13 +315,21 @@ export class FreelancerProfileComponent implements OnInit {
     this.refreshCompletion();
   }
 
-  private refreshCompletion(): void {
+  private refreshCompletion(then?: (c: ProfileCompletion) => void): void {
     if (this.userId) {
       this.profiles.completion(this.userId).subscribe(c => {
         this.completion.set(c);
         // The banner and the checklist follow at once
         this.status.set(c);
+        then?.(c);
       });
     }
+  }
+
+  /** « Portfolio enregistré — prochaine étape : … » */
+  private announce(doneKey: string, c: ProfileCompletion): void {
+    const next = portfolioNextStep(c, !!this.selection.myMembership());
+    const item = next.item ? this.translate.instant('PROFILE_EDIT.MISSING.' + next.item) : '';
+    this.notify.next(doneKey, next.key, { item });
   }
 }

@@ -33,7 +33,7 @@ describe('InviteDialogComponent', () => {
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([]), provideTranslateService(),
         { provide: MAT_DIALOG_DATA, useValue: { freelancerId: 31, freelancerName: 'Yasmine' } },
         { provide: MatDialogRef, useValue: { close } },
-        { provide: NotifyService, useValue: { success } }]
+        { provide: NotifyService, useValue: { success, next: success } }]
     });
     const fixture = TestBed.createComponent(InviteDialogComponent);
     fixture.detectChanges();
@@ -56,7 +56,7 @@ describe('InviteDialogComponent', () => {
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual({ projectId: 3, freelancerId: 31, message: null });
     req.flush({ id: 9, projectId: 3, status: 'PENDING' });
-    expect(success).toHaveBeenCalledWith('INVITATIONS.SENT_TOAST', { name: 'Yasmine' });
+    expect(success).toHaveBeenCalledWith('NEXT.DONE.INVITATION', 'NEXT.STEP.ANSWER', { name: 'Yasmine' });
     expect(close).toHaveBeenCalled();
   });
 
