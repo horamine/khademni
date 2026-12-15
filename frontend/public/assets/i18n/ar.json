@@ -848,7 +848,8 @@
     "WRITE": "راسِل",
     "INTRO_YOU": "«نتحدّث؟»",
     "INTRO_KHADEMNI_FREELANCER": "«اختر محادثة من القائمة.»",
-    "INTRO_KHADEMNI_CLIENT": "«اختاروا محادثة من القائمة.»"
+    "INTRO_KHADEMNI_CLIENT": "«اختاروا محادثة من القائمة.»",
+    "DIRECT": "رسالة مباشرة"
   },
   "NOTIFICATIONS": {
     "TITLE": "الإشعارات",

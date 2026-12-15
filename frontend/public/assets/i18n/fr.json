@@ -848,7 +848,8 @@
     "WRITE": "Écrire",
     "INTRO_YOU": "« On en parle ? »",
     "INTRO_KHADEMNI_FREELANCER": "« Choisis une conversation à gauche. »",
-    "INTRO_KHADEMNI_CLIENT": "« Choisissez une conversation à gauche. »"
+    "INTRO_KHADEMNI_CLIENT": "« Choisissez une conversation à gauche. »",
+    "DIRECT": "Message direct"
   },
   "NOTIFICATIONS": {
     "TITLE": "Notifications",

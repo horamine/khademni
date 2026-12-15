@@ -29,7 +29,7 @@
                     <span class="conv-date">{{ c.lastMessageAt | localDate:'short' }}</span>
                   }
                 </span>
-                <span dir="auto" class="conv-project">{{ c.projectTitle }}</span>
+                <span dir="auto" class="conv-project">{{ c.direct ? ('MESSAGES.DIRECT' | translate) : c.projectTitle }}</span>
                 <span class="conv-line">
                   <span class="conv-preview" dir="auto">
                     @if (c.lastMessagePreview) {
@@ -62,11 +62,16 @@
         <div class="thread-who">
           <h2 dir="auto" class="thread-name">{{ otherName(c) }}</h2>
           <p class="thread-project">
-            {{ 'MESSAGES.ABOUT' | translate: { title: c.projectTitle ?? '' } }}
-            @if (c.contractId) {
-              <span class="thread-tag">{{ 'MESSAGES.CONTRACT' | translate }}</span>
+            @if (c.direct) {
+              <!-- Message direct (offre, fil d'actualité) : ni projet ni candidature -->
+              <span class="thread-tag">{{ 'MESSAGES.DIRECT' | translate }}</span>
             } @else {
-              <span class="thread-tag">{{ 'MESSAGES.APPLICATION' | translate }}</span>
+              {{ 'MESSAGES.ABOUT' | translate: { title: c.projectTitle ?? '' } }}
+              @if (c.contractId) {
+                <span class="thread-tag">{{ 'MESSAGES.CONTRACT' | translate }}</span>
+              } @else {
+                <span class="thread-tag">{{ 'MESSAGES.APPLICATION' | translate }}</span>
+              }
             }
           </p>
         </div>
