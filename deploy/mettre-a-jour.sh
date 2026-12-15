@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Met le site en ligne à jour avec la dernière version de main.
-#   ssh root@<ip-du-serveur> /opt/khademni/deploy/mettre-a-jour.sh
+#   ssh -t ubuntu@<ip-du-serveur> sudo /opt/khademni/deploy/mettre-a-jour.sh
 set -euo pipefail
 cd /opt/khademni
 git pull --ff-only

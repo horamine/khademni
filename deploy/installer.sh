@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Installe Khademni sur un serveur Ubuntu 24.04 neuf (Hetzner ou autre).
-# À lancer une seule fois, connecté en root :
-#   curl -fsSL https://raw.githubusercontent.com/horamine/khademni/main/deploy/installer.sh | bash
+# Installe Khademni sur un serveur Ubuntu neuf (OVHcloud ou autre).
+# À lancer une seule fois :
+#   curl -fsSL https://raw.githubusercontent.com/horamine/khademni/main/deploy/installer.sh | sudo bash
 set -euo pipefail
 
 DOSSIER=/opt/khademni
