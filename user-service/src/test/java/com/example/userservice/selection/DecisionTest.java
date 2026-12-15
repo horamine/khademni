@@ -6,6 +6,7 @@ import com.example.userservice.selection.entity.Membership;
 import com.example.userservice.selection.entity.Promotion;
 import com.example.userservice.selection.repository.MembershipRepository;
 import com.example.userservice.selection.repository.ReferralCodeRepository;
+import com.example.userservice.selection.service.MemberNumbers;
 import com.example.userservice.service.JwtService;
 import com.example.userservice.support.TestUsers;
 import org.junit.jupiter.api.BeforeEach;
@@ -98,7 +99,9 @@ class DecisionTest {
                 .andExpect(jsonPath("$.decidedAt").isNotEmpty());
 
         Membership m = membershipRepository.findByUserId(sami.getId()).orElseThrow();
-        assertThat(m.getMemberNumber()).matches("KH-" + LocalDate.now().getYear() + "-\\d{4,}");
+        assertThat(m.getMemberSeq()).isNotNull();
+        assertThat(m.getMemberNumber())
+                .isEqualTo(MemberNumbers.format(LocalDate.now().getYear(), m.getMemberSeq()));
         assertThat(m.getTradeId()).isEqualTo(frontId);
         assertThat(m.getPromotionId()).isEqualTo(promotion.getId());
         assertThat(m.getAdmittedOn()).isEqualTo(LocalDate.now());

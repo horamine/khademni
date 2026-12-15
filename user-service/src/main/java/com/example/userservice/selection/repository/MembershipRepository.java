@@ -21,4 +21,7 @@ public interface MembershipRepository extends JpaRepository<Membership, Long> {
     long countByPromotionIdAndTradeId(Long promotionId, Long tradeId);
 
     List<Membership> findByPromotionId(Long promotionId);
+
+    /** Members without a number from the sequence, in the order of admission. */
+    List<Membership> findByMemberSeqIsNullOrderByAdmittedOnAscIdAsc();
 }
