@@ -39,6 +39,8 @@ public enum ErrorCode {
     REALISATION_NOT_FOUND(HttpStatus.NOT_FOUND, "Réalisation introuvable."),
     REALISATION_LIMIT_REACHED(HttpStatus.CONFLICT, "6 réalisations au maximum."),
     PROGRESS_KEY_INVALID(HttpStatus.BAD_REQUEST, "Clé de guide invalide."),
+    REALISATION_CAPTURES_FULL(HttpStatus.CONFLICT, "3 captures au maximum par réalisation."),
+    PROFILE_NOT_PUBLIC(HttpStatus.NOT_FOUND, "Ce profil n'est pas encore public."),
 
     // Files
     FILE_REQUIRED(HttpStatus.BAD_REQUEST, "Aucun fichier reçu."),

@@ -10,6 +10,7 @@ import com.example.userservice.dto.RatingSummaryRequest;
 import com.example.userservice.entity.Freelancer;
 import com.example.userservice.service.FreelancerService;
 import com.example.userservice.selection.service.MembershipService;
+import com.example.userservice.selection.service.PresentationVideoService;
 import org.springframework.beans.BeanUtils;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -29,6 +30,7 @@ public class FreelancerController {
     private final FreelancerService freelancerService;
     private final OwnershipGuard ownershipGuard;
     private final MembershipService membershipService;
+    private final PresentationVideoService presentationVideoService;
 
     @GetMapping
     public ResponseEntity<List<Freelancer>> getAllFreelancers() {
@@ -56,10 +58,12 @@ public class FreelancerController {
 
     /**
      * Public profile, readable without an account, with the membership (métier, promotion,
-     * member number) when the freelancer is a member. Without an account the email is left out.
+     * member number) when the freelancer is a member, and the video of the dossier. Without an account
+     * the email is left out, and a portfolio under 80 % is not shown (PROFILE_NOT_PUBLIC).
      */
     @GetMapping("/{id}")
     public ResponseEntity<Freelancer> getFreelancerById(@PathVariable Long id, Authentication authentication) {
+        freelancerService.checkReadable(id, authentication);
         Freelancer freelancer = freelancerService.getFreelancerById(id);
         if (authentication == null) {
             // A detached copy: hiding the email must never be saved
@@ -69,6 +73,7 @@ public class FreelancerController {
             freelancer = copy;
         }
         freelancer.setMembership(membershipService.find(id).orElse(null));
+        freelancer.setPresentationVideo(presentationVideoService.find(id).orElse(null));
         return ResponseEntity.ok(freelancer);
     }
 

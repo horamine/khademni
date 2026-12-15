@@ -33,7 +33,8 @@
     "SELECTION": "Ma sélection",
     "EXAMINATIONS": "Examens",
     "ADMIN_SELECTION": "Sélection",
-    "MY_INVITATIONS": "Mes invitations"
+    "MY_INVITATIONS": "Mes invitations",
+    "MY_PORTFOLIO": "Mon portfolio"
   },
   "ROLES": {
     "FREELANCER": "Freelance",
@@ -491,6 +492,8 @@
     "REALISATION_NOT_FOUND": "Réalisation introuvable.",
     "REALISATION_LIMIT_REACHED": "Tu peux montrer 6 réalisations au maximum. Supprimes-en une pour en ajouter une autre.",
     "PROGRESS_KEY_INVALID": "Cette étape du guide n'existe pas.",
+    "REALISATION_CAPTURES_FULL": "3 captures au maximum par réalisation. Supprimes-en une pour en ajouter une autre.",
+    "PROFILE_NOT_PUBLIC": "Ce profil n'est pas encore public.",
     "FILE_REQUIRED": "Aucun fichier reçu. Choisis un fichier.",
     "FILE_NOT_FOUND": "Fichier introuvable.",
     "UPLOAD_TOO_LARGE": "Fichier trop volumineux.",
@@ -685,7 +688,7 @@
     "RATE_PER_DAY": "{{amount}} / jour",
     "REVIEWS_COUNT": "{{count}} avis",
     "DOWNLOAD_CV": "Télécharger le CV",
-    "EDIT_MINE": "Modifier mon profil",
+    "EDIT_MINE": "Modifier mon portfolio",
     "LINKS": {
       "GITHUB": "GitHub",
       "BEHANCE": "Behance",
@@ -702,7 +705,10 @@
     "A_COMPANY": "Une entreprise",
     "MEMBER_TITLE": "Membre de Khademni",
     "MEMBER_SINCE": "Admis·e dans la promotion {{name}}, le {{date}}.",
-    "MEMBER_FOUNDER": "Membre fondateur depuis le {{date}}."
+    "MEMBER_FOUNDER": "Membre fondateur depuis le {{date}}.",
+    "NOT_PUBLIC": "Ce profil n'est pas encore public.",
+    "NOT_PUBLIC_HINT": "Il le sera quand son portfolio sera complet à 80 %.",
+    "VIDEO": "En vidéo"
   },
   "PROFILE_EDIT": {
     "TITLE": "Mon profil",
@@ -721,7 +727,8 @@
       "AVAILABILITY": "ta disponibilité",
       "LINKS": "un lien",
       "REALISATIONS": "une réalisation",
-      "CV": "ton CV"
+      "CV": "ton CV",
+      "REALISATION_CONTEXT": "le contexte d'une réalisation"
     },
     "PHOTO_ADD": "Ajouter une photo",
     "PHOTO_CHANGE": "Changer la photo",
@@ -1165,6 +1172,38 @@
         "TEXT": "Acceptez sa candidature, puis créez le contrat.",
         "CTA": "Mes contrats"
       }
+    }
+  },
+  "PORTFOLIO": {
+    "TITLE": "Mon portfolio",
+    "SUBTITLE": "Ce que les entreprises voient de toi. À 80 %, ton profil devient public.",
+    "IS_PUBLIC": "Ton profil est public",
+    "PUBLIC_AT": "Ton profil devient public à {{threshold}} %",
+    "BANNER_TITLE": "Ton portfolio est à {{percent}} % : il devient public à {{threshold}} %.",
+    "BANNER_MISSING": "Ce qui te manque :",
+    "BANNER_MORE": "et {{count}} autres",
+    "BANNER_CTA": "Compléter mon portfolio",
+    "VIDEO": "Ta vidéo",
+    "VIDEO_NONE": "La vidéo de ton dossier de candidature s'affichera ici et sur ton profil public.",
+    "VIDEO_TITLE": "Vidéo de présentation",
+    "VIDEO_OPEN": "Voir la vidéo",
+    "VIDEO_CAPTION": "La vidéo de ton dossier : {{criterion}}",
+    "REALISATIONS_HINT": "Raconte chaque réalisation : l'objectif, ce que tu as fait, le résultat, avec des captures et un lien.",
+    "OBJECTIVE": "Objectif",
+    "OBJECTIVE_PLACEHOLDER": "Ce dont le client ou le projet avait besoin",
+    "WHAT_I_DID": "Ce que j'ai fait",
+    "WHAT_I_DID_PLACEHOLDER": "Ta part du travail, tes choix, tes outils",
+    "RESULT": "Résultat",
+    "RESULT_PLACEHOLDER": "Ce qui a changé, en chiffres si possible",
+    "CAPTURE_ADD": "Ajouter une capture",
+    "CAPTURE_REMOVE": "Supprimer la capture {{n}}",
+    "CAPTURE_ALT": "{{title}}, capture {{n}}",
+    "CONTEXT_MISSING": "Pour une réalisation complète, ajoute :",
+    "PART": {
+      "OBJECTIVE": "l'objectif",
+      "WHAT_I_DID": "ce que tu as fait",
+      "RESULT": "le résultat",
+      "CAPTURE": "une capture"
     }
   }
 }

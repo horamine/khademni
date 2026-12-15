@@ -132,6 +132,7 @@
       </header>
 
       <main class="page-content">
+        @if (showPortfolioBanner()) { <app-portfolio-banner /> }
         <router-outlet />
       </main>
     </mat-sidenav-content>

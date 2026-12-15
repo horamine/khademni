@@ -92,4 +92,22 @@ class RealisationControllerTest {
                         .content("{\"title\":\"Ok\",\"link\":\"javascript:alert(1)\"}"))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void aRealisationIsToldWithItsObjectiveWhatWasDoneAndItsResult() throws Exception {
+        mockMvc.perform(post(url()).header("Authorization", ownerToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"Boutique Zitouna\",\"objective\":\"Vendre en ligne avant l'Aïd\","
+                                + "\"description\":\"Catalogue, panier et paiement à la livraison\","
+                                + "\"result\":\"120 commandes le premier mois\",\"link\":\"https://zitouna.tn\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.objective").value("Vendre en ligne avant l'Aïd"))
+                .andExpect(jsonPath("$.result").value("120 commandes le premier mois"))
+                .andExpect(jsonPath("$.captureUrls.length()").value(0))
+                // Without a screenshot, the story is not complete yet
+                .andExpect(jsonPath("$.contextComplete").value(false));
+        mockMvc.perform(get("/api/freelancers/" + owner.getId() + "/completion").header("Authorization", ownerToken))
+                .andExpect(jsonPath("$.missing").value(org.hamcrest.Matchers.hasItem("REALISATION_CONTEXT")))
+                .andExpect(jsonPath("$.missing").value(org.hamcrest.Matchers.not(org.hamcrest.Matchers.hasItem("REALISATIONS"))));
+    }
 }

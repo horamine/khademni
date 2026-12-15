@@ -65,14 +65,16 @@
   font-size: 18px;
 }
 
-.completion-done { color: var(--k-safran-clair); font-weight: 600; }
+.completion-done { display: inline-flex; align-items: center; gap: 4px; color: var(--k-safran-clair); font-weight: 600; }
+.completion-done mat-icon { font-size: 18px; width: 18px; height: 18px; }
+.completion-todo { color: rgba(250, 246, 239, 0.8); font-size: 14px; }
 
 .bar {
   margin-top: 12px;
   height: 10px;
   border-radius: 999px;
   background: rgba(250, 246, 239, 0.18);
-  overflow: hidden;
+  position: relative;
 
   span {
     display: block;
@@ -81,6 +83,23 @@
     background: var(--k-safran);
     transition: width 0.4s ease;
   }
+
+  /* The 80 % mark: from there, the profile is public */
+  .mark {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    background: var(--k-creme);
+    border-radius: 1px;
+  }
+}
+
+.video-card {
+  margin-bottom: 24px;
+  max-width: 720px;
+  h2 { margin-bottom: 12px; }
+  .k-btn { margin-top: 8px; }
 }
 
 .missing {
@@ -215,45 +234,17 @@
 }
 
 .realisations {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 16px;
   margin-top: 16px;
 }
 
-.realisation {
-  border: 1.5px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-
-  img, .no-image {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    display: block;
-    background: var(--k-papier);
-  }
-  .no-image { display: flex; align-items: center; justify-content: center; color: var(--k-bordure); }
-}
-
-.realisation-text {
-  padding: 12px 16px 0;
-  flex: 1;
-  h3 { margin: 0; font-size: 15px; font-weight: 600; }
-  p {
-    margin: 6px 0 0; font-size: 13px; color: var(--text-muted);
-    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-  }
-}
-
 .realisation-actions {
   display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 2px;
-  padding: 4px 8px;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
 }
 
 .icon-btn {

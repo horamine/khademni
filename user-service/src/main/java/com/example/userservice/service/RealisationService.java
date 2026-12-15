@@ -54,12 +54,14 @@ public class RealisationService {
 
     public void delete(Realisation realisation) {
         realisationRepository.delete(realisation);
-        storage.delete(FileStorageService.Kind.REALISATION, realisation.getImageFile());
+        realisation.getCaptureFiles().forEach(file -> storage.delete(FileStorageService.Kind.REALISATION, file));
     }
 
     private static void apply(Realisation realisation, RealisationRequest req) {
         realisation.setTitle(req.getTitle().trim());
+        realisation.setObjective(blankToNull(req.getObjective()));
         realisation.setDescription(blankToNull(req.getDescription()));
+        realisation.setResult(blankToNull(req.getResult()));
         realisation.setLink(blankToNull(req.getLink()));
     }
 

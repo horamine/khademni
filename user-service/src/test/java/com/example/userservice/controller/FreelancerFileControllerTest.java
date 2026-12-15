@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.Base64;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -191,5 +192,40 @@ class FreelancerFileControllerTest {
         mockMvc.perform(get("/api/freelancers/" + owner.getId() + "/realisations/" + id + "/image"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.IMAGE_JPEG));
+    }
+
+    @Test
+    void aRealisationHasUpToThreeScreenshotsAndTheNextOneReplacesTheMainOne() throws Exception {
+        String body = mockMvc.perform(post("/api/freelancers/" + owner.getId() + "/realisations")
+                        .header("Authorization", ownerToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"Boutique en ligne\"}"))
+                .andReturn().getResponse().getContentAsString();
+        String id = body.replaceAll(".*\"id\":([0-9]+).*", "$1");
+        String captures = "/realisations/" + id + "/captures";
+
+        for (int i = 0; i < 3; i++) {
+            upload(captures, ownerToken, "shot.png", "image/png", png(400, 300)).andExpect(status().isOk());
+        }
+        upload(captures, ownerToken, "shot.png", "image/png", png(400, 300))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("REALISATION_CAPTURES_FULL"));
+        upload(captures, null, "shot.png", "image/png", png(400, 300)).andExpect(status().isForbidden());
+
+        String base = "/api/freelancers/" + owner.getId() + captures;
+        mockMvc.perform(get(base + "/2"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.IMAGE_JPEG));
+        String before = mockMvc.perform(get(base.replace(captures, "/realisations")).header("Authorization", ownerToken))
+                .andExpect(jsonPath("$[0].captureUrls.length()").value(3))
+                .andReturn().getResponse().getContentAsString();
+        // The "?v=" of the second screenshot: after the main one is removed, it comes first
+        String secondVersion = before.split("/captures/1\\?v=")[1].substring(0, 8);
+
+        mockMvc.perform(delete(base + "/0").header("Authorization", ownerToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.captureUrls.length()").value(2))
+                .andExpect(jsonPath("$.imageUrl").value(org.hamcrest.Matchers.endsWith("?v=" + secondVersion)));
+        mockMvc.perform(get(base + "/2")).andExpect(status().isNotFound());
     }
 }

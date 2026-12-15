@@ -42,7 +42,7 @@ export interface FreelancerFacts {
 /** Portfolio → dossier → follow the application → first mission. */
 export function freelancerChecklist(f: FreelancerFacts): ChecklistStep[] {
   return withStates([
-    { id: 'PORTFOLIO', icon: 'collections', route: '/freelancer/profile', done: f.portfolioPercent >= PORTFOLIO_THRESHOLD },
+    { id: 'PORTFOLIO', icon: 'collections', route: '/freelancer/portfolio', done: f.portfolioPercent >= PORTFOLIO_THRESHOLD },
     { id: 'DOSSIER', icon: 'assignment', route: '/freelancer/selection', done: f.dossierSubmitted || f.member },
     { id: 'FOLLOW', icon: 'track_changes', route: '/freelancer/selection', done: f.member },
     { id: 'MISSION', icon: 'flag', route: '/freelancer/projects', done: f.firstMission }

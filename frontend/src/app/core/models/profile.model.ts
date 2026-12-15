@@ -39,6 +39,14 @@ export interface FreelancerProfile {
   ratingCount: number | null;
   /** Set when the freelancer is a member of Khademni. */
   membership?: Membership;
+  /** The video given in the admission dossier, shown again on the profile. */
+  presentationVideo?: PresentationVideo;
+}
+
+export interface PresentationVideo {
+  url: string;
+  criterionFr: string;
+  criterionAr: string;
 }
 
 /** Membership of Khademni: admitted by the selection, or founder (no métier nor promotion). */
@@ -66,18 +74,30 @@ export interface FreelancerProfileUpdate {
   websiteUrl: string | null;
 }
 
+/** A piece of work told with its context; description is "what I did". */
 export interface Realisation {
   id: number;
   freelancerId: number;
   title: string;
+  objective: string | null;
   description: string | null;
+  result: string | null;
   link: string | null;
+  /** The main screenshot. */
   imageUrl: string | null;
+  /** All the screenshots, the main one first (3 at most). */
+  captureUrls: string[];
+  /** Objective, what was done, result and a screenshot. */
+  contextComplete: boolean;
 }
+
+export const MAX_CAPTURES = 3;
 
 export interface RealisationInput {
   title: string;
+  objective: string | null;
   description: string | null;
+  result: string | null;
   link: string | null;
 }
 
@@ -85,6 +105,9 @@ export interface RealisationInput {
 export interface ProfileCompletion {
   percent: number;
   missing: string[];
+  /** From this percent (80), the profile is public. */
+  threshold: number;
+  publicProfile: boolean;
 }
 
 export interface Review {

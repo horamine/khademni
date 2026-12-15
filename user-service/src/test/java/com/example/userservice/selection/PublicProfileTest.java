@@ -51,7 +51,7 @@ class PublicProfileTest {
     void theProfileOfAnAdmittedMemberIsPublicWithTradePromotionAndNumber() throws Exception {
         long frontId = data.trade("FRONTEND_DEV").getId();
         Promotion djerba = data.openPromotion("Djerba", Map.of(frontId, 5));
-        Freelancer yasmine = data.member("Yasmine", frontId);
+        Freelancer yasmine = TestUsers.fillPortfolio(data.bean(UserRepository.class), data.member("Yasmine", frontId));
         Membership m = membershipRepository.findByUserId(yasmine.getId()).orElseThrow();
         m.setPromotionId(djerba.getId());
         m.setMemberNumber("KH-2026-0042");
@@ -76,8 +76,59 @@ class PublicProfileTest {
     }
 
     @Test
+    void underEightyPercentTheProfileIsNotPublicButSignedInUsersStillSeeIt() throws Exception {
+        Freelancer nour = TestUsers.freelancer(userRepository, "Nour");
+        mockMvc.perform(get("/api/freelancers/" + nour.getId()))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("PROFILE_NOT_PUBLIC"));
+        mockMvc.perform(get("/api/freelancers/" + nour.getId() + "/realisations"))
+                .andExpect(status().isNotFound());
+        String token = TestUsers.bearer(jwtService, nour);
+        mockMvc.perform(get("/api/freelancers/" + nour.getId()).header("Authorization", token))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/api/freelancers/" + nour.getId() + "/completion").header("Authorization", token))
+                .andExpect(jsonPath("$.threshold").value(80))
+                .andExpect(jsonPath("$.publicProfile").value(false));
+
+        // 7 items of 10: still 70 %
+        Freelancer seventy = TestUsers.fillPortfolio(userRepository, nour);
+        seventy.setCvFile(null);
+        seventy.setGithubUrl(null);
+        userRepository.save(seventy);
+        mockMvc.perform(get("/api/freelancers/" + nour.getId())).andExpect(status().isNotFound());
+
+        // 8 items of 10: 80 %, public
+        seventy.setCvFile("0123abcd-cv.pdf");
+        userRepository.save(seventy);
+        mockMvc.perform(get("/api/freelancers/" + nour.getId())).andExpect(status().isOk());
+        mockMvc.perform(get("/api/freelancers/" + nour.getId() + "/completion").header("Authorization", token))
+                .andExpect(jsonPath("$.percent").value(80))
+                .andExpect(jsonPath("$.publicProfile").value(true));
+    }
+
+    @Test
+    void theVideoOfTheDossierIsShownOnTheProfile() throws Exception {
+        long frontId = data.trade("FRONTEND_DEV").getId();
+        data.openPromotion("Djerba", Map.of(frontId, 5));
+        Freelancer amine = TestUsers.fillPortfolio(userRepository, TestUsers.freelancer(userRepository, "Amine"));
+        String token = TestUsers.bearer(jwtService, amine);
+        mockMvc.perform(get("/api/freelancers/" + amine.getId()))
+                .andExpect(jsonPath("$.presentationVideo").doesNotExist());
+
+        long dossierId = SelectionData.openDossier(mockMvc, token, frontId);
+        data.fillProofs(mockMvc, token, dossierId, frontId, 0);
+        var video = data.criteria(frontId).stream()
+                .filter(c -> c.getProofType() == com.example.userservice.selection.entity.ProofType.VIDEO)
+                .findFirst().orElseThrow();
+        mockMvc.perform(get("/api/freelancers/" + amine.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.presentationVideo.url").value("https://exemple.tn/preuve-" + video.getId()))
+                .andExpect(jsonPath("$.presentationVideo.criterionFr").value(video.getTitleFr()));
+    }
+
+    @Test
     void aNonMemberHasNoMembershipAndTheCvStaysForCompanies() throws Exception {
-        Freelancer sami = TestUsers.freelancer(userRepository, "Sami");
+        Freelancer sami = TestUsers.fillPortfolio(userRepository, TestUsers.freelancer(userRepository, "Sami"));
         mockMvc.perform(get("/api/freelancers/" + sami.getId()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.membership").doesNotExist());

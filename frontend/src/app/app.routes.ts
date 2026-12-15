@@ -83,11 +83,13 @@ export const routes: Routes = [
             loadComponent: () =>
               import('./features/freelancer/dashboard/dashboard').then((m) => m.FreelancerDashboardComponent)
           },
+          // « Mon portfolio »: where a new freelancer lands after signing up
           {
-            path: 'profile',
+            path: 'portfolio',
             loadComponent: () =>
               import('./features/freelancer/profile/profile').then((m) => m.FreelancerProfileComponent)
           },
+          { path: 'profile', redirectTo: 'portfolio', pathMatch: 'full' },
           // Selection: the dossiers of the freelancer; /dossiers/:id is the link of the notifications
           {
             path: 'selection',

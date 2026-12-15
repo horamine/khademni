@@ -1,11 +1,11 @@
 <div class="edit-page">
   <header class="edit-header">
     <div>
-      <h1>{{ 'PROFILE_EDIT.TITLE' | translate }}</h1>
-      <p class="muted">{{ 'PROFILE_EDIT.SUBTITLE' | translate }}</p>
+      <h1>{{ 'PORTFOLIO.TITLE' | translate }}</h1>
+      <p class="muted">{{ 'PORTFOLIO.SUBTITLE' | translate }}</p>
     </div>
     @if (userId) {
-      <a class="k-btn k-btn-outline" [routerLink]="['/freelancers', userId]">
+      <a class="k-btn k-btn-outline" [routerLink]="['/freelancers', userId]" data-guide="public-link">
         <mat-icon>visibility</mat-icon>{{ 'PROFILE_EDIT.SEE_PUBLIC' | translate }}
       </a>
     }
@@ -16,22 +16,26 @@
   } @else if (profile()) {
     @let p = profile()!;
 
-    <!-- Completion -->
+    <!-- Completion: the profile becomes public at 80 % -->
     @if (completion(); as c) {
-      <section class="completion" [class.done]="c.percent === 100" aria-live="polite">
+      <section class="completion" [class.done]="c.percent === 100" [class.public]="c.publicProfile" aria-live="polite"
+               data-guide="completion" data-completion>
         <div class="completion-head">
           <span class="completion-title">{{ 'PROFILE_EDIT.COMPLETION' | translate: { percent: c.percent } }}</span>
-          @if (c.percent === 100) {
-            <span class="completion-done">{{ 'PROFILE_EDIT.COMPLETE' | translate }}</span>
+          @if (c.publicProfile) {
+            <span class="completion-done"><mat-icon>public</mat-icon>{{ 'PORTFOLIO.IS_PUBLIC' | translate }}</span>
+          } @else {
+            <span class="completion-todo">{{ 'PORTFOLIO.PUBLIC_AT' | translate: { threshold: c.threshold || threshold } }}</span>
           }
         </div>
         <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="c.percent"
              [attr.aria-label]="'PROFILE_EDIT.COMPLETION' | translate: { percent: c.percent }">
           <span [style.width.%]="c.percent"></span>
+          <i class="mark" [style.inset-inline-start.%]="c.threshold || threshold" aria-hidden="true"></i>
         </div>
         @if (c.missing.length) {
           <p class="missing">
-            <span class="muted">{{ 'PROFILE_EDIT.MISSING_TITLE' | translate }}</span>
+            <span class="muted">{{ 'PORTFOLIO.BANNER_MISSING' | translate }}</span>
             @for (item of c.missing; track item) {
               <span class="missing-item">{{ 'PROFILE_EDIT.MISSING.' + item | translate }}</span>
             }
@@ -39,6 +43,17 @@
         }
       </section>
     }
+
+    <!-- The 60-second video of the dossier, reused here and on the public profile -->
+    <section class="card video-card">
+      <h2>{{ 'PORTFOLIO.VIDEO' | translate }}</h2>
+      @if (p.presentationVideo; as video) {
+        <app-presentation-video [video]="video" />
+      } @else {
+        <p class="muted">{{ 'PORTFOLIO.VIDEO_NONE' | translate }}</p>
+        <a class="k-btn k-btn-outline k-btn-sm" routerLink="/freelancer/selection">{{ 'CHECKLIST.FREELANCER.DOSSIER.CTA' | translate }}</a>
+      }
+    </section>
 
     <div class="layout">
       <!-- Files -->
@@ -159,7 +174,7 @@
     </div>
 
     <!-- Realisations -->
-    <section class="card realisations-card">
+    <section class="card realisations-card" data-guide="realisations">
       <div class="section-head">
         <h2>{{ 'PROFILE_EDIT.REALISATIONS' | translate: { count: realisations().length, max: maxRealisations } }}</h2>
         @if (editing() === null && realisations().length < maxRealisations) {
@@ -168,7 +183,7 @@
           </button>
         }
       </div>
-      <p class="muted">{{ 'PROFILE_EDIT.REALISATIONS_HINT' | translate }}</p>
+      <p class="muted">{{ 'PORTFOLIO.REALISATIONS_HINT' | translate }}</p>
 
       @if (editing() !== null) {
         <form class="realisation-form" [formGroup]="realisationForm" (ngSubmit)="saveRealisation()">
@@ -178,8 +193,19 @@
             @if (realisationForm.controls.title.invalid) { <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error> }
           </mat-form-field>
           <mat-form-field appearance="outline" class="full-width">
-            <mat-label>{{ 'PROFILE_EDIT.REALISATION_DESCRIPTION' | translate }}</mat-label>
-            <textarea matInput formControlName="description" rows="3" maxlength="1000" dir="auto"></textarea>
+            <mat-label>{{ 'PORTFOLIO.OBJECTIVE' | translate }}</mat-label>
+            <textarea matInput formControlName="objective" rows="2" maxlength="500" dir="auto"
+                      [placeholder]="'PORTFOLIO.OBJECTIVE_PLACEHOLDER' | translate"></textarea>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'PORTFOLIO.WHAT_I_DID' | translate }}</mat-label>
+            <textarea matInput formControlName="description" rows="3" maxlength="1000" dir="auto"
+                      [placeholder]="'PORTFOLIO.WHAT_I_DID_PLACEHOLDER' | translate"></textarea>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'PORTFOLIO.RESULT' | translate }}</mat-label>
+            <textarea matInput formControlName="result" rows="2" maxlength="500" dir="auto"
+                      [placeholder]="'PORTFOLIO.RESULT_PLACEHOLDER' | translate"></textarea>
           </mat-form-field>
           <mat-form-field appearance="outline" class="full-width">
             <mat-label>{{ 'PROFILE_EDIT.REALISATION_LINK' | translate }}</mat-label>
@@ -195,30 +221,17 @@
 
       <div class="realisations">
         @for (r of realisations(); track r.id) {
-          <article class="realisation">
-            @if (r.imageUrl) {
-              <img [src]="imageUrl(r.imageUrl)" [alt]="r.title" />
-            } @else {
-              <div class="no-image" aria-hidden="true"><mat-icon>image</mat-icon></div>
-            }
-            <div class="realisation-text">
-              <h3 dir="auto">{{ r.title }}</h3>
-              @if (r.description) { <p dir="auto">{{ r.description }}</p> }
-            </div>
+          <app-realisation-story [realisation]="r" [editable]="true" [uploading]="uploading() === 'realisation-' + r.id"
+                                 (addCapture)="addCapture(r, $event)" (removeCapture)="removeCapture(r, $event)">
             <div class="realisation-actions">
-              <label class="icon-btn" [attr.title]="'PROFILE_EDIT.REALISATION_IMAGE' | translate">
-                <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onRealisationImage($event, r)"
-                       [attr.aria-label]="'PROFILE_EDIT.REALISATION_IMAGE' | translate" />
-                @if (uploading() === 'realisation-' + r.id) { <mat-spinner diameter="16" /> } @else { <mat-icon>add_photo_alternate</mat-icon> }
-              </label>
-              <button type="button" mat-icon-button (click)="startRealisation(r)" [attr.aria-label]="'COMMON.EDIT' | translate">
-                <mat-icon>edit</mat-icon>
+              <button type="button" mat-button (click)="startRealisation(r)">
+                <mat-icon>edit</mat-icon>{{ 'COMMON.EDIT' | translate }}
               </button>
-              <button type="button" mat-icon-button (click)="deleteRealisation(r)" [attr.aria-label]="'COMMON.DELETE' | translate">
-                <mat-icon>delete</mat-icon>
+              <button type="button" mat-button (click)="deleteRealisation(r)">
+                <mat-icon>delete</mat-icon>{{ 'COMMON.DELETE' | translate }}
               </button>
             </div>
-          </article>
+          </app-realisation-story>
         }
       </div>
     </section>

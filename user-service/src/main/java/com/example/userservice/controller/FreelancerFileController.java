@@ -22,6 +22,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.List;
 
 /**
  * Photo, CV and realisation images of a freelancer.
@@ -147,6 +148,60 @@ public class FreelancerFileController {
             throw new ApiException(ErrorCode.FILE_NOT_FOUND);
         }
         return image(storage.load(Kind.REALISATION, realisation.getImageFile()));
+    }
+
+    // ---- realisation screenshots (the main one, then two more) ----
+
+    /** Adds a screenshot: the first one becomes the main image. 3 at most. */
+    @PostMapping(path = "/realisations/{realisationId}/captures", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Realisation> addCapture(@PathVariable Long id, @PathVariable Long realisationId,
+                                                  @RequestParam("file") MultipartFile file,
+                                                  Authentication authentication) {
+        ownershipGuard.checkSelfOrAdmin(id, authentication);
+        Realisation realisation = realisationService.get(id, realisationId);
+        if (realisation.getCaptureFiles().size() >= Realisation.MAX_CAPTURES) {
+            throw new ApiException(ErrorCode.REALISATION_CAPTURES_FULL);
+        }
+        String name = storage.storeImage(file, Kind.REALISATION);
+        if (realisation.getImageFile() == null) {
+            realisation.setImageFile(name);
+        } else {
+            realisation.getExtraCaptureFiles().add(name);
+        }
+        return ResponseEntity.ok(realisationService.save(realisation));
+    }
+
+    /** Removes a screenshot; when the main one goes, the next one takes its place. */
+    @DeleteMapping("/realisations/{realisationId}/captures/{index}")
+    public ResponseEntity<Realisation> deleteCapture(@PathVariable Long id, @PathVariable Long realisationId,
+                                                     @PathVariable int index, Authentication authentication) {
+        ownershipGuard.checkSelfOrAdmin(id, authentication);
+        Realisation realisation = realisationService.get(id, realisationId);
+        String removed = captureFile(realisation, index);
+        if (index == 0) {
+            List<String> extras = realisation.getExtraCaptureFiles();
+            realisation.setImageFile(extras.isEmpty() ? null : extras.remove(0));
+        } else {
+            realisation.getExtraCaptureFiles().remove(index - 1);
+        }
+        Realisation saved = realisationService.save(realisation);
+        storage.delete(Kind.REALISATION, removed);
+        return ResponseEntity.ok(saved);
+    }
+
+    @GetMapping("/realisations/{realisationId}/captures/{index}")
+    public ResponseEntity<byte[]> getCapture(@PathVariable Long id, @PathVariable Long realisationId,
+                                             @PathVariable int index) {
+        Realisation realisation = realisationService.get(id, realisationId);
+        return image(storage.load(Kind.REALISATION, captureFile(realisation, index)));
+    }
+
+    private static String captureFile(Realisation realisation, int index) {
+        List<String> files = realisation.getCaptureFiles();
+        if (index < 0 || index >= files.size()) {
+            throw new ApiException(ErrorCode.FILE_NOT_FOUND);
+        }
+        return files.get(index);
     }
 
     private static ResponseEntity<byte[]> image(byte[] bytes) {

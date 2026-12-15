@@ -33,7 +33,8 @@
     "SELECTION": "ترشّحي",
     "EXAMINATIONS": "التقييمات",
     "ADMIN_SELECTION": "الانتقاء",
-    "MY_INVITATIONS": "دعواتي"
+    "MY_INVITATIONS": "دعواتي",
+    "MY_PORTFOLIO": "ملف أعمالي"
   },
   "ROLES": {
     "FREELANCER": "مستقلّ",
@@ -491,6 +492,8 @@
     "REALISATION_NOT_FOUND": "الإنجاز غير موجود.",
     "REALISATION_LIMIT_REACHED": "يمكنك عرض 6 إنجازات كحدّ أقصى. احذف واحدًا لإضافة آخر.",
     "PROGRESS_KEY_INVALID": "هذه المرحلة من الدليل غير موجودة.",
+    "REALISATION_CAPTURES_FULL": "3 صور على الأكثر لكلّ إنجاز. احذف واحدة لإضافة أخرى.",
+    "PROFILE_NOT_PUBLIC": "هذا الملف ليس عموميًا بعد.",
     "FILE_REQUIRED": "لم يصل أيّ ملف. اختر ملفًا.",
     "FILE_NOT_FOUND": "الملف غير موجود.",
     "UPLOAD_TOO_LARGE": "حجم الملف كبير جدًا.",
@@ -685,7 +688,7 @@
     "RATE_PER_DAY": "{{amount}} / اليوم",
     "REVIEWS_COUNT": "{{count}} تقييم",
     "DOWNLOAD_CV": "تحميل السيرة الذاتية",
-    "EDIT_MINE": "تعديل ملفي",
+    "EDIT_MINE": "تعديل ملف أعمالي",
     "LINKS": {
       "GITHUB": "GitHub",
       "BEHANCE": "Behance",
@@ -702,7 +705,10 @@
     "A_COMPANY": "شركة",
     "MEMBER_TITLE": "عضو في خدمني",
     "MEMBER_SINCE": "قُبل في دفعة {{name}}، بتاريخ {{date}}.",
-    "MEMBER_FOUNDER": "عضو مؤسّس منذ {{date}}."
+    "MEMBER_FOUNDER": "عضو مؤسّس منذ {{date}}.",
+    "NOT_PUBLIC": "هذا الملف ليس عموميًا بعد.",
+    "NOT_PUBLIC_HINT": "سيصبح عموميًا عندما يكتمل ملف أعماله بنسبة 80 %.",
+    "VIDEO": "بالفيديو"
   },
   "PROFILE_EDIT": {
     "TITLE": "ملفي",
@@ -721,7 +727,8 @@
       "AVAILABILITY": "مدى توفّرك",
       "LINKS": "رابط",
       "REALISATIONS": "إنجاز",
-      "CV": "سيرتك الذاتية"
+      "CV": "سيرتك الذاتية",
+      "REALISATION_CONTEXT": "سياق أحد إنجازاتك"
     },
     "PHOTO_ADD": "إضافة صورة",
     "PHOTO_CHANGE": "تغيير الصورة",
@@ -1165,6 +1172,38 @@
         "TEXT": "اقبل ترشّحه ثمّ أنشئ العقد.",
         "CTA": "عقودي"
       }
+    }
+  },
+  "PORTFOLIO": {
+    "TITLE": "ملف أعمالي",
+    "SUBTITLE": "ما تراه المؤسسات عنك. عند 80 % يصبح ملفّك عموميًا.",
+    "IS_PUBLIC": "ملفّك عمومي",
+    "PUBLIC_AT": "يصبح ملفّك عموميًا عند {{threshold}} %",
+    "BANNER_TITLE": "ملف أعمالك مكتمل بنسبة {{percent}} %: يصبح عموميًا عند {{threshold}} %.",
+    "BANNER_MISSING": "ما ينقصك:",
+    "BANNER_MORE": "و{{count}} أخرى",
+    "BANNER_CTA": "أكمل ملف أعمالي",
+    "VIDEO": "الفيديو الخاص بك",
+    "VIDEO_NONE": "سيظهر فيديو ملف ترشّحك هنا وفي ملفّك العمومي.",
+    "VIDEO_TITLE": "فيديو تقديمي",
+    "VIDEO_OPEN": "شاهد الفيديو",
+    "VIDEO_CAPTION": "فيديو ملفّك: {{criterion}}",
+    "REALISATIONS_HINT": "احكِ كلّ إنجاز: الهدف، ما قمت به، النتيجة، مع صور ورابط.",
+    "OBJECTIVE": "الهدف",
+    "OBJECTIVE_PLACEHOLDER": "ما كان يحتاجه الحريف أو المشروع",
+    "WHAT_I_DID": "ما قمت به",
+    "WHAT_I_DID_PLACEHOLDER": "دورك في العمل، اختياراتك، أدواتك",
+    "RESULT": "النتيجة",
+    "RESULT_PLACEHOLDER": "ما الذي تغيّر، بالأرقام إن أمكن",
+    "CAPTURE_ADD": "أضف صورة",
+    "CAPTURE_REMOVE": "احذف الصورة {{n}}",
+    "CAPTURE_ALT": "{{title}}، الصورة {{n}}",
+    "CONTEXT_MISSING": "ليكتمل الإنجاز، أضف:",
+    "PART": {
+      "OBJECTIVE": "الهدف",
+      "WHAT_I_DID": "ما قمت به",
+      "RESULT": "النتيجة",
+      "CAPTURE": "صورة"
     }
   }
 }

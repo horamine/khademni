@@ -3,6 +3,7 @@ package com.example.userservice.controller;
 import com.example.userservice.dto.RealisationRequest;
 import com.example.userservice.entity.Realisation;
 import com.example.userservice.security.OwnershipGuard;
+import com.example.userservice.service.FreelancerService;
 import com.example.userservice.service.RealisationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -12,17 +13,22 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-/** Realisations of a freelancer: everyone signed in reads them, only the owner (or an admin) changes them. */
+/**
+ * Realisations of a freelancer: everyone reads them (without an account, once the portfolio
+ * is public), only the owner (or an admin) changes them.
+ */
 @RestController
 @RequestMapping("/api/freelancers/{freelancerId}/realisations")
 @RequiredArgsConstructor
 public class RealisationController {
 
     private final RealisationService realisationService;
+    private final FreelancerService freelancerService;
     private final OwnershipGuard ownershipGuard;
 
     @GetMapping
-    public ResponseEntity<List<Realisation>> list(@PathVariable Long freelancerId) {
+    public ResponseEntity<List<Realisation>> list(@PathVariable Long freelancerId, Authentication authentication) {
+        freelancerService.checkReadable(freelancerId, authentication);
         return ResponseEntity.ok(realisationService.list(freelancerId));
     }
 
