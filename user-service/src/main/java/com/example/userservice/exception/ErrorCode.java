@@ -112,6 +112,8 @@ public enum ErrorCode {
     ESCALE_NOT_YOURS(HttpStatus.FORBIDDEN, "Seul l'auteur peut modifier cette escale."),
     ESCALE_TEXT_INVALID(HttpStatus.BAD_REQUEST, "Chaque temps de l'escale doit être rempli : 10 à 200 caractères "
             + "pour la demande, 30 à 2000 pour la réponse, 15 à 1200 pour ce que tu en gardes."),
+    ESCALE_OWN_INSPIRATION(HttpStatus.BAD_REQUEST, "On ne s'inspire pas de sa propre escale."),
+    ESCALE_HIDDEN(HttpStatus.CONFLICT, "Une escale masquée ne peut pas être à la une."),
     NEWS_NOT_FOUND(HttpStatus.NOT_FOUND, "Nouvelle introuvable."),
     NEWS_INVALID(HttpStatus.BAD_REQUEST, "Une nouvelle a un titre en français et en arabe ; « Arrivés au port » a une promotion.");
 

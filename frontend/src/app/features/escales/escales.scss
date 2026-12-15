@@ -17,3 +17,13 @@
   .escales { padding: 24px 14px 60px; gap: 22px; }
   .feed { gap: 28px; }
 }
+.inspire {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; cursor: pointer;
+  border: 1.5px solid var(--border); border-radius: var(--radius-pill); background: transparent;
+  font: inherit; font-weight: 600; font-size: 14px; color: var(--text-soft);
+  mat-icon { font-size: 18px; width: 18px; height: 18px; }
+  &:hover { border-color: var(--k-safran); }
+  &.on { border-color: var(--k-safran); background: rgba(232, 163, 32, .12); color: var(--text); }
+  &.on mat-icon { color: var(--k-safran); }
+}
+.inspired-count { font-size: 14px; color: var(--k-brun); font-weight: 600; }

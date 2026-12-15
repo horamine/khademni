@@ -591,7 +591,9 @@
     "ESCALE_NOT_YOURS": "Seul l'auteur peut modifier cette escale.",
     "ESCALE_TEXT_INVALID": "Chaque temps de l'escale doit être rempli : une phrase pour la demande, quelques lignes pour la réponse et pour ce que tu en gardes.",
     "NEWS_NOT_FOUND": "Cette nouvelle n'existe plus.",
-    "NEWS_INVALID": "Une nouvelle a un titre en français et en arabe ; « Arrivés au port » a besoin de sa promotion."
+    "NEWS_INVALID": "Une nouvelle a un titre en français et en arabe ; « Arrivés au port » a besoin de sa promotion.",
+    "ESCALE_OWN_INSPIRATION": "On ne s'inspire pas de sa propre escale.",
+    "ESCALE_HIDDEN": "Une escale masquée ne peut pas être à la une."
   },
   "COMMON": {
     "SAVE": "Enregistrer",
@@ -1469,6 +1471,15 @@
       "PUBLISH": "Publier dans le fil",
       "PUBLISHED": "La nouvelle est dans le fil.",
       "DELETE_CONFIRM": "Retirer cette nouvelle du fil ?"
-    }
+    },
+    "HIDDEN": "Masquée",
+    "INSPIRE": "Ça m'inspire",
+    "INSPIRED_BY_ME": "Ça m'a inspiré",
+    "INSPIRED_ONE": "Une personne inspirée",
+    "INSPIRED_MANY": "{{count}} personnes inspirées",
+    "FEATURE": "Mettre à la une",
+    "UNFEATURE": "Retirer de la une",
+    "HIDE": "Masquer",
+    "UNHIDE": "Rétablir"
   }
 }

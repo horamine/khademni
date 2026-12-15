@@ -25,29 +25,60 @@
     }
   }
 
+  <ng-template #actions let-e>
+    @if (canInspire(e)) {
+      <button type="button" class="inspire" [class.on]="e.inspiredByMe" [attr.aria-pressed]="e.inspiredByMe"
+              (click)="toggleInspired(e)" data-inspire>
+        <mat-icon>{{ e.inspiredByMe ? 'lightbulb' : 'lightbulb_outline' }}</mat-icon>
+        {{ (e.inspiredByMe ? 'ESCALES.INSPIRED_BY_ME' : 'ESCALES.INSPIRE') | translate }}
+      </button>
+    }
+    @if (e.mine) {
+      @if (e.inspiredCount) {
+        <span class="inspired-count" data-inspired-count>
+          {{ (e.inspiredCount === 1 ? 'ESCALES.INSPIRED_ONE' : 'ESCALES.INSPIRED_MANY') | translate: { count: e.inspiredCount } }}
+        </span>
+      }
+      <button type="button" class="link-btn" (click)="edit(e)">{{ 'ESCALES.EDIT' | translate }}</button>
+    }
+    @if (isAdmin()) {
+      <button type="button" class="link-btn" (click)="feature(e)" data-feature>
+        {{ (e.featured ? 'ESCALES.UNFEATURE' : 'ESCALES.FEATURE') | translate }}
+      </button>
+      <button type="button" class="link-btn" (click)="hide(e)" data-hide>
+        {{ (e.hidden ? 'ESCALES.UNHIDE' : 'ESCALES.HIDE') | translate }}
+      </button>
+    }
+    @if (e.mine || isAdmin()) {
+      <button type="button" class="link-btn" (click)="remove(e)">{{ 'ESCALES.DELETE' | translate }}</button>
+    }
+  </ng-template>
+
   @if (loading()) {
     <div class="loading-center"><mat-spinner diameter="36" /></div>
   } @else {
     <section class="feed" [attr.aria-label]="'ESCALES.FEED_LABEL' | translate">
+      @if (featured(); as f) {
+        <app-escale-story [escale]="f" data-featured>
+          <ng-container *ngTemplateOutlet="actions; context: { $implicit: f }" />
+        </app-escale-story>
+      }
       @for (item of items(); track item.type + (item.escale?.id ?? item.news?.id)) {
         @if (item.escale; as e) {
           <app-escale-story [escale]="e">
-            @if (e.mine || auth.role() === 'ADMIN') {
-              @if (e.mine) {
-                <button type="button" class="link-btn" (click)="edit(e)">{{ 'ESCALES.EDIT' | translate }}</button>
-              }
-              <button type="button" class="link-btn" (click)="remove(e)">{{ 'ESCALES.DELETE' | translate }}</button>
-            }
+            <ng-container *ngTemplateOutlet="actions; context: { $implicit: e }" />
           </app-escale-story>
         } @else if (item.news; as n) {
           <app-port-news [news]="n" />
         }
       } @empty {
-        <div class="empty">
-          <img src="assets/illustrations/hero-voyage.svg" width="320" height="280" alt="" />
-          <p class="k-hand">{{ 'ESCALES.EMPTY_NOTE' | translate }}</p>
-          <p>{{ 'ESCALES.EMPTY' | translate }}</p>
-        </div>
+        @if (!featured()) {
+          <div class="empty">
+            <img src="assets/illustrations/hero-voyage.svg" width="320" height="280" alt="" />
+            <p class="k-hand">{{ 'ESCALES.EMPTY_NOTE' | translate }}</p>
+            <p>{{ 'ESCALES.EMPTY' | translate }}</p>
+          </div>
+        }
       }
     </section>
   }

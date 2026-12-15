@@ -2,6 +2,9 @@ package com.example.userservice.escale.controller;
 
 import com.example.userservice.escale.dto.EscaleView;
 import com.example.userservice.escale.dto.FeedPage;
+import com.example.userservice.escale.dto.FlagRequest;
+import jakarta.validation.Valid;
+import org.springframework.security.access.prepost.PreAuthorize;
 import com.example.userservice.escale.dto.PhareView;
 import com.example.userservice.escale.service.EscaleService;
 import com.example.userservice.escale.service.PhareService;
@@ -70,6 +73,35 @@ public class EscaleController {
     public ResponseEntity<Void> delete(@PathVariable Long id, Authentication authentication) {
         escaleService.delete(users.current(authentication), id);
         return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Ça m'inspire (membre, pas sur sa propre escale)",
+            description = "Idempotent. Le nombre de personnes inspirées n'est renvoyé qu'à l'auteur.")
+    @PutMapping("/{id}/inspiration")
+    public EscaleView inspire(@PathVariable Long id, Authentication authentication) {
+        User user = users.current(authentication);
+        return escaleService.view(escaleService.inspire(user, id, true), user);
+    }
+
+    @Operation(summary = "Retirer son « Ça m'inspire »")
+    @DeleteMapping("/{id}/inspiration")
+    public EscaleView uninspire(@PathVariable Long id, Authentication authentication) {
+        User user = users.current(authentication);
+        return escaleService.view(escaleService.inspire(user, id, false), user);
+    }
+
+    @Operation(summary = "Masquer ou rétablir une escale (admin)")
+    @PutMapping("/{id}/hidden")
+    @PreAuthorize("hasRole('ADMIN')")
+    public EscaleView hide(@PathVariable Long id, @Valid @RequestBody FlagRequest request, Authentication authentication) {
+        return escaleService.view(escaleService.hide(id, request.value()), users.current(authentication));
+    }
+
+    @Operation(summary = "Mettre une escale à la une, ou l'en retirer (admin)", description = "Une seule à la fois.")
+    @PutMapping("/{id}/featured")
+    @PreAuthorize("hasRole('ADMIN')")
+    public EscaleView feature(@PathVariable Long id, @Valid @RequestBody FlagRequest request, Authentication authentication) {
+        return escaleService.view(escaleService.feature(id, request.value()), users.current(authentication));
     }
 
     @Operation(summary = "Image d'une escale (public, avec la clé de son URL)")

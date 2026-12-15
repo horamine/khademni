@@ -8,6 +8,9 @@ import com.example.userservice.escale.dto.FeedItem;
 import com.example.userservice.escale.dto.FeedPage;
 import com.example.userservice.escale.entity.Escale;
 import com.example.userservice.escale.entity.PortNews;
+import com.example.userservice.escale.entity.EscaleInspiration;
+import com.example.userservice.escale.repository.EscaleInspirationRepository;
+import org.springframework.dao.DataIntegrityViolationException;
 import com.example.userservice.escale.repository.EscaleRepository;
 import com.example.userservice.exception.ApiException;
 import com.example.userservice.exception.ErrorCode;
@@ -42,6 +45,7 @@ public class EscaleService {
     private final UserRepository userRepository;
     private final FileStorageService storage;
     private final PortNewsService newsService;
+    private final EscaleInspirationRepository inspirationRepository;
 
     // ---- writing ----
 
@@ -86,6 +90,7 @@ public class EscaleService {
     public void delete(User user, Long id) {
         Escale escale = get(id);
         checkAuthorOrAdmin(user, escale);
+        inspirationRepository.deleteByEscaleId(escale.getId());
         escaleRepository.delete(escale);
         storage.delete(Kind.ESCALE, escale.getImageFile());
     }
@@ -101,11 +106,16 @@ public class EscaleService {
      * the port published in the same period.
      */
     public FeedPage feed(User viewer) {
-        List<Escale> escales = escaleRepository.findByHiddenFalseOrderByIdDesc(PageRequest.of(0, PAGE_SIZE));
+        boolean admin = SelectionUsers.isAdmin(viewer);
+        PageRequest page = PageRequest.of(0, PAGE_SIZE);
+        // The admin also sees the hidden escales, to show them again
+        List<Escale> escales = admin ? escaleRepository.findByFeaturedFalseOrderByIdDesc(page)
+                : escaleRepository.findByHiddenFalseAndFeaturedFalseOrderByIdDesc(page);
         boolean full = escales.size() == PAGE_SIZE;
         LocalDateTime from = full ? escales.get(escales.size() - 1).getCreatedAt() : null;
         List<PortNews> news = newsService.between(from, LocalDateTime.now().plusMinutes(1));
-        return new FeedPage(null, merge(escales, news, viewer), null);
+        EscaleView featured = escaleRepository.findFirstByFeaturedTrueAndHiddenFalse().map(e -> view(e, viewer)).orElse(null);
+        return new FeedPage(featured, merge(escales, news, viewer), null);
     }
 
     /** Escales and news in one line, newest first. */
@@ -135,11 +145,77 @@ public class EscaleService {
 
     public EscaleView view(Escale e, User viewer) {
         boolean mine = viewer != null && viewer.getId().equals(e.getAuthorId());
+        boolean inspiredByMe = viewer != null && !mine && inspirationRepository.existsByEscaleIdAndUserId(e.getId(), viewer.getId());
+        // How many were inspired: for the author only, never for the other readers
+        Integer inspiredCount = mine ? (int) inspirationRepository.countByEscaleId(e.getId()) : null;
         String imageUrl = e.getImageFile() == null ? null
                 : "/api/escales/" + e.getId() + "/image?v=" + imageKey(e.getImageFile());
         return new EscaleView(e.getId(), e.getRequest(), e.getAnswer(), e.getLesson(), imageUrl,
                 e.isPublicEscale(), e.isFeatured(), e.isHidden(), e.getCreatedAt(), author(e.getAuthorId()),
-                mine, false, null);
+                mine, inspiredByMe, inspiredCount);
+    }
+
+    // ---- « Ça m'inspire » ----
+
+    /** A member is inspired by the escale of another member (idempotent). */
+    @Transactional
+    public Escale inspire(User user, Long id, boolean inspired) {
+        Escale escale = readable(id, user);
+        checkMember(user);
+        if (user.getId().equals(escale.getAuthorId())) {
+            throw new ApiException(ErrorCode.ESCALE_OWN_INSPIRATION);
+        }
+        if (!inspired) {
+            inspirationRepository.deleteByEscaleIdAndUserId(id, user.getId());
+        } else if (!inspirationRepository.existsByEscaleIdAndUserId(id, user.getId())) {
+            try {
+                inspirationRepository.saveAndFlush(new EscaleInspiration(id, user.getId()));
+            } catch (DataIntegrityViolationException alreadyThere) {
+                // Two clicks at once: the other one won, which is the same result
+            }
+        }
+        return escale;
+    }
+
+    // ---- moderation (admin) ----
+
+    /** Hidden: out of the feed and off « la une ». */
+    @Transactional
+    public Escale hide(Long id, boolean hidden) {
+        Escale escale = get(id);
+        escale.setHidden(hidden);
+        if (hidden) {
+            escale.setFeatured(false);
+        }
+        return escaleRepository.save(escale);
+    }
+
+    /** « À la une »: one escale at a time, never a hidden one. */
+    @Transactional
+    public Escale feature(Long id, boolean featured) {
+        Escale escale = get(id);
+        if (featured) {
+            if (escale.isHidden()) {
+                throw new ApiException(ErrorCode.ESCALE_HIDDEN);
+            }
+            escaleRepository.findByFeaturedTrue().stream()
+                    .filter(other -> !other.getId().equals(id))
+                    .forEach(other -> {
+                        other.setFeatured(false);
+                        escaleRepository.save(other);
+                    });
+        }
+        escale.setFeatured(featured);
+        return escaleRepository.save(escale);
+    }
+
+    /** A hidden escale is not found, except by the admin. */
+    Escale readable(Long id, User viewer) {
+        Escale escale = get(id);
+        if (escale.isHidden() && !SelectionUsers.isAdmin(viewer)) {
+            throw new ApiException(ErrorCode.ESCALE_NOT_FOUND);
+        }
+        return escale;
     }
 
     EscaleAuthor author(Long userId) {

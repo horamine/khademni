@@ -1,6 +1,8 @@
 package com.example.userservice.escale;
 
 import com.example.userservice.entity.Freelancer;
+import com.example.userservice.escale.entity.Escale;
+import com.example.userservice.escale.repository.EscaleInspirationRepository;
 import com.example.userservice.escale.repository.EscaleRepository;
 import com.example.userservice.escale.repository.PortNewsRepository;
 import com.example.userservice.repository.UserRepository;
@@ -36,6 +38,7 @@ final class EscaleData {
     }
 
     void reset() {
+        bean(EscaleInspirationRepository.class).deleteAll();
         bean(EscaleRepository.class).deleteAll();
         bean(PortNewsRepository.class).deleteAll();
     }
@@ -50,6 +53,16 @@ final class EscaleData {
         m.setAdmittedOn(LocalDate.now());
         bean(MembershipRepository.class).save(m);
         return f;
+    }
+
+    /** An escale written straight in the database (no request), for the reading tests. */
+    Escale escale(Freelancer author, String request) {
+        Escale e = new Escale();
+        e.setAuthorId(author.getId());
+        e.setRequest(request);
+        e.setAnswer(ANSWER);
+        e.setLesson(LESSON);
+        return bean(EscaleRepository.class).save(e);
     }
 
     static MockMultipartFile png() {

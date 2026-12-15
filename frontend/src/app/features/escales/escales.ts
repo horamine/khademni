@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslateModule } from '@ngx-translate/core';
@@ -27,7 +28,7 @@ import { CompanyContext, PhareStage, PhareWord, phareWord } from './phare/phare'
 @Component({
   selector: 'app-escales',
   standalone: true,
-  imports: [MatIconModule, MatProgressSpinnerModule, TranslateModule, EscaleStoryComponent, EscaleComposerComponent, PhareWordComponent,
+  imports: [NgTemplateOutlet, MatIconModule, MatProgressSpinnerModule, TranslateModule, EscaleStoryComponent, EscaleComposerComponent, PhareWordComponent,
     PortNewsComponent, EscalesAdminComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './escales.html',
@@ -42,6 +43,8 @@ export class EscalesComponent implements OnInit {
   private readonly contracts = inject(ContractService);
 
   readonly items = signal<FeedItem[]>([]);
+  /** « À la une », chosen by the admin, first of the feed. */
+  readonly featured = signal<Escale | null>(null);
   readonly loading = signal(true);
   /** « Le mot du phare », once the stage is known (never for an admin). */
   readonly phare = signal<PhareWord | null>(null);
@@ -90,6 +93,7 @@ export class EscalesComponent implements OnInit {
     this.loading.set(true);
     this.escales.feed().subscribe({
       next: page => {
+        this.featured.set(page.featured ?? null);
         this.items.set(page.items);
         this.loading.set(false);
       },
@@ -119,12 +123,32 @@ export class EscalesComponent implements OnInit {
   remove(escale: Escale): void {
     this.confirm.ask({ message: 'ESCALES.DELETE_CONFIRM', confirm: 'COMMON.DELETE', danger: true }).subscribe(ok => {
       if (!ok) return;
-      this.escales.delete(escale.id).subscribe(() =>
-        this.items.update(items => items.filter(i => i.escale?.id !== escale.id)));
+      this.escales.delete(escale.id).subscribe(() => {
+        if (this.featured()?.id === escale.id) this.featured.set(null);
+        this.items.update(items => items.filter(i => i.escale?.id !== escale.id));
+      });
     });
   }
 
   protected replace(escale: Escale): void {
+    if (this.featured()?.id === escale.id) this.featured.set(escale);
     this.items.update(items => items.map(i => (i.escale?.id === escale.id ? { ...i, escale } : i)));
+  }
+
+  /** A member who is not the author can be inspired; the others only read. */
+  canInspire(e: Escale): boolean {
+    return this.isMember() && !e.mine;
+  }
+
+  toggleInspired(e: Escale): void {
+    this.escales.inspire(e.id, !e.inspiredByMe).subscribe(updated => this.replace(updated));
+  }
+
+  hide(e: Escale): void {
+    this.escales.hide(e.id, !e.hidden).subscribe(() => this.load());
+  }
+
+  feature(e: Escale): void {
+    this.escales.feature(e.id, !e.featured).subscribe(() => this.load());
   }
 }

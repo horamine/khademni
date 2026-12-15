@@ -25,7 +25,9 @@ import { FreelancerAvatarComponent } from '../freelancer-avatar/freelancer-avata
         <figcaption class="k-hand">{{ 'ESCALES.GRAVURE_NOTE' | translate }}</figcaption>
       </figure>
 
-      @if (e.featured && showFeatured()) {
+      @if (e.hidden) {
+        <p class="featured-mark hidden-mark">{{ 'ESCALES.HIDDEN' | translate }}</p>
+      } @else if (e.featured && showFeatured()) {
         <p class="featured-mark">{{ 'ESCALES.FEATURED' | translate }}</p>
       }
 
@@ -85,6 +87,8 @@ import { FreelancerAvatarComponent } from '../freelancer-avatar/freelancer-avata
     .gravure figcaption { position: absolute; bottom: 8px; right: 18px; font-size: 22px; }
     .featured-mark { position: absolute; top: 14px; inset-inline-start: 18px; margin: 0; padding: 6px 14px;
       border-radius: var(--radius-pill); background: var(--k-safran); color: var(--k-encre); font-weight: 700; font-size: 13px; }
+    .hidden-mark { background: var(--k-encre); color: var(--k-creme); }
+    .escale:has(.hidden-mark) { opacity: .75; }
     .author { display: flex; align-items: center; gap: 14px; padding: 22px 32px 0; }
     .author-photo { --avatar-radius: 50%; display: inline-flex; margin-top: -48px; border: 4px solid var(--surface);
       border-radius: 50%; background: var(--surface); }

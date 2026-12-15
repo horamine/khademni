@@ -40,6 +40,22 @@ export class EscaleService {
     return this.http.delete<void>(`${this.url}/${id}`);
   }
 
+  /** « Ça m'inspire », or taking it back. */
+  inspire(id: number, inspired: boolean): Observable<Escale> {
+    const url = `${this.url}/${id}/inspiration`;
+    return inspired ? this.http.put<Escale>(url, {}) : this.http.delete<Escale>(url);
+  }
+
+  /** Admin: hide an escale or show it again. */
+  hide(id: number, value: boolean): Observable<Escale> {
+    return this.http.put<Escale>(`${this.url}/${id}/hidden`, { value });
+  }
+
+  /** Admin: put an escale « à la une » (one at a time) or take it off. */
+  feature(id: number, value: boolean): Observable<Escale> {
+    return this.http.put<Escale>(`${this.url}/${id}/featured`, { value });
+  }
+
   // ---- news of the port (admin) ----
 
   news(): Observable<PortNews[]> {
