@@ -42,6 +42,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/selection/members/*").permitAll()
                         // Public profile of a freelancer and its realisations (the CV stays for companies)
                         .requestMatchers(HttpMethod.GET, "/api/freelancers/*", "/api/freelancers/*/realisations").permitAll()
+                        // Escales: images carry a key in their URL (img tags send no token)
+                        .requestMatchers(HttpMethod.GET, "/api/escales/*/image").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

@@ -1,0 +1,166 @@
+package com.example.userservice.escale.service;
+
+import com.example.userservice.entity.Freelancer;
+import com.example.userservice.entity.User;
+import com.example.userservice.escale.dto.EscaleAuthor;
+import com.example.userservice.escale.dto.EscaleView;
+import com.example.userservice.escale.dto.FeedItem;
+import com.example.userservice.escale.dto.FeedPage;
+import com.example.userservice.escale.entity.Escale;
+import com.example.userservice.escale.repository.EscaleRepository;
+import com.example.userservice.exception.ApiException;
+import com.example.userservice.exception.ErrorCode;
+import com.example.userservice.repository.UserRepository;
+import com.example.userservice.selection.dto.MembershipView;
+import com.example.userservice.selection.repository.MembershipRepository;
+import com.example.userservice.selection.service.MembershipService;
+import com.example.userservice.selection.service.SelectionUsers;
+import com.example.userservice.storage.FileStorageService;
+import com.example.userservice.storage.FileStorageService.Kind;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+/** Writing and reading the escales of the members. */
+@Service
+@RequiredArgsConstructor
+public class EscaleService {
+
+    /** Rhythm of reading: escales per page of the feed. */
+    public static final int PAGE_SIZE = 5;
+
+    private final EscaleRepository escaleRepository;
+    private final MembershipRepository membershipRepository;
+    private final MembershipService membershipService;
+    private final UserRepository userRepository;
+    private final FileStorageService storage;
+
+    // ---- writing ----
+
+    /** An admitted member tells a mission: the three parts and an image are required. */
+    @Transactional
+    public Escale create(User author, String request, String answer, String lesson, boolean publicEscale,
+                         MultipartFile image) {
+        checkMember(author);
+        Escale escale = new Escale();
+        escale.setAuthorId(author.getId());
+        escale.setRequest(EscaleTexts.request(request));
+        escale.setAnswer(EscaleTexts.answer(answer));
+        escale.setLesson(EscaleTexts.lesson(lesson));
+        escale.setPublicEscale(publicEscale);
+        // Checked like every upload: real type read from the bytes, re-encoded as a clean JPEG
+        escale.setImageFile(storage.storeImage(image, Kind.ESCALE));
+        return escaleRepository.save(escale);
+    }
+
+    /** The author (or an admin) corrects the texts; a new image replaces the old one. */
+    @Transactional
+    public Escale update(User user, Long id, String request, String answer, String lesson, boolean publicEscale,
+                         MultipartFile image) {
+        Escale escale = get(id);
+        checkAuthorOrAdmin(user, escale);
+        escale.setRequest(EscaleTexts.request(request));
+        escale.setAnswer(EscaleTexts.answer(answer));
+        escale.setLesson(EscaleTexts.lesson(lesson));
+        escale.setPublicEscale(publicEscale);
+        String old = null;
+        if (image != null && !image.isEmpty()) {
+            old = escale.getImageFile();
+            escale.setImageFile(storage.storeImage(image, Kind.ESCALE));
+        }
+        escale.setUpdatedAt(LocalDateTime.now());
+        Escale saved = escaleRepository.save(escale);
+        storage.delete(Kind.ESCALE, old);
+        return saved;
+    }
+
+    @Transactional
+    public void delete(User user, Long id) {
+        Escale escale = get(id);
+        checkAuthorOrAdmin(user, escale);
+        escaleRepository.delete(escale);
+        storage.delete(Kind.ESCALE, escale.getImageFile());
+    }
+
+    // ---- reading ----
+
+    public Escale get(Long id) {
+        return escaleRepository.findById(id).orElseThrow(() -> new ApiException(ErrorCode.ESCALE_NOT_FOUND));
+    }
+
+    /** The feed of a signed-in reader, newest first. */
+    public FeedPage feed(User viewer) {
+        List<FeedItem> items = escaleRepository.findByHiddenFalseOrderByIdDesc(PageRequest.of(0, PAGE_SIZE)).stream()
+                .map(e -> FeedItem.escale(view(e, viewer)))
+                .toList();
+        return new FeedPage(null, items, null);
+    }
+
+    /** The image of an escale; {@code key} comes from its URL, so only its readers know it. */
+    public byte[] image(Long id, String key) {
+        Escale escale = get(id);
+        if (escale.getImageFile() == null || key == null || !key.equals(imageKey(escale.getImageFile()))) {
+            throw new ApiException(ErrorCode.FILE_NOT_FOUND);
+        }
+        return storage.load(Kind.ESCALE, escale.getImageFile());
+    }
+
+    public EscaleView view(Escale e, User viewer) {
+        boolean mine = viewer != null && viewer.getId().equals(e.getAuthorId());
+        String imageUrl = e.getImageFile() == null ? null
+                : "/api/escales/" + e.getId() + "/image?v=" + imageKey(e.getImageFile());
+        return new EscaleView(e.getId(), e.getRequest(), e.getAnswer(), e.getLesson(), imageUrl,
+                e.isPublicEscale(), e.isFeatured(), e.isHidden(), e.getCreatedAt(), author(e.getAuthorId()),
+                mine, false, null);
+    }
+
+    EscaleAuthor author(Long userId) {
+        User user = userRepository.findById(userId).orElse(null);
+        if (user == null) {
+            return new EscaleAuthor(userId, null, null, null, null, null, null, null, false);
+        }
+        MembershipView membership = membershipService.find(userId).orElse(null);
+        String photoUrl = null;
+        String jobTitle = null;
+        String city = null;
+        if (user instanceof Freelancer f) {
+            photoUrl = f.getPhotoUrl();
+            jobTitle = f.getJobTitle();
+            city = f.getCity() == null ? null : f.getCity().name();
+        }
+        return new EscaleAuthor(user.getId(), user.getName(), photoUrl,
+                membership == null || membership.trade() == null ? null : membership.trade().nameFr(),
+                membership == null || membership.trade() == null ? null : membership.trade().nameAr(),
+                jobTitle, city,
+                membership == null || membership.promotion() == null ? null : membership.promotion().name(),
+                membership != null && membership.founder());
+    }
+
+    // ---- rights ----
+
+    public boolean isMember(User user) {
+        return user != null && membershipRepository.existsByUserId(user.getId());
+    }
+
+    void checkMember(User user) {
+        if (!isMember(user)) {
+            throw new ApiException(ErrorCode.NOT_A_MEMBER);
+        }
+    }
+
+    private static void checkAuthorOrAdmin(User user, Escale escale) {
+        if (!SelectionUsers.isAdmin(user) && !user.getId().equals(escale.getAuthorId())) {
+            throw new ApiException(ErrorCode.ESCALE_NOT_YOURS);
+        }
+    }
+
+    /** 16 characters of the stored name: changes with each image, unknown to who never read the escale. */
+    static String imageKey(String file) {
+        return file.replace("-", "").substring(0, 16);
+    }
+}

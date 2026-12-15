@@ -53,6 +53,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/freelancers/public-profile/public-profile').then((m) => m.PublicProfileComponent)
       },
+      // « Les escales », the feed of Khademni: first page of the members after signing in
+      {
+        path: 'escales',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/escales/escales').then((m) => m.EscalesComponent)
+      },
       // Messages, for every signed-in user (access to each conversation is checked by the API).
       // One route for /messages and /messages/:id, so that the page stays in place when
       // another conversation is opened.

@@ -37,7 +37,8 @@
     "EXAMINATIONS": "Examens",
     "ADMIN_SELECTION": "Sélection",
     "MY_INVITATIONS": "Mes invitations",
-    "MY_PORTFOLIO": "Mon portfolio"
+    "MY_PORTFOLIO": "Mon portfolio",
+    "ESCALES": "Les escales"
   },
   "ROLES": {
     "FREELANCER": "Freelance",
@@ -585,7 +586,10 @@
     "INVITEE_ALREADY_APPLIED": "Ce freelance a déjà postulé à ce projet.",
     "INVITATION_NOT_FOUND": "Invitation introuvable.",
     "INVITATION_NOT_YOURS": "Cette invitation ne te concerne pas.",
-    "INVITATION_ALREADY_ANSWERED": "Tu as déjà répondu à cette invitation."
+    "INVITATION_ALREADY_ANSWERED": "Tu as déjà répondu à cette invitation.",
+    "ESCALE_NOT_FOUND": "Cette escale n'existe plus.",
+    "ESCALE_NOT_YOURS": "Seul l'auteur peut modifier cette escale.",
+    "ESCALE_TEXT_INVALID": "Chaque temps de l'escale doit être rempli : une phrase pour la demande, quelques lignes pour la réponse et pour ce que tu en gardes."
   },
   "COMMON": {
     "SAVE": "Enregistrer",
@@ -1365,5 +1369,44 @@
     "CTA_TITLE": "On commence ?",
     "CTA_FREELANCER": "Yalla, je candidate",
     "CTA_COMPANY": "Je recrute"
+  },
+  "ESCALES": {
+    "KICKER": "Le fil de Khademni",
+    "TITLE": "Les escales",
+    "LEAD": "Des missions racontées par celles et ceux qui les ont faites : la demande, la réponse, et ce qu'il en reste.",
+    "FEED_LABEL": "Escales des membres",
+    "GRAVURE_NOTE": "une escale",
+    "FEATURED": "À la une",
+    "PROMOTION": "Promotion {{name}}",
+    "FOUNDER": "Membre fondateur",
+    "IMAGE_ALT": "Image de l'escale racontée par {{name}}",
+    "PART": {
+      "REQUEST": "Khademni sur …",
+      "ANSWER": "La réponse",
+      "LESSON": "Ce que j'en garde"
+    },
+    "WRITE": "Raconter une escale",
+    "EDIT": "Corriger",
+    "DELETE": "Retirer",
+    "DELETE_CONFIRM": "Retirer cette escale du fil ? Elle ne pourra pas être rétablie.",
+    "EMPTY_NOTE": "le port est calme",
+    "EMPTY": "Aucune escale pour l'instant. La première sera racontée bientôt.",
+    "COMPOSER": {
+      "TITLE": "Raconter une escale",
+      "EDIT_TITLE": "Corriger mon escale",
+      "INTRO": "Trois temps, toujours les mêmes. Écris comme tu le raconterais à un ami du métier.",
+      "REQUEST_HINT": "… la refonte du site d'une pâtisserie de Sfax, à livrer avant l'Aïd",
+      "ANSWER_HINT": "Ce que tu as fait, concrètement : tes choix, ce qui a coincé, comment tu t'en es sorti.",
+      "LESSON_HINT": "Ce que tu sais maintenant et que tu ne savais pas avant.",
+      "IMAGE_ADD": "Ajouter une image ou une capture",
+      "IMAGE_CHANGE": "Changer l'image",
+      "IMAGE_HINT": "JPG, PNG ou WebP, 2 Mo au plus.",
+      "PUBLIC": "Lisible aussi par les visiteurs sans compte",
+      "INCOMPLETE": "Il manque un temps ou l'image : chaque escale a sa demande, sa réponse, ce que tu en gardes, et une image.",
+      "PUBLISH": "Publier mon escale",
+      "SAVE": "Enregistrer",
+      "PUBLISHED": "Ton escale est dans le fil.",
+      "SAVED": "Ton escale est corrigée."
+    }
   }
 }

@@ -10,6 +10,8 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { errorKey } from '../../../core/utils/api-error';
 import { NotifyService } from '../../../core/services/notify.service';
 import { AuthService } from '../../../core/services/auth.service';
+import { SelectionService } from '../../../core/services/selection.service';
+import { Role } from '../../../core/models/user.model';
 import { LogoComponent } from '../../../shared/components/logo/logo';
 
 @Component({
@@ -35,6 +37,7 @@ export class LoginComponent {
   private readonly router = inject(Router);
   private readonly notify = inject(NotifyService);
   private readonly translate = inject(TranslateService);
+  private readonly selection = inject(SelectionService);
 
   readonly loading = signal(false);
   readonly hidePassword = signal(true);
@@ -48,10 +51,18 @@ export class LoginComponent {
     if (this.form.invalid) return;
     this.loading.set(true);
     this.authService.login(this.form.getRawValue() as { email: string; password: string }).subscribe({
-      next: () => {
-        this.loading.set(false);
+      next: (auth) => {
         this.notify.success('TOAST.LOGIN_SUCCESS');
-        this.router.navigate([this.authService.getDashboardRoute()]);
+        if (auth.role !== Role.FREELANCER) {
+          this.loading.set(false);
+          this.router.navigate([this.authService.getDashboardRoute()]);
+          return;
+        }
+        // Members land on « Les escales », the feed of Khademni; the others on their dashboard
+        this.selection.loadMyMembership(auth.userId).subscribe(membership => {
+          this.loading.set(false);
+          this.router.navigate([membership ? '/escales' : this.authService.getDashboardRoute()]);
+        });
       },
       error: (err) => {
         this.loading.set(false);

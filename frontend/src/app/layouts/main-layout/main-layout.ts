@@ -171,6 +171,7 @@ export class MainLayout {
   get clientNavItems() {
     return [
       { labelKey: 'SIDEBAR.DASHBOARD', icon: 'dashboard', route: '/client/dashboard' },
+      { labelKey: 'SIDEBAR.ESCALES', icon: 'sailing', route: '/escales' },
       { labelKey: 'SIDEBAR.MY_PROJECTS', icon: 'folder', route: '/client/projects' },
       { labelKey: 'SIDEBAR.NEW_PROJECT', icon: 'add_circle', route: '/client/create-project' },
       { labelKey: 'SIDEBAR.FREELANCERS', icon: 'people', route: '/client/freelancers' },
@@ -187,6 +188,7 @@ export class MainLayout {
 
   get freelancerNavItems() {
     return [
+      { labelKey: 'SIDEBAR.ESCALES', icon: 'sailing', route: '/escales' },
       { labelKey: 'SIDEBAR.DASHBOARD', icon: 'dashboard', route: '/freelancer/dashboard' },
       { labelKey: 'SIDEBAR.SELECTION', icon: 'verified', route: '/freelancer/selection' },
       { labelKey: 'SIDEBAR.BROWSE_PROJECTS', icon: 'work', route: '/freelancer/projects' },
@@ -203,6 +205,7 @@ export class MainLayout {
   get adminNavItems() {
     return [
       { labelKey: 'SIDEBAR.DASHBOARD', icon: 'dashboard', route: '/admin/dashboard' },
+      { labelKey: 'SIDEBAR.ESCALES', icon: 'sailing', route: '/escales' },
       { labelKey: 'SIDEBAR.USERS', icon: 'manage_accounts', route: '/admin/users' },
       { labelKey: 'SIDEBAR.PROJECTS', icon: 'folder', route: '/admin/projects' },
       { labelKey: 'SIDEBAR.APPLICATIONS', icon: 'list_alt', route: '/admin/applications' },

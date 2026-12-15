@@ -1,0 +1,44 @@
+<div class="escales k-page">
+  <header class="head">
+    <p class="k-kicker">{{ 'ESCALES.KICKER' | translate }}</p>
+    <h1 class="k-page-title">{{ 'ESCALES.TITLE' | translate }}</h1>
+    <p class="k-lead">{{ 'ESCALES.LEAD' | translate }}</p>
+  </header>
+
+  @if (isMember()) {
+    @if (composing(); as c) {
+      <app-escale-composer [editing]="c.escale" (saved)="onSaved($event)" (cancelled)="composing.set(null)" />
+    } @else {
+      <div class="write">
+        <button type="button" class="k-btn k-btn-primary" (click)="write()" data-escale-write>
+          <mat-icon>edit</mat-icon>{{ 'ESCALES.WRITE' | translate }}
+        </button>
+      </div>
+    }
+  }
+
+  @if (loading()) {
+    <div class="loading-center"><mat-spinner diameter="36" /></div>
+  } @else {
+    <section class="feed" [attr.aria-label]="'ESCALES.FEED_LABEL' | translate">
+      @for (item of items(); track item.type + (item.escale?.id ?? $index)) {
+        @if (item.escale; as e) {
+          <app-escale-story [escale]="e">
+            @if (e.mine || auth.role() === 'ADMIN') {
+              @if (e.mine) {
+                <button type="button" class="link-btn" (click)="edit(e)">{{ 'ESCALES.EDIT' | translate }}</button>
+              }
+              <button type="button" class="link-btn" (click)="remove(e)">{{ 'ESCALES.DELETE' | translate }}</button>
+            }
+          </app-escale-story>
+        }
+      } @empty {
+        <div class="empty">
+          <img src="assets/illustrations/hero-voyage.svg" width="320" height="280" alt="" />
+          <p class="k-hand">{{ 'ESCALES.EMPTY_NOTE' | translate }}</p>
+          <p>{{ 'ESCALES.EMPTY' | translate }}</p>
+        </div>
+      }
+    </section>
+  }
+</div>

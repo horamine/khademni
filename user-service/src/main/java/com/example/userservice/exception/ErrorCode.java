@@ -105,7 +105,13 @@ public enum ErrorCode {
     EXAMINER_IS_SPONSOR(HttpStatus.BAD_REQUEST, "Un parrain ne peut pas examiner le dossier de son filleul."),
 
     // Selection: members
-    MEMBERSHIP_NOT_FOUND(HttpStatus.NOT_FOUND, "Ce freelance n'est pas membre.");
+    MEMBERSHIP_NOT_FOUND(HttpStatus.NOT_FOUND, "Ce freelance n'est pas membre."),
+
+    // Escales
+    ESCALE_NOT_FOUND(HttpStatus.NOT_FOUND, "Escale introuvable."),
+    ESCALE_NOT_YOURS(HttpStatus.FORBIDDEN, "Seul l'auteur peut modifier cette escale."),
+    ESCALE_TEXT_INVALID(HttpStatus.BAD_REQUEST, "Chaque temps de l'escale doit être rempli : 10 à 200 caractères "
+            + "pour la demande, 30 à 2000 pour la réponse, 15 à 1200 pour ce que tu en gardes.");
 
     private final HttpStatus status;
     private final String message;

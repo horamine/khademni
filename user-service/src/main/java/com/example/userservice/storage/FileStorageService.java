@@ -54,7 +54,9 @@ public class FileStorageService {
         REALISATION("realisations", 1200),
         CV("cv", 0),
         /** Proofs of the admission dossiers: PDF, or image resized to 1600 px. */
-        PROOF("proofs", 1600);
+        PROOF("proofs", 1600),
+        /** Image or capture of an escale, resized to 1600 px. */
+        ESCALE("escales", 1600);
 
         final String folder;
         final int maxSide;
