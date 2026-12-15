@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 /**
  * Exchange between a freelancer and the company of a project. It opens when the
  * freelancer applies (one per application) and follows the contract made from it.
+ * A direct conversation (see directKey) links two members without a project.
  * Only these two people (and an admin) can read it or write in it.
  */
 @Entity
@@ -24,11 +25,21 @@ public class Conversation {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "project_id", nullable = false)
+    /** Absent for a direct conversation. */
+    @Column(name = "project_id")
     private Long projectId;
 
-    @Column(name = "application_id", nullable = false, unique = true)
+    /** Absent for a direct conversation. */
+    @Column(name = "application_id", unique = true)
     private Long applicationId;
+
+    /**
+     * Direct conversation between two members, opened from an offer or the feed (no project):
+     * "smallerId:largerId", so that two people share one direct conversation. clientId holds the
+     * person who opened it and freelancerId the other one, whatever their roles.
+     */
+    @Column(name = "direct_key", unique = true, length = 41)
+    private String directKey;
 
     /** Set when a contract is created from the application. */
     @Column(name = "contract_id")
@@ -53,6 +64,14 @@ public class Conversation {
     @PrePersist
     public void prePersist() {
         createdAt = LocalDateTime.now();
+    }
+
+    public boolean isDirect() {
+        return directKey != null;
+    }
+
+    public static String directKey(long a, long b) {
+        return Math.min(a, b) + ":" + Math.max(a, b);
     }
 
     public boolean hasParticipant(Long userId) {

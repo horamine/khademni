@@ -7,6 +7,8 @@ import java.time.LocalDateTime;
 @Data
 public class ConversationDto {
     private Long id;
+    /** Direct conversation between two members (no project nor application). */
+    private boolean direct;
     private Long projectId;
     private String projectTitle;
     private Long applicationId;

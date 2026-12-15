@@ -21,6 +21,11 @@ export class UserService {
     return this.http.put<Freelancer>(`${this.apiUrl}/api/freelancers/${id}`, freelancer);
   }
 
+  /** Company names of clients (their own name when they gave none), for signed-in users. */
+  companies(ids: number[]): Observable<Record<number, string>> {
+    return this.http.get<Record<number, string>>(`${this.apiUrl}/api/users/companies`, { params: { ids: ids.join(',') } });
+  }
+
   getClients(): Observable<Client[]> {
     return this.http.get<Client[]>(`${this.apiUrl}/api/clients`);
   }

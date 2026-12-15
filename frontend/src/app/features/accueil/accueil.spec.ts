@@ -1,0 +1,149 @@
+import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
+import { provideToastr } from 'ngx-toastr';
+import { AccueilComponent } from './accueil';
+import { candidacyStep } from './candidacy';
+import { isToday, otherName } from './messages-dock';
+import { OfferCardComponent } from './offer-card';
+import { PostCardComponent } from './post-card';
+import { Author, FeedPost, Offer } from '../../core/models/social.model';
+import { Conversation } from '../../core/models/messaging.model';
+import { Dossier } from '../../core/models/selection.model';
+import { Membership } from '../../core/models/profile.model';
+import { Role } from '../../core/models/user.model';
+import { environment } from '../../../environments/environment';
+
+const api = environment.apiUrl;
+
+const yasmine: Author = {
+  id: 3, name: 'Yasmine Trabelsi', role: Role.FREELANCER, headline: 'Développeuse front-end', city: 'SFAX',
+  photoUrl: null, memberSince: '2026-03-10', founder: false
+};
+
+const post: FeedPost = {
+  id: 7, author: yasmine, content: 'Mission terminée pour Zitouna Oils.', createdAt: '2026-12-15T10:00:00',
+  liked: false, following: false, mine: false, comments: [], moreComments: false
+};
+
+const offer: Offer = {
+  id: 1, title: 'Je crée ton site vitrine bilingue', priceFrom: 4800, trade: null, freelancer: yasmine,
+  level: 'CONFIRMED', ratingAverage: 4.9, ratingCount: 23, imageUrl: null, createdAt: '2026-12-01T10:00:00', mine: false
+};
+
+function providers() {
+  return [provideHttpClient(), provideHttpClientTesting(), provideRouter([]), provideTranslateService(), provideToastr()];
+}
+
+describe('candidacyStep', () => {
+  const dossier = (status: Dossier['status']) => ({ id: 4, status }) as Dossier;
+
+  it('follows the dossier through the three steps of the bar', () => {
+    expect(candidacyStep(undefined, null)).toEqual({ kind: 'LOADING', done: 0 });
+    expect(candidacyStep(null, null)).toEqual({ kind: 'NONE', done: 0 });
+    expect(candidacyStep(dossier('BROUILLON'), null)).toEqual({ kind: 'DRAFT', done: 0, dossierId: 4 });
+    expect(candidacyStep(dossier('DEPOSE'), null).done).toBe(1);
+    expect(candidacyStep(dossier('EN_EXAMEN'), null).done).toBe(2);
+    expect(candidacyStep(dossier('PAS_ENCORE'), null)).toEqual({ kind: 'PAS_ENCORE', done: 3, dossierId: 4 });
+  });
+
+  it('says member as soon as the membership exists', () => {
+    expect(candidacyStep(null, { memberNumber: 'KH-2026-0001' } as Membership).kind).toBe('MEMBER');
+  });
+});
+
+describe('messages panel helpers', () => {
+  const c = { clientId: 2, clientName: 'Zitouna Oils', freelancerId: 3, freelancerName: 'Yasmine Trabelsi' } as Conversation;
+
+  it('names the other person of the conversation', () => {
+    expect(otherName(c, 2)).toBe('Yasmine Trabelsi');
+    expect(otherName(c, 3)).toBe('Zitouna Oils');
+  });
+
+  it('shows the time only for a message of today', () => {
+    const now = new Date(2026, 11, 15, 18, 0);
+    expect(isToday(new Date(2026, 11, 15, 9, 30).toISOString(), now)).toBe(true);
+    expect(isToday(new Date(2026, 11, 14, 23, 0).toISOString(), now)).toBe(false);
+    expect(isToday(null, now)).toBe(false);
+  });
+});
+
+describe('OfferCardComponent', () => {
+  function render(signedIn: boolean) {
+    TestBed.configureTestingModule({ imports: [OfferCardComponent], providers: providers() });
+    const fixture = TestBed.createComponent(OfferCardComponent);
+    fixture.componentRef.setInput('offer', offer);
+    fixture.componentRef.setInput('signedIn', signedIn);
+    fixture.detectChanges();
+    return { fixture, el: fixture.nativeElement as HTMLElement };
+  }
+
+  it('shows the price in dinars without decimals and lets a member contact', () => {
+    const { fixture, el } = render(true);
+    expect(el.textContent!.replace(/\s/g, ' ')).toContain('4 800 DT');
+    let contacted: number | undefined;
+    fixture.componentInstance.contact.subscribe(o => contacted = o);
+    (el.querySelector('button') as HTMLButtonElement).click();
+    expect(contacted).toBe(3);
+  });
+
+  it('offers to join Khademni to a visitor instead of contacting', () => {
+    const { el } = render(false);
+    expect(el.querySelector('button')).toBeNull();
+    expect(el.querySelector('a[href="/register"]')).not.toBeNull();
+  });
+});
+
+describe('PostCardComponent', () => {
+  function render(signedIn: boolean, p: FeedPost = post) {
+    TestBed.configureTestingModule({ imports: [PostCardComponent], providers: providers() });
+    const fixture = TestBed.createComponent(PostCardComponent);
+    fixture.componentRef.setInput('post', p);
+    fixture.componentRef.setInput('signedIn', signedIn);
+    fixture.detectChanges();
+    return { fixture, el: fixture.nativeElement as HTMLElement, http: TestBed.inject(HttpTestingController) };
+  }
+
+  it('shows no counter: no figure in the post, its actions or its author', () => {
+    const { el } = render(true);
+    const shown = el.textContent!.replace(post.createdAt, '').replace(/\d{4}/g, '').replace(/\d{1,2}[/:.]\d{1,2}/g, '');
+    expect(shown).not.toMatch(/\d/);
+  });
+
+  it('likes at once and tells the server', () => {
+    const { fixture, el, http } = render(true);
+    let changed: FeedPost | undefined;
+    fixture.componentInstance.changed.subscribe(p => changed = p);
+    (el.querySelector('.actions button') as HTMLButtonElement).click();
+    expect(changed?.liked).toBe(true);
+    http.expectOne(r => r.method === 'PUT' && r.url === `${api}/api/feed/7/like`).flush({ liked: true });
+  });
+
+  it('sends a visitor to the sign-up instead of liking, following or writing', () => {
+    const { el } = render(false);
+    expect(el.querySelector('.actions button[aria-pressed]')).toBeNull();
+    expect(el.querySelector('button.follow')).toBeNull();
+    expect(el.querySelectorAll('a[href="/register"]').length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('AccueilComponent', () => {
+  afterEach(() => localStorage.clear());
+
+  it('lets a visitor read the feed but not publish', () => {
+    TestBed.configureTestingModule({ imports: [AccueilComponent], providers: providers() });
+    const fixture = TestBed.createComponent(AccueilComponent);
+    fixture.detectChanges();
+    const http = TestBed.inject(HttpTestingController);
+    http.match(r => r.url.endsWith('/api/feed'))[0].flush({ items: [post], hasMore: false });
+    http.match(r => r.url.endsWith('/api/offers'))[0].flush([offer]);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('app-post-card').length).toBe(1);
+    expect(el.querySelector('.composer')).toBeNull();
+    expect(el.querySelector('.join-card')).not.toBeNull();
+    expect(el.querySelector('app-messages-dock')).toBeNull();
+  });
+});

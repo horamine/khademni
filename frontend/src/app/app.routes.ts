@@ -35,6 +35,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/auth/register/register').then((m) => m.RegisterComponent)
       },
+      // Platform home (offers, feed, open missions): where members and companies land; a visitor
+      // reads it too, without publishing nor contacting. It draws its own header (bare layout).
+      {
+        path: 'accueil',
+        loadComponent: () =>
+          import('./features/accueil/accueil').then((m) => m.AccueilComponent)
+      },
       // « À propos »: the problem, the answer and how it works, readable without an account
       {
         path: 'a-propos',

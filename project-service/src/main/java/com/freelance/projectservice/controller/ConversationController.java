@@ -64,6 +64,12 @@ public class ConversationController {
                 CurrentUser.id(authentication), CurrentUser.isAdmin(authentication)));
     }
 
+    /** « Contacter » an offer or « Envoyer un message » from the feed: the direct conversation with a member. */
+    @PostMapping("/direct/{userId}")
+    public ConversationDto openDirect(@PathVariable Long userId, Authentication authentication) {
+        return conversationService.openDirect(CurrentUser.id(authentication), userId);
+    }
+
     /** "Écrire" from an application or a contract (a contract carries its applicationId). */
     @PostMapping("/application/{applicationId}")
     public ConversationDto openForApplication(@PathVariable Long applicationId, Authentication authentication) {

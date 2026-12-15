@@ -29,6 +29,11 @@ export class MessagingService {
     return this.http.post<Conversation>(`${this.url}/application/${applicationId}`, {});
   }
 
+  /** « Contacter » / « Envoyer un message »: the direct conversation with a member (opened if needed). */
+  openDirect(userId: number): Observable<Conversation> {
+    return this.http.post<Conversation>(`${this.url}/direct/${userId}`, {});
+  }
+
   /** Latest messages, or those before a message id; oldest first. */
   history(conversationId: number, before?: number): Observable<MessagePage> {
     let params = new HttpParams();

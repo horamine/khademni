@@ -42,6 +42,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/selection/members/*").permitAll()
                         // Public profile of a freelancer and its realisations (the CV stays for companies)
                         .requestMatchers(HttpMethod.GET, "/api/freelancers/*", "/api/freelancers/*/realisations").permitAll()
+                        // Feed, offers and suggestions: a visitor reads them (writing needs an account)
+                        .requestMatchers(HttpMethod.GET, "/api/feed", "/api/feed/*/comments",
+                                "/api/offers", "/api/follows/suggestions").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

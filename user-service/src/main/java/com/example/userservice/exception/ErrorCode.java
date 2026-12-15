@@ -105,7 +105,20 @@ public enum ErrorCode {
     EXAMINER_IS_SPONSOR(HttpStatus.BAD_REQUEST, "Un parrain ne peut pas examiner le dossier de son filleul."),
 
     // Selection: members
-    MEMBERSHIP_NOT_FOUND(HttpStatus.NOT_FOUND, "Ce freelance n'est pas membre.");
+    MEMBERSHIP_NOT_FOUND(HttpStatus.NOT_FOUND, "Ce freelance n'est pas membre."),
+
+    // Social: feed, follows, offers
+    POST_NOT_FOUND(HttpStatus.NOT_FOUND, "Publication introuvable."),
+    POST_TOO_LONG(HttpStatus.BAD_REQUEST, "Une publication ne doit pas dépasser 2000 caractères."),
+    POST_NOT_YOURS(HttpStatus.FORBIDDEN, "Cette publication ne vous appartient pas."),
+    COMMENT_NOT_FOUND(HttpStatus.NOT_FOUND, "Commentaire introuvable."),
+    COMMENT_TOO_LONG(HttpStatus.BAD_REQUEST, "Un commentaire ne doit pas dépasser 1000 caractères."),
+    COMMENT_NOT_YOURS(HttpStatus.FORBIDDEN, "Ce commentaire ne vous appartient pas."),
+    FOLLOW_SELF(HttpStatus.BAD_REQUEST, "Impossible de se suivre soi-même."),
+    OFFER_NOT_FOUND(HttpStatus.NOT_FOUND, "Offre introuvable."),
+    OFFER_NOT_YOURS(HttpStatus.FORBIDDEN, "Cette offre ne vous appartient pas."),
+    OFFER_LIMIT_REACHED(HttpStatus.CONFLICT, "5 offres au maximum."),
+    OFFER_TITLE_INVALID(HttpStatus.BAD_REQUEST, "Le titre d'une offre commence par « Je » (ou « أنا »).");
 
     private final HttpStatus status;
     private final String message;

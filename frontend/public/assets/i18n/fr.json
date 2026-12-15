@@ -37,7 +37,8 @@
     "EXAMINATIONS": "Examens",
     "ADMIN_SELECTION": "Sélection",
     "MY_INVITATIONS": "Mes invitations",
-    "MY_PORTFOLIO": "Mon portfolio"
+    "MY_PORTFOLIO": "Mon portfolio",
+    "HOME": "Accueil"
   },
   "ROLES": {
     "FREELANCER": "Freelance",
@@ -585,7 +586,19 @@
     "INVITEE_ALREADY_APPLIED": "Ce freelance a déjà postulé à ce projet.",
     "INVITATION_NOT_FOUND": "Invitation introuvable.",
     "INVITATION_NOT_YOURS": "Cette invitation ne te concerne pas.",
-    "INVITATION_ALREADY_ANSWERED": "Tu as déjà répondu à cette invitation."
+    "INVITATION_ALREADY_ANSWERED": "Tu as déjà répondu à cette invitation.",
+    "CONVERSATION_WITH_SELF": "Impossible d'ouvrir une conversation avec toi-même.",
+    "POST_NOT_FOUND": "Cette publication n'existe plus.",
+    "POST_TOO_LONG": "Une publication ne doit pas dépasser 2000 caractères.",
+    "POST_NOT_YOURS": "Cette publication ne t'appartient pas.",
+    "COMMENT_NOT_FOUND": "Ce commentaire n'existe plus.",
+    "COMMENT_TOO_LONG": "Un commentaire ne doit pas dépasser 1000 caractères.",
+    "COMMENT_NOT_YOURS": "Ce commentaire ne t'appartient pas.",
+    "FOLLOW_SELF": "Tu ne peux pas te suivre toi-même.",
+    "OFFER_NOT_FOUND": "Cette offre n'existe plus.",
+    "OFFER_NOT_YOURS": "Cette offre ne t'appartient pas.",
+    "OFFER_LIMIT_REACHED": "5 offres au maximum : retire une offre pour en proposer une autre.",
+    "OFFER_TITLE_INVALID": "Le titre d'une offre commence par « Je » : « Je crée… », « Je dessine… »."
   },
   "COMMON": {
     "SAVE": "Enregistrer",
@@ -836,7 +849,8 @@
     "WRITE": "Écrire",
     "INTRO_YOU": "« On en parle ? »",
     "INTRO_KHADEMNI_FREELANCER": "« Choisis une conversation à gauche. »",
-    "INTRO_KHADEMNI_CLIENT": "« Choisissez une conversation à gauche. »"
+    "INTRO_KHADEMNI_CLIENT": "« Choisissez une conversation à gauche. »",
+    "DIRECT": "Message direct"
   },
   "NOTIFICATIONS": {
     "TITLE": "Notifications",
@@ -1365,5 +1379,91 @@
     "CTA_TITLE": "On commence ?",
     "CTA_FREELANCER": "Yalla, je candidate",
     "CTA_COMPANY": "Je recrute"
+  },
+  "PLATFORM": {
+    "SEARCH_LABEL": "Rechercher un service",
+    "SEARCH_PLACEHOLDER": "Quel service cherches-tu aujourd'hui ?",
+    "SEARCH": "Rechercher",
+    "MISSIONS": "Missions",
+    "MESSAGES_UNREAD": "Messages, {{count}} non lu(s)",
+    "ACCOUNT_MENU": "Mon compte",
+    "JOIN": "Rejoindre Khademni",
+    "TRADES": "Métiers",
+    "ALL": "Tout",
+    "BANNER_TEXT": "Des jeunes talents tunisiens, sélectionnés sur leur travail. Payés en dinars.",
+    "PUBLISH_MISSION": "Publier une mission",
+    "OFFERS_TITLE": "Offres des membres",
+    "SEE_ALL": "Tout voir",
+    "RESULTS_FOR": "Résultats pour « {{q}} »",
+    "CLEAR_SEARCH": "Effacer",
+    "NO_OFFER": "Les membres n'ont pas encore publié d'offre.",
+    "NO_OFFER_FOUND": "Aucune offre ne correspond pour l'instant.",
+    "VISITOR_TEXT": "Rejoins Khademni pour publier, réagir et écrire aux membres.",
+    "OPEN_MISSIONS": "Missions ouvertes",
+    "A_COMPANY": "Une entreprise",
+    "BUDGET": "Budget {{amount}}",
+    "NO_MISSION": "Aucune mission ouverte pour l'instant.",
+    "TO_FOLLOW": "À suivre",
+    "COMPANY": "Entreprise",
+    "MEMBER": "Membre",
+    "MESSAGE_TO": "Envoyer un message à {{name}}",
+    "FOLLOW": "+ Suivre",
+    "FOLLOWING": "Suivi",
+    "FOLLOW_SHORT": "Suivre",
+    "MEMBER_SINCE": "Membre depuis {{date}}",
+    "LEVEL": {
+      "FOUNDER": "Membre fondateur",
+      "CONFIRMED": "Membre confirmé",
+      "MEMBER": "Membre"
+    },
+    "REVIEWS": "{{count}} avis",
+    "NO_REVIEW_YET": "Pas encore d'avis",
+    "FROM": "À partir de",
+    "YOUR_OFFER": "Ton offre",
+    "CONTACT": "Contacter",
+    "FEED": {
+      "TITLE": "Fil d'actualité",
+      "PLACEHOLDER": "Partage un projet, une nouvelle, une question…",
+      "PUBLISH": "Publier",
+      "EMPTY": "Rien de publié pour l'instant. Sois le premier à partager un projet.",
+      "MORE_POSTS": "Voir plus",
+      "MORE": "Plus d'actions",
+      "REPORT": "Signaler",
+      "LIKE": "J'aime",
+      "COMMENT": "Commenter",
+      "SHARE": "Partager",
+      "MESSAGE": "Envoyer un message",
+      "COMMENTS": "Commentaires",
+      "OLDER_COMMENTS": "Voir les commentaires précédents",
+      "DELETE_COMMENT": "Supprimer le commentaire",
+      "COMMENT_PLACEHOLDER": "Écris un commentaire…",
+      "SEND": "Envoyer",
+      "CONFIRM_DELETE": "Supprimer cette publication ?",
+      "CONFIRM_DELETE_COMMENT": "Supprimer ce commentaire ?",
+      "CONFIRM_REPORT": "Signaler cette publication à l'équipe Khademni ?",
+      "REPORTED": "Merci, l'équipe va regarder.",
+      "LINK_COPIED": "Lien copié."
+    },
+    "CANDIDACY": {
+      "TITLE": "Ta candidature",
+      "MEMBER": "Tu es membre de Khademni, n° {{number}}.",
+      "NONE": "Pas encore de dossier : dépose le tien pour rejoindre les membres.",
+      "DRAFT": "Dossier commencé : termine-le pour le déposer.",
+      "DEPOSE": "Dossier déposé, en attente de ses examinateurs.",
+      "EN_EXAMEN": "Dossier déposé, en examen par deux membres du métier.",
+      "ADMIS": "Admis : bienvenue parmi les membres.",
+      "PAS_ENCORE": "Pas encore cette fois : lis le mot de l'équipe.",
+      "PROGRESS": "Étape {{done}} sur {{total}}",
+      "STEP_DEPOSITED": "Déposé",
+      "STEP_REVIEW": "En examen",
+      "STEP_DECISION": "Décision",
+      "START": "Déposer mon dossier",
+      "OPEN": "Voir mon dossier"
+    },
+    "DOCK": {
+      "TITLE": "Messages",
+      "EMPTY": "Pas encore de conversation.",
+      "ALL": "Toute la messagerie"
+    }
   }
 }

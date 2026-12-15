@@ -69,7 +69,7 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
     if (this.authService.isAuthenticated()) {
-      this.router.navigate([this.authService.getDashboardRoute()]);
+      this.router.navigate([this.authService.getHomeRoute()]);
     }
   }
 }

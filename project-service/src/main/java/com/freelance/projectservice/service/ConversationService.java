@@ -74,6 +74,30 @@ public class ConversationService {
         return toDto(openFor(application, project), userId);
     }
 
+    /**
+     * « Contacter » / « Envoyer un message »: the direct conversation between the user and
+     * another member, opened if it does not exist yet. Two people share one direct conversation.
+     */
+    public ConversationDto openDirect(Long userId, Long otherId) {
+        if (otherId == null || otherId.equals(userId)) {
+            throw new ApiException(ErrorCode.CONVERSATION_WITH_SELF);
+        }
+        String key = Conversation.directKey(userId, otherId);
+        Conversation conversation = conversationRepository.findByDirectKey(key).orElseGet(() -> {
+            Conversation created = new Conversation();
+            created.setDirectKey(key);
+            created.setClientId(userId);
+            created.setFreelancerId(otherId);
+            try {
+                return conversationRepository.saveAndFlush(created);
+            } catch (DataIntegrityViolationException e) {
+                // Opened at the same moment by the other person
+                return conversationRepository.findByDirectKey(key).orElseThrow(() -> e);
+            }
+        });
+        return toDto(conversation, userId);
+    }
+
     /** The contract follows the conversation of its application. */
     public void linkContract(Contract contract) {
         conversationRepository.findByApplicationId(contract.getApplicationId()).ifPresent(conversation -> {
@@ -114,11 +138,17 @@ public class ConversationService {
             return List.of();
         }
         Map<Long, String> titles = new HashMap<>();
-        projectRepository.findAllById(conversations.stream().map(Conversation::getProjectId).collect(Collectors.toSet()))
+        projectRepository.findAllById(conversations.stream().map(Conversation::getProjectId)
+                        .filter(java.util.Objects::nonNull).collect(Collectors.toSet()))
                 .forEach(p -> titles.put(p.getId(), p.getTitle()));
         Set<Long> clientIds = new HashSet<>();
         Set<Long> freelancerIds = new HashSet<>();
         conversations.forEach(c -> {
+            if (c.isDirect()) {
+                // Either side of a direct conversation can be a company or a freelancer
+                clientIds.add(c.getFreelancerId());
+                freelancerIds.add(c.getClientId());
+            }
             clientIds.add(c.getClientId());
             freelancerIds.add(c.getFreelancerId());
         });
@@ -134,9 +164,15 @@ public class ConversationService {
             dto.setApplicationId(c.getApplicationId());
             dto.setContractId(c.getContractId());
             dto.setClientId(c.getClientId());
-            dto.setClientName(companies.get(c.getClientId()));
+            dto.setDirect(c.isDirect());
+            if (c.isDirect()) {
+                dto.setClientName(displayName(c.getClientId(), companies, names));
+                dto.setFreelancerName(displayName(c.getFreelancerId(), companies, names));
+            } else {
+                dto.setClientName(companies.get(c.getClientId()));
+                dto.setFreelancerName(names.get(c.getFreelancerId()));
+            }
             dto.setFreelancerId(c.getFreelancerId());
-            dto.setFreelancerName(names.get(c.getFreelancerId()));
             dto.setCreatedAt(c.getCreatedAt());
             dto.setLastMessageAt(c.getLastMessageAt());
             dto.setLastMessagePreview(c.getLastMessagePreview());
@@ -144,6 +180,12 @@ public class ConversationService {
             dto.setUnreadCount(unread.getOrDefault(c.getId(), 0L));
             return dto;
         }).collect(Collectors.toList());
+    }
+
+    /** In a direct conversation: the company name of a client, else the person's name. */
+    private static String displayName(Long id, Map<Long, String> companies, Map<Long, String> names) {
+        String company = companies.get(id);
+        return company != null ? company : names.get(id);
     }
 
     /** Messages of the other participant that the user has not read, per conversation (one query). */

@@ -1,0 +1,124 @@
+@let p = post();
+<article class="post" [id]="'post-' + p.id">
+  <header class="post-head">
+    <a [routerLink]="p.author.role === Role.FREELANCER ? ['/freelancers', p.author.id] : null" class="avatar-link"
+      tabindex="-1" aria-hidden="true">
+      <app-freelancer-avatar [name]="p.author.name" [photoUrl]="p.author.photoUrl ?? null" [size]="42"
+        style="--avatar-radius: 50%" />
+    </a>
+    <div class="who">
+      @if (p.author.role === Role.FREELANCER) {
+        <a dir="auto" class="name" [routerLink]="['/freelancers', p.author.id]">{{ p.author.name }}</a>
+      } @else {
+        <span dir="auto" class="name">{{ p.author.name }}</span>
+      }
+      <div class="meta">
+        @if (p.author.role === Role.CLIENT) {
+          <span dir="auto">{{ p.author.headline || ('PLATFORM.COMPANY' | translate) }}</span>
+        } @else if (p.author.headline) {
+          <span dir="auto">{{ p.author.headline }}</span>
+        }
+        @if (p.author.city) {
+          <span>{{ 'CITIES.' + p.author.city | translate }}</span>
+        }
+        @if (p.author.memberSince) {
+          <span>{{ 'PLATFORM.MEMBER_SINCE' | translate: { date: (p.author.memberSince | localDate:'monthYear') } }}</span>
+        }
+        <time [attr.datetime]="p.createdAt">{{ p.createdAt | localDate:'dateTime' }}</time>
+      </div>
+    </div>
+
+    @if (!p.mine) {
+      @if (signedIn()) {
+        <button type="button" class="follow" [class.on]="p.following" [disabled]="busy()" (click)="toggleFollow()"
+          [attr.aria-pressed]="p.following">
+          {{ (p.following ? 'PLATFORM.FOLLOWING' : 'PLATFORM.FOLLOW') | translate }}
+        </button>
+      } @else {
+        <a class="follow" routerLink="/register">{{ 'PLATFORM.FOLLOW' | translate }}</a>
+      }
+    }
+    @if (signedIn()) {
+      <button type="button" class="more" [matMenuTriggerFor]="menu" [attr.aria-label]="'PLATFORM.FEED.MORE' | translate">
+        <mat-icon>more_horiz</mat-icon>
+      </button>
+      <mat-menu #menu="matMenu" xPosition="before">
+        @if (!p.mine) {
+          <button mat-menu-item type="button" (click)="report()">
+            <mat-icon>flag</mat-icon>{{ 'PLATFORM.FEED.REPORT' | translate }}
+          </button>
+        }
+        @if (p.mine || admin()) {
+          <button mat-menu-item type="button" (click)="remove()">
+            <mat-icon>delete_outline</mat-icon>{{ 'COMMON.DELETE' | translate }}
+          </button>
+        }
+      </mat-menu>
+    }
+  </header>
+
+  <p dir="auto" class="text">{{ p.content }}</p>
+
+  <div class="actions">
+    @if (signedIn()) {
+      <button type="button" class="action" [class.on]="p.liked" (click)="toggleLike()" [attr.aria-pressed]="p.liked">
+        <mat-icon aria-hidden="true">{{ p.liked ? 'favorite' : 'favorite_border' }}</mat-icon>{{ 'PLATFORM.FEED.LIKE' | translate }}
+      </button>
+      <button type="button" class="action" (click)="openComments()">
+        <mat-icon aria-hidden="true">chat_bubble_outline</mat-icon>{{ 'PLATFORM.FEED.COMMENT' | translate }}
+      </button>
+    } @else {
+      <a class="action" routerLink="/register">
+        <mat-icon aria-hidden="true">favorite_border</mat-icon>{{ 'PLATFORM.FEED.LIKE' | translate }}
+      </a>
+      <a class="action" routerLink="/register">
+        <mat-icon aria-hidden="true">chat_bubble_outline</mat-icon>{{ 'PLATFORM.FEED.COMMENT' | translate }}
+      </a>
+    }
+    <button type="button" class="action" (click)="share()">
+      <mat-icon aria-hidden="true" class="k-flip-rtl">share</mat-icon>{{ 'PLATFORM.FEED.SHARE' | translate }}
+    </button>
+    @if (!p.mine) {
+      @if (signedIn()) {
+        <button type="button" class="action message" (click)="message.emit(p.author.id)">{{ 'PLATFORM.FEED.MESSAGE' | translate }}</button>
+      } @else {
+        <a class="action message" routerLink="/register">{{ 'PLATFORM.JOIN' | translate }}</a>
+      }
+    }
+  </div>
+
+  @if (p.comments.length > 0 || commenting()) {
+    <section class="comments" [attr.aria-label]="'PLATFORM.FEED.COMMENTS' | translate">
+      @if (p.moreComments) {
+        <button type="button" class="older" (click)="loadAllComments()">{{ 'PLATFORM.FEED.OLDER_COMMENTS' | translate }}</button>
+      }
+      @for (c of p.comments; track c.id) {
+        <div class="comment">
+          <app-freelancer-avatar [name]="c.author.name" [photoUrl]="c.author.photoUrl ?? null" [size]="30"
+            style="--avatar-radius: 50%" />
+          <div class="bubble">
+            <div class="comment-head">
+              <span dir="auto" class="comment-name">{{ c.author.name }}</span>
+              <time [attr.datetime]="c.createdAt">{{ c.createdAt | localDate:'dateTime' }}</time>
+              @if (c.mine || admin()) {
+                <button type="button" class="comment-delete" (click)="deleteComment(c)"
+                  [attr.aria-label]="'PLATFORM.FEED.DELETE_COMMENT' | translate">
+                  <mat-icon>close</mat-icon>
+                </button>
+              }
+            </div>
+            <p dir="auto">{{ c.content }}</p>
+          </div>
+        </div>
+      }
+      @if (commenting() && signedIn()) {
+        <form class="comment-form" (ngSubmit)="sendComment()">
+          <label class="sr-only" [for]="'comment-' + p.id">{{ 'PLATFORM.FEED.COMMENT_PLACEHOLDER' | translate }}</label>
+          <input [id]="'comment-' + p.id" name="comment" dir="auto" [(ngModel)]="draft" [maxlength]="maxComment"
+            [placeholder]="'PLATFORM.FEED.COMMENT_PLACEHOLDER' | translate" autocomplete="off" />
+          <button type="submit" [disabled]="!draft.trim() || sending()">{{ 'PLATFORM.FEED.SEND' | translate }}</button>
+        </form>
+      }
+    </section>
+  }
+</article>

@@ -1,8 +1,10 @@
 export interface Conversation {
   id: number;
-  projectId: number;
+  /** Direct conversation between two members (« Contacter », « Envoyer un message »): no project. */
+  direct?: boolean;
+  projectId?: number | null;
   projectTitle?: string | null;
-  applicationId: number;
+  applicationId?: number | null;
   contractId?: number | null;
   clientId: number;
   /** Company name of the client (its own name when it gave no company). */

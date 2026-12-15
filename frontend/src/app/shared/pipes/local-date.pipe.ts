@@ -1,7 +1,7 @@
 import { Pipe, PipeTransform, inject } from '@angular/core';
 import { ThemeService } from '../../core/services/theme.service';
 
-export type LocalDateFormat = 'short' | 'long' | 'dateTime' | 'time';
+export type LocalDateFormat = 'short' | 'long' | 'dateTime' | 'time' | 'monthYear';
 
 /** Khademni shows every time at the time of Tunis, whatever the zone of the browser. */
 export const KHADEMNI_TIME_ZONE = 'Africa/Tunis';
@@ -15,6 +15,8 @@ const FORMATS: Record<LocalDateFormat, Intl.DateTimeFormatOptions> = {
   dateTime: { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' },
   // 14:05
   time: { hour: '2-digit', minute: '2-digit' },
+  // juin 2026 / يونيو 2026 — « Membre depuis … »
+  monthYear: { month: 'long', year: 'numeric' },
 };
 
 /**
