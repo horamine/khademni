@@ -118,7 +118,8 @@ public enum ErrorCode {
     OFFER_NOT_FOUND(HttpStatus.NOT_FOUND, "Offre introuvable."),
     OFFER_NOT_YOURS(HttpStatus.FORBIDDEN, "Cette offre ne vous appartient pas."),
     OFFER_LIMIT_REACHED(HttpStatus.CONFLICT, "5 offres au maximum."),
-    OFFER_TITLE_INVALID(HttpStatus.BAD_REQUEST, "Le titre d'une offre commence par « Je » (ou « أنا »).");
+    OFFER_TITLE_INVALID(HttpStatus.BAD_REQUEST, "Le titre d'une offre commence par « Je » (ou « أنا »)."),
+    PERIOD_INVALID(HttpStatus.BAD_REQUEST, "Période invalide : 7j, 30j ou 6m.");
 
     private final HttpStatus status;
     private final String message;

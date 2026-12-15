@@ -598,7 +598,8 @@
     "OFFER_NOT_FOUND": "Cette offre n'existe plus.",
     "OFFER_NOT_YOURS": "Cette offre ne t'appartient pas.",
     "OFFER_LIMIT_REACHED": "5 offres au maximum : retire une offre pour en proposer une autre.",
-    "OFFER_TITLE_INVALID": "Le titre d'une offre commence par « Je » : « Je crée… », « Je dessine… »."
+    "OFFER_TITLE_INVALID": "Le titre d'une offre commence par « Je » : « Je crée… », « Je dessine… ».",
+    "PERIOD_INVALID": "Période invalide : choisis 7 jours, 30 jours ou 6 mois."
   },
   "COMMON": {
     "SAVE": "Enregistrer",
