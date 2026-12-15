@@ -1,188 +1,257 @@
-// Platform home — docs/design/khademni-plateforme.html (light), with the theme variables for dark mode.
+// Platform home told as a voyage — docs/design/khademni-plateforme-recit.html.
+// The gravures are never framed: they make the page. The shore → the crossing → the island.
+// The page stays on its paper (the sky of the gravures is the colour of the page).
 :host { display: block; }
 
 .platform {
+  --papier: #F1ECE3;
+  --encre: #0E1530;
+  --cobalt: #2340A8;
+  --safran: #E8A320;
+  --brun: #9A5B12;
+  --texte-2: #4E5468;
+  --trait: #E3D9C6;
+  // The cards keep the paper palette, whatever the theme of the rest of the app
+  --bg: var(--papier);
+  --surface: #FFFFFF;
+  --surface-2: var(--papier);
+  --text: var(--encre);
+  --text-muted: var(--texte-2);
+  --border: var(--trait);
+  --primary: var(--cobalt);
+  --kh-icone-papier: var(--papier);
+  color-scheme: light;
+
   min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--papier);
+  color: var(--encre);
   font-family: var(--font-body);
-  padding-bottom: 80px; // room for the « Messages » panel
+  overflow-x: clip;
 }
 
-.wrap { max-width: 1240px; margin-inline: auto; padding-inline: 32px; }
+.wrap { max-width: 1240px; margin-inline: auto; padding-inline: 32px; box-sizing: border-box; }
 
 h2 {
-  margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 24px;
-  letter-spacing: calc(-0.04em * var(--k-track));
+  margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 26px;
+  letter-spacing: calc(-0.045em * var(--k-track));
 }
 
-.muted { color: var(--text-muted); font-size: 14px; margin: 0; }
+.muted { color: var(--texte-2); font-size: 14px; margin: 0; }
 
 .see-all {
-  text-decoration: none; color: var(--primary); font-weight: 600; font-size: 14px;
+  text-decoration: none; color: var(--cobalt); font-weight: 600; font-size: 14px;
   &:hover { text-decoration: underline; }
   &.block { display: inline-block; margin-top: 12px; font-size: 13px; }
 }
 
 .text-link {
-  text-decoration: none; color: var(--text); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: none; color: var(--encre); background: none; border: 0; padding: 0; cursor: pointer;
   font: inherit; font-size: 15px; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 6px;
   &:hover { text-decoration: underline; }
 }
 
 .join-btn {
-  text-decoration: none; background: var(--k-encre); color: var(--k-creme); border-radius: 999px;
+  text-decoration: none; background: var(--encre); color: #FAF6EF; border-radius: 999px;
   padding: 9px 18px; font-weight: 600; font-size: 14px; white-space: nowrap;
 }
 
-// ─── Header ───
-.top {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  position: sticky; top: 0; z-index: 30;
+// Pills of the reference: ink, or outlined ink
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none; white-space: nowrap;
+  border: 1.5px solid var(--encre); border-radius: 999px; padding: 13px 20px; font-weight: 600; font-size: 15px;
+  &.btn-ink { background: var(--encre); color: #FAF6EF; --kh-icone-papier: var(--encre); }
+  &.btn-line { background: transparent; color: var(--encre); }
+  &:hover { filter: brightness(1.12); }
 }
+
+// Surtitre manuscrit + titre de chapitre
+.kicker {
+  font-family: var(--font-hand); font-weight: 600; color: var(--brun); font-size: 22px; line-height: 1;
+  &.big { font-size: 24px; }
+}
+.chapter {
+  display: flex; align-items: flex-end; gap: 14px 16px; flex-wrap: wrap;
+  h2 { margin-top: 2px; }
+}
+.subtitle { margin: 4px 0 0; font-size: 14px; color: var(--texte-2); }
+
+// ─── Le rivage : en-tête et hero posés sur la gravure ───
+.rivage {
+  position: relative;
+  min-height: 680px;
+  padding-bottom: 240px;
+  box-sizing: border-box;
+}
+
+.top { position: relative; z-index: 2; }
 .top-inner {
-  max-width: 1240px; margin: 0 auto; padding: 16px 32px;
-  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  max-width: 1240px; margin: 0 auto; padding: 18px 32px;
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
 }
 .logo {
   text-decoration: none; font-family: var(--font-logo); font-weight: 800; font-size: 24px;
-  letter-spacing: -0.05em; color: var(--text);
-  span { color: var(--k-safran); }
+  letter-spacing: -0.05em; color: var(--encre);
+  span { color: var(--safran); }
 }
 .search {
-  flex: 1 1 380px; display: flex; min-width: 0;
+  flex: 1 1 360px; display: flex; min-width: 0; max-width: 560px;
   input {
-    flex: 1; min-width: 0; font: inherit; font-size: 15px; color: var(--text); background: var(--surface);
-    padding: 12px 16px; border: 1.5px solid var(--text); border-inline-end: 0;
-    border-start-start-radius: 10px; border-end-start-radius: 10px; outline: none;
-    &:focus-visible { box-shadow: inset 0 0 0 2px var(--k-safran); }
+    flex: 1; min-width: 0; font: inherit; font-size: 15px; color: var(--encre); background: #FFFFFF;
+    padding: 12px 16px; border: 1.5px solid var(--encre); border-inline-end: 0;
+    border-start-start-radius: 999px; border-end-start-radius: 999px; outline: none;
+    &:focus-visible { box-shadow: inset 0 0 0 2px var(--safran); }
   }
   button {
-    border: 0; background: var(--k-encre); color: var(--k-creme); padding: 0 18px; cursor: pointer;
-    border-start-end-radius: 10px; border-end-end-radius: 10px; display: inline-flex; align-items: center;
+    border: 0; background: var(--encre); color: #FAF6EF; padding: 0 18px; cursor: pointer;
+    border-start-end-radius: 999px; border-end-end-radius: 999px; display: inline-flex; align-items: center;
+    --kh-icone-papier: var(--encre);
   }
 }
 .top-nav {
-  display: flex; align-items: center; gap: 22px; font-size: 15px; font-weight: 500;
+  display: flex; align-items: center; gap: 20px; font-size: 15px; font-weight: 500; margin-inline-start: auto;
 }
-.icon-link {
-  position: relative; color: var(--text); display: inline-flex;
-}
+.icon-link { position: relative; color: var(--encre); display: inline-flex; }
 .badge {
-  position: absolute; top: -6px; inset-inline-end: -8px; min-width: 18px; height: 18px; padding: 0 4px;
-  border-radius: 9px; background: var(--k-safran); color: var(--k-encre);
+  position: absolute; top: -7px; inset-inline-end: -9px; min-width: 18px; height: 18px; padding: 0 4px;
+  border-radius: 9px; background: var(--safran); color: var(--encre); box-sizing: border-box;
   font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
 }
-// The bell of the app, drawn like the messages icon of the reference
 .bell {
   display: inline-flex;
-  ::ng-deep .bell-btn { color: var(--text); width: 32px; height: 32px; padding: 4px; }
-  ::ng-deep .bell-count { background: var(--k-safran); color: var(--k-encre); }
+  ::ng-deep .bell-btn { color: var(--encre); width: 32px; height: 32px; padding: 4px; }
+  ::ng-deep .bell-count { background: var(--safran); color: var(--encre); top: -4px; inset-inline-end: -6px; }
 }
 .lang { font-size: 15px; }
 [dir="ltr"] .lang { font-family: var(--font-arabic); }
 .avatar {
   flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer; padding: 0;
-  background: #EAD7B0; color: var(--k-encre);
+  background: #EAD7B0; color: var(--encre);
   display: inline-flex; align-items: center; justify-content: center;
   font-family: var(--font-display); font-weight: 700; font-size: 12px;
   &.small { width: 38px; height: 38px; font-size: 13px; cursor: default; }
 }
 .menu-name { padding: 8px 16px 4px; font-weight: 600; font-size: 14px; }
 
-// ─── Métiers ───
 .trades {
-  max-width: 1240px; margin: 0 auto; padding: 0 32px;
+  max-width: 1240px; margin: 0 auto; padding: 0 32px; box-sizing: border-box;
   display: flex; gap: 28px; font-size: 14px; overflow-x: auto; scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }
   button {
     flex: none; background: none; border: 0; cursor: pointer; font: inherit; white-space: nowrap;
-    color: var(--text-muted); padding: 10px 0 12px; border-bottom: 2px solid transparent;
-    &:hover { color: var(--text); }
-    &.active { color: var(--text); border-bottom-color: var(--k-safran); }
+    color: var(--texte-2); padding: 8px 0 10px; border-bottom: 2px solid transparent;
+    &:hover { color: var(--encre); }
+    &.active { color: var(--encre); border-bottom-color: var(--safran); }
   }
 }
 
-// ─── Bannière ───
-.banner-wrap { margin-top: 24px; }
-.banner {
-  border-radius: 18px; background: var(--k-encre); color: var(--k-creme);
-  padding: 40px 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px;
+.hero {
+  position: relative; z-index: 1;
+  padding-top: 56px;
+  > * { max-width: 600px; }
 }
-.banner-text {
-  flex: 1 1 420px; min-width: 0;
-  p { margin: 14px 0 0; font-size: 18px; line-height: 1.5; color: #D6DBEA; max-width: 46ch; }
-}
-.banner-title {
-  margin: 0; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; font-weight: inherit;
-  .latin {
-    font-family: var(--font-logo); font-weight: 800; font-size: 48px; letter-spacing: -0.055em; line-height: 1;
+.hero-title {
+  display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  h1 {
+    margin: 0; font-family: var(--font-logo); font-weight: 800; font-size: 56px; letter-spacing: -0.055em; line-height: 1;
   }
-  .dot { color: var(--k-safran); }
-  .arabic { font-family: var(--font-arabic); font-weight: 700; font-size: 38px; color: #9FB1EE; }
+  .dot { color: var(--safran); }
+  .arabic { font-family: var(--font-arabic); font-weight: 700; font-size: 40px; color: var(--cobalt); }
 }
-.publish-btn {
-  text-decoration: none; background: var(--k-safran); color: var(--k-encre); border-radius: 10px;
-  padding: 14px 22px; font-weight: 700; font-size: 15px; white-space: nowrap;
-}
+.hero-text { margin: 16px 0 0; font-size: 19px; line-height: 1.5; max-width: 40ch; }
+.salut { margin: 12px 0 0; font-family: var(--font-hand); font-weight: 600; color: var(--brun); font-size: 26px; }
+.hero-actions { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
 
-// ─── Offres ───
-.offers-section { margin-top: 40px; scroll-margin-top: 140px; }
-.section-head {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+// ─── Les offres posées sur la mer ───
+.mer {
+  background: var(--encre); color: #FAF6EF; margin-top: -2px; position: relative;
+  scroll-margin-top: 20px;
+  > .wrap { padding-top: 18px; padding-bottom: 40px; }
+  .kicker { color: var(--safran); }
+  .see-all { color: var(--safran); }
+  .chapter-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;
+  }
 }
+.sur-mer { --kh-motif-encre: #FAF6EF; color: #FAF6EF; --kh-icone-papier: var(--encre); }
 .filter-note {
-  margin: -6px 0 14px; font-size: 14px; color: var(--text-muted);
+  margin: -6px 0 14px; font-size: 14px; color: #C9CFE2;
   button { background: none; border: 0; padding: 0; margin-inline-start: 8px; cursor: pointer; font: inherit;
-    color: var(--primary); font-weight: 600; }
+    color: var(--safran); font-weight: 600; }
 }
 .offers {
-  display: grid; gap: 18px;
+  display: grid; gap: 18px; color: var(--encre);
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  app-offer-card {
+    --border: transparent;
+    border-radius: 14px;
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+  }
 }
 .empty-card {
-  grid-column: 1 / -1; margin: 0; padding: 24px; border: 1px dashed var(--border); border-radius: 14px;
-  color: var(--text-muted); text-align: center; background: var(--surface);
+  grid-column: 1 / -1; margin: 0; padding: 24px; border: 1px dashed var(--trait); border-radius: 14px;
+  color: var(--texte-2); text-align: center; background: #FFFFFF;
 }
 
-// ─── Colonnes ───
+// ─── La traversée ───
 .columns {
-  margin-top: 44px; display: grid; gap: 24px; align-items: start;
-  grid-template-columns: minmax(0, 1fr) 340px;
+  margin-top: 8px; display: grid; gap: 32px; align-items: start;
+  grid-template-columns: minmax(0, 1fr) 360px;
 }
-.feed { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.feed {
+  display: flex; flex-direction: column; gap: 14px; min-width: 0;
+  > .chapter { margin-bottom: 18px; }
+}
 
 .composer {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+  background: #FFFFFF; border: 1px solid var(--trait); border-radius: 14px; padding: 14px 16px;
   display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
   textarea {
-    flex: 1; min-width: 0; resize: vertical; min-height: 44px; font: inherit; font-size: 15px; color: var(--text);
-    background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 11px 16px; outline: none;
-    &:focus { border-color: var(--primary); }
+    flex: 1; min-width: 0; resize: vertical; min-height: 44px; font: inherit; font-size: 15px; color: var(--encre);
+    background: #FFFFFF; border: 1px solid var(--trait); border-radius: 22px; padding: 11px 16px; outline: none;
+    box-sizing: border-box;
+    &:focus { border-color: var(--cobalt); }
   }
   button {
-    border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer; font: inherit; font-weight: 600; font-size: 14px;
-    background: var(--k-encre); color: var(--k-creme);
-    &:disabled { opacity: 0.6; cursor: default; }
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1.5px solid var(--encre); border-radius: 999px; padding: 9px 14px; cursor: pointer; font: inherit;
+    font-weight: 600; font-size: 13px; background: var(--encre); color: #FAF6EF; --kh-icone-papier: var(--encre);
+    &:disabled { opacity: 0.55; cursor: default; }
   }
 }
 .join-card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+  background: #FFFFFF; border: 1px solid var(--trait); border-radius: 14px; padding: 16px 18px;
   display: flex; gap: 12px 20px; align-items: center; flex-wrap: wrap;
   p { margin: 0; flex: 1 1 260px; font-size: 15px; line-height: 1.5; }
 }
 .join-actions { display: flex; align-items: center; gap: 16px; }
 .more-btn {
-  align-self: center; background: var(--surface); border: 1.5px solid var(--text); color: var(--text);
+  align-self: center; background: #FFFFFF; border: 1.5px solid var(--encre); color: var(--encre);
   border-radius: 999px; padding: 10px 20px; font: inherit; font-weight: 600; cursor: pointer;
   &:disabled { opacity: 0.6; }
 }
 
-.side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+// ─── Colonne droite ───
+.side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+.carte-section {
+  scroll-margin-top: 24px; outline: none;
+  h2 { font-size: 22px; margin: 2px 0 12px; }
+  .btn { margin-top: 14px; }
+}
+.opens-title { margin: 20px 0 0; font-size: 14px; font-weight: 700; color: var(--texte-2); }
+.perks {
+  list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px;
+  li { display: flex; gap: 12px; align-items: flex-start; }
+}
+.perk-title { font-weight: 600; font-size: 14px; }
+.perk-text { font-size: 13px; line-height: 1.45; color: var(--texte-2); }
+.dossier { margin-top: 16px; }
+.visitor-text { margin-top: 14px; line-height: 1.5; }
+
 .card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
-  h2 { font-weight: 700; font-size: 17px; letter-spacing: 0; margin-bottom: 12px; }
+  background: #FFFFFF; border: 1px solid var(--trait); border-radius: 14px; padding: 18px 20px;
+  h2 { font-weight: 700; font-size: 17px; letter-spacing: 0; margin-bottom: 14px; }
 }
 .card-head {
   display: flex; justify-content: space-between; align-items: baseline;
@@ -191,82 +260,118 @@ h2 {
   + * { margin-top: 12px; }
 }
 .mission {
-  padding: 14px 0; border-top: 1px solid var(--border);
+  padding: 14px 0; border-top: 1px solid var(--trait);
   &:last-child { padding-bottom: 2px; }
 }
-.mission-who {
-  display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--text-muted);
-}
+.mission-who { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--texte-2); }
 .square {
-  flex: none; width: 32px; height: 32px; border-radius: 8px; background: var(--k-cobalt); color: var(--k-creme);
+  flex: none; width: 32px; height: 32px; border-radius: 8px; background: var(--cobalt); color: #FAF6EF;
   display: inline-flex; align-items: center; justify-content: center;
   font-family: var(--font-display); font-weight: 800; font-size: 12px;
 }
 .mission-title {
-  display: block; margin-top: 8px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 15px; line-height: 1.35;
+  display: block; margin-top: 8px; text-decoration: none; color: var(--encre); font-weight: 600; font-size: 15px; line-height: 1.35;
   &:hover { text-decoration: underline; }
 }
 .mission-meta {
-  display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: 13px; color: var(--text-muted);
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: 13px; color: var(--texte-2);
 }
 .chip {
-  display: inline-block; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--text);
+  display: inline-block; padding: 3px 9px; border-radius: 999px; background: var(--papier); color: var(--encre);
   font-size: 12px; font-weight: 600;
 }
 
 .person { display: flex; gap: 10px; align-items: center; padding: 8px 0; }
 .person-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .person-name {
-  font-weight: 600; font-size: 14px; color: var(--text); text-decoration: none;
+  font-weight: 600; font-size: 14px; color: var(--encre); text-decoration: none;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .person-meta {
-  font-size: 12px; color: var(--text-muted);
+  font-size: 12px; color: var(--texte-2);
   span + span::before { content: '· '; }
 }
 .icon-btn {
-  display: inline-flex; padding: 6px; background: none; border: 0; cursor: pointer; color: var(--text); border-radius: 50%;
-  &:hover { background: var(--surface-2); }
+  display: inline-flex; padding: 6px; background: none; border: 0; cursor: pointer; color: var(--encre); border-radius: 50%;
+  --kh-icone-papier: #FFFFFF;
+  &:hover { background: var(--papier); }
 }
 .follow-sm {
-  flex: none; background: none; cursor: pointer; font: inherit; color: var(--primary);
-  border: 1.5px solid var(--primary); border-radius: 999px; padding: 4px 10px; font-weight: 600; font-size: 12px;
+  flex: none; display: inline-flex; align-items: center; gap: 6px; background: none; cursor: pointer; font: inherit;
+  color: var(--cobalt); border: 1.5px solid var(--cobalt); border-radius: 999px; padding: 7px 12px;
+  font-weight: 600; font-size: 13px; white-space: nowrap;
 }
 
 .steps {
   display: flex; gap: 6px; margin-top: 14px;
-  span { flex: 1; height: 6px; border-radius: 3px; background: var(--border); }
-  span.on { background: var(--text); }
+  span { flex: 1; height: 6px; border-radius: 3px; background: var(--trait); }
+  span.on { background: var(--encre); }
 }
 .step-names {
-  display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-top: 6px;
+  display: flex; justify-content: space-between; font-size: 12px; color: var(--texte-2); margin-top: 6px;
 }
+
+// ─── L'île ───
+.ile {
+  position: relative; min-height: 460px; margin-top: 56px; padding-bottom: 260px; box-sizing: border-box;
+}
+.ile-inner {
+  position: relative; z-index: 1; padding-top: 18px;
+  display: flex; gap: 32px; flex-wrap: wrap;
+}
+.ile-head {
+  flex: 1 1 360px;
+  h2 { margin-top: 4px; font-size: 30px; letter-spacing: -0.05em; max-width: 18ch; }
+}
+.etapes {
+  flex: 1 1 520px; list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; flex-wrap: wrap;
+  li { flex: 1 1 150px; display: flex; flex-direction: column; gap: 6px; }
+}
+.etape-title { font-weight: 700; font-size: 15px; }
+.etape-text { font-size: 13px; color: var(--texte-2); line-height: 1.45; }
+
+// The « Messages » panel is fixed at the bottom: room for it under the island
+:host ::ng-deep app-messages-dock { z-index: 40; }
 
 // ─── Tablette et téléphone ───
 @media (max-width: 1099.98px) {
   .columns { grid-template-columns: minmax(0, 1fr); }
-  .side { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .side { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
 }
 
 @media (max-width: 767.98px) {
-  .top { position: static; }
   .wrap, .trades { padding-inline: 16px; }
   .top-inner { padding: 12px 16px; gap: 12px 16px; }
-  .search { order: 3; flex-basis: 100%; }
-  .top-nav { margin-inline-start: auto; gap: 16px; }
+  .search { order: 3; flex-basis: 100%; max-width: none; }
+  .top-nav { gap: 16px; }
   .missions-link { display: none; }
   .trades { gap: 20px; }
-  .banner { padding: 28px 22px; }
-  .banner-title .latin { font-size: 34px; }
-  .banner-title .arabic { font-size: 28px; }
-  .banner-text p { font-size: 16px; }
+
+  // The scene sits under the text, anchored at the bottom: the sky stays the paper of the page
+  .rivage { min-height: 0; padding-bottom: 250px; }
+  .rivage kh-scene-rivage { top: auto; height: 520px; }
+  // Anchored lower than the page top: the grain fades in instead of starting on a line
+  .rivage kh-scene-rivage, .ile kh-scene-ile {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 160px);
+    mask-image: linear-gradient(to bottom, transparent, #000 160px);
+  }
+  .hero { padding-top: 28px; }
+  .hero-title h1 { font-size: 40px; }
+  .hero-title .arabic { font-size: 30px; }
+  .hero-text { font-size: 17px; }
+  .salut { font-size: 23px; }
+  .btn { padding: 11px 16px; font-size: 14px; }
+
   .offers { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
-  .offers-section { margin-top: 28px; }
-  .columns { margin-top: 32px; }
-  h2 { font-size: 21px; }
+  .columns { margin-top: 0; }
+  h2 { font-size: 22px; }
+  .ile { padding-bottom: 230px; }
+  .ile-head h2 { font-size: 24px; }
+  .ile kh-scene-ile { top: auto; height: 380px; }
 }
 
 @media (max-width: 420px) {
   .top-nav { gap: 12px; }
   .join-btn { padding: 8px 14px; }
+  .side { grid-template-columns: minmax(0, 1fr); }
 }

@@ -73,7 +73,7 @@ describe('Gravures', () => {
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement;
     expect(el.querySelector('kh-scene-rivage svg')!.getAttribute('preserveAspectRatio')).toBe('xMidYMax slice');
-    expect(el.querySelector('kh-scene-ile svg')!.getAttribute('preserveAspectRatio')).toBe('xMidYMax slice');
+    expect(el.querySelector('kh-scene-ile svg')!.getAttribute('preserveAspectRatio')).toBe('xMaxYMax slice');
   });
 
   it('draws every engraved icon, decorative unless it has a label', () => {

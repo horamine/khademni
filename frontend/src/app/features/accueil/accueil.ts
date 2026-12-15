@@ -27,14 +27,18 @@ import { MessagesDockComponent } from './messages-dock';
 import { OfferCardComponent } from './offer-card';
 import { PostCardComponent } from './post-card';
 import { candidacyStep } from './candidacy';
+import {
+  CarteEtat, CarteMembreComponent, IconeComponent, IconeNom, MotifComponent, SceneIleComponent, SceneRivageComponent,
+  VagueComponent
+} from '../../shared/gravure';
 
 /** Open missions shown in the right column. */
 export const MISSIONS_SHOWN = 3;
 
 /**
- * Platform home, after docs/design/khademni-plateforme.html: white header with the search,
- * the métiers, the dark banner, « Offres des membres », the feed, the right column (open
- * missions, « À suivre », « Ta candidature ») and the « Messages » panel.
+ * Platform home, told as a voyage (docs/design/khademni-plateforme-recit.html): the shore (header
+ * and hero laid on the sky of the gravure), the offers laid on the sea, the wave, « La traversée »
+ * (the feed, with « Ta carte Khademni » first in the right column), then the island.
  * A visitor reads it all but cannot publish nor contact: « Rejoindre Khademni » instead.
  */
 @Component({
@@ -43,7 +47,8 @@ export const MISSIONS_SHOWN = 3;
   imports: [
     FormsModule, RouterLink, MatIconModule, MatMenuModule, MatDividerModule, TranslateModule,
     FreelancerAvatarComponent, NotificationBellComponent, AmountPipe, LocalizedPipe,
-    OfferCardComponent, PostCardComponent, MessagesDockComponent
+    OfferCardComponent, PostCardComponent, MessagesDockComponent,
+    SceneRivageComponent, SceneIleComponent, VagueComponent, MotifComponent, IconeComponent, CarteMembreComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './accueil.html',
@@ -100,6 +105,35 @@ export class AccueilComponent implements OnInit {
   });
 
   readonly candidacy = computed(() => candidacyStep(this.dossier(), this.membership()));
+
+  /**
+   * « Ta carte Khademni »: open for a member, greyed for a candidate, empty for a visitor.
+   * None for a company or an admin, nor while the membership is still unknown.
+   */
+  readonly carte = computed<CarteEtat | null>(() => {
+    if (!this.signedIn()) return 'visiteur';
+    if (!this.isFreelancer()) return null;
+    const m = this.membership();
+    if (m === undefined) return null;
+    return m ? 'membre' : 'candidat';
+  });
+
+  /** « Bon retour à bord, Salma. »: the first name only. */
+  readonly firstName = computed(() => (this.auth.currentUser()?.name ?? '').trim().split(/\s+/)[0] ?? '');
+
+  readonly perks: { key: string; icon: IconeNom }[] = [
+    { key: 'RESERVED', icon: 'island' },
+    { key: 'PROTECTED', icon: 'shield' },
+    { key: 'REPUTATION', icon: 'seal' },
+    { key: 'DIRECT', icon: 'message' }
+  ];
+
+  /** Dépose ton travail → Deux membres l'examinent → Ta carte est ouverte. */
+  readonly etapes: { key: string; icon: IconeNom }[] = [
+    { key: 'WORK', icon: 'sail' },
+    { key: 'REVIEW', icon: 'lighthouse' },
+    { key: 'CARD', icon: 'card' }
+  ];
   readonly initials = computed(() => (this.auth.currentUser()?.name ?? '').split(/\s+/).filter(Boolean)
     .map(w => w[0]).join('').toUpperCase().slice(0, 2) || 'K');
   readonly missionsRoute = computed(() => {
@@ -127,6 +161,10 @@ export class AccueilComponent implements OnInit {
       error: () => undefined
     });
     this.social.suggestions(3).subscribe({ next: s => this.suggestions.set(s), error: () => undefined });
+    const userId = this.auth.userId();
+    if (this.isFreelancer() && userId) {
+      this.selection.loadMyMembership(userId).subscribe({ error: () => undefined });
+    }
     if (this.isFreelancer()) {
       this.selection.myDossiers().subscribe({
         next: list => this.dossier.set(list[0] ?? null),
@@ -242,6 +280,16 @@ export class AccueilComponent implements OnInit {
 
   initialsOf(name: string | null | undefined): string {
     return (name ?? '').split(/\s+/).filter(Boolean).map(w => w[0]).join('').toUpperCase().slice(0, 2) || 'K';
+  }
+
+  /** « Voir ma carte »: down to the card, focus on it for keyboard and screen readers. */
+  seeCard(event: Event): void {
+    event.preventDefault();
+    const card = document.getElementById('carte');
+    if (!card) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    card.focus({ preventScroll: true });
   }
 
   logout(): void {

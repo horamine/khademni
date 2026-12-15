@@ -80,7 +80,7 @@ Référence : `docs/design/khademni-plateforme-recit.html`. Les gravures (bateau
   - `<kh-vague>` : séparation découpée encre → papier, avec un petit bateau.
   - `<kh-scene-ile>` : bandeau du bas, le bateau arrivé à l'île.
   - `<kh-motif nom="bateau|phare|ile">` : petits motifs de chapitre posés sur le papier.
-- Recadrage : `preserveAspectRatio="xMidYMax slice"` ; la scène se recadre jusqu'à 375 px sans débordement horizontal.
+- Recadrage : `preserveAspectRatio="xMidYMax slice"` pour le rivage (le phare reste au centre), `xMaxYMax slice` pour l'île (l'île reste visible sur téléphone) ; jusqu'à 375 px, sans débordement horizontal. Sur téléphone, la scène est ancrée en bas et son grain apparaît en fondu.
 - Arabe (RTL) : la scène est mise en miroir (`scaleX(-1)`), le texte posé dessus reste en HTML et ne bouge pas.
 - Mouvement : léger roulis du bateau et pointillés qui avancent ; coupés sous `prefers-reduced-motion`.
 - Accessibilité : les gravures décoratives ont `aria-hidden`, les scènes porteuses de sens (rivage, île) ont un `aria-label` traduit.
