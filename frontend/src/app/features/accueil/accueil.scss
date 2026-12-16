@@ -386,17 +386,8 @@ h2 {
   overflow-x: visible;
 
   .rivage { min-height: 0; padding-bottom: 28px; }
-  // Le texte d'accueil est posé sur la mer de la scène : il passe dans une carte en verre
-  .hero {
-    padding: 26px 28px 28px;
-    border-radius: 24px;
-    border: 1px solid var(--kh-verre-bord);
-    background: var(--kh-verre);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    box-shadow: var(--kh-ombre-verre);
-    > * { max-width: 640px; }
-  }
+  // Le texte d'accueil est posé sur la mer de la scène : carte en verre (.kh-verre)
+  .hero { padding: 26px 28px 28px; > * { max-width: 640px; } }
   .wrap, .trades { max-width: none; padding-inline: 0; }
   .trades { margin-top: 18px; }
   .mer { border-radius: 24px; margin-top: 0; > .wrap { padding-inline: 28px; } }
