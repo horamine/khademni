@@ -15,7 +15,7 @@ Référence à suivre pour tout le frontend.
 |---|---|---|
 | Encre | `#0E1530` | Texte, boutons principaux, bandeau entreprises |
 | Cobalt | `#2340A8` | Nom en arabe, voix de Khademni dans les échanges, liens |
-| Safran | `#E8A320` | Point du logo, soleil, bouton « Publier une mission » |
+| Safran | `#E8A320` | Voile et soleil du logo, soleil des gravures, bouton « Publier une mission » |
 | Crème | `#FAF6EF` | Fond des pages |
 | Blanc | `#FFFFFF` | Sections alternées, cartes |
 | Papier gravé | `#E6DDCD` | Ciel des illustrations |
@@ -36,7 +36,27 @@ Unbounded et Onest ne couvrent pas l'arabe : en mode arabe (`dir="rtl"`), titres
 
 ## Logo
 
-Le mot `khademni.` en Unbounded 800, lettres serrées (`letter-spacing: -0.05em`), le point final en safran. Il s'affiche aussi en arabe : خدمني (Readex Pro 700, cobalt).
+Le logo « le voyage » : le mot **khademni**, avec le récit dedans. Deux touches safran, et rien d'autre :
+
+- **le bras du k est une voile safran** : le k devient un mât, c'est le départ ;
+- **le point du i est un rond safran** : le soleil, l'arrivée ;
+- **pas de point final** : on lit le voyage de gauche à droite, du départ à l'arrivée.
+
+Le reste du mot est en encre `#0E1530` sur fond clair, en crème `#FAF6EF` sur fond encre. Le logo reste en caractères latins et **ne s'inverse pas en arabe** ; le nom arabe خدمني (Readex Pro 700, cobalt) s'affiche à côté quand la page le montre.
+
+**Favicon et icône d'application** : le k et sa voile, crème sur un carré encre aux coins arrondis.
+
+Fichiers (`frontend/public/brand/`) :
+
+| Fichier | Usage |
+|---|---|
+| `khademni-logo.svg` | Logo encre, fonds clairs |
+| `khademni-logo-clair.svg` | Logo crème, fonds encre (barre latérale, carte de membre) |
+| `favicon.svg`, `favicon-32.png` | Onglet du navigateur (le PNG en secours) |
+| `apple-touch-icon.png` | Écran d'accueil iOS (180 px, sans coins : iOS arrondit lui-même) |
+| `icone-192.png`, `icone-512.png` | `manifest.webmanifest` (Android, application installée) |
+
+Dans l'interface, le logo passe toujours par `<kh-logo [clair] [hauteur] [lien] [selonTheme]>` : le fichier dessiné, alt « Khademni » traduit, lien vers l'accueil. **Ne jamais redessiner le logo en texte** (pas de « khademni. » en Unbounded avec un point coloré), ni le recolorer, le déformer ou y ajouter une forme.
 
 ## Règles
 
@@ -120,7 +140,7 @@ Références : `docs/design/khademni-identite-accueil.html`, `khademni-identite-
 
 ### Le cadre `<kh-shell>`
 
-- **Barre latérale encre flottante** : 252 px, marge 16 px, coins 28 px, dégradé `#121A3A → #0E1530`, ombre longue. Logo « khademni. », navigation du rôle avec icônes gravées, intertitres de groupe (Mon activité / Mon entreprise / Administration, Compte). Page active : fond safran 16 % en dégradé, **liseré safran lumineux** côté début (`inset 2px 0 0` + halo). Petite mer gravée (vagues et bateau) en bas, sous la carte de l'utilisateur (initiales, nom, rôle).
+- **Barre latérale encre flottante** : 252 px, marge 16 px, coins 28 px, dégradé `#121A3A → #0E1530`, ombre longue. Logo crème (`<kh-logo clair>`), navigation du rôle avec icônes gravées, intertitres de groupe (Mon activité / Mon entreprise / Administration, Compte). Page active : fond safran 16 % en dégradé, **liseré safran lumineux** côté début (`inset 2px 0 0` + halo). Petite mer gravée (vagues et bateau) en bas, sous la carte de l'utilisateur (initiales, nom, rôle).
 - Navigation par rôle :
   - freelance : Accueil, Missions, Messages · Mon espace, Portfolio, Réseau · Paramètres ;
   - entreprise : Accueil, Talents, Messages · Tableau de bord, Mes missions, Paiements · Paramètres ;
