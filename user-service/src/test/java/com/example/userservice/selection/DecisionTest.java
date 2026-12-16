@@ -1,5 +1,6 @@
 package com.example.userservice.selection;
 
+import com.example.userservice.config.TunisTime;
 import com.example.userservice.entity.Freelancer;
 import com.example.userservice.repository.UserRepository;
 import com.example.userservice.selection.entity.Membership;
@@ -101,10 +102,10 @@ class DecisionTest {
         Membership m = membershipRepository.findByUserId(sami.getId()).orElseThrow();
         assertThat(m.getMemberSeq()).isNotNull();
         assertThat(m.getMemberNumber())
-                .isEqualTo(MemberNumbers.format(LocalDate.now().getYear(), m.getMemberSeq()));
+                .isEqualTo(MemberNumbers.format(TunisTime.today().getYear(), m.getMemberSeq()));
         assertThat(m.getTradeId()).isEqualTo(frontId);
         assertThat(m.getPromotionId()).isEqualTo(promotion.getId());
-        assertThat(m.getAdmittedOn()).isEqualTo(LocalDate.now());
+        assertThat(m.getAdmittedOn()).isEqualTo(TunisTime.today());
         assertThat(m.isFounder()).isFalse();
         assertThat(referralCodeRepository.countBySponsorId(sami.getId())).isEqualTo(3);
         mockMvc.perform(get("/api/selection/promotions/" + promotion.getId()))
