@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -64,6 +64,7 @@ export class AccueilComponent implements OnInit {
   private readonly users = inject(UserService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly Role = Role;
   readonly maxPost = POST_MAX_LENGTH;
@@ -149,6 +150,14 @@ export class AccueilComponent implements OnInit {
     this.activeTrade.set(params.get('metier'));
     this.query.set(params.get('q') ?? '');
     this.searchText = this.query();
+    // The search of the frame's top bar lands here with a new « q », without reloading the page
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(p => {
+      const q = p.get('q') ?? '';
+      if (q === this.query()) return;
+      this.query.set(q);
+      this.searchText = q;
+      this.loadOffers();
+    });
 
     this.selection.trades().subscribe({ next: t => this.trades.set(t.filter(x => x.active)), error: () => undefined });
     this.loadOffers();
