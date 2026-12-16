@@ -18,6 +18,7 @@ import { ThemeService } from '../../core/services/theme.service';
 import { NotificationBellComponent } from '../components/notification-bell/notification-bell';
 import { IconeComponent, IconeNom } from '../gravure/icone';
 import { SceneComponent } from './scene';
+import { LogoComponent } from './logo';
 import {
   LienNav, actionDuRole, estActif, liensPrincipaux, navigationDuRole, sceneDeLaPage
 } from './navigation';
@@ -39,7 +40,7 @@ interface LienMenu { cle: string; route: string; fragment?: string; icone?: Icon
   standalone: true,
   imports: [
     NgTemplateOutlet, FormsModule, RouterLink, RouterLinkActive, MatMenuModule, MatDividerModule, MatTooltipModule,
-    TranslateModule, IconeComponent, SceneComponent, NotificationBellComponent
+    TranslateModule, IconeComponent, SceneComponent, LogoComponent, NotificationBellComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './shell.html',

@@ -33,10 +33,8 @@ img { display: block; max-width: 100%; height: auto; }
 
 .hero-name {
   margin: 0;
-  font-size: clamp(56px, 8vw, 96px);
-  line-height: 0.95;
-  letter-spacing: -0.06em;
-  color: var(--text);
+  line-height: 0;
+  --kh-logo-taille: clamp(52px, 7.4vw, 88px);
 }
 
 .hero-arabic {

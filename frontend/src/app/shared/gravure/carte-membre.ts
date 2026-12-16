@@ -1,3 +1,4 @@
+import { LogoComponent } from '../identite/logo';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -22,7 +23,7 @@ export function carteNumero(memberNumber: string): string {
 @Component({
   selector: 'kh-carte-membre',
   standalone: true,
-  imports: [TranslateModule],
+  imports: [TranslateModule, LogoComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './carte-membre.html',
   styleUrl: './carte-membre.scss'

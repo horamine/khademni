@@ -62,20 +62,9 @@
 
 :host-context([dir='rtl']) .mer { transform: scaleX(-1); }
 
-.logo,
-.logo-haut {
-  position: relative;
-  font-family: var(--font-logo);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  text-decoration: none;
-  span { color: var(--k-safran); }
-}
-
 .logo {
+  position: relative;
   padding: 4px 14px 20px;
-  font-size: 22px;
-  color: #FAF6EF;
   align-self: flex-start;
 }
 
@@ -358,7 +347,7 @@
 .shell.mobile {
   .cadre { padding-top: 116px; padding-bottom: 76px; }
   .haut { flex-wrap: wrap; gap: 10px; padding: 12px 16px 0; }
-  .logo-haut { font-size: 18px; color: var(--text); margin-inline-end: auto; }
+  .logo-haut { margin-inline-end: auto; }
   // La recherche passe sur sa propre ligne, en pleine largeur
   .recherche { order: 10; flex: 1 1 100%; margin-inline-end: 0; padding: 9px 14px; }
   .scene { --kh-scene-pad: 18px 16px 0 34px; margin-bottom: calc(-1 * (var(--kh-scene-h) - 56px)); }

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/cor
 import { Router, RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from '../../core/services/auth.service';
-import { LogoComponent } from '../../shared/components/logo/logo';
+import { LogoComponent } from '../../shared/identite/logo';
 
 interface ExchangeLine {
   who: string;

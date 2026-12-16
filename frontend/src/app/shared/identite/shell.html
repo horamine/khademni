@@ -42,7 +42,7 @@
         <path d="M132.0 96.0 L168.0 96.0 L163.5 101.0 L135.6 101.0 Z" fill="#0E1530"/>
       </svg>
 
-      <a routerLink="/accueil" class="logo" dir="ltr" aria-label="Khademni">khademni<span>.</span></a>
+      <kh-logo class="logo" clair [hauteur]="24" />
 
       <nav class="nav" [attr.aria-label]="'NAV.MAIN' | translate">
         @for (g of groupes(); track $index) {
@@ -90,7 +90,7 @@
     <!-- ═══════════ Barre du haut flottante ═══════════ -->
     <header class="haut">
       @if (mobile()) {
-        <a routerLink="/accueil" class="logo-haut" dir="ltr" aria-label="Khademni">khademni<span>.</span></a>
+        <kh-logo class="logo-haut" selonTheme [hauteur]="20" />
       }
       <form role="search" class="recherche" (submit)="chercher($event)">
         <kh-icone nom="search" [taille]="18" />

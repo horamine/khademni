@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, input } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { LogoComponent } from '../logo/logo';
+import { LogoComponent } from '../../identite/logo';
 import { LocalizedPipe } from '../../pipes/localized.pipe';
 import { TradeRef } from '../../../core/models/selection.model';
 
@@ -17,7 +17,7 @@ import { TradeRef } from '../../../core/models/selection.model';
     <article class="member-card" [class.tilted]="tilted()" [attr.aria-label]="'SELECTION.CARD.LABEL' | translate: { name: name() }">
       <img src="assets/illustrations/carte-membre.svg" width="380" height="150" alt="" />
       <div class="body">
-        <app-logo [size]="15" [link]="false" />
+        <kh-logo [lien]="null" [hauteur]="15" />
         <div class="name" dir="auto">{{ name() }}</div>
         <div class="role">{{ (trade() ? (trade() | localized:'name') : ('SELECTION.CARD.FOUNDER' | translate)) }}@if (city()) {<span>{{ 'SELECTION.CARD.CITY_SEPARATOR' | translate }}</span>{{ 'CITIES.' + city() | translate }}}</div>
         <div class="foot">

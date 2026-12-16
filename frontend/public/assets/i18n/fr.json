@@ -1659,6 +1659,9 @@
     },
     "USER": {
       "MEMBER_PROMO": "Membre · Promotion {{name}}"
+    },
+    "LOGO": {
+      "ALT": "Khademni"
     }
   }
 }
