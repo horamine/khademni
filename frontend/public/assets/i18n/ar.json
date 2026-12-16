@@ -623,7 +623,8 @@
     "EXPERIENCE_YEARS": "سنوات الخبرة: {{count}}",
     "DARK_MODE": "الوضع الداكن",
     "LIGHT_MODE": "الوضع الفاتح",
-    "OTHER_LANGUAGE": "Français"
+    "OTHER_LANGUAGE": "Français",
+    "LANG_FAILED": "تعذّر تغيير اللغة. أعد المحاولة بعد قليل."
   },
   "HOME": {
     "HERO_PUNCH": "تقولها لكلّ شركة. هنا، هناك من يجيبك.",
@@ -1024,7 +1025,7 @@
       "CITY_SEPARATOR": "، "
     },
     "ADMITTED": {
-      "TITLE": "Mabrouk !",
+      "TITLE": "مبروك!",
       "LEAD": "أصبحت جزءًا من دفعة {{name}}. بطاقة عضويتك جاهزة: مهمّات الشركات مفتوحة لك.",
       "MISSIONS": "عرض المهمّات",
       "MY_CARD": "بطاقتي ورموزي"

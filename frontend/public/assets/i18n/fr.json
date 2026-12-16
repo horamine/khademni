@@ -623,7 +623,8 @@
     "EXPERIENCE_YEARS": "{{count}} ans d'expérience",
     "DARK_MODE": "Mode sombre",
     "LIGHT_MODE": "Mode clair",
-    "OTHER_LANGUAGE": "العربية"
+    "OTHER_LANGUAGE": "العربية",
+    "LANG_FAILED": "La langue n'a pas pu être changée. Réessaie dans un instant."
   },
   "HOME": {
     "HERO_PUNCH": "Tu le dis à chaque entreprise. Ici, quelqu'un répond.",
