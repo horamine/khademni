@@ -28,11 +28,12 @@ public class FeedController {
     private final SocialPeople people;
 
     @Operation(summary = "Une page du fil (public)",
-            description = "Les plus récentes d'abord ; before = id de la dernière publication déjà affichée.")
+            description = "Les plus récentes d'abord ; before = id de la dernière publication déjà affichée ; "
+                    + "following=true : seulement les personnes suivies (onglet Abonnements).")
     @GetMapping
     public FeedPage page(@RequestParam(required = false) Long before, @RequestParam(required = false) Integer size,
-                         Authentication authentication) {
-        return feedService.page(before, size, people.reader(authentication));
+                         @RequestParam(defaultValue = "false") boolean following, Authentication authentication) {
+        return feedService.page(before, size, people.reader(authentication), following);
     }
 
     @Operation(summary = "Publier (2000 caractères au plus)")
