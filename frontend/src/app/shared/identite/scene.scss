@@ -24,6 +24,9 @@
 .texte {
   position: relative;
   z-index: 1;
+  max-width: var(--kh-scene-largeur, 1120px);
+  margin: 0 auto;
+  padding: var(--kh-scene-pad, 30px 40px 0);
   pointer-events: auto;
 }
 
