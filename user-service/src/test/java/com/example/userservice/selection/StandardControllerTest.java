@@ -13,6 +13,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.util.List;
 import java.util.UUID;
 
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
@@ -37,10 +38,16 @@ class StandardControllerTest {
     @Autowired
     private JwtService jwtService;
 
+    private static final List<String> STARTING_TRADES =
+            List.of("FRONTEND_DEV", "UI_DESIGNER", "WEB_WRITER", "VIDEO_EDITOR", "COMMUNITY_MANAGER");
+
     @Test
     void everyStartingTradeHasFourOrFiveCriteriaReadableWithoutAccount() throws Exception {
-        for (Trade trade : tradeRepository.findAll()) {
-            if (trade.getCode().length() > 20) continue; // métiers made by other tests
+        // Only the métiers of the seeder: other tests add their own, without criteria,
+        // and the order of the test classes is not fixed.
+        for (String code : STARTING_TRADES) {
+            Trade trade = tradeRepository.findAll().stream()
+                    .filter(t -> t.getCode().equals(code)).findFirst().orElseThrow();
             mockMvc.perform(get("/api/selection/trades/" + trade.getId() + "/standard"))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.trade.code").value(trade.getCode()))
