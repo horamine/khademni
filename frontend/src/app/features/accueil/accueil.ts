@@ -29,7 +29,7 @@ import { PostCardComponent } from './post-card';
 import { candidacyStep } from './candidacy';
 import {
   CarteEtat, CarteMembreComponent, IconeComponent, IconeNom, MotifComponent, SceneIleComponent, SceneRivageComponent,
-  VagueComponent
+  LisiereComponent
 } from '../../shared/gravure';
 
 /** Open missions shown in the right column. */
@@ -48,7 +48,7 @@ export const MISSIONS_SHOWN = 3;
     FormsModule, RouterLink, MatIconModule, MatMenuModule, MatDividerModule, TranslateModule,
     FreelancerAvatarComponent, NotificationBellComponent, AmountPipe, LocalizedPipe,
     OfferCardComponent, PostCardComponent, MessagesDockComponent,
-    SceneRivageComponent, SceneIleComponent, VagueComponent, MotifComponent, IconeComponent, CarteMembreComponent
+    SceneRivageComponent, SceneIleComponent, LisiereComponent, MotifComponent, IconeComponent, CarteMembreComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './accueil.html',

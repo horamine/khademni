@@ -77,7 +77,7 @@ Référence : `docs/design/khademni-plateforme-recit.html`. Les gravures (bateau
 - Ciel = couleur du fond de page `#F1ECE3`, hachures du ciel `#D3C6B0`. Soleil safran `#E8A320` avec arcs `#F6D07A`. Mer en trois bandes : cobalt `#2340A8`, `#172654`, encre `#0E1530`. Porte et fenêtre de la maison en cobalt.
 - Composants Angular (`frontend/src/app/shared/gravure/`) :
   - `<kh-scene-rivage>` : bandeau du haut, pleine largeur, sans bord. Soleil, phare au centre, bateau à gauche, route en pointillés vers l'île à porte bleue. L'en-tête est posé dessus.
-  - `<kh-vague>` : séparation découpée encre → papier, avec un petit bateau.
+  - `<kh-lisiere>` : séparation découpée encre → papier, avec un petit bateau (anciennement `<kh-vague>`).
   - `<kh-scene-ile>` : bandeau du bas, le bateau arrivé à l'île.
   - `<kh-motif nom="bateau|phare|ile">` : petits motifs de chapitre posés sur le papier.
 - Recadrage : `preserveAspectRatio="xMidYMax slice"` pour le rivage (le phare reste au centre), `xMaxYMax slice` pour l'île (l'île reste visible sur téléphone) ; jusqu'à 375 px, sans débordement horizontal. Sur téléphone, la scène est ancrée en bas et son grain apparaît en fondu.
@@ -89,12 +89,12 @@ Référence : `docs/design/khademni-plateforme-recit.html`. Les gravures (bateau
 
 - Surtitre manuscrit (Caveat 600, brun `#9A5B12`, safran sur l'encre) + titre Unbounded 800, motif de chapitre à gauche.
 - « Ils ont passé le phare » / Offres des membres : section encre, les cartes posées sur la mer.
-- `<kh-vague>` puis « La traversée » / Fil d'actualité.
+- `<kh-lisiere>` puis « La traversée » / Fil d'actualité.
 - « L'île » : « Chaque mission livrée est une île atteinte. » et les trois étapes (Dépose ton travail → Deux membres l'examinent → Ta carte est ouverte).
 
 ### Icônes gravées
 
-`<kh-icone nom="…">`, même trait que les gravures, viewBox 24 : `search`, `message`, `bell`, `sail` (Partager, Publier), `island` (Missions, Publier une mission), `heart`, `comment`, `lighthouse`, `card`, `shield`, `seal` (niveau de membre), `plus` (Suivre). Couleur principale `currentColor`, accent `--kh-icone-accent` (safran), découpes `--kh-icone-papier`.
+`<kh-icone nom="…">`, même trait que les gravures, viewBox 24 : `search`, `message`, `bell`, `sail` (Partager, Publier), `island` (Missions, Publier une mission), `heart`, `comment`, `lighthouse`, `card`, `shield`, `seal` (niveau de membre), `plus` (Suivre), `people` (Réseau, Utilisateurs), `gear` (Paramètres). Couleur principale `currentColor`, accent `--kh-icone-accent` (safran), découpes `--kh-icone-papier`.
 
 ### Carte de membre
 

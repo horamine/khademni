@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 
 export type IconeNom =
   | 'search' | 'message' | 'bell' | 'sail' | 'island' | 'heart' | 'comment'
-  | 'lighthouse' | 'card' | 'shield' | 'seal' | 'plus';
+  | 'lighthouse' | 'card' | 'shield' | 'seal' | 'plus' | 'people' | 'gear';
 
 /** Icons that point somewhere (a speech bubble's tail): mirrored in Arabic. */
 const MIRRORED: ReadonlySet<IconeNom> = new Set(['message', 'comment']);
@@ -84,6 +84,18 @@ const MIRRORED: ReadonlySet<IconeNom> = new Set(['message', 'comment']);
           <path d="M16.2 10.0 L15.5 12.2 L14.0 13.6 L12.0 14.0 L9.9 13.7 L8.5 12.1 L7.7 10.0 L8.3 8.0 L10.0 6.5 L12.0 5.6 L14.1 6.3 L15.6 7.8 Z" fill="none" class="trait-accent" stroke-width="1.6"/>
           <path d="M8.0 15.0 L10.4 15.8 L9.4 21.6 L7.4 20.0 Z" class="encre"/>
           <path d="M16.0 15.0 L13.6 15.8 L14.6 21.6 L16.6 20.0 Z" class="encre"/>
+        }
+        @case ('people') {
+          <path d="M9.0 3.4 L11.6 4.4 L12.6 7.2 L11.6 10.0 L9.0 11.0 L6.4 10.0 L5.4 7.2 L6.4 4.4 Z" class="encre"/>
+          <path d="M2.4 20.6 L3.4 16.0 L6.2 13.4 L11.8 13.4 L14.6 16.0 L15.6 20.6 Z" class="encre"/>
+          <path d="M15.2 4.2 L17.6 5.0 L18.6 7.4 L17.6 9.8 L15.2 10.6" fill="none" class="trait-accent" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17.4 13.6 L19.8 14.6 L21.4 17.0 L21.8 20.4" fill="none" class="trait-accent" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.4 6.4 L8.8 5.4" class="trait-papier" stroke-width="1.3" stroke-linecap="round"/>
+        }
+        @case ('gear') {
+          <path d="M18.8 9.1 L22.0 10.1 L22.0 13.9 L18.8 14.9 L20.4 17.7 L17.7 20.4 L14.8 18.9 L13.9 22.0 L10.1 22.0 L9.1 18.8 L6.3 20.4 L3.6 17.7 L5.1 14.8 L2.0 13.9 L2.0 10.1 L5.2 9.1 L3.6 6.3 L6.3 3.6 L9.2 5.1 L10.1 2.0 L13.9 2.0 L14.9 5.2 L17.7 3.6 L20.4 6.3 Z" class="encre"/>
+          <path d="M15.2 12.0 L14.4 14.2 L12.2 15.2 L10.0 14.6 L8.8 12.4 L9.4 10.0 L11.6 8.8 L13.8 9.2 Z" class="papier"/>
+          <path d="M13.4 12.0 L12.9 13.1 L12.0 13.4 L10.9 12.9 L10.6 12.0 L11.1 10.9 L12.0 10.6 L12.9 11.1 Z" class="accent"/>
         }
         @case ('plus') {
           <path d="M20.8 12.0 L20.0 15.9 L17.7 18.7 L13.9 21.1 L10.0 20.5 L6.1 19.0 L3.6 15.9 L2.9 12.0 L3.8 8.0 L6.4 4.8 L10.0 3.6 L14.1 3.1 L17.5 5.3 L20.4 8.1 Z" fill="none" class="trait" stroke-width="2"/>

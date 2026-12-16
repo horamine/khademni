@@ -5,17 +5,19 @@ import { IconeComponent, IconeNom } from './icone';
 import { MotifComponent } from './motif';
 import { SceneIleComponent } from './scene-ile';
 import { SceneRivageComponent } from './scene-rivage';
+import { LisiereComponent } from './lisiere';
 import { VagueComponent } from './vague';
 
 const ALL: IconeNom[] = ['search', 'message', 'bell', 'sail', 'island', 'heart', 'comment',
-  'lighthouse', 'card', 'shield', 'seal', 'plus'];
+  'lighthouse', 'card', 'shield', 'seal', 'plus', 'people', 'gear'];
 
 @Component({
   standalone: true,
-  imports: [SceneRivageComponent, SceneIleComponent, VagueComponent, MotifComponent],
+  imports: [SceneRivageComponent, SceneIleComponent, LisiereComponent, VagueComponent, MotifComponent],
   template: `
     <section class="a"><kh-scene-rivage /></section>
     <section class="b"><kh-scene-rivage /></section>
+    <kh-lisiere />
     <kh-vague />
     <section class="c"><kh-scene-ile /></section>
     <kh-motif nom="bateau" /><kh-motif nom="phare" /><kh-motif nom="ile" />
@@ -50,7 +52,10 @@ describe('Gravures', () => {
     expect(rivage.getAttribute('role')).toBe('img');
     expect(rivage.getAttribute('aria-label')).toBe('Gravure du rivage');
     expect(el.querySelector('kh-scene-ile svg')!.getAttribute('aria-label')).toBe("Gravure de l'île");
-    expect(el.querySelector('kh-vague svg')!.getAttribute('aria-hidden')).toBe('true');
+    expect(el.querySelector('kh-lisiere svg')!.getAttribute('aria-hidden')).toBe('true');
+    expect(el.querySelector('kh-vague')!.getAttribute('aria-hidden')).toBe('true');
+    expect(el.querySelectorAll('kh-vague svg path[stroke="#2340A8"]').length).toBe(3);
+    expect(el.querySelector('kh-vague .bateau')).not.toBeNull();
     el.querySelectorAll('kh-motif').forEach(m => expect(m.getAttribute('aria-hidden')).toBe('true'));
   });
 

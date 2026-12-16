@@ -5,5 +5,6 @@ export type { MotifNom } from './motif';
 export { SceneRivageComponent } from './scene-rivage';
 export { SceneIleComponent } from './scene-ile';
 export { VagueComponent } from './vague';
+export { LisiereComponent } from './lisiere';
 export { CarteMembreComponent, carteNumero } from './carte-membre';
 export type { CarteEtat } from './carte-membre';
