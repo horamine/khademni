@@ -1,7 +1,7 @@
 <!-- ═══════════ Titre bilingue et voyage ═══════════ -->
 <section class="hero">
   <div class="hero-title">
-    <h1 class="k-wordmark hero-name" lang="fr">Khademni<span class="k-dot">.</span></h1>
+    <h1 class="hero-name"><kh-logo [lien]="null" selonTheme [hauteur]="88" /></h1>
     <span class="k-arabic-name hero-arabic" lang="ar">خدمني</span>
   </div>
 
@@ -89,7 +89,7 @@
     <div class="member-card">
       <img src="assets/illustrations/carte-membre.svg" width="380" height="150" [alt]="'HOME.CARD_ALT' | translate" />
       <div class="member-card-body">
-        <app-logo [size]="15" [link]="false" />
+        <kh-logo [lien]="null" [hauteur]="15" />
         <div class="member-card-name">{{ 'HOME.CARD_NAME' | translate }}</div>
         <div class="member-card-role">{{ 'HOME.CARD_ROLE' | translate }}</div>
         <div class="member-card-foot">

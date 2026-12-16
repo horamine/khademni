@@ -57,6 +57,9 @@ describe('MainLayout: the frame of the connected pages', () => {
     const shell = el.querySelector('kh-shell')!;
     expect(shell).not.toBeNull();
     expect(shell.querySelector('aside.barre')).not.toBeNull();
+    // The drawn logo, cream on the ink sidebar, never the word in text
+    expect(shell.querySelector('aside.barre kh-logo img')!.getAttribute('src')).toBe('brand/khademni-logo-clair.svg');
+    expect(shell.querySelector('aside.barre kh-logo a')!.getAttribute('href')).toBe('/accueil');
     expect(shell.querySelector('header.haut form[role="search"]')).not.toBeNull();
     expect(shell.querySelector('kh-scene')!.getAttribute('data-type')).toBe('freelance');
     expect(shell.querySelector('main#kh-contenu .kh-grille .kh-plein .page')).not.toBeNull();
@@ -123,6 +126,7 @@ describe('MainLayout: the frame of the connected pages', () => {
   it('turns the sidebar into a bottom bar of five links on a phone', async () => {
     const { el } = await setup({ mobile: true });
     expect(el.querySelector('aside.barre')).toBeNull();
+    expect(el.querySelector('header.haut kh-logo img')!.getAttribute('src')).toBe('brand/khademni-logo.svg');
     const bottom = el.querySelector('nav.bas')!;
     expect([...bottom.querySelectorAll('a .libelle')].map(s => s.textContent!.trim())).toEqual([
       'KH.NAV.HOME', 'KH.NAV.MISSIONS', 'KH.NAV.MESSAGES', 'KH.NAV.MY_SPACE', 'KH.NAV.PORTFOLIO'
@@ -148,5 +152,7 @@ describe('MainLayout: the frame of the connected pages', () => {
     const { el } = await setup({ who: null, url: '/standard' });
     expect(el.querySelector('kh-shell')).toBeNull();
     expect(el.querySelector('.public-shell header.k-nav')).not.toBeNull();
+    expect(el.querySelector('.public-shell header.k-nav kh-logo a')!.getAttribute('href')).toBe('/');
+    expect(el.querySelector('.public-shell footer kh-logo img')).not.toBeNull();
   });
 });

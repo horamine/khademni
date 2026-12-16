@@ -31,11 +31,6 @@
 }
 
 .haut { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.logo {
-  font-family: var(--font-logo, 'Unbounded', sans-serif);
-  font-weight: 800; font-size: 16px; letter-spacing: -0.05em;
-  span { color: #E8A320; }
-}
 .promo { font-size: 11px; letter-spacing: 0.04em; opacity: 0.85; text-align: end; }
 
 .puce {

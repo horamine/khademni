@@ -27,6 +27,7 @@ import { MessagesDockComponent } from './messages-dock';
 import { OfferCardComponent } from './offer-card';
 import { PostCardComponent } from './post-card';
 import { candidacyStep } from './candidacy';
+import { LogoComponent } from '../../shared/identite/logo';
 import {
   CarteEtat, CarteMembreComponent, IconeComponent, IconeNom, MotifComponent, SceneIleComponent, SceneRivageComponent,
   LisiereComponent
@@ -48,7 +49,7 @@ export const MISSIONS_SHOWN = 3;
     FormsModule, RouterLink, MatIconModule, MatMenuModule, MatDividerModule, TranslateModule,
     FreelancerAvatarComponent, NotificationBellComponent, AmountPipe, LocalizedPipe,
     OfferCardComponent, PostCardComponent, MessagesDockComponent,
-    SceneRivageComponent, SceneIleComponent, LisiereComponent, MotifComponent, IconeComponent, CarteMembreComponent
+    SceneRivageComponent, SceneIleComponent, LisiereComponent, MotifComponent, IconeComponent, CarteMembreComponent, LogoComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './accueil.html',

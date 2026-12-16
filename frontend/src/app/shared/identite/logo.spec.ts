@@ -40,7 +40,7 @@ describe('<kh-logo>', () => {
     const img = a.querySelector('img')!;
     expect(img.getAttribute('src')).toBe('brand/khademni-logo.svg');
     expect(img.getAttribute('alt')).toBe('Khademni');
-    expect(img.style.height).toBe('24px');
+    expect(img.style.height).toBe('var(--kh-logo-taille, 24px)');
     // Le texte n'est jamais redessiné : pas de mot ni de point en HTML
     expect(el.querySelector('kh-logo')!.textContent!.trim()).toBe('');
   });
@@ -54,7 +54,7 @@ describe('<kh-logo>', () => {
     expect(el.querySelector('kh-logo a')).toBeNull();
     const img = el.querySelector('kh-logo img') as HTMLImageElement;
     expect(img.getAttribute('src')).toBe('brand/khademni-logo-clair.svg');
-    expect(img.style.height).toBe('40px');
+    expect(img.style.height).toBe('var(--kh-logo-taille, 40px)');
   });
 
   it('follows the dark theme only when asked to', () => {

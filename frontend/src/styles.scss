@@ -236,19 +236,7 @@ button:focus-visible {
 
 /* ─── Briques de l'identité ─── */
 
-/* Le mot « khademni. » : Unbounded 800, lettres serrées, point safran */
-.k-wordmark {
-  font-family: var(--font-logo);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  color: inherit;
-  white-space: nowrap;
-  // Mot latin : en arabe, le point final reste à droite
-  direction: ltr;
-  unicode-bidi: isolate;
-
-  .k-dot { color: var(--k-safran); }
-}
+/* Le logo est toujours le fichier dessiné : <kh-logo> (shared/identite/logo.ts) */
 
 /* Nom en arabe : Readex Pro 700, cobalt */
 .k-arabic-name {

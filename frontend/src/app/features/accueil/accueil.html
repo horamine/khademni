@@ -7,7 +7,7 @@
     <header class="top">
       @if (!signedIn()) {
       <div class="top-inner">
-        <a routerLink="/accueil" class="logo" dir="ltr" aria-label="Khademni">khademni<span>.</span></a>
+        <kh-logo class="logo" [hauteur]="26" />
 
         <form role="search" class="search" (ngSubmit)="search()">
           <label class="sr-only" for="platform-search">{{ 'PLATFORM.SEARCH_LABEL' | translate }}</label>
@@ -72,7 +72,7 @@
 
     <section class="wrap hero" [class.kh-verre]="signedIn()" aria-labelledby="hero-title">
       <div class="hero-title">
-        <h1 id="hero-title" dir="ltr">Khademni<span class="dot">.</span></h1>
+        <h1 id="hero-title"><kh-logo [lien]="null" [hauteur]="54" /></h1>
         <span class="arabic" lang="ar" aria-hidden="true">خدمني</span>
       </div>
       <p class="hero-text">{{ 'RECIT.HERO_TEXT' | translate }}</p>

@@ -12,7 +12,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from '../../core/services/auth.service';
 import { ThemeService } from '../../core/services/theme.service';
 import { Role } from '../../core/models/user.model';
-import { LogoComponent } from '../../shared/components/logo/logo';
+import { LogoComponent } from '../../shared/identite/logo';
 import { RealtimeService } from '../../core/services/realtime.service';
 import { NotificationsService } from '../../core/services/notifications.service';
 import { MessagingService } from '../../core/services/messaging.service';

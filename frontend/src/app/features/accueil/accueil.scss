@@ -89,11 +89,6 @@ h2 {
   max-width: 1240px; margin: 0 auto; padding: 18px 32px;
   display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
 }
-.logo {
-  text-decoration: none; font-family: var(--font-logo); font-weight: 800; font-size: 24px;
-  letter-spacing: -0.05em; color: var(--encre);
-  span { color: var(--safran); }
-}
 .search {
   flex: 1 1 360px; display: flex; min-width: 0; max-width: 560px;
   input {
@@ -152,10 +147,7 @@ h2 {
 }
 .hero-title {
   display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
-  h1 {
-    margin: 0; font-family: var(--font-logo); font-weight: 800; font-size: 56px; letter-spacing: -0.055em; line-height: 1;
-  }
-  .dot { color: var(--safran); }
+  h1 { margin: 0; line-height: 0; }
   .arabic { font-family: var(--font-arabic); font-weight: 700; font-size: 40px; color: var(--cobalt); }
 }
 .hero-text { margin: 16px 0 0; font-size: 19px; line-height: 1.5; max-width: 40ch; }
@@ -356,7 +348,7 @@ h2 {
     mask-image: linear-gradient(to bottom, transparent, #000 160px);
   }
   .hero { padding-top: 28px; }
-  .hero-title h1 { font-size: 40px; }
+  .hero-title h1 { --kh-logo-taille: 40px; }
   .hero-title .arabic { font-size: 30px; }
   .hero-text { font-size: 17px; }
   .salut { font-size: 23px; }

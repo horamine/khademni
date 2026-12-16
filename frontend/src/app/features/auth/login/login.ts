@@ -10,7 +10,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { errorKey } from '../../../core/utils/api-error';
 import { NotifyService } from '../../../core/services/notify.service';
 import { AuthService } from '../../../core/services/auth.service';
-import { LogoComponent } from '../../../shared/components/logo/logo';
+import { LogoComponent } from '../../../shared/identite/logo';
 
 @Component({
   selector: 'app-login',

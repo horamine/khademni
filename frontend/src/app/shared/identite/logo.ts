@@ -16,9 +16,9 @@ import { ThemeService } from '../../core/services/theme.service';
   host: { dir: 'ltr' },
   template: `
     @if (lien(); as route) {
-      <a [routerLink]="route" class="kh-logo-lien"><img [src]="src()" [alt]="'KH.LOGO.ALT' | translate" [style.height.px]="hauteur()" /></a>
+      <a [routerLink]="route" class="kh-logo-lien"><img [src]="src()" [alt]="'KH.LOGO.ALT' | translate" [style.height]="taille()" /></a>
     } @else {
-      <img [src]="src()" [alt]="'KH.LOGO.ALT' | translate" [style.height.px]="hauteur()" />
+      <img [src]="src()" [alt]="'KH.LOGO.ALT' | translate" [style.height]="taille()" />
     }
   `,
   styles: `
@@ -38,6 +38,9 @@ export class LogoComponent {
   readonly hauteur = input(24);
   /** Route du lien ; null pour un logo sans lien (titre, carte). */
   readonly lien = input<string | null>('/accueil');
+
+  /** Une page peut imposer sa taille (titres fluides) avec --kh-logo-taille. */
+  readonly taille = computed(() => `var(--kh-logo-taille, ${this.hauteur()}px)`);
 
   readonly src = computed(() =>
     this.clair() || (this.selonTheme() && this.theme.theme() === 'dark')

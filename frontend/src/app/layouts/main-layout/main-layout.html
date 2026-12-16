@@ -13,7 +13,7 @@
   <div class="public-shell">
     <header class="k-nav">
       <nav class="k-nav-inner" [attr.aria-label]="'NAV.MAIN' | translate">
-        <app-logo [size]="24" />
+        <kh-logo lien="/" selonTheme [hauteur]="24" />
 
         <div class="k-nav-links">
           <a routerLink="/standard" routerLinkActive="current">{{ 'NAV.STANDARD' | translate }}</a>
@@ -73,7 +73,7 @@
 
     <footer class="k-footer">
       <div class="k-footer-inner">
-        <app-logo [size]="20" />
+        <kh-logo lien="/" selonTheme [hauteur]="20" />
         <nav class="k-footer-links" [attr.aria-label]="'NAV.FOOTER' | translate">
           <a routerLink="/a-propos">{{ 'NAV.ABOUT' | translate }}</a>
           <a routerLink="/standard">{{ 'NAV.STANDARD' | translate }}</a>
