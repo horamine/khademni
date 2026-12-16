@@ -25,9 +25,11 @@ public record AdminStats(
      * @param companiesToday      companies signed up today
      * @param dossiersToExamine   dossiers deposited or in examination, waiting for a decision
      * @param dossiersOver48h     among them, deposited more than 48 h ago
+     * @param protectedAmount     dinars set aside on the contracts in progress (null: project-service silent)
      */
     public record Tiles(Long connectedNow, long freelancersToday, long companiesToday, long admittedMembers,
-                        long dossiersToExamine, long dossiersOver48h, Long openProjects, Long contractsInProgress) {
+                        long dossiersToExamine, long dossiersOver48h, Long openProjects, Long contractsInProgress,
+                        Long protectedAmount) {
     }
 
     /** Signups of one day of the period: the two series of the curve. */

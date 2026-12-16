@@ -58,7 +58,11 @@ class InternalStatsTest {
         contract.setClientId(9100L);
         contract.setFreelancerId(9200L);
         contract.setStatus(ContractStatus.ACTIVE);
+        contract.setPayment(1800.0);
         contractRepository.save(contract);
+        long protectedAmount = Math.round(contractRepository.findAll().stream()
+                .filter(c -> c.getStatus() == ContractStatus.ACTIVE && c.getPayment() != null)
+                .mapToDouble(Contract::getPayment).sum());
 
         String since = LocalDateTime.now().minusDays(7).withNano(0).toString();
         mockMvc.perform(get("/api/internal/stats").param("since", since)
@@ -67,6 +71,7 @@ class InternalStatsTest {
                 .andExpect(jsonPath("$.connectedNow").value(0))
                 .andExpect(jsonPath("$.openProjects").value((int) projectRepository.countByStatus(ProjectStatus.OPEN)))
                 .andExpect(jsonPath("$.contractsInProgress").value((int) contractRepository.countByStatus(ContractStatus.ACTIVE)))
+                .andExpect(jsonPath("$.protectedAmount").value((int) protectedAmount))
                 .andExpect(jsonPath("$.projectsByTrade[?(@.tradeCode == 'STATS_TRADE')].count").value(hasItem(2)))
                 .andExpect(jsonPath("$.events[?(@.type == 'CONTRACT_PROPOSED')].title").value(hasItem("Vidéo des oliviers de Sfax")))
                 .andExpect(jsonPath("$.events[?(@.type == 'PROJECT_PUBLISHED')].title").value(hasItem("Site de la coopérative")));

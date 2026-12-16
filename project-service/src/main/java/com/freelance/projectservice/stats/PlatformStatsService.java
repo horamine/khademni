@@ -41,6 +41,7 @@ public class PlatformStatsService {
                 userRegistry.getUserCount(),
                 projectRepository.countByStatus(ProjectStatus.OPEN),
                 contractRepository.countByStatus(ContractStatus.ACTIVE),
+                Math.round(contractRepository.sumPaymentByStatus(ContractStatus.ACTIVE)),
                 byTrade,
                 events());
     }
