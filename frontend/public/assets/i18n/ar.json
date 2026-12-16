@@ -623,7 +623,8 @@
     "EXPERIENCE_YEARS": "سنوات الخبرة: {{count}}",
     "DARK_MODE": "الوضع الداكن",
     "LIGHT_MODE": "الوضع الفاتح",
-    "OTHER_LANGUAGE": "Français"
+    "OTHER_LANGUAGE": "Français",
+    "LANG_FAILED": "تعذّر تغيير اللغة. أعد المحاولة بعد قليل."
   },
   "HOME": {
     "HERO_PUNCH": "تقولها لكلّ شركة. هنا، هناك من يجيبك.",
