@@ -1611,5 +1611,17 @@
         "TEXT": "Ton numéro de membre, ta promotion, et la route est libre."
       }
     }
+  },
+  "KH": {
+    "SCENE": {
+      "FIL": "La traversée",
+      "FREELANCE": "Ta route",
+      "ENTREPRISE": "Ton port",
+      "ADMIN": "Le phare"
+    },
+    "ROUTE": {
+      "LABEL": "Avancement {{value}} %",
+      "LABEL_PAID": "Avancement {{value}} %, mission payée"
+    }
   }
 }

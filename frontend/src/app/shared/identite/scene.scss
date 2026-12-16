@@ -1,0 +1,51 @@
+// <kh-scene>: the engraved band at the top of a connected space (docs/design/DESIGN.md, « Identité renforcée »).
+:host {
+  --kh-scene-h: 300px;
+  position: relative;
+  display: block;
+  height: var(--kh-scene-h);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dessin {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+// In Arabic the drawing is mirrored (the boat sails left); the text stays HTML.
+:host-context([dir='rtl']) .dessin {
+  transform: scaleX(-1);
+}
+
+.texte {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.surtitre {
+  font-family: 'Caveat', cursive;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--k-brun, #9A5B12);
+}
+
+:host-context([dir='rtl']) .surtitre {
+  font-family: var(--font-arabic);
+  font-weight: 500;
+  font-size: 18px;
+}
+
+:host-context([data-theme='dark']) .surtitre {
+  color: var(--k-safran-clair, #F6D07A);
+}
+
+@media (max-width: 899.98px) {
+  :host { --kh-scene-h: 220px; }
+  .surtitre { font-size: 21px; }
+}
