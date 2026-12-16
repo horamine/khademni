@@ -1611,5 +1611,54 @@
         "TEXT": "Ton numéro de membre, ta promotion, et la route est libre."
       }
     }
+  },
+  "KH": {
+    "SCENE": {
+      "FIL": "La traversée",
+      "FREELANCE": "Ta route",
+      "ENTREPRISE": "Ton port",
+      "ADMIN": "Le phare"
+    },
+    "ROUTE": {
+      "LABEL": "Avancement {{value}} %",
+      "LABEL_PAID": "Avancement {{value}} %, mission payée"
+    },
+    "SKIP": "Aller au contenu",
+    "NAV": {
+      "HOME": "Accueil",
+      "MISSIONS": "Missions",
+      "MESSAGES": "Messages",
+      "MY_SPACE": "Mon espace",
+      "PORTFOLIO": "Portfolio",
+      "NETWORK": "Réseau",
+      "SETTINGS": "Paramètres",
+      "TALENTS": "Talents",
+      "DASHBOARD": "Tableau de bord",
+      "MY_MISSIONS": "Mes missions",
+      "PAYMENTS": "Paiements",
+      "OVERVIEW": "Vue d'ensemble",
+      "STATISTICS": "Statistiques",
+      "SELECTION": "Sélection",
+      "USERS": "Utilisateurs",
+      "MODERATION": "Modération",
+      "BOTTOM": "Navigation rapide"
+    },
+    "GROUP": {
+      "ACTIVITY": "Mon activité",
+      "COMPANY": "Mon entreprise",
+      "ADMIN": "Administration",
+      "ACCOUNT": "Compte"
+    },
+    "TOP": {
+      "SEARCH_LABEL": "Rechercher",
+      "SEARCH_PLACEHOLDER": "Rechercher un service, un membre, une mission",
+      "PUBLISH": "Publier",
+      "PUBLISH_MISSION": "Publier une mission",
+      "REVIEW": "Examiner les dossiers",
+      "ACCOUNT_MENU": "Mon compte et les autres pages"
+    },
+    "USER": {
+      "MEMBER_PROMO": "Membre · Promotion {{name}}"
+    }
   }
 }

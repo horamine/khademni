@@ -11,11 +11,16 @@ import { RealtimeService } from '../../core/services/realtime.service';
 import { NotificationsService } from '../../core/services/notifications.service';
 import { MessagingService } from '../../core/services/messaging.service';
 
-@Component({ template: '' })
+@Component({ template: '<p class="page">page</p>' })
 class EmptyPage {}
 
-function setup(mobile: boolean) {
-  localStorage.setItem('auth', JSON.stringify({ token: 't', userId: 6, email: 'x@x.tn', role: 'CLIENT', name: 'Sami' }));
+type Who = 'FREELANCER' | 'CLIENT' | 'ADMIN' | null;
+
+async function setup(options: { mobile?: boolean; who?: Who; url?: string; unread?: number } = {}) {
+  const { mobile = false, who = 'FREELANCER', url = '/freelancer/dashboard', unread = 0 } = options;
+  if (who) {
+    localStorage.setItem('auth', JSON.stringify({ token: 't', userId: 6, email: 'x@x.tn', role: who, name: 'Salma Ben Ali' }));
+  }
   const breakpoint = new BehaviorSubject<BreakpointState>({ matches: mobile, breakpoints: {} });
   TestBed.configureTestingModule({
     imports: [MainLayout],
@@ -25,99 +30,123 @@ function setup(mobile: boolean) {
       { provide: BreakpointObserver, useValue: { observe: () => breakpoint } },
       { provide: RealtimeService, useValue: { connected: signal(false), events$: new Subject(), connected$: new Subject(), start: async () => undefined, stop: () => undefined } },
       { provide: NotificationsService, useValue: { items: signal([]), unreadCount: signal(0), hasMore: signal(false), start: () => undefined, stop: () => undefined } },
-      { provide: MessagingService, useValue: { unreadTotal: signal(0), list: () => of([]) } }
+      { provide: MessagingService, useValue: { unreadTotal: signal(unread), list: () => of([]) } }
     ]
   });
+  const router = TestBed.inject(Router);
   const fixture = TestBed.createComponent(MainLayout);
+  await router.navigateByUrl(url);
+  fixture.detectChanges();
+  await fixture.whenStable();
   fixture.detectChanges();
   const el = fixture.nativeElement as HTMLElement;
-  const sidenav = () => el.querySelector('mat-sidenav') as HTMLElement;
-  const menuButton = () => el.querySelector('.menu-btn') as HTMLButtonElement;
-  return { fixture, el, sidenav, menuButton, breakpoint, layout: fixture.componentInstance };
+  return { fixture, el, router, breakpoint };
 }
 
-describe('MainLayout sidebar', () => {
+/** The translation keys of the links of a navigation (no translations loaded: the keys show). */
+function labels(root: Element | null): string[] {
+  return [...(root?.querySelectorAll(':scope > .lien, :scope > a') ?? [])]
+    .map(a => (a.querySelector('span:not(.pastille)')?.textContent ?? a.textContent ?? '').trim());
+}
+
+describe('MainLayout: the frame of the connected pages', () => {
   afterEach(() => localStorage.clear());
 
-  it('stays open beside the page on a wide screen, the menu button folds it into a rail', () => {
-    const { fixture, sidenav, menuButton, layout } = setup(false);
-    expect(layout.sidenavMode()).toBe('side');
-    expect(layout.sidenavOpened()).toBe(true);
-    menuButton().click();
-    fixture.detectChanges();
-    expect(sidenav().classList).toContain('collapsed');
-    expect(layout.sidenavOpened()).toBe(true);
+  it('lays a signed-in page in <kh-shell>: floating sidebar, top bar, scene of the space, content', async () => {
+    const { el } = await setup();
+    const shell = el.querySelector('kh-shell')!;
+    expect(shell).not.toBeNull();
+    expect(shell.querySelector('aside.barre')).not.toBeNull();
+    expect(shell.querySelector('header.haut form[role="search"]')).not.toBeNull();
+    expect(shell.querySelector('kh-scene')!.getAttribute('data-type')).toBe('freelance');
+    expect(shell.querySelector('main#kh-contenu .kh-grille .kh-plein .page')).not.toBeNull();
+    // No Material sidenav any more
+    expect(el.querySelector('mat-sidenav')).toBeNull();
   });
 
-  it('becomes a closed drawer over the page on a phone, opened by the menu button', () => {
-    const { fixture, sidenav, menuButton, layout } = setup(true);
-    expect(layout.sidenavMode()).toBe('over');
-    expect(layout.sidenavOpened()).toBe(false);
-    expect(menuButton().getAttribute('aria-expanded')).toBe('false');
-
-    menuButton().click();
-    fixture.detectChanges();
-    expect(layout.sidenavOpened()).toBe(true);
-    expect(menuButton().getAttribute('aria-expanded')).toBe('true');
-    // The drawer always shows the labels, never the narrow rail
-    expect(sidenav().classList).not.toContain('collapsed');
-    expect(sidenav().classList).toContain('drawer');
+  it('shows the navigation of the freelancer, with the active page lit and its sub-pages', async () => {
+    const { el } = await setup({ url: '/freelancer/contracts' });
+    const nav = el.querySelector('aside nav')!;
+    expect(labels(nav)).toEqual([
+      'KH.NAV.HOME', 'KH.NAV.MISSIONS', 'KH.NAV.MESSAGES', 'KH.NAV.MY_SPACE', 'KH.NAV.PORTFOLIO', 'KH.NAV.NETWORK',
+      'KH.NAV.SETTINGS'
+    ]);
+    const actif = nav.querySelector('.lien.actif')!;
+    expect(actif.getAttribute('data-lien')).toBe('KH.NAV.MY_SPACE');
+    expect(actif.getAttribute('aria-current')).toBe('page');
+    expect(nav.querySelectorAll('.lien.actif').length).toBe(1);
+    const sub = [...nav.querySelectorAll('.enfants a')].map(a => a.getAttribute('href'));
+    expect(sub).toEqual(['/freelancer/contracts', '/freelancer/selection']);
+    // Engraved icons only
+    expect(nav.querySelectorAll('mat-icon').length).toBe(0);
+    expect(nav.querySelectorAll('kh-icone').length).toBe(7);
   });
 
-  it('closes the drawer after following a link', async () => {
-    const { fixture, menuButton, layout } = setup(true);
-    menuButton().click();
-    fixture.detectChanges();
-    await TestBed.inject(Router).navigateByUrl('/client/projects');
-    expect(layout.drawerOpen()).toBe(false);
+  it('gives the company and the admin their own navigation, scene and main button', async () => {
+    const company = await setup({ who: 'CLIENT', url: '/client/projects/12' });
+    expect(labels(company.el.querySelector('aside nav'))).toEqual([
+      'KH.NAV.HOME', 'KH.NAV.TALENTS', 'KH.NAV.MESSAGES', 'KH.NAV.DASHBOARD', 'KH.NAV.MY_MISSIONS', 'KH.NAV.PAYMENTS',
+      'KH.NAV.SETTINGS'
+    ]);
+    expect(company.el.querySelector('.lien.actif')!.getAttribute('data-lien')).toBe('KH.NAV.MY_MISSIONS');
+    expect(company.el.querySelector('kh-scene')!.getAttribute('data-type')).toBe('entreprise');
+    expect(company.el.querySelector('a.principal')!.getAttribute('href')).toBe('/client/create-project');
+    TestBed.resetTestingModule();
+    localStorage.clear();
+
+    const admin = await setup({ who: 'ADMIN', url: '/admin/applications' });
+    expect(labels(admin.el.querySelector('aside nav'))).toEqual([
+      'KH.NAV.HOME', 'KH.NAV.MESSAGES', 'KH.NAV.OVERVIEW', 'KH.NAV.SELECTION', 'KH.NAV.USERS', 'KH.NAV.MODERATION',
+      'KH.NAV.SETTINGS'
+    ]);
+    expect(admin.el.querySelector('.lien.actif')!.getAttribute('data-lien')).toBe('KH.NAV.MODERATION');
+    expect(admin.el.querySelector('kh-scene')!.getAttribute('data-type')).toBe('admin');
   });
 
-  it('closes the drawer as soon as a link in it is clicked, even the current page', () => {
-    const { fixture, el, menuButton, layout } = setup(true);
-    menuButton().click();
-    fixture.detectChanges();
-    (el.querySelector('mat-sidenav a.nav-item') as HTMLAnchorElement).click();
-    expect(layout.drawerOpen()).toBe(false);
+  it('puts the unread messages on the Messages entry', async () => {
+    const { el } = await setup({ unread: 3 });
+    const messages = el.querySelector('aside [data-lien="KH.NAV.MESSAGES"]')!;
+    expect(messages.querySelector('.pastille')!.textContent!.trim()).toBe('3');
   });
 
-  it('closes the drawer when the backdrop is touched', () => {
-    const { fixture, menuButton, layout } = setup(true);
-    menuButton().click();
+  it('searches from the top bar on the home page', async () => {
+    const { el, fixture, router } = await setup();
+    const input = el.querySelector('header.haut input[type="search"]') as HTMLInputElement;
+    input.value = 'logo';
+    input.dispatchEvent(new Event('input'));
     fixture.detectChanges();
-    // Material reports the backdrop click (or Escape) through openedChange
-    layout.onSidenavOpenedChange(false);
-    expect(layout.drawerOpen()).toBe(false);
+    el.querySelector('header.haut form')!.dispatchEvent(new Event('submit'));
+    await fixture.whenStable();
+    expect(router.url).toBe('/accueil?q=logo');
   });
 
-  it('keeps only the menu, the logo and the bell in the top bar on a phone', () => {
-    const { el } = setup(true);
-    const topbar = el.querySelector('.app-topbar') as HTMLElement;
-    expect(topbar.querySelector('.menu-btn')).not.toBeNull();
-    expect(topbar.querySelector('app-logo')).not.toBeNull();
-    expect(topbar.querySelector('app-notification-bell')).not.toBeNull();
-    expect(topbar.querySelector('.lang-link')).toBeNull();
-    expect(topbar.querySelector('.user-menu-btn')).toBeNull();
-    // Language and theme move into the drawer
-    expect(el.querySelector('mat-sidenav .drawer-lang')).not.toBeNull();
-    expect(el.querySelector('mat-sidenav .drawer-theme')).not.toBeNull();
+  it('turns the sidebar into a bottom bar of five links on a phone', async () => {
+    const { el } = await setup({ mobile: true });
+    expect(el.querySelector('aside.barre')).toBeNull();
+    const bottom = el.querySelector('nav.bas')!;
+    expect([...bottom.querySelectorAll('a .libelle')].map(s => s.textContent!.trim())).toEqual([
+      'KH.NAV.HOME', 'KH.NAV.MISSIONS', 'KH.NAV.MESSAGES', 'KH.NAV.MY_SPACE', 'KH.NAV.PORTFOLIO'
+    ]);
+    expect(bottom.querySelector('a.actif')!.getAttribute('href')).toBe('/freelancer/dashboard');
+    // The rest of the pages are in the menu of the avatar
+    expect(el.querySelector('header.haut button.avatar')).not.toBeNull();
   });
 
-  it('keeps the full top bar on a wide screen', () => {
-    const { el } = setup(false);
-    const topbar = el.querySelector('.app-topbar') as HTMLElement;
-    expect(topbar.querySelector('app-logo')).toBeNull();
-    expect(topbar.querySelector('.lang-link')).not.toBeNull();
-    expect(topbar.querySelector('.user-menu-btn')).not.toBeNull();
-    expect(el.querySelector('mat-sidenav .drawer-lang')).toBeNull();
+  it('keeps the bare page for a visitor on the home page, and the frame once signed in', async () => {
+    const visitor = await setup({ who: null, url: '/accueil' });
+    expect(visitor.el.querySelector('kh-shell')).toBeNull();
+    expect(visitor.el.querySelector('.public-shell')).toBeNull();
+    TestBed.resetTestingModule();
+
+    const member = await setup({ url: '/accueil' });
+    expect(member.el.querySelector('kh-shell')).not.toBeNull();
+    expect(member.el.querySelector('kh-scene')!.getAttribute('data-type')).toBe('fil');
+    expect(member.el.querySelector('[data-lien="KH.NAV.HOME"]')!.classList).toContain('actif');
   });
 
-  it('does not leave the drawer open when the screen gets wide again', () => {
-    const { fixture, menuButton, layout, breakpoint } = setup(true);
-    menuButton().click();
-    fixture.detectChanges();
-    breakpoint.next({ matches: false, breakpoints: {} });
-    fixture.detectChanges();
-    expect(layout.drawerOpen()).toBe(false);
-    expect(layout.sidenavMode()).toBe('side');
+  it('keeps the public navigation for a visitor elsewhere', async () => {
+    const { el } = await setup({ who: null, url: '/standard' });
+    expect(el.querySelector('kh-shell')).toBeNull();
+    expect(el.querySelector('.public-shell header.k-nav')).not.toBeNull();
   });
 });

@@ -1,0 +1,185 @@
+<a class="evitement" href="#kh-contenu" (click)="allerAuContenu($event)">{{ 'KH.SKIP' | translate }}</a>
+
+<div class="shell" [class.mobile]="mobile()">
+  @if (!mobile()) {
+    <!-- ═══════════ Barre latérale encre flottante ═══════════ -->
+    <aside class="barre">
+      <svg class="mer" viewBox="0 0 252 160" width="252" height="160" aria-hidden="true" focusable="false">
+        <path d="M0.0 69.6 L15.8 68.7 L31.5 66.4 L47.2 73.7 L63.0 65.1 L78.8 70.0 L94.5 74.0 L110.2 65.8 L126.0 70.5 L141.8 71.2 L157.5 65.4 L173.2 68.8 L189.0 72.0 L204.8 69.5 L220.5 72.3 L236.2 66.6 L252.0 67.4 L252.0 160.0 L0.0 160.0 Z" fill="#2340A8"/>
+        <path d="M133.2 86.6 L185.3 85.5" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        <path d="M58.8 77.4 L96.3 78.3" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        <path d="M113.2 90.9 L162.4 91.4" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        <path d="M34.3 80.1 L75.1 81.3" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        <path d="M14.3 78.4 L74.9 78.9" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        <path d="M179.4 83.9 L218.4 82.4" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        <path d="M94.9 78.4 L160.5 77.2" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        <path d="M20.8 96.7 L88.0 96.5" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        <path d="M135.3 79.9 L169.6 78.9" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        <path d="M0.0 103.4 L15.8 101.4 L31.5 103.5 L47.2 98.3 L63.0 106.8 L78.8 106.9 L94.5 104.5 L110.2 97.6 L126.0 102.7 L141.8 100.0 L157.5 98.9 L173.2 108.7 L189.0 109.4 L204.8 96.0 L220.5 107.4 L236.2 103.8 L252.0 100.7 L252.0 160.0 L0.0 160.0 Z" fill="#172654"/>
+        <path d="M135.7 113.8 L189.3 114.8" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+        <path d="M32.7 112.6 L62.7 111.8" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+        <path d="M120.7 121.5 L145.5 120.6" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+        <path d="M177.2 114.4 L217.7 114.7" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+        <path d="M32.2 109.8 L64.6 110.9" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+        <path d="M158.7 122.7 L218.6 123.5" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+        <path d="M49.5 125.0 L108.7 126.0" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+        <path d="M109.9 117.5 L167.1 117.3" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+        <path d="M66.4 115.5 L106.8 114.4" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+        <path d="M189.7 122.9 L249.2 123.5" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+        <path d="M0.0 130.5 L15.8 132.0 L31.5 137.1 L47.2 130.7 L63.0 131.3 L78.8 132.4 L94.5 126.8 L110.2 131.4 L126.0 133.0 L141.8 135.3 L157.5 125.5 L173.2 128.4 L189.0 125.5 L204.8 135.5 L220.5 133.9 L236.2 124.8 L252.0 138.0 L252.0 160.0 L0.0 160.0 Z" fill="#0E1530"/>
+        <path d="M128.8 140.3 L183.3 141.6" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.22"/>
+        <path d="M162.0 143.2 L193.3 143.6" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.22"/>
+        <path d="M78.7 143.7 L132.3 144.6" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.22"/>
+        <path d="M200.5 140.5 L230.1 140.1" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.22"/>
+        <path d="M121.4 143.0 L181.2 141.9" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.22"/>
+        <path d="M32.9 148.1 L85.4 148.6" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.22"/>
+        <path d="M18.0 140.6 L53.5 139.7" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.22"/>
+        <path d="M211.0 155.6 L250.0 155.4" stroke="#F1ECE3" stroke-width="2" stroke-linecap="round" opacity="0.22"/>
+        <path d="M141.0 86.1 L154.0 71.2 L148.6 93.3 Z" fill="#F1ECE3" stroke="#0E1530" stroke-width="1.6"/>
+        <path d="M149.6 93.8 L149.6 74.4 L165.3 93.8 Z" fill="#F1ECE3" stroke="#0E1530" stroke-width="1.6"/>
+        <path d="M149.1 96 L149.1 73.5" stroke="#0E1530" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M140.1 86.1 L154.5 69.9" stroke="#0E1530" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M132.0 96.0 L168.0 96.0 L163.5 101.0 L135.6 101.0 Z" fill="#0E1530"/>
+      </svg>
+
+      <a routerLink="/accueil" class="logo" dir="ltr" aria-label="Khademni">khademni<span>.</span></a>
+
+      <nav class="nav" [attr.aria-label]="'NAV.MAIN' | translate">
+        @for (g of groupes(); track $index) {
+          @if (g.titre) { <div class="groupe">{{ g.titre | translate }}</div> }
+          @for (l of g.liens; track l.cle) {
+            @if (l.menu) {
+              <button type="button" class="lien" [matMenuTriggerFor]="parametres" data-lien="parametres">
+                <kh-icone [nom]="l.icone" [taille]="20" /><span>{{ l.cle | translate }}</span>
+              </button>
+            } @else {
+              @let actif = estActif(l);
+              <a class="lien" [routerLink]="l.route" [fragment]="l.fragment" [class.actif]="actif"
+                [attr.aria-current]="actif ? 'page' : null" [attr.data-lien]="l.cle">
+                <kh-icone [nom]="l.icone" [taille]="20" /><span>{{ l.cle | translate }}</span>
+                @if (l.messages && nonLus() > 0) {
+                  <span class="pastille" [attr.aria-label]="'MESSAGES.UNREAD' | translate: { count: nonLus() }">
+                    {{ nonLus() > 99 ? '99+' : nonLus() }}</span>
+                }
+              </a>
+              @if (actif && l.enfants?.length) {
+                <ul class="enfants">
+                  @for (e of l.enfants; track e.route) {
+                    <li>
+                      <a [routerLink]="e.route" routerLinkActive="actif" ariaCurrentWhenActive="page">{{ e.cle | translate }}</a>
+                    </li>
+                  }
+                </ul>
+              }
+            }
+          }
+        }
+      </nav>
+
+      <div class="utilisateur">
+        <span class="initiales" aria-hidden="true">{{ initiales() }}</span>
+        <div class="qui">
+          <div class="nom" dir="auto">{{ auth.currentUser()?.name }}</div>
+          <div class="role">{{ roleTexte() }}</div>
+        </div>
+      </div>
+    </aside>
+  }
+
+  <div class="cadre">
+    <!-- ═══════════ Barre du haut flottante ═══════════ -->
+    <header class="haut">
+      @if (mobile()) {
+        <a routerLink="/accueil" class="logo-haut" dir="ltr" aria-label="Khademni">khademni<span>.</span></a>
+      }
+      <form role="search" class="recherche" (submit)="chercher($event)">
+        <kh-icone nom="search" [taille]="18" />
+        <input type="search" name="q" dir="auto" autocomplete="off" [(ngModel)]="recherche"
+          [attr.aria-label]="'KH.TOP.SEARCH_LABEL' | translate" [placeholder]="'KH.TOP.SEARCH_PLACEHOLDER' | translate" />
+      </form>
+
+      @if (!mobile()) {
+        <button type="button" class="langue" (click)="theme.toggleLang()" [attr.lang]="theme.lang() === 'fr' ? 'ar' : 'fr'">
+          {{ 'COMMON.OTHER_LANGUAGE' | translate }}</button>
+      }
+
+      @if (aUnGuide()) {
+        <button type="button" class="rond aide" (click)="rejouerGuide()" data-guide="help"
+          [attr.aria-label]="'GUIDE.REPLAY' | translate" [matTooltip]="'GUIDE.REPLAY' | translate">?</button>
+      }
+
+      <span class="rond cloche"><app-notification-bell [gravee]="true" /></span>
+
+      @if (action(); as a) {
+        @if (!mobile()) {
+          <a class="principal" [routerLink]="a.route" [fragment]="a.fragment">
+            <kh-icone [nom]="a.icone" [taille]="18" />{{ a.cle | translate }}</a>
+        }
+      }
+
+      @if (mobile()) {
+        <button type="button" class="initiales avatar" [matMenuTriggerFor]="compte"
+          [attr.aria-label]="'KH.TOP.ACCOUNT_MENU' | translate">{{ initiales() }}</button>
+      }
+    </header>
+
+    <kh-scene class="scene" [type]="scene()" />
+
+    <main id="kh-contenu" class="contenu" tabindex="-1">
+      <div class="kh-grille">
+        <div class="kh-plein"><ng-content /></div>
+      </div>
+    </main>
+  </div>
+
+  @if (mobile()) {
+    <!-- ═══════════ Téléphone : barre du bas, cinq liens ═══════════ -->
+    <nav class="bas" [attr.aria-label]="'KH.NAV.BOTTOM' | translate">
+      @for (l of principaux(); track l.cle) {
+        @let actif = estActif(l);
+        <a [routerLink]="l.route" [class.actif]="actif" [attr.aria-current]="actif ? 'page' : null">
+          <span class="icone">
+            <kh-icone [nom]="l.icone" [taille]="22" />
+            @if (l.messages && nonLus() > 0) {
+              <span class="pastille" [attr.aria-label]="'MESSAGES.UNREAD' | translate: { count: nonLus() }">
+                {{ nonLus() > 99 ? '99+' : nonLus() }}</span>
+            }
+          </span>
+          <span class="libelle">{{ l.cle | translate }}</span>
+        </a>
+      }
+    </nav>
+  }
+</div>
+
+<mat-menu #parametres="matMenu" class="kh-menu">
+  <ng-container *ngTemplateOutlet="reglages" />
+</mat-menu>
+
+<!-- Téléphone : tout ce que la barre du bas ne montre pas -->
+<mat-menu #compte="matMenu" class="kh-menu" xPosition="before">
+  <div class="menu-nom" dir="auto">{{ auth.currentUser()?.name }}</div>
+  @if (action(); as a) {
+    <a mat-menu-item [routerLink]="a.route" [fragment]="a.fragment"><kh-icone [nom]="a.icone" [taille]="20" />{{ a.cle | translate }}</a>
+  }
+  @for (l of autresLiens(); track l.cle + l.route) {
+    <a mat-menu-item [routerLink]="l.route" [fragment]="l.fragment">
+      @if (l.icone) { <kh-icone [nom]="l.icone" [taille]="20" /> } @else { <span class="retrait"></span> }
+      {{ l.cle | translate }}</a>
+  }
+  <mat-divider />
+  <ng-container *ngTemplateOutlet="reglages" />
+</mat-menu>
+
+<ng-template #reglages>
+  <button mat-menu-item type="button" (click)="theme.toggleLang()" [attr.lang]="theme.lang() === 'fr' ? 'ar' : 'fr'">
+    {{ 'COMMON.OTHER_LANGUAGE' | translate }}</button>
+  <button mat-menu-item type="button" (click)="theme.toggleTheme()">
+    {{ (theme.theme() === 'dark' ? 'COMMON.LIGHT_MODE' : 'COMMON.DARK_MODE') | translate }}</button>
+  @if (aUnGuide()) {
+    <button mat-menu-item type="button" (click)="rejouerGuide()">{{ 'GUIDE.REPLAY' | translate }}</button>
+  }
+  <a mat-menu-item routerLink="/a-propos">{{ 'NAV.ABOUT' | translate }}</a>
+  <mat-divider />
+  <button mat-menu-item type="button" (click)="deconnexion()">{{ 'SIDEBAR.LOGOUT' | translate }}</button>
+</ng-template>

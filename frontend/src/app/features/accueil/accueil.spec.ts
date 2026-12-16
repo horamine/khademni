@@ -192,9 +192,9 @@ describe('AccueilComponent', () => {
     const fixture = TestBed.createComponent(AccueilComponent);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
-    const order = [...el.querySelectorAll('kh-scene-rivage, .mer, kh-vague, .feed, kh-scene-ile')].map(e =>
+    const order = [...el.querySelectorAll('kh-scene-rivage, .mer, kh-lisiere, .feed, kh-scene-ile')].map(e =>
       e.tagName.toLowerCase().startsWith('kh-') ? e.tagName.toLowerCase() : e.className.split(' ')[0]);
-    expect(order).toEqual(['kh-scene-rivage', 'mer', 'kh-vague', 'feed', 'kh-scene-ile']);
+    expect(order).toEqual(['kh-scene-rivage', 'mer', 'kh-lisiere', 'feed', 'kh-scene-ile']);
     expect(el.querySelectorAll('.etapes li').length).toBe(3);
     // The header sits on the sky of the gravure, inside the shore
     expect(el.querySelector('.rivage > .top')).not.toBeNull();

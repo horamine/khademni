@@ -1,9 +1,11 @@
-<div class="platform">
+<div class="platform" [class.dans-cadre]="signedIn()">
   <!-- ═══════════ Le rivage : l'en-tête et le hero sont posés sur le ciel de la gravure ═══════════ -->
+  <!-- Connecté, la page vit dans le cadre (kh-shell) : sa scène et sa barre du haut remplacent les siennes -->
   <div class="rivage">
-    <kh-scene-rivage />
+    @if (!signedIn()) { <kh-scene-rivage /> }
 
     <header class="top">
+      @if (!signedIn()) {
       <div class="top-inner">
         <a routerLink="/accueil" class="logo" dir="ltr" aria-label="Khademni">khademni<span>.</span></a>
 
@@ -54,6 +56,7 @@
           }
         </nav>
       </div>
+      }
 
       <!-- Barre des métiers : soulignement safran sous le métier actif -->
       <nav class="trades" [attr.aria-label]="'PLATFORM.TRADES' | translate">
@@ -67,7 +70,7 @@
       </nav>
     </header>
 
-    <section class="wrap hero" aria-labelledby="hero-title">
+    <section class="wrap hero" [class.kh-verre]="signedIn()" aria-labelledby="hero-title">
       <div class="hero-title">
         <h1 id="hero-title" dir="ltr">Khademni<span class="dot">.</span></h1>
         <span class="arabic" lang="ar" aria-hidden="true">خدمني</span>
@@ -128,7 +131,7 @@
     </div>
   </section>
 
-  <kh-vague />
+  <kh-lisiere />
 
   <!-- ═══════════ La traversée ═══════════ -->
   <div class="wrap columns">
@@ -143,7 +146,7 @@
       </div>
 
       @if (signedIn()) {
-        <form class="composer" (ngSubmit)="publish()">
+        <form class="composer" id="publier" (ngSubmit)="publish()">
           <span class="avatar small" aria-hidden="true">{{ initials() }}</span>
           <label class="sr-only" for="composer-text">{{ 'PLATFORM.FEED.PLACEHOLDER' | translate }}</label>
           <textarea id="composer-text" name="draft" dir="auto" rows="1" [(ngModel)]="draft" [maxlength]="maxPost"
@@ -257,7 +260,7 @@
       </section>
 
       @if (suggestions().length > 0) {
-        <section class="card" aria-labelledby="follow-title">
+        <section class="card" id="a-suivre" aria-labelledby="follow-title">
           <h2 id="follow-title">{{ 'PLATFORM.TO_FOLLOW' | translate }}</h2>
           @for (a of suggestions(); track a.id) {
             <div class="person">

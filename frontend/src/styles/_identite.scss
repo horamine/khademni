@@ -1,0 +1,200 @@
+// ═══════════ Identité renforcée (docs/design/DESIGN.md) ═══════════
+// Every connected page lives in <kh-shell>: these rules restyle what the pages already have
+// (cards, buttons, key figures) without touching their templates.
+
+// Texture gravée du coin haut droit des cartes : sept hachures cobalt qui raccourcissent et pâlissent
+$texture: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%2290%22%3E%3Cpath%20d%3D%22M20%208%20L150%208%22%20stroke%3D%22%232340A8%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.100%22%2F%3E%3Cpath%20d%3D%22M29%2019%20L146%2019%22%20stroke%3D%22%232340A8%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.088%22%2F%3E%3Cpath%20d%3D%22M38%2030%20L142%2030%22%20stroke%3D%22%232340A8%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.076%22%2F%3E%3Cpath%20d%3D%22M47%2041%20L138%2041%22%20stroke%3D%22%232340A8%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.064%22%2F%3E%3Cpath%20d%3D%22M56%2052%20L134%2052%22%20stroke%3D%22%232340A8%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.052%22%2F%3E%3Cpath%20d%3D%22M65%2063%20L130%2063%22%20stroke%3D%22%232340A8%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.040%22%2F%3E%3Cpath%20d%3D%22M74%2074%20L126%2074%22%20stroke%3D%22%232340A8%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.028%22%2F%3E%3C%2Fsvg%3E");
+
+// Repère gravé du fil du voyage : la voile, dans un rond blanc
+$repere: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12.4%203%20L12.4%2015%20L20.4%2015%20Z%22%20fill%3D%22%23F1ECE3%22%20stroke%3D%22%230E1530%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M11%205%20L11%2015%20L5.6%2015%20Z%22%20fill%3D%22%23E8A320%22%20stroke%3D%22%230E1530%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M3%2016.6%20L21%2016.6%20L18.6%2020.6%20L5.4%2020.6%20Z%22%20fill%3D%22%230E1530%22%2F%3E%3C%2Fsvg%3E");
+
+:root {
+  --kh-fond: #F4F1EB;
+  --kh-points: rgba(14, 21, 48, 0.07);
+  --kh-verre: rgba(255, 255, 255, 0.66);
+  --kh-verre-bord: rgba(255, 255, 255, 0.9);
+  --kh-verre-pilule: rgba(255, 255, 255, 0.82);
+  --kh-ombre-verre:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 2px 4px -2px rgba(14, 21, 48, 0.08),
+    0 14px 28px -14px rgba(14, 21, 48, 0.22),
+    0 40px 80px -40px rgba(35, 64, 168, 0.32);
+  --kh-ombre-pilule: 0 12px 28px -14px rgba(14, 21, 48, 0.6);
+  --kh-texture: #{$texture};
+  // Graphiques de l'admin (déjà validés)
+  --kh-graphe-1: #4169DD;
+  --kh-graphe-2: #C98309;
+}
+
+[data-theme='dark'] {
+  --kh-fond: #0B1026;
+  --kh-points: rgba(250, 246, 239, 0.05);
+  --kh-verre: rgba(22, 30, 62, 0.62);
+  --kh-verre-bord: rgba(255, 255, 255, 0.08);
+  --kh-verre-pilule: rgba(22, 30, 62, 0.82);
+  --kh-ombre-verre:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 2px 4px -2px rgba(0, 0, 0, 0.3),
+    0 14px 28px -14px rgba(0, 0, 0, 0.5),
+    0 40px 80px -40px rgba(35, 64, 168, 0.45);
+}
+
+// ─── La carte en verre ───
+@mixin verre {
+  background: var(--kh-texture) right 10px top 10px / 160px 90px no-repeat, var(--kh-verre);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--kh-verre-bord);
+  border-radius: 24px;
+  box-shadow: var(--kh-ombre-verre);
+}
+
+.kh-verre { @include verre; }
+[dir='rtl'] .kh-verre { background-position: left 10px top 10px, 0 0; }
+
+// ─── Grille unique : contenu 2/3 + colonne 1/3 ───
+.kh-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.kh-principal { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.kh-colonne { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.kh-plein { grid-column: 1 / -1; min-width: 0; }
+
+@media (max-width: 1099.98px) {
+  .kh-grille { grid-template-columns: minmax(0, 1fr); }
+}
+
+// ─── Le fil du voyage : un repère gravé par partie ───
+.kh-partie { position: relative; }
+.kh-repere {
+  position: absolute;
+  inset-inline-start: -45px;
+  top: 16px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--k-encre);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px -8px rgba(14, 21, 48, 0.5);
+}
+
+@media (max-width: 899.98px) {
+  .kh-repere { inset-inline-start: -33px; width: 24px; height: 24px; }
+}
+
+// ─── Chiffres clés : Unbounded 500, grands et légers ───
+.kh-chiffre {
+  font-family: 'Unbounded', var(--font-display);
+  font-weight: 500;
+  font-size: 30px;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+// ═══════════ Dans le cadre : les pages existantes prennent la matière ═══════════
+kh-shell {
+  // Les surfaces des pages deviennent du verre ; les bords blancs remplacent les bords sable
+  --surface: var(--kh-verre);
+  --border: rgba(14, 21, 48, 0.08);
+  --radius-md: 24px;
+  --radius-lg: 24px;
+  --shadow-card: var(--kh-ombre-verre);
+
+  // Les conteneurs des pages s'alignent sur la grille du cadre
+  .kh-plein > * > :is(.page-container, .admin-page-container, .dashboard-container, .k-page, .list-page,
+    .edit-page, .live, .profile-page, .standard-page) {
+    max-width: none;
+    padding-inline: 0;
+    padding-top: 0;
+  }
+
+  // La messagerie garde toute la hauteur visible, sous la scène
+  .kh-plein > * > .messages-page {
+    max-width: none;
+    height: calc(100dvh - 160px);
+  }
+
+  // Les cartes des pages : verre, coins 24 px, ombre en trois couches, texture gravée
+  .mat-mdc-card,
+  .kpi-card,
+  .chart-card,
+  .recent-card,
+  .actions-card,
+  .k-panel,
+  .kh-plein > * > * :is(.card, .tile, .invitation, .realisation, .review, .criterion, .stage, .filters, .join-banner, .post, .thread-panel) {
+    @include verre;
+  }
+
+  .mat-mdc-card,
+  .recent-card,
+  .actions-card {
+    background: var(--kh-texture) right 10px top 10px / 160px 90px no-repeat, var(--kh-verre) !important;
+    border: 1px solid var(--kh-verre-bord) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--kh-ombre-verre) !important;
+  }
+
+  .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--kh-ombre-verre); }
+
+  // Chiffres clés
+  .kpi-card .kpi-value,
+  .stat-value,
+  .tile .value {
+    font-family: 'Unbounded', var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Boutons en pilule
+  .mat-mdc-button-base:not(.mat-mdc-icon-button):not(.mat-mdc-menu-item),
+  .k-btn {
+    border-radius: 999px !important;
+  }
+
+  // L'icône Material du titre de page laisse la place au repère gravé du fil du voyage
+  .page-header .page-title > mat-icon:first-child { display: none; }
+
+  // L'en-tête de chaque page est la première partie du fil du voyage
+  .page-header {
+    position: relative;
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: -45px;
+      top: 50%;
+      width: 30px;
+      height: 30px;
+      margin-top: -15px;
+      border-radius: 50%;
+      background: #{$repere} center / 18px 18px no-repeat, #FFFFFF;
+      box-shadow: 0 6px 16px -8px rgba(14, 21, 48, 0.5);
+    }
+  }
+}
+
+[dir='rtl'] kh-shell :is(.mat-mdc-card, .kpi-card, .chart-card, .recent-card, .actions-card, .k-panel) {
+  background-position: left 10px top 10px, 0 0 !important;
+}
+
+@media (max-width: 899.98px) {
+  kh-shell .page-header::before { inset-inline-start: -33px; width: 24px; height: 24px; margin-top: -12px; background-size: 14px 14px, auto; }
+  kh-shell .kh-plein > * > .messages-page { height: calc(100dvh - 210px); }
+}
+
+// Les menus du cadre (Paramètres, compte) : coins 18 px, une gravure par lien
+.kh-menu.mat-mdc-menu-panel {
+  border-radius: 18px !important;
+  min-width: 220px;
+  .mat-mdc-menu-item { gap: 12px; }
+  .mat-mdc-menu-item kh-icone { margin-inline-end: 12px; color: var(--text); }
+  .retrait { display: inline-block; width: 32px; }
+  .menu-nom { padding: 12px 16px 6px; font-weight: 700; font-size: 14px; }
+}

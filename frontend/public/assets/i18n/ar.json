@@ -1611,5 +1611,54 @@
         "TEXT": "رقم عضويتك، دفعتك، والطريق أمامك."
       }
     }
+  },
+  "KH": {
+    "SCENE": {
+      "FIL": "العبور",
+      "FREELANCE": "طريقك",
+      "ENTREPRISE": "ميناؤك",
+      "ADMIN": "المنارة"
+    },
+    "ROUTE": {
+      "LABEL": "التقدّم {{value}} %",
+      "LABEL_PAID": "التقدّم {{value}} %، المهمّة مدفوعة"
+    },
+    "SKIP": "انتقل إلى المحتوى",
+    "NAV": {
+      "HOME": "الرئيسية",
+      "MISSIONS": "المهمّات",
+      "MESSAGES": "الرسائل",
+      "MY_SPACE": "مساحتي",
+      "PORTFOLIO": "معرض أعمالي",
+      "NETWORK": "شبكتي",
+      "SETTINGS": "الإعدادات",
+      "TALENTS": "المواهب",
+      "DASHBOARD": "لوحة التحكم",
+      "MY_MISSIONS": "مهمّاتي",
+      "PAYMENTS": "المدفوعات",
+      "OVERVIEW": "نظرة عامّة",
+      "STATISTICS": "الإحصائيات",
+      "SELECTION": "الانتقاء",
+      "USERS": "المستخدمون",
+      "MODERATION": "الإشراف",
+      "BOTTOM": "تنقّل سريع"
+    },
+    "GROUP": {
+      "ACTIVITY": "نشاطي",
+      "COMPANY": "شركتي",
+      "ADMIN": "الإدارة",
+      "ACCOUNT": "الحساب"
+    },
+    "TOP": {
+      "SEARCH_LABEL": "ابحث",
+      "SEARCH_PLACEHOLDER": "ابحث عن خدمة أو عضو أو مهمّة",
+      "PUBLISH": "انشر",
+      "PUBLISH_MISSION": "انشر مهمّة",
+      "REVIEW": "افحص الملفّات",
+      "ACCOUNT_MENU": "حسابي وبقيّة الصفحات"
+    },
+    "USER": {
+      "MEMBER_PROMO": "عضو · دفعة {{name}}"
+    }
   }
 }
