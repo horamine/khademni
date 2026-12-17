@@ -49,3 +49,8 @@
 
 :host-context([data-theme='dark']) .carre { background: rgba(255, 255, 255, 0.1); color: var(--k-creme); }
 :host-context([data-theme='dark']) .ar { color: #8FA6F0; }
+
+// On a narrow phone the Arabic name crowds the title and its action: the French title stays alone
+@media (max-width: 420px) {
+  .ar { display: none; }
+}

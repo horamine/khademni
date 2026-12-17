@@ -20,7 +20,7 @@ import { IconeComponent, IconeNom } from '../gravure/icone';
     <div class="tete">
       <h2 class="titre">
         <span class="carre" aria-hidden="true"><kh-icone [nom]="icone()" [taille]="18" /></span>
-        <span>{{ titre() | translate }}</span>
+        <span>{{ titre() | translate: titreParams() }}</span>
         @if (titreAr() && !arabe()) {
           &ngsp;<span class="ar" lang="ar" dir="rtl">{{ titreAr()! | translate }}</span>
         }
@@ -34,6 +34,8 @@ import { IconeComponent, IconeNom } from '../gravure/icone';
 export class BlocComponent {
   private readonly theme = inject(ThemeService);
   readonly titre = input.required<string>();
+  /** Values of the title (« Candidats pour « {{title}} » »). */
+  readonly titreParams = input<Record<string, unknown> | undefined>(undefined);
   readonly titreAr = input<string | null>(null);
   readonly icone = input<IconeNom>('sail');
   /** A glass card (default), or a bare part laid on the page. */

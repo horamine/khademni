@@ -221,6 +221,36 @@ describe('AccueilComponent', () => {
     expect(el.querySelector('.salut')!.textContent!.trim()).toBe('Bon retour à bord, Salma.');
   });
 
+  it('gives a member three tabs: everybody, the people followed, the offers of the members', () => {
+    const el = asFreelancer(null);
+    const http = TestBed.inject(HttpTestingController);
+    http.match(r => r.url.endsWith('/api/feed') && !r.params.has('following'))[0].flush({ items: [post], hasMore: false });
+    http.match(r => r.url.endsWith('/api/offers'))[0].flush([offer]);
+    const tabs = () => [...el.querySelectorAll('[role="tablist"] [role="tab"]')] as HTMLButtonElement[];
+    expect(tabs().map(t => t.textContent!.trim())).toEqual(['Pour toi', 'Abonnements', 'Offres des membres']);
+    expect(tabs()[0].getAttribute('aria-selected')).toBe('true');
+    // The offers moved into their tab: no sea, no island once in the frame
+    expect(el.querySelector('.mer')).toBeNull();
+    expect(el.querySelector('kh-scene-ile')).toBeNull();
+
+    tabs()[1].click();
+    TestBed.tick();
+    const following = http.expectOne(r => r.url.endsWith('/api/feed') && r.params.get('following') === 'true');
+    following.flush({ items: [], hasMore: false });
+    TestBed.tick();
+    expect(tabs()[1].getAttribute('aria-selected')).toBe('true');
+    expect(el.querySelector('#panneau-accueil')!.getAttribute('aria-labelledby')).toBe('onglet-abonnements');
+    expect(el.querySelector('#panneau-accueil .empty-card')!.textContent).toContain('Tu ne suis encore personne');
+    expect(el.querySelector('.composer')).not.toBeNull();
+
+    // The arrow key moves to the next tab: the offers, without the composer
+    tabs()[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    TestBed.tick();
+    expect(tabs()[2].getAttribute('aria-selected')).toBe('true');
+    expect(el.querySelectorAll('#panneau-accueil app-offer-card').length).toBe(1);
+    expect(el.querySelector('.composer')).toBeNull();
+  });
+
   it('greys the card of a candidate and shows the progress of the dossier', () => {
     const el = asFreelancer(null);
     expect(el.querySelector('#carte .carte.candidat')).not.toBeNull();

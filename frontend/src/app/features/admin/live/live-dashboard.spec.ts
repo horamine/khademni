@@ -2,7 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
+import { TranslateService, provideTranslateService } from '@ngx-translate/core';
+import fr from '../../../../../public/assets/i18n/fr.json';
 import { provideToastr } from 'ngx-toastr';
 import { AdminStats } from '../../../core/models/admin-stats.model';
 import { labelIndexes, linePoints, niceMax, pathOf, stepPercent, ticks } from './chart-math';
@@ -19,7 +20,7 @@ function stats(extra: Partial<AdminStats> = {}): AdminStats {
     periode: '7j', generatedAt: '2026-12-15T14:32:10+01:00', projectsAvailable: true,
     tiles: {
       connectedNow: 14, freelancersToday: 7, companiesToday: 2, admittedMembers: 58,
-      dossiersToExamine: 23, dossiersOver48h: 4, openProjects: 31, contractsInProgress: 12
+      dossiersToExamine: 23, dossiersOver48h: 4, openProjects: 31, contractsInProgress: 12, protectedAmount: 18400
     },
     signups: [
       { date: '2026-12-13', freelancers: 3, companies: 1 },
@@ -127,6 +128,27 @@ describe('LiveDashboardComponent', () => {
     vi.useRealTimers();
   });
 
+  it('lays the lighthouse in the frame: engraved tiles, the late dossiers as a note, blocks in two columns', () => {
+    TestBed.configureTestingModule({ imports: [LiveDashboardComponent], providers: providers() });
+    const t = TestBed.inject(TranslateService);
+    t.setTranslation('fr', fr);
+    t.use('fr');
+    const fixture = TestBed.createComponent(LiveDashboardComponent);
+    fixture.detectChanges();
+    TestBed.inject(HttpTestingController).expectOne(`${api}/api/admin/stats?periode=7j`).flush(stats());
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const tuiles = [...el.querySelectorAll('.kh-chiffres .kh-tuile')];
+    expect(tuiles.length).toBe(6);
+    expect(tuiles.slice(1).every(x => x.querySelector('.kh-tuile-tete kh-icone'))).toBe(true);
+    expect(tuiles[5].querySelector('.kh-tuile-sous')!.textContent!.replace(/\s+/g, ' ').trim()).toBe('18 400 DT protégés');
+    expect(tuiles[3].querySelector('.kh-tuile-sous.alerte')).not.toBeNull();
+    expect(el.querySelector('kh-note')!.textContent).toContain('4 dossier(s) attendent depuis 48 h');
+    expect(el.querySelectorAll('.kh-principal > kh-bloc').length).toBe(3);
+    expect([...el.querySelectorAll('.kh-colonne > kh-bloc')].map(b => b.classList.contains('todo'))).toEqual([true, false]);
+    expect(el.querySelector('.periods')!.classList).toContain('kh-onglets');
+  });
+
   it('reloads with the period chosen', () => {
     TestBed.configureTestingModule({ imports: [LiveDashboardComponent], providers: providers() });
     const fixture = TestBed.createComponent(LiveDashboardComponent);
@@ -148,7 +170,7 @@ describe('LiveDashboardComponent', () => {
     const base = stats();
     TestBed.inject(HttpTestingController).expectOne(`${api}/api/admin/stats?periode=7j`).flush(stats({
       projectsAvailable: false, projectsByTrade: [],
-      tiles: { ...base.tiles, connectedNow: null, openProjects: null, contractsInProgress: null }
+      tiles: { ...base.tiles, connectedNow: null, openProjects: null, contractsInProgress: null, protectedAmount: null }
     }));
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;

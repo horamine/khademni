@@ -73,6 +73,32 @@ class FeedTest {
     }
 
     @Test
+    void theFollowingTabShowsOnlyThePeopleTheReaderFollows() throws Exception {
+        Freelancer yasmine = new SocialData(context).member("Yasmine Trabelsi", null);
+        String yasmineToken = TestUsers.bearer(jwtService, yasmine);
+        publish(azizToken, "Un assistant IA livré à Sfax.");
+        publish(yasmineToken, "Boutique en ligne pour Zitouna Oils.");
+
+        // Nobody followed yet, and a visitor: an empty tab, not the whole feed
+        mockMvc.perform(get("/api/feed?following=true").header("Authorization", companyToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items.length()").value(0))
+                .andExpect(jsonPath("$.hasMore").value(false));
+        mockMvc.perform(get("/api/feed?following=true"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items.length()").value(0));
+
+        mockMvc.perform(put("/api/follows/" + yasmine.getId()).header("Authorization", companyToken))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/api/feed?following=true").header("Authorization", companyToken))
+                .andExpect(jsonPath("$.items.length()").value(1))
+                .andExpect(jsonPath("$.items[0].author.name").value("Yasmine Trabelsi"));
+        // The « Pour toi » tab keeps everybody
+        mockMvc.perform(get("/api/feed").header("Authorization", companyToken))
+                .andExpect(jsonPath("$.items.length()").value(2));
+    }
+
+    @Test
     void aVisitorReadsTheFeedButCannotWrite() throws Exception {
         publish(azizToken, "J'ai livré un assistant IA pour une boutique de Sfax.");
         mockMvc.perform(get("/api/feed"))

@@ -1,7 +1,5 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MatCardModule } from '@angular/material/card';
-import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslateModule } from '@ngx-translate/core';
@@ -27,21 +25,37 @@ import { StatRingComponent } from '../../../shared/components/stat-ring/stat-rin
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 import { statusTone } from '../../../shared/utils/brand-colors';
+import { RatingService } from '../../../core/services/rating.service';
+import { ThemeService } from '../../../core/services/theme.service';
+import { Conversation } from '../../../core/models/messaging.model';
+import { Membership, ProfileCompletion } from '../../../core/models/profile.model';
+import { FreelancerRatingSummary } from '../../../core/models/rating.model';
+import { BlocComponent } from '../../../shared/identite/bloc';
+import { RouteComponent } from '../../../shared/identite/route';
+import { NoteComponent } from '../../../shared/identite/note';
+import { CarteEtat, CarteMembreComponent, IconeComponent } from '../../../shared/gravure';
+import { otherName } from '../../accueil/messages-dock';
+import {
+  avancement, echeances, initiales, livraisonsSemaine, missionsAffichees, montantProtege, prenom, revenusDuMois
+} from '../../../shared/identite/espace';
 
 /** Contracts that really started: the others (refused, cancelled) do not count as missions. */
 const STARTED: (ContractStatus | undefined)[] = [ContractStatus.ACTIVE, ContractStatus.COMPLETED];
 
 /**
- * Freelancer dashboard: quick actions at the very top, the start checklist, then the
- * applications over time (filtered by period and status) and the key percentages as rings.
+ * « Ta route », the freelancer space (docs/design/khademni-identite-freelance.html): the four key figures,
+ * the missions with their route to the island, the deadlines, the card, the profile and the latest messages.
+ * Everything comes from the API (contracts, applications, ratings, conversations, profile). It keeps what
+ * the dashboard had: quick actions, start checklist, applications over time, rings and recommendations.
  */
 @Component({
   selector: 'app-freelancer-dashboard',
   standalone: true,
   imports: [
-    AmountPipe, LocalDatePipe, RouterLink, MatCardModule, MatIconModule, MatButtonModule, MatProgressSpinnerModule,
+    AmountPipe, LocalDatePipe, RouterLink, MatButtonModule, MatProgressSpinnerModule,
     TranslateModule, MatchScoreBadgeComponent, MatchReasonsComponent, StartChecklistComponent, QuickActionsComponent,
-    ActivityChartComponent, StatRingComponent
+    ActivityChartComponent, StatRingComponent, BlocComponent, RouteComponent, NoteComponent, CarteMembreComponent,
+    IconeComponent
   ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
@@ -54,11 +68,44 @@ export class FreelancerDashboardComponent implements OnInit {
   private readonly selection = inject(SelectionService);
   private readonly contractService = inject(ContractService);
   private readonly messaging = inject(MessagingService);
+  private readonly ratings = inject(RatingService);
+  protected readonly theme = inject(ThemeService);
+  readonly Statut = ContractStatus;
+  protected readonly auth = this.authService;
 
   readonly loading = signal(true);
   readonly applications = signal<Application[]>([]);
   readonly contracts = signal<Contract[]>([]);
   readonly portfolioPercent = signal<number | null>(null);
+  readonly completion = signal<ProfileCompletion | null>(null);
+  readonly membership = signal<Membership | null>(null);
+  readonly note = signal<FreelancerRatingSummary | null>(null);
+  readonly conversations = signal<Conversation[]>([]);
+  /** « now » of the page: the tests set it. */
+  readonly now = signal(new Date());
+
+  readonly prenom = computed(() => prenom(this.authService.currentUser()?.name));
+  readonly enCours = computed(() => this.contracts().filter(c => c.status === ContractStatus.ACTIVE));
+  readonly missions = computed(() => missionsAffichees(this.contracts()));
+  readonly echeances = computed(() => echeances(this.contracts(), this.now()));
+  readonly livraisonsSemaine = computed(() => livraisonsSemaine(this.contracts(), this.now()));
+  readonly revenus = computed(() => revenusDuMois(this.contracts(), this.now()));
+  readonly protege = computed(() => montantProtege(this.contracts()));
+  readonly enAttente = computed(() => this.applications().filter(a => a.status === ApplicationStatus.PENDING).length);
+  /** « prochaine escale : le 20 décembre », from the real next deadline; none without one. */
+  readonly escale = computed(() => {
+    const next = this.echeances()[0];
+    return next ? this.dateLongue(next.date) : null;
+  });
+  readonly carteEtat = computed<CarteEtat>(() => (this.membership() ? 'membre' : 'candidat'));
+  readonly messagesRecents = computed(() => [...this.conversations()]
+    .filter(c => c.lastMessageAt)
+    .sort((a, b) => (b.lastMessageAt ?? '').localeCompare(a.lastMessageAt ?? ''))
+    .slice(0, 3));
+  readonly sousTitre = computed(() => {
+    const n = this.enCours().length;
+    return n === 0 ? 'KH.ESPACE.FREELANCE_SOUS_0' : n === 1 ? 'KH.ESPACE.FREELANCE_SOUS_1' : 'KH.ESPACE.FREELANCE_SOUS_N';
+  });
   readonly recommendations = signal<RecommendedProject[]>([]);
   readonly loadingRecommendations = signal(false);
   /** null until the facts are loaded; hidden once every step is done. */
@@ -102,6 +149,8 @@ export class FreelancerDashboardComponent implements OnInit {
       this.applications.set(applications);
       this.contracts.set(contracts);
       this.portfolioPercent.set(completion?.percent ?? null);
+      this.completion.set(completion);
+      this.membership.set(membership ?? null);
       const steps = freelancerChecklist({
         portfolioPercent: completion?.percent ?? 0,
         dossierSubmitted: dossiers.some(d => d.status !== 'BROUILLON'),
@@ -112,6 +161,47 @@ export class FreelancerDashboardComponent implements OnInit {
       this.loading.set(false);
     });
     this.loadRecommendations(userId);
+    this.ratings.getAverage(userId).subscribe({ next: n => this.note.set(n), error: () => undefined });
+    this.messaging.list().subscribe({ next: c => this.conversations.set(c), error: () => undefined });
+  }
+
+  avancement(c: Contract): number {
+    return avancement(c, this.now());
+  }
+
+  /** Where the mission is: delivery date while in progress, waiting for the answer, or paid. */
+  statutCle(c: Contract): string {
+    if (c.status === ContractStatus.COMPLETED) return 'KH.ESPACE.STATUT_PAYEE';
+    if (c.status === ContractStatus.PENDING) return 'KH.ESPACE.STATUT_ATTENTE';
+    return 'KH.ESPACE.STATUT_LIVRAISON';
+  }
+
+  interlocuteur(c: Conversation): string | null {
+    return otherName(c, this.authService.userId());
+  }
+
+  readonly initiales = initiales;
+
+  jour(d: Date): string {
+    return new Intl.DateTimeFormat(this.theme.locale(), { day: 'numeric' }).format(d);
+  }
+
+  mois(d: Date): string {
+    return new Intl.DateTimeFormat(this.theme.locale(), { month: 'short' }).format(d);
+  }
+
+  /** « 4,9 » / « 4٫9 »; a dash before the first review. */
+  readonly noteMoyenne = computed(() => {
+    const n = this.note();
+    if (!n?.totalRatings) return '—';
+    return new Intl.NumberFormat(this.theme.locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n.averageScore);
+  });
+
+  /** « décembre » / « ديسمبر »: the month of the earnings. */
+  readonly nomDuMois = computed(() => new Intl.DateTimeFormat(this.theme.locale(), { month: 'long' }).format(this.now()));
+
+  dateLongue(d: Date): string {
+    return new Intl.DateTimeFormat(this.theme.locale(), { day: 'numeric', month: 'long' }).format(d);
   }
 
   private loadRecommendations(userId: number): void {

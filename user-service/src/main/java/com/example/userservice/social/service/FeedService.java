@@ -53,8 +53,25 @@ public class FeedService {
     private final SocialPeople people;
 
     public FeedPage page(Long before, Integer size, Optional<User> reader) {
+        return page(before, size, reader, false);
+    }
+
+    /**
+     * following: only the publications of the people the reader follows (« Abonnements »).
+     * Empty for a visitor or for someone who follows nobody yet.
+     */
+    public FeedPage page(Long before, Integer size, Optional<User> reader, boolean following) {
         int limit = size == null ? DEFAULT_PAGE : Math.max(1, Math.min(size, MAX_PAGE));
-        List<Post> posts = postRepository.page(before, PageRequest.of(0, limit + 1));
+        List<Post> posts;
+        if (following) {
+            List<Long> followed = reader.map(u -> followRepository.followedBy(u.getId())).orElse(List.of());
+            if (followed.isEmpty()) {
+                return new FeedPage(List.of(), false);
+            }
+            posts = postRepository.pageOf(followed, before, PageRequest.of(0, limit + 1));
+        } else {
+            posts = postRepository.page(before, PageRequest.of(0, limit + 1));
+        }
         boolean hasMore = posts.size() > limit;
         List<Post> shown = hasMore ? posts.subList(0, limit) : posts;
         return new FeedPage(views(shown, reader), hasMore);

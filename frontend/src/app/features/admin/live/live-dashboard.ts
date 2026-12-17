@@ -1,3 +1,7 @@
+import { AmountPipe } from '../../../shared/pipes/amount.pipe';
+import { BlocComponent } from '../../../shared/identite/bloc';
+import { NoteComponent } from '../../../shared/identite/note';
+import { IconeComponent } from '../../../shared/gravure';
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -23,7 +27,10 @@ import { TradeBarsComponent } from './trade-bars';
 @Component({
   selector: 'app-live-dashboard',
   standalone: true,
-  imports: [RouterLink, TranslateModule, FreelancerAvatarComponent, SignupChartComponent, FunnelChartComponent, TradeBarsComponent],
+  imports: [
+    RouterLink, TranslateModule, FreelancerAvatarComponent, SignupChartComponent, FunnelChartComponent, TradeBarsComponent,
+    AmountPipe, BlocComponent, NoteComponent, IconeComponent
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './live-dashboard.html',
   styleUrl: './live-dashboard.scss'

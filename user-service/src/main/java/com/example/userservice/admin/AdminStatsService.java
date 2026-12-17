@@ -93,7 +93,8 @@ public class AdminStatsService {
                 membershipRepository.count(),
                 waiting.size(), lateDossiers.size(),
                 projects.map(ProjectFigures::openProjects).orElse(null),
-                projects.map(ProjectFigures::contractsInProgress).orElse(null));
+                projects.map(ProjectFigures::contractsInProgress).orElse(null),
+                projects.map(ProjectFigures::protectedAmount).orElse(null));
 
         return new AdminStats(
                 period.code(), now, projects.isPresent(), tiles,

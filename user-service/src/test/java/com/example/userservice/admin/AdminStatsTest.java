@@ -175,7 +175,7 @@ class AdminStatsTest {
     void addsTheFiguresOfProjectServiceWithTheNamesOfTheMetiersAndCompanies() throws Exception {
         Client company = TestUsers.client(userRepository, "Sami", "Djerba Digital");
         OffsetDateTime at = OffsetDateTime.now(ZoneOffset.ofHours(1)).plusHours(3); // newest of all, whatever the zone of the test JVM
-        when(projectStats.figures(any())).thenReturn(Optional.of(new ProjectFigures(4, 12, 3,
+        when(projectStats.figures(any())).thenReturn(Optional.of(new ProjectFigures(4, 12, 3, 18400,
                 List.of(new ProjectFigures.TradeCount(trade.getCode(), 5), new ProjectFigures.TradeCount(null, 1)),
                 List.of(new ProjectFigures.Event("PROJECT_PUBLISHED", at, company.getId(), 31L, "Vidéo des oliviers")))));
 
@@ -185,6 +185,7 @@ class AdminStatsTest {
                 .andExpect(jsonPath("$.tiles.connectedNow").value(4))
                 .andExpect(jsonPath("$.tiles.openProjects").value(12))
                 .andExpect(jsonPath("$.tiles.contractsInProgress").value(3))
+                .andExpect(jsonPath("$.tiles.protectedAmount").value(18400))
                 .andExpect(jsonPath("$.projectsByTrade[0].code").value(trade.getCode()))
                 .andExpect(jsonPath("$.projectsByTrade[0].nameFr").value(trade.getNameFr()))
                 .andExpect(jsonPath("$.projectsByTrade[0].count").value(5))
@@ -199,6 +200,7 @@ class AdminStatsTest {
                 .andExpect(jsonPath("$.projectsAvailable").value(false))
                 .andExpect(jsonPath("$.tiles.connectedNow").doesNotExist())
                 .andExpect(jsonPath("$.tiles.openProjects").doesNotExist())
+                .andExpect(jsonPath("$.tiles.protectedAmount").doesNotExist())
                 .andExpect(jsonPath("$.tiles.admittedMembers").isNumber())
                 .andExpect(jsonPath("$.projectsByTrade").isEmpty());
     }
