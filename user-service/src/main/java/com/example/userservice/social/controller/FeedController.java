@@ -3,9 +3,11 @@ package com.example.userservice.social.controller;
 import com.example.userservice.social.dto.CommentView;
 import com.example.userservice.social.dto.FeedPage;
 import com.example.userservice.social.dto.PostView;
+import com.example.userservice.social.dto.StoryView;
 import com.example.userservice.social.dto.TextRequest;
 import com.example.userservice.social.service.FeedService;
 import com.example.userservice.social.service.SocialPeople;
+import com.example.userservice.social.service.StoryService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -26,6 +28,7 @@ public class FeedController {
 
     private final FeedService feedService;
     private final SocialPeople people;
+    private final StoryService storyService;
 
     @Operation(summary = "Une page du fil (public)",
             description = "Les plus récentes d'abord ; before = id de la dernière publication déjà affichée ; "
@@ -34,6 +37,13 @@ public class FeedController {
     public FeedPage page(@RequestParam(required = false) Long before, @RequestParam(required = false) Integer size,
                          @RequestParam(defaultValue = "false") boolean following, Authentication authentication) {
         return feedService.page(before, size, people.reader(authentication), following);
+    }
+
+    @Operation(summary = "Stories : qui a navigué ces dernières 24 h",
+            description = "Freelances et entreprises actifs depuis 24 h, ceux que je suis d'abord. Jamais moi, jamais un admin.")
+    @GetMapping("/stories")
+    public List<StoryView> stories(Authentication authentication) {
+        return storyService.stories(people.current(authentication));
     }
 
     @Operation(summary = "Publier (2000 caractères au plus)")

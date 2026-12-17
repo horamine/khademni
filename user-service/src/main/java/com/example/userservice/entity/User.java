@@ -2,11 +2,12 @@ package com.example.userservice.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "users")
+@Table(name = "users", indexes = @Index(name = "idx_user_last_active", columnList = "lastActiveAt"))
 @Inheritance(strategy = InheritanceType.JOINED)
 @Data
 public class User {
@@ -27,6 +28,10 @@ public class User {
     private Role role;
 
     private LocalDateTime createdAt;
+
+    /** Last use of Khademni, to the 5 minutes (stories of the home page); null before the first visit. */
+    @JsonIgnore
+    private LocalDateTime lastActiveAt;
 
     @PrePersist
     public void prePersist() {
