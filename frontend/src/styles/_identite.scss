@@ -128,7 +128,9 @@ $repere: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2
   }
   td { padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
   tr:last-child td { border-bottom: 0; }
-  th:first-child, td:first-child { padding-inline-start: 0; }
+  th:first-child, td:first-child { padding-inline-start: 0; min-width: 150px; }
+  td { white-space: nowrap; }
+  td:first-child { white-space: normal; }
   th:last-child, td:last-child { padding-inline-end: 0; text-align: end; }
   .sous { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
   a { color: inherit; font-weight: 600; text-decoration: none; &:hover { text-decoration: underline; } }

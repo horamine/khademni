@@ -1671,12 +1671,52 @@
       "ABONNEMENTS_VIDE": "Tu ne suis encore personne. Suis des membres et des entreprises : leurs nouvelles arriveront ici."
     },
     "BLOC": {
-      "CARTE": "Ta carte"
+      "CARTE": "Ta carte",
+      "MES_MISSIONS": "Mes missions",
+      "ECHEANCES": "Échéances",
+      "PROFIL": "Ton profil",
+      "MESSAGES": "Messages"
     },
     "BLOC_AR": {
       "CARTE": "بطاقتك",
       "MISSIONS_OUVERTES": "مهمات مفتوحة",
-      "A_SUIVRE": "تابِع"
+      "A_SUIVRE": "تابِع",
+      "MES_MISSIONS": "مهماتي",
+      "ECHEANCES": "المواعيد",
+      "PROFIL": "ملفك",
+      "MESSAGES": "الرسائل",
+      "CANDIDATURES": "ترشّحاتي",
+      "POUR_TOI": "مهمات لك"
+    },
+    "ESPACE": {
+      "BONJOUR": "Bonjour {{name}}",
+      "FREELANCE_SOUS_0": "Aucune mission en cours. La prochaine t'attend.",
+      "FREELANCE_SOUS_1": "Une mission en cours. L'île est en vue.",
+      "FREELANCE_SOUS_N": "{{count}} missions en cours. L'île est en vue.",
+      "TROUVER_MISSION": "Trouver une mission",
+      "MISSIONS_EN_COURS": "Missions en cours",
+      "LIVRAISONS_SEMAINE": "{{count}} livraison(s) cette semaine",
+      "PROPOSITIONS": "Propositions envoyées",
+      "EN_ATTENTE": "{{count}} en attente de réponse",
+      "REVENUS_MOIS": "Revenus de {{month}}",
+      "DONT_PROTEGES": "dont {{amount}} protégés",
+      "NOTE": "Note moyenne",
+      "SUR_AVIS": "sur {{count}} avis",
+      "ESCALE": "prochaine escale : le {{date}}",
+      "COL_MISSION": "Mission",
+      "COL_AVANCEMENT": "Avancement",
+      "COL_STATUT": "Statut",
+      "COL_MONTANT": "Montant",
+      "STATUT_LIVRAISON": "Livraison le {{date}}",
+      "STATUT_ATTENTE": "Contrat à accepter",
+      "STATUT_PAYEE": "Payée",
+      "AUCUNE_MISSION": "Pas encore de mission. Ta première t'attend parmi les missions ouvertes.",
+      "AUCUNE_ECHEANCE": "Aucune livraison à venir.",
+      "LIVRAISON_PAIEMENT": "{{amount}} versés à la livraison",
+      "COMPLETER": "Compléter",
+      "OUVRIR": "Ouvrir",
+      "NOUVEAU": "Nouveau",
+      "AUCUN_MESSAGE": "Pas encore de message."
     }
   }
 }
