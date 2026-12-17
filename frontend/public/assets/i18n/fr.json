@@ -1675,7 +1675,10 @@
       "MES_MISSIONS": "Mes missions",
       "ECHEANCES": "Échéances",
       "PROFIL": "Ton profil",
-      "MESSAGES": "Messages"
+      "MESSAGES": "Messages",
+      "CANDIDATS_POUR": "Candidats pour « {{title}} »",
+      "PAIEMENT": "Paiement protégé",
+      "TALENTS": "Talents à découvrir"
     },
     "BLOC_AR": {
       "CARTE": "بطاقتك",
@@ -1686,7 +1689,10 @@
       "PROFIL": "ملفك",
       "MESSAGES": "الرسائل",
       "CANDIDATURES": "ترشّحاتي",
-      "POUR_TOI": "مهمات لك"
+      "POUR_TOI": "مهمات لك",
+      "CANDIDATS": "المترشحون",
+      "PAIEMENT": "دفع مضمون",
+      "TALENTS": "مواهب"
     },
     "ESPACE": {
       "BONJOUR": "Bonjour {{name}}",
@@ -1716,7 +1722,28 @@
       "COMPLETER": "Compléter",
       "OUVRIR": "Ouvrir",
       "NOUVEAU": "Nouveau",
-      "AUCUN_MESSAGE": "Pas encore de message."
+      "AUCUN_MESSAGE": "Pas encore de message.",
+      "ENTREPRISE_SOUS": "Tes missions, tes candidats et tes paiements, au même endroit.",
+      "PUBLIER_MISSION": "Publier une mission",
+      "MISSIONS_OUVERTES": "Missions ouvertes",
+      "MISSIONS_PUBLIEES": "{{count}} publiée(s) en tout",
+      "CANDIDATURES_RECUES": "Candidatures reçues",
+      "NOUVELLES": "{{count}} nouvelle(s)",
+      "CONTRATS_EN_COURS": "Contrats en cours",
+      "LIVRAISON_LE": "livraison le {{date}}",
+      "MONTANT_PROTEGE": "Montant protégé",
+      "VERSE_LIVRAISON": "versé à la livraison",
+      "COL_METIER": "Métier",
+      "COL_CANDIDATURES": "Candidatures",
+      "AVEC": "Avec {{name}}",
+      "PUBLIEE_LE": "Publiée le {{date}}",
+      "N_CANDIDATURES": "{{count}} candidature(s)",
+      "COMPARER": "Comparer les {{count}}",
+      "COMPATIBLE": "Compatible à {{score}} %",
+      "PAIEMENT_TEXTE": "{{amount}} sont mis de côté pour « {{title}} ». Ils seront versés à {{name}} quand tu valideras la livraison.",
+      "PAIEMENT_VIDE": "Quand une mission commence, son montant est mis de côté ici et versé à la livraison.",
+      "PROFIL": "Profil",
+      "AUCUN_TALENT": "Les talents de Khademni apparaîtront ici."
     }
   }
 }

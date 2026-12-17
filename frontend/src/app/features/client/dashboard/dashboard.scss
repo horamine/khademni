@@ -1,33 +1,7 @@
-/* Dashboard styles are mostly in global styles.scss */
-/* Component-specific additions */
+// « Ton port » — docs/design/khademni-identite-entreprise.html.
+// The page, its header, tiles, tables and lists: _identite.scss (.kh-espace, .kh-chiffres, .kh-tableau…).
+.paiement { margin: 0 0 12px; font-size: 14px; line-height: 1.5; }
+kh-route { display: block; }
+kh-route + .kh-voir-tout { display: inline-block; margin-top: 12px; }
 
-.header-cta {
-  background: var(--k-encre) !important;
-  color: white !important;
-  border-radius: var(--radius-md) !important;
-  font-weight: 600 !important;
-}
-
-.action-primary {
-  background: var(--k-encre) !important;
-  color: white !important;
-  border-radius: var(--radius-md) !important;
-}
-
-
-/* The histogram and, beside it, the key percentages as rings */
-.stats-row {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
-  gap: 16px;
-  margin-bottom: 24px;
-}
-.rings {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  h2 { margin: 0 0 4px; }
-}
-@media (max-width: 900px) {
-  .stats-row { grid-template-columns: 1fr; }
-}
+.talent { color: inherit; text-decoration: none; .titre, .sous { display: block; } &:hover .titre { text-decoration: underline; } }

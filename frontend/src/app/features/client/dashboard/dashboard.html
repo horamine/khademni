@@ -1,9 +1,10 @@
-<div class="dashboard-container">
-  <div class="page-header">
-    <h1 class="page-title">
-      <mat-icon>dashboard</mat-icon>
-      {{ 'DASHBOARD.CLIENT_TITLE' | translate }}
-    </h1>
+<div class="dashboard-container kh-espace">
+  <div class="kh-tete-espace">
+    <div>
+      <h1 class="page-title" dir="auto">{{ user()?.name }}</h1>
+      <p>{{ 'KH.ESPACE.ENTREPRISE_SOUS' | translate }}</p>
+    </div>
+    <a class="kh-pilule" routerLink="/client/create-project"><kh-icone nom="plus" [taille]="18" />{{ 'KH.ESPACE.PUBLIER_MISSION' | translate }}</a>
   </div>
 
   <app-quick-actions [actions]="actions()" />
@@ -17,61 +18,164 @@
       <mat-spinner diameter="48"></mat-spinner>
     </div>
   } @else {
-    <div class="stats-row">
-      <app-activity-chart [items]="chartItems()" titleKey="DASHBOARD.CHART_PROJECTS_TIME"
-        totalKey="DASHBOARD.PROJECTS_IN_PERIOD" [statusFilters]="statusFilters" />
-
-      <section class="chart-card rings" [attr.aria-label]="'DASHBOARD.KEY_FIGURES' | translate">
-        <h2 class="chart-title">{{ 'DASHBOARD.KEY_FIGURES' | translate }}</h2>
-        <app-stat-ring [value]="acceptanceRate()" labelKey="DASHBOARD.RING.INVITATIONS_ACCEPTED"
-          hintKey="DASHBOARD.RING.INVITATIONS_HINT" [hintParams]="{ count: invitations().length }" />
-        <app-stat-ring [value]="filledRate()" labelKey="DASHBOARD.RING.PROJECTS_FILLED"
-          hintKey="DASHBOARD.RING.PROJECTS_HINT" [hintParams]="{ count: projects().length }" color="var(--k-safran)" />
-        <app-stat-ring [value]="completedRate()" labelKey="DASHBOARD.RING.MISSIONS_DONE"
-          hintKey="DASHBOARD.RING.MISSIONS_HINT" [hintParams]="{ count: startedMissions().length }" color="var(--success)" />
-      </section>
-    </div>
-
-    <!-- Recent Projects -->
-    <mat-card class="recent-card">
-      <mat-card-header>
-        <mat-card-title>{{ 'DASHBOARD.RECENT_PROJECTS' | translate }}</mat-card-title>
-        <mat-card-subtitle>{{ 'DASHBOARD.RECENT_PROJECTS_SUB' | translate }}</mat-card-subtitle>
-        <div class="header-actions">
-          <a mat-button routerLink="/client/projects">{{ 'DASHBOARD.VIEW_ALL' | translate }}</a>
+    <!-- ═══════════ Les quatre chiffres clés ═══════════ -->
+    <section class="kh-chiffres" [attr.aria-label]="'DASHBOARD.KEY_FIGURES' | translate">
+      <div class="kh-tuile">
+        <div class="kh-tuile-tete"><kh-icone nom="island" [taille]="18" />{{ 'KH.ESPACE.MISSIONS_OUVERTES' | translate }}</div>
+        <div class="kh-chiffre">{{ ouvertes().length }}</div>
+        <div class="kh-tuile-sous">{{ 'KH.ESPACE.MISSIONS_PUBLIEES' | translate: { count: projects().length } }}</div>
+      </div>
+      <div class="kh-tuile">
+        <div class="kh-tuile-tete"><kh-icone nom="people" [taille]="18" />{{ 'KH.ESPACE.CANDIDATURES_RECUES' | translate }}</div>
+        <div class="kh-chiffre">{{ recues().length }}</div>
+        <div class="kh-tuile-sous">{{ 'KH.ESPACE.NOUVELLES' | translate: { count: nouvelles() } }}</div>
+      </div>
+      <div class="kh-tuile">
+        <div class="kh-tuile-tete"><kh-icone nom="sail" [taille]="18" />{{ 'KH.ESPACE.CONTRATS_EN_COURS' | translate }}</div>
+        <div class="kh-chiffre">{{ enCours().length }}</div>
+        <div class="kh-tuile-sous">
+          @if (prochaineLivraison(); as l) {
+            {{ 'KH.ESPACE.LIVRAISON_LE' | translate: { date: dateCourte(l.date) } }}
+          } @else {
+            {{ 'KH.ESPACE.AUCUNE_ECHEANCE' | translate }}
+          }
         </div>
-      </mat-card-header>
-      <mat-card-content>
-        @if (recentProjects().length === 0) {
-          <div class="empty-state">
-            <mat-icon>folder_off</mat-icon>
-            <p>{{ 'DASHBOARD.EMPTY_PROJECTS' | translate }}</p>
-            <a mat-raised-button routerLink="/client/create-project">{{ 'DASHBOARD.EMPTY_PROJECTS_CTA' | translate }}</a>
-          </div>
-        } @else {
-          <div class="projects-list">
-            @for (project of recentProjects(); track project.id) {
-              <div class="project-item">
-                <div class="project-main">
-                  <div dir="auto" class="project-title">{{ project.title }}</div>
-                  <div class="project-budget">{{ project.budget | amount }}</div>
+      </div>
+      <div class="kh-tuile">
+        <div class="kh-tuile-tete"><kh-icone nom="shield" [taille]="18" />{{ 'KH.ESPACE.MONTANT_PROTEGE' | translate }}</div>
+        <div class="kh-chiffre">{{ protege() | amount }}</div>
+        <div class="kh-tuile-sous">{{ 'KH.ESPACE.VERSE_LIVRAISON' | translate }}</div>
+      </div>
+    </section>
+
+    <div class="kh-grille">
+      <div class="kh-principal">
+        <!-- ═══════════ Mes missions ═══════════ -->
+        <kh-bloc titre="KH.BLOC.MES_MISSIONS" titreAr="KH.BLOC_AR.MES_MISSIONS" icone="island">
+          <a khBlocAction routerLink="/client/projects" class="kh-voir-tout">{{ 'DASHBOARD.VIEW_ALL' | translate }}</a>
+          @if (recentProjects().length === 0) {
+            <p class="kh-vide">{{ 'DASHBOARD.EMPTY_PROJECTS' | translate }}</p>
+            <a routerLink="/client/create-project" class="kh-voir-tout">{{ 'DASHBOARD.EMPTY_PROJECTS_CTA' | translate }}</a>
+          } @else {
+            <div class="kh-defile">
+              <table class="kh-tableau">
+                <thead>
+                  <tr>
+                    <th scope="col">{{ 'KH.ESPACE.COL_MISSION' | translate }}</th>
+                    <th scope="col">{{ 'KH.ESPACE.COL_METIER' | translate }}</th>
+                    <th scope="col">{{ 'KH.ESPACE.COL_CANDIDATURES' | translate }}</th>
+                    <th scope="col">{{ 'KH.ESPACE.COL_STATUT' | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (project of recentProjects(); track project.id) {
+                    <tr>
+                      <td>
+                        <a dir="auto" [routerLink]="['/client/projects', project.id]">{{ project.title }}</a>
+                        <div class="sous">
+                          @if (avecQui(project); as qui) {
+                            {{ 'KH.ESPACE.AVEC' | translate: { name: isole(qui) } }}
+                          } @else {
+                            {{ 'KH.ESPACE.PUBLIEE_LE' | translate: { date: (project.createdAt | localDate) } }}
+                          }
+                        </div>
+                      </td>
+                      <td>{{ (tradeOf(project.tradeCode) | localized: 'name') || '—' }}</td>
+                      <td>
+                        @let n = nbCandidatures(project);
+                        @if (n !== null) {
+                          {{ 'KH.ESPACE.N_CANDIDATURES' | translate: { count: n } }}
+                        } @else { — }
+                      </td>
+                      <td>
+                        <span class="status-pill" [attr.data-tone]="getStatusTone(project.status)">
+                          {{ 'STATUS.' + project.status | translate }}
+                        </span>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </kh-bloc>
+
+        <!-- ═══════════ Candidats de la dernière mission ouverte ═══════════ -->
+        @if (candidatsPour(); as c) {
+          <kh-bloc class="candidats" titre="KH.BLOC.CANDIDATS_POUR" [titreParams]="{ title: isole(c.projet.title) }" titreAr="KH.BLOC_AR.CANDIDATS" icone="people">
+            <a khBlocAction [routerLink]="['/client/projects', c.projet.id]" class="kh-voir-tout">{{ 'KH.ESPACE.COMPARER' | translate: { count: c.total } }}</a>
+            @for (a of c.candidats; track a.id) {
+              <div class="kh-ligne">
+                <span class="kh-initiales" aria-hidden="true">{{ initiales(a.freelancerName) }}</span>
+                <div class="kh-ligne-texte">
+                  <div class="titre" dir="auto">{{ a.freelancerName ?? ('MESSAGES.SOMEONE' | translate) }}</div>
+                  <div class="sous">
+                    @if (a.proposedBudget) { {{ a.proposedBudget | amount }} · }{{ a.appliedAt | localDate }}
+                  </div>
                 </div>
-                <div class="project-meta">
-                  <span class="status-pill" [attr.data-tone]="getStatusTone(project.status)">
-                    {{ 'STATUS.' + project.status | translate }}
-                  </span>
-                  <span class="project-date">{{ project.createdAt | localDate }}</span>
-                </div>
-                <a mat-icon-button [routerLink]="['/client/projects', project.id]" color="primary"
-                  [attr.aria-label]="'DASHBOARD.OPEN_PROJECT' | translate">
-                  <mat-icon class="k-flip-rtl">arrow_forward</mat-icon>
-                </a>
+                @if (a.matchScore != null) {
+                  <span class="kh-etiquette">{{ 'KH.ESPACE.COMPATIBLE' | translate: { score: a.matchScore } }}</span>
+                }
+                <span class="status-pill" [attr.data-tone]="getStatusTone(a.status)">{{ 'APPLICATION_STATUS.' + a.status | translate }}</span>
               </div>
             }
-          </div>
+          </kh-bloc>
         }
-      </mat-card-content>
-    </mat-card>
 
+        <!-- L'activité : les missions dans le temps et les pourcentages clés -->
+        <div class="kh-activite">
+          <app-activity-chart [items]="chartItems()" titleKey="DASHBOARD.CHART_PROJECTS_TIME"
+            totalKey="DASHBOARD.PROJECTS_IN_PERIOD" [statusFilters]="statusFilters" />
+
+          <section class="chart-card kh-anneaux" [attr.aria-label]="'DASHBOARD.KEY_FIGURES' | translate">
+            <h2 class="chart-title">{{ 'DASHBOARD.KEY_FIGURES' | translate }}</h2>
+            <app-stat-ring [value]="acceptanceRate()" labelKey="DASHBOARD.RING.INVITATIONS_ACCEPTED"
+              hintKey="DASHBOARD.RING.INVITATIONS_HINT" [hintParams]="{ count: invitations().length }" />
+            <app-stat-ring [value]="filledRate()" labelKey="DASHBOARD.RING.PROJECTS_FILLED"
+              hintKey="DASHBOARD.RING.PROJECTS_HINT" [hintParams]="{ count: projects().length }" color="var(--k-safran)" />
+            <app-stat-ring [value]="completedRate()" labelKey="DASHBOARD.RING.MISSIONS_DONE"
+              hintKey="DASHBOARD.RING.MISSIONS_HINT" [hintParams]="{ count: startedMissions().length }" color="var(--success)" />
+          </section>
+        </div>
+      </div>
+
+      <div class="kh-colonne">
+        <!-- ═══════════ Paiement protégé ═══════════ -->
+        <kh-bloc titre="KH.BLOC.PAIEMENT" titreAr="KH.BLOC_AR.PAIEMENT" icone="shield">
+          @if (paiement(); as p) {
+            <p class="paiement">{{ 'KH.ESPACE.PAIEMENT_TEXTE' | translate: {
+              amount: (p.payment | amount),
+              title: isole(p.projectTitle || ('COMMON.PROJECT_N' | translate: { id: p.projectId })),
+              name: isole(p.freelancerName || ('MESSAGES.SOMEONE' | translate))
+            } }}</p>
+            <kh-route [valeur]="avancement(p)" />
+            <a routerLink="/client/contracts" class="kh-voir-tout">{{ 'DASHBOARD.ACTIONS.CONTRACTS' | translate }}</a>
+          } @else {
+            <p class="kh-vide">{{ 'KH.ESPACE.PAIEMENT_VIDE' | translate }}</p>
+          }
+        </kh-bloc>
+
+        <!-- ═══════════ Talents à découvrir ═══════════ -->
+        <kh-bloc titre="KH.BLOC.TALENTS" titreAr="KH.BLOC_AR.TALENTS" icone="seal">
+          <a khBlocAction routerLink="/client/freelancers" class="kh-voir-tout">{{ 'DASHBOARD.VIEW_ALL' | translate }}</a>
+          @for (t of talents(); track t.id) {
+            <a class="kh-ligne talent" [routerLink]="['/freelancers', t.id]">
+              <span class="kh-initiales" aria-hidden="true">{{ initiales(t.name) }}</span>
+              <span class="kh-ligne-texte">
+                <span class="titre" dir="auto">{{ t.name }}</span>
+                <span class="sous">
+                  @if (t.jobTitle) { <span dir="auto">{{ t.jobTitle }}</span> }
+                  @if (t.jobTitle && t.city) { · }
+                  @if (t.city) { {{ 'CITIES.' + t.city | translate }} }
+                </span>
+              </span>
+              <span class="kh-etiquette neutre">{{ 'KH.ESPACE.PROFIL' | translate }}</span>
+            </a>
+          } @empty {
+            <p class="kh-vide">{{ 'KH.ESPACE.AUCUN_TALENT' | translate }}</p>
+          }
+        </kh-bloc>
+      </div>
+    </div>
   }
 </div>

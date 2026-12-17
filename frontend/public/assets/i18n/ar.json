@@ -1675,7 +1675,10 @@
       "MES_MISSIONS": "مهماتي",
       "ECHEANCES": "المواعيد",
       "PROFIL": "ملفك",
-      "MESSAGES": "الرسائل"
+      "MESSAGES": "الرسائل",
+      "CANDIDATS_POUR": "المترشحون لـ« {{title}} »",
+      "PAIEMENT": "دفع مضمون",
+      "TALENTS": "مواهب للاكتشاف"
     },
     "BLOC_AR": {
       "CARTE": "بطاقتك",
@@ -1686,7 +1689,10 @@
       "PROFIL": "ملفك",
       "MESSAGES": "الرسائل",
       "CANDIDATURES": "ترشّحاتي",
-      "POUR_TOI": "مهمات لك"
+      "POUR_TOI": "مهمات لك",
+      "CANDIDATS": "المترشحون",
+      "PAIEMENT": "دفع مضمون",
+      "TALENTS": "مواهب"
     },
     "ESPACE": {
       "BONJOUR": "مرحبًا {{name}}",
@@ -1716,7 +1722,28 @@
       "COMPLETER": "أكمِل",
       "OUVRIR": "افتح",
       "NOUVEAU": "جديد",
-      "AUCUN_MESSAGE": "لا رسالة بعد."
+      "AUCUN_MESSAGE": "لا رسالة بعد.",
+      "ENTREPRISE_SOUS": "مهماتك ومترشحوك ومدفوعاتك، في مكان واحد.",
+      "PUBLIER_MISSION": "انشر مهمة",
+      "MISSIONS_OUVERTES": "مهمات مفتوحة",
+      "MISSIONS_PUBLIEES": "{{count}} منشورة في المجموع",
+      "CANDIDATURES_RECUES": "ترشّحات واردة",
+      "NOUVELLES": "{{count}} جديدة",
+      "CONTRATS_EN_COURS": "عقود جارية",
+      "LIVRAISON_LE": "التسليم يوم {{date}}",
+      "MONTANT_PROTEGE": "مبلغ مضمون",
+      "VERSE_LIVRAISON": "يُدفع عند التسليم",
+      "COL_METIER": "المهنة",
+      "COL_CANDIDATURES": "الترشّحات",
+      "AVEC": "مع {{name}}",
+      "PUBLIEE_LE": "نُشرت يوم {{date}}",
+      "N_CANDIDATURES": "{{count}} ترشّح",
+      "COMPARER": "قارن بين {{count}}",
+      "COMPATIBLE": "متوافق بنسبة {{score}} %",
+      "PAIEMENT_TEXTE": "{{amount}} محجوزة لـ« {{title}} ». تُدفع لـ{{name}} حين تصادق على التسليم.",
+      "PAIEMENT_VIDE": "حين تبدأ مهمة، يُحجز مبلغها هنا ويُدفع عند التسليم.",
+      "PROFIL": "الملف",
+      "AUCUN_TALENT": "ستظهر مواهب خدمني هنا."
     }
   }
 }

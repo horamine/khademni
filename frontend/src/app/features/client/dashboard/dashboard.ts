@@ -1,7 +1,5 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MatCardModule } from '@angular/material/card';
-import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslateModule } from '@ngx-translate/core';
@@ -25,20 +23,38 @@ import { StatRingComponent } from '../../../shared/components/stat-ring/stat-rin
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 import { statusTone } from '../../../shared/utils/brand-colors';
+import { ApplicationService } from '../../../core/services/application.service';
+import { ProfileService } from '../../../core/services/profile.service';
+import { SelectionService } from '../../../core/services/selection.service';
+import { ThemeService } from '../../../core/services/theme.service';
+import { Application, ApplicationStatus } from '../../../core/models/application.model';
+import { FreelancerCard } from '../../../core/models/profile.model';
+import { Trade } from '../../../core/models/selection.model';
+import { LocalizedPipe } from '../../../shared/pipes/localized.pipe';
+import { BlocComponent } from '../../../shared/identite/bloc';
+import { RouteComponent } from '../../../shared/identite/route';
+import { IconeComponent } from '../../../shared/gravure';
+import { avancement, echeances, initiales, isole, montantProtege } from '../../../shared/identite/espace';
 
 const FILLED: (ProjectStatus | undefined)[] = [ProjectStatus.IN_PROGRESS, ProjectStatus.COMPLETED, ProjectStatus.CLOSED];
 const STARTED: (ContractStatus | undefined)[] = [ContractStatus.ACTIVE, ContractStatus.COMPLETED];
 
+/** Applications read for the table and the candidates: the open missions, the latest first. */
+const OPEN_READ = 5;
+
 /**
- * Company dashboard: quick actions at the very top, the start checklist, then the projects
- * over time (filtered by period and status) and the key percentages as rings.
+ * « Ton port », the company space (docs/design/khademni-identite-entreprise.html): four key figures,
+ * the missions with their applications, the candidates of the latest open mission, the protected
+ * payment and talents to discover. Everything comes from the API. It keeps what the dashboard had:
+ * quick actions, start checklist, projects over time and the rings.
  */
 @Component({
   selector: 'app-client-dashboard',
   standalone: true,
   imports: [
-    AmountPipe, LocalDatePipe, RouterLink, MatCardModule, MatIconModule, MatButtonModule, MatProgressSpinnerModule,
-    TranslateModule, StartChecklistComponent, QuickActionsComponent, ActivityChartComponent, StatRingComponent
+    AmountPipe, LocalDatePipe, LocalizedPipe, RouterLink, MatButtonModule, MatProgressSpinnerModule,
+    TranslateModule, StartChecklistComponent, QuickActionsComponent, ActivityChartComponent, StatRingComponent,
+    BlocComponent, RouteComponent, IconeComponent
   ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
@@ -50,12 +66,47 @@ export class ClientDashboardComponent implements OnInit {
   private readonly contractService = inject(ContractService);
   private readonly progress = inject(ProgressService);
   private readonly messaging = inject(MessagingService);
+  private readonly applicationService = inject(ApplicationService);
+  private readonly profiles = inject(ProfileService);
+  private readonly selection = inject(SelectionService);
+  private readonly theme = inject(ThemeService);
+  protected readonly user = this.auth.currentUser;
+  readonly Statut = ProjectStatus;
 
   readonly loading = signal(true);
   readonly projects = signal<Project[]>([]);
   readonly invitations = signal<Invitation[]>([]);
   readonly contracts = signal<Contract[]>([]);
   readonly recentProjects = computed(() => this.projects().slice(0, 5));
+  /** Applications received, by project (the open missions only). */
+  readonly candidatures = signal<Record<number, Application[]>>({});
+  readonly trades = signal<Trade[]>([]);
+  readonly talents = signal<FreelancerCard[]>([]);
+  /** « now » of the page: the tests set it. */
+  readonly now = signal(new Date());
+
+  readonly ouvertes = computed(() => this.projects().filter(p => p.status === ProjectStatus.OPEN));
+  readonly recues = computed(() => Object.values(this.candidatures()).flat());
+  readonly nouvelles = computed(() => this.recues().filter(a => a.status === ApplicationStatus.PENDING).length);
+  readonly enCours = computed(() => this.contracts().filter(c => c.status === ContractStatus.ACTIVE));
+  readonly protege = computed(() => montantProtege(this.contracts()));
+  readonly prochaineLivraison = computed(() => echeances(this.contracts(), this.now(), 1)[0] ?? null);
+  /** The latest open mission that received applications, and its three best candidates. */
+  readonly candidatsPour = computed(() => {
+    for (const p of this.ouvertes()) {
+      const apps = (this.candidatures()[p.id!] ?? []).filter(a => a.status !== ApplicationStatus.REJECTED);
+      if (apps.length) {
+        const meilleurs = [...apps].sort((a, b) => (b.matchScore ?? -1) - (a.matchScore ?? -1)).slice(0, 3);
+        return { projet: p, candidats: meilleurs, total: apps.length };
+      }
+    }
+    return null;
+  });
+  /** The first mission in progress: its money is set aside until the delivery is accepted. */
+  readonly paiement = computed(() => this.enCours()[0] ?? null);
+
+  readonly initiales = initiales;
+  readonly isole = isole;
   /** null until the facts are loaded; hidden once every step is done. */
   readonly checklist = signal<ChecklistStep[] | null>(null);
 
@@ -105,7 +156,42 @@ export class ClientDashboardComponent implements OnInit {
       });
       this.checklist.set(steps.every(s => s.state === 'done') ? null : steps);
       this.loading.set(false);
+      this.loadCandidatures(projects);
     });
+    this.selection.trades().subscribe({ next: t => this.trades.set(t), error: () => undefined });
+    this.profiles.search({ sort: 'rating', size: 3 }).subscribe({ next: p => this.talents.set(p.content), error: () => undefined });
+  }
+
+  private loadCandidatures(projects: Project[]): void {
+    const open = projects.filter(p => p.status === ProjectStatus.OPEN && p.id != null).slice(0, OPEN_READ);
+    if (!open.length) return;
+    forkJoin(Object.fromEntries(open.map(p => [String(p.id), this.applicationService.getByProject(p.id!).pipe(
+      catchError(() => of([] as Application[])))])))
+      .subscribe(byProject => this.candidatures.set(byProject as Record<number, Application[]>));
+  }
+
+  /** Applications of a mission, null when not read (not open, or beyond the latest five). */
+  nbCandidatures(p: Project): number | null {
+    return p.id != null && this.candidatures()[p.id] ? this.candidatures()[p.id].length : null;
+  }
+
+  /** The freelancer a mission is done with (« Avec Salma Ben Ali »), from its contract. */
+  avecQui(p: Project): string | null {
+    const c = this.contracts().find(x => x.projectId === p.id && (x.status === ContractStatus.ACTIVE || x.status === ContractStatus.COMPLETED));
+    return c?.freelancerName ?? null;
+  }
+
+  tradeOf(code: string | null | undefined): Trade | undefined {
+    return code ? this.trades().find(t => t.code === code) : undefined;
+  }
+
+  avancement(c: Contract): number {
+    return avancement(c, this.now());
+  }
+
+  /** « 20 déc. » */
+  dateCourte(d: Date): string {
+    return new Intl.DateTimeFormat(this.theme.locale(), { day: 'numeric', month: 'short' }).format(d);
   }
 
   readonly getStatusTone = statusTone;
