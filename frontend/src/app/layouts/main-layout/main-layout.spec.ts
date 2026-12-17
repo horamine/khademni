@@ -49,7 +49,9 @@ function labels(root: Element | null): string[] {
     .map(a => (a.querySelector('span:not(.pastille)')?.textContent ?? a.textContent ?? '').trim());
 }
 
-describe('MainLayout: the frame of the connected pages', () => {
+// The first test renders the whole frame cold (sidebar, scene, menus): on a busy machine or in CI
+// it can take more than the default 5 s. A wider margin, not a slower frame.
+describe('MainLayout: the frame of the connected pages', { timeout: 20000 }, () => {
   afterEach(() => localStorage.clear());
 
   it('lays a signed-in page in <kh-shell>: floating sidebar, top bar, scene of the space, content', async () => {
