@@ -16,8 +16,11 @@ import com.example.userservice.social.dto.Author;
 import com.example.userservice.social.dto.OfferRequest;
 import com.example.userservice.social.dto.OfferView;
 import com.example.userservice.social.entity.Offer;
+import com.example.userservice.social.entity.SavedOffer;
 import com.example.userservice.social.repository.OfferRepository;
+import com.example.userservice.social.repository.SavedOfferRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -25,6 +28,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -40,6 +44,7 @@ public class OfferService {
     private static final Pattern FIRST_PERSON = Pattern.compile("^(je\\s|j['’]|أنا\\s).*", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
 
     private final OfferRepository offerRepository;
+    private final SavedOfferRepository savedOfferRepository;
     private final TradeRepository tradeRepository;
     private final MembershipRepository membershipRepository;
     private final FreelancerRepository freelancerRepository;
@@ -104,7 +109,38 @@ public class OfferService {
         if (!offer.getFreelancerId().equals(user.getId()) && !SelectionUsers.isAdmin(user)) {
             throw new ApiException(ErrorCode.OFFER_NOT_YOURS);
         }
+        savedOfferRepository.deleteByOfferId(offer.getId());
         offerRepository.delete(offer);
+    }
+
+    /** Keeps an offer (the heart): twice is the same as once. */
+    public boolean save(Long id, User user) {
+        offerRepository.findById(id).orElseThrow(() -> new ApiException(ErrorCode.OFFER_NOT_FOUND));
+        if (!savedOfferRepository.existsByOfferIdAndUserId(id, user.getId())) {
+            try {
+                savedOfferRepository.save(new SavedOffer(id, user.getId()));
+            } catch (DataIntegrityViolationException e) {
+                // Kept at the same moment from another tab: already done
+            }
+        }
+        return true;
+    }
+
+    public boolean unsave(Long id, User user) {
+        offerRepository.findById(id).orElseThrow(() -> new ApiException(ErrorCode.OFFER_NOT_FOUND));
+        savedOfferRepository.deleteByOfferIdAndUserId(id, user.getId());
+        return false;
+    }
+
+    /** The offers someone kept, the last kept first. */
+    public List<OfferView> saved(User user) {
+        List<Long> ids = savedOfferRepository.findByUserIdOrderByIdDesc(user.getId()).stream()
+                .map(SavedOffer::getOfferId).toList();
+        Map<Long, Offer> offers = offerRepository.findAllById(ids).stream()
+                .collect(Collectors.toMap(Offer::getId, Function.identity()));
+        Map<Long, Trade> trades = tradeRepository.findAll().stream()
+                .collect(Collectors.toMap(Trade::getId, Function.identity()));
+        return views(ids.stream().map(offers::get).filter(java.util.Objects::nonNull).toList(), trades, user.getId());
     }
 
     private static boolean matches(Offer offer, Trade trade, String words) {
@@ -142,6 +178,9 @@ public class OfferService {
         Map<Long, Author> authors = people.authors(freelancerIds);
         Map<Long, Freelancer> freelancers = freelancerRepository.findAllById(freelancerIds).stream()
                 .collect(Collectors.toMap(Freelancer::getId, Function.identity()));
+        Set<Long> kept = readerId == null ? Set.of() : savedOfferRepository
+                .findByUserIdAndOfferIdIn(readerId, offers.stream().map(Offer::getId).toList()).stream()
+                .map(SavedOffer::getOfferId).collect(Collectors.toSet());
         Map<Long, String> images = new HashMap<>();
         for (Long id : freelancerIds) {
             realisationRepository.findByFreelancerIdOrderByCreatedAtAsc(id).stream()
@@ -159,7 +198,8 @@ public class OfferService {
             return new OfferView(o.getId(), o.getTitle(), o.getPriceFrom(),
                     t == null ? null : new DossierView.TradeRef(t.getId(), t.getCode(), t.getNameFr(), t.getNameAr()),
                     author, level(author, average, count), average, count,
-                    images.get(o.getFreelancerId()), o.getCreatedAt(), o.getFreelancerId().equals(readerId));
+                    images.get(o.getFreelancerId()), o.getCreatedAt(), o.getFreelancerId().equals(readerId),
+                    kept.contains(o.getId()));
         }).toList();
     }
 }
