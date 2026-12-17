@@ -11,6 +11,8 @@ import { ApplicationService } from '../../../core/services/application.service';
 import { ContractService } from '../../../core/services/contract.service';
 import { InvitationService } from '../../../core/services/invitation.service';
 import { MessagingService } from '../../../core/services/messaging.service';
+import { MatchService } from '../../../core/services/match.service';
+import { RecommendedFreelancer } from '../../../core/models/match.model';
 import { ProfileService } from '../../../core/services/profile.service';
 import { ProgressService } from '../../../core/services/progress.service';
 import { ProjectService } from '../../../core/services/project.service';
@@ -44,7 +46,11 @@ const contrat: Contract = {
   status: ContractStatus.ACTIVE, payment: 1800, projectTitle: 'Boutique en ligne bilingue', freelancerName: 'Salma Ben Ali'
 };
 
-async function setup() {
+const proposes: RecommendedFreelancer[] = [
+  { freelancerId: 12, name: 'Ines Gharbi', skills: ['Montage', 'Sous-titres', 'Étalonnage'], dailyRate: 200, matchScore: 91, reasons: [] }
+];
+
+async function setup(recommandes: RecommendedFreelancer[] = proposes) {
   localStorage.setItem('auth', JSON.stringify({ token: 't', userId: 9, email: 'zitouna@example.test', role: 'CLIENT', name: 'Zitouna Oils' }));
   TestBed.configureTestingModule({
     imports: [ClientDashboardComponent],
@@ -63,7 +69,8 @@ async function setup() {
         { id: 21, name: 'Yasmine Trabelsi', jobTitle: 'Développeuse front-end', city: 'SFAX', skills: [], dailyRate: 250,
           availabilityStatus: null, ratingAverage: 4.9, ratingCount: 12, photoUrl: null, member: true }
       ], page: 0, size: 3, totalElements: 1, totalPages: 1 }) } },
-      { provide: MessagingService, useValue: { unreadTotal: signal(0), list: () => of([]) } }
+      { provide: MessagingService, useValue: { unreadTotal: signal(0), list: () => of([]) } },
+      { provide: MatchService, useValue: { getRecommendedFreelancers: () => of(recommandes) } }
     ]
   });
   const t = TestBed.inject(TranslateService);
@@ -111,15 +118,38 @@ describe('ClientDashboardComponent: « Ton port »', () => {
     expect(texte(bloc.querySelector('.kh-ligne'))).toContain('Compatible à 97 %');
   });
 
-  it('tells where the protected money is and to whom it goes, and shows talents to discover', async () => {
+  it('tells where the protected money is and to whom it goes', async () => {
     const el = await setup();
     const colonne = el.querySelector('.kh-colonne')!;
     expect(texte(colonne.querySelector('.paiement'))).toBe(
       '1 800 DT sont mis de côté pour « Boutique en ligne bilingue ». Ils seront versés à Salma Ben Ali quand tu valideras la livraison.');
     expect(colonne.querySelector('kh-route')).not.toBeNull();
-    const talent = colonne.querySelector('a.talent')!;
-    expect(talent.getAttribute('href')).toBe('/freelancers/21');
-    expect(texte(talent)).toContain('Yasmine Trabelsi');
+  });
+
+  it('lays « Talents recommandés » in a carousel for the latest open mission', async () => {
+    const el = await setup();
+    const carrousel = el.querySelector('kh-carrousel.talents')!;
+    expect(texte(carrousel.querySelector('h2'))).toContain('Talents recommandés');
+    expect(texte(carrousel.querySelector('.kicker'))).toBe('Pour « Vidéo de présentation »');
+    expect(carrousel.querySelector('[khCarrouselAction]')!.getAttribute('href')).toBe('/client/projects/3');
+    const cartes = [...carrousel.querySelectorAll('a.talent-carte')];
+    expect(cartes.length).toBe(1);
+    expect(cartes[0].getAttribute('href')).toBe('/freelancers/12');
+    expect(texte(cartes[0].querySelector('.tc-nom'))).toBe('Ines Gharbi');
+    expect(texte(cartes[0].querySelector('.tc-sous'))).toBe('Montage · Sous-titres');
+    expect(cartes[0].querySelector('app-match-score-badge')).not.toBeNull();
+    expect(texte(cartes[0].querySelector('.tc-tarif'))).toBe('À partir de 200 DT');
+  });
+
+  it('shows the best rated talents when the matching proposes no one', async () => {
+    const el = await setup([]);
+    const carrousel = el.querySelector('kh-carrousel.talents')!;
+    expect(texte(carrousel.querySelector('.kicker'))).toBe('Les mieux notés');
+    const carte = carrousel.querySelector('a.talent-carte')!;
+    expect(carte.getAttribute('href')).toBe('/freelancers/21');
+    expect(texte(carte.querySelector('.tc-sous'))).toBe('Développeuse front-end · Sfax');
+    expect(texte(carte.querySelector('.tc-pied'))).toContain('4,9');
+    expect(texte(carte.querySelector('.tc-tarif'))).toBe('À partir de 250 DT');
   });
 
   it('keeps what the dashboard had: quick actions, the activity chart and the rings', async () => {

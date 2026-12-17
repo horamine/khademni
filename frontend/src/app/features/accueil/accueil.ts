@@ -11,7 +11,7 @@ import { Subscription, map } from 'rxjs';
 import { NgTemplateOutlet } from '@angular/common';
 import { Dossier, Trade } from '../../core/models/selection.model';
 import { Project } from '../../core/models/project.model';
-import { Author, FeedPost, Offer, POST_MAX_LENGTH } from '../../core/models/social.model';
+import { Author, Banner, BannerTone, FeedPost, Offer, POST_MAX_LENGTH, Story } from '../../core/models/social.model';
 import { Role } from '../../core/models/user.model';
 import { AuthService } from '../../core/services/auth.service';
 import { MessagingService } from '../../core/services/messaging.service';
@@ -30,6 +30,7 @@ import { PostCardComponent } from './post-card';
 import { candidacyStep } from './candidacy';
 import { LogoComponent } from '../../shared/identite/logo';
 import { BlocComponent } from '../../shared/identite/bloc';
+import { CarrouselComponent } from '../../shared/identite/carrousel';
 import {
   CarteEtat, CarteMembreComponent, IconeComponent, IconeNom, MotifComponent, SceneIleComponent, SceneRivageComponent,
   LisiereComponent
@@ -40,6 +41,12 @@ export const MISSIONS_SHOWN = 3;
 
 /** The tabs of the home page once signed in. */
 export type Onglet = 'pour-toi' | 'abonnements' | 'offres';
+
+/** Pastel grounds of the stories' initials (docs/design/khademni-identite-accueil.html). */
+const PASTELS = ['#C9D3EA', '#EAD7B0', '#D6E2CF', '#F0D6C8', '#DDD5EC'];
+
+/** The engraving of a banner of « À la une », by its colour. */
+const GRAVURE_UNE: Record<BannerTone, IconeNom> = { NUIT: 'lighthouse', COBALT: 'seal', SABLE: 'island' };
 
 /**
  * Platform home, told as a voyage (docs/design/khademni-plateforme-recit.html): the shore (header
@@ -55,11 +62,11 @@ export type Onglet = 'pour-toi' | 'abonnements' | 'offres';
     FreelancerAvatarComponent, NotificationBellComponent, AmountPipe, LocalizedPipe,
     OfferCardComponent, PostCardComponent, MessagesDockComponent,
     SceneRivageComponent, SceneIleComponent, LisiereComponent, MotifComponent, IconeComponent, CarteMembreComponent, LogoComponent,
-    BlocComponent, NgTemplateOutlet
+    BlocComponent, CarrouselComponent, NgTemplateOutlet
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './accueil.html',
-  styleUrl: './accueil.scss'
+  styleUrls: ['./accueil.scss', './haut-fil.scss']
 })
 export class AccueilComponent implements OnInit {
   protected readonly auth = inject(AuthService);
@@ -89,6 +96,10 @@ export class AccueilComponent implements OnInit {
   searchText = '';
 
   readonly offers = signal<Offer[]>([]);
+  /** Who sailed today (signed in only). */
+  readonly stories = signal<Story[]>([]);
+  /** « À la une », chosen by the admin (signed in only). */
+  readonly bannieres = signal<Banner[]>([]);
   readonly offersLoaded = signal(false);
 
   /** « Pour toi » (everybody), « Abonnements » (people followed), « Offres des membres ». */
@@ -189,6 +200,10 @@ export class AccueilComponent implements OnInit {
       error: () => undefined
     });
     this.social.suggestions(3).subscribe({ next: s => this.suggestions.set(s), error: () => undefined });
+    if (this.signedIn()) {
+      this.social.stories().subscribe({ next: s => this.stories.set(s), error: () => undefined });
+      this.social.une().subscribe({ next: b => this.bannieres.set(b), error: () => undefined });
+    }
     const userId = this.auth.userId();
     if (this.isFreelancer() && userId) {
       this.selection.loadMyMembership(userId).subscribe({ error: () => undefined });
@@ -300,6 +315,48 @@ export class AccueilComponent implements OnInit {
       return;
     }
     this.messaging.openDirect(userId).subscribe(c => this.router.navigate(['/messages', c.id]));
+  }
+
+  /** The heart of an offer, the same in the row and in the « Offres » tab. */
+  onSaved(change: { id: number; saved: boolean }): void {
+    this.offers.update(list => list.map(o => (o.id === change.id ? { ...o, saved: change.saved } : o)));
+  }
+
+  /** A text of a banner in the interface language; the French one when the admin wrote no Arabic. */
+  texte(b: Banner, champ: 'kicker' | 'title' | 'text' | 'cta'): string {
+    const ar = b[`${champ}Ar`];
+    return this.theme.lang() === 'ar' && ar ? ar : b[`${champ}Fr`];
+  }
+
+  gravureUne(tone: BannerTone): IconeNom {
+    return GRAVURE_UNE[tone];
+  }
+
+  /** The links of the banners are paths of Khademni, with their query and fragment: the router opens them. */
+  ouvrir(event: MouseEvent, link: string): void {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    this.router.navigateByUrl(link);
+  }
+
+  pastel(id: number): string {
+    return PASTELS[id % PASTELS.length];
+  }
+
+  /** « Ton récit »: the composer, in « Pour toi » when another tab is open. */
+  ecrireRecit(): void {
+    if (this.onglet() === 'offres') this.choisirOnglet('pour-toi');
+    setTimeout(() => {
+      const zone = document.getElementById('composer-text');
+      zone?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      zone?.focus({ preventScroll: true });
+    });
+  }
+
+  /** « Tout voir » of the offers row: the « Offres des membres » tab. */
+  voirOffres(): void {
+    this.choisirOnglet('offres');
+    setTimeout(() => document.getElementById('panneau-accueil')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
 
   onPostChanged(post: FeedPost): void {

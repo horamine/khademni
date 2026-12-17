@@ -115,6 +115,8 @@ public enum ErrorCode {
     COMMENT_TOO_LONG(HttpStatus.BAD_REQUEST, "Un commentaire ne doit pas dépasser 1000 caractères."),
     COMMENT_NOT_YOURS(HttpStatus.FORBIDDEN, "Ce commentaire ne vous appartient pas."),
     FOLLOW_SELF(HttpStatus.BAD_REQUEST, "Impossible de se suivre soi-même."),
+    BANNER_NOT_FOUND(HttpStatus.NOT_FOUND, "Bannière introuvable."),
+    BANNER_LIMIT_REACHED(HttpStatus.CONFLICT, "5 bannières à la une au plus : cachez-en une d'abord."),
     OFFER_NOT_FOUND(HttpStatus.NOT_FOUND, "Offre introuvable."),
     OFFER_NOT_YOURS(HttpStatus.FORBIDDEN, "Cette offre ne vous appartient pas."),
     OFFER_LIMIT_REACHED(HttpStatus.CONFLICT, "5 offres au maximum."),

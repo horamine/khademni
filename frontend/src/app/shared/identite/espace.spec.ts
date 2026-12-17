@@ -1,5 +1,6 @@
 import { Contract, ContractStatus } from '../../core/models/application.model';
 import {
+  etiquetteMission,
   avancement, echeances, initiales, isole, livraisonsSemaine, missionsAffichees, montantProtege, prenom, revenusDuMois
 } from './espace';
 
@@ -56,5 +57,19 @@ describe('Les calculs des espaces', () => {
   it('isolates a name set inside a sentence of the other direction', () => {
     expect(isole('Salma Ben Ali')).toBe('\u2068Salma Ben Ali\u2069');
     expect(isole(null)).toBe('');
+  });
+
+  it('tags a recommended mission: close to the profile, urgent, a known client, then new', () => {
+    const now = new Date(2026, 11, 16, 15, 0);
+    const connus = new Set([9]);
+    const sans = { matchScore: 60, deadline: null };
+    expect(etiquetteMission({ matchScore: 85, deadline: '2026-12-18' }, { clientId: 9 }, connus, now)).toBe('PROCHE');
+    expect(etiquetteMission({ matchScore: 60, deadline: '2026-12-23' }, { clientId: 9 }, connus, now)).toBe('URGENT');
+    expect(etiquetteMission({ matchScore: 60, deadline: '2026-12-24' }, { clientId: 9 }, connus, now)).toBe('CLIENT_CONNU');
+    // A date already past is not urgent any more
+    expect(etiquetteMission({ matchScore: 60, deadline: '2026-12-10' }, undefined, connus, now)).toBeNull();
+    expect(etiquetteMission(sans, { clientId: 4, createdAt: '2026-12-14T10:00:00' }, connus, now)).toBe('NOUVELLE');
+    expect(etiquetteMission(sans, { clientId: 4, createdAt: '2026-12-01T10:00:00' }, connus, now)).toBeNull();
+    expect(etiquetteMission(sans, undefined, connus, now)).toBeNull();
   });
 });

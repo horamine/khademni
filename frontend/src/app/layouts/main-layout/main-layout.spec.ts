@@ -99,7 +99,7 @@ describe('MainLayout: the frame of the connected pages', () => {
 
     const admin = await setup({ who: 'ADMIN', url: '/admin/applications' });
     expect(labels(admin.el.querySelector('aside nav'))).toEqual([
-      'KH.NAV.HOME', 'KH.NAV.MESSAGES', 'KH.NAV.OVERVIEW', 'KH.NAV.SELECTION', 'KH.NAV.USERS', 'KH.NAV.MODERATION',
+      'KH.NAV.HOME', 'KH.NAV.MESSAGES', 'KH.NAV.OVERVIEW', 'KH.NAV.SELECTION', 'KH.NAV.USERS', 'KH.NAV.UNE', 'KH.NAV.MODERATION',
       'KH.NAV.SETTINGS'
     ]);
     expect(admin.el.querySelector('.lien.actif')!.getAttribute('data-lien')).toBe('KH.NAV.MODERATION');

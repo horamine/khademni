@@ -600,7 +600,9 @@
     "OFFER_NOT_YOURS": "Cette offre ne t'appartient pas.",
     "OFFER_LIMIT_REACHED": "5 offres au maximum : retire une offre pour en proposer une autre.",
     "OFFER_TITLE_INVALID": "Le titre d'une offre commence par « Je » : « Je crée… », « Je dessine… ».",
-    "PERIOD_INVALID": "Période invalide : choisis 7 jours, 30 jours ou 6 mois."
+    "PERIOD_INVALID": "Période invalide : choisis 7 jours, 30 jours ou 6 mois.",
+    "BANNER_NOT_FOUND": "Cette bannière n'existe plus.",
+    "BANNER_LIMIT_REACHED": "5 bannières à la une au plus : cache une bannière pour en montrer une autre."
   },
   "COMMON": {
     "SAVE": "Enregistrer",
@@ -1643,7 +1645,8 @@
       "SELECTION": "Sélection",
       "USERS": "Utilisateurs",
       "MODERATION": "Modération",
-      "BOTTOM": "Navigation rapide"
+      "BOTTOM": "Navigation rapide",
+      "UNE": "À la une"
     },
     "GROUP": {
       "ACTIVITY": "Mon activité",
@@ -1699,7 +1702,9 @@
       "SELECTION": "الانتقاء",
       "PROJETS": "المشاريع",
       "A_TRAITER": "للمعالجة",
-      "ACTIVITE": "النشاط"
+      "ACTIVITE": "النشاط",
+      "OFFRES": "عروض الأعضاء",
+      "TALENTS_RECOMMANDES": "مواهب مقترحة"
     },
     "ESPACE": {
       "BONJOUR": "Bonjour {{name}}",
@@ -1750,7 +1755,73 @@
       "PAIEMENT_TEXTE": "{{amount}} sont mis de côté pour « {{title}} ». Ils seront versés à {{name}} quand tu valideras la livraison.",
       "PAIEMENT_VIDE": "Quand une mission commence, son montant est mis de côté ici et versé à la livraison.",
       "PROFIL": "Profil",
-      "AUCUN_TALENT": "Les talents de Khademni apparaîtront ici."
+      "AUCUN_TALENT": "Les talents de Khademni apparaîtront ici.",
+      "VENT_BON": "Le vent est bon",
+      "ETIQUETTE": {
+        "PROCHE": "Très proche de ton profil",
+        "URGENT": "Urgent",
+        "CLIENT_CONNU": "Client connu",
+        "NOUVELLE": "Nouvelle"
+      },
+      "MISSIONS_POUR_TOI": "Missions pour toi",
+      "TALENTS_RECOMMANDES": "Talents recommandés",
+      "POUR_MISSION": "Pour « {{title}} »",
+      "MIEUX_NOTES": "Les mieux notés",
+      "COMPARER_COURT": "Comparer"
+    },
+    "CARROUSEL": {
+      "ROLE": "carrousel",
+      "PRECEDENT": "Précédent",
+      "SUIVANT": "Suivant",
+      "ALLER": "Carte {{n}} sur {{total}}",
+      "TOUT_VOIR": "Tout voir"
+    },
+    "STORIES": {
+      "LABEL": "Membres actifs aujourd'hui",
+      "TON_RECIT": "Ton récit",
+      "NOTE": "ils ont navigué aujourd’hui"
+    },
+    "UNE": {
+      "KICKER": "À la une",
+      "TITRE": "Ce qui se passe sur Khademni",
+      "TITRE_AR": "الجديد في خدمني",
+      "TON": {
+        "NUIT": "Nuit",
+        "COBALT": "Cobalt",
+        "SABLE": "Sable"
+      },
+      "ADMIN": {
+        "TITRE": "À la une",
+        "INTRO": "Les bannières en haut de l'accueil des membres. Choisis lesquelles se montrent ({{max}} au plus), dans quel ordre et dans quelle couleur.",
+        "NOUVELLE": "Nouvelle bannière",
+        "MODIFIER": "Modifier la bannière",
+        "COULEUR": "Couleur",
+        "FRANCAIS": "En français",
+        "ARABE": "En arabe",
+        "ARABE_AIDE": "Facultatif : un champ laissé vide montre le texte français.",
+        "KICKER": "Surtitre",
+        "TITRE_BANNIERE": "Titre",
+        "TEXTE": "Texte",
+        "BOUTON": "Bouton",
+        "LIEN": "Lien du bouton",
+        "LIEN_AIDE": "Une page de Khademni, qui commence par « / » (par exemple /freelancer/selection).",
+        "POSITION": "Ordre",
+        "POSITION_N": "Ordre {{n}}",
+        "MONTRER": "Montrer sur l'accueil",
+        "MONTRER_COURT": "Montrer",
+        "CACHER": "Cacher",
+        "MONTREE": "Sur l'accueil",
+        "CACHEE": "Cachée",
+        "LISTE": "Bannières · {{actives}} sur {{max}} à l'accueil",
+        "COMPLET": "{{max}} bannières sont déjà sur l'accueil : cache-en une pour en montrer une autre.",
+        "VIDE": "Aucune bannière pour l'instant. L'accueil n'affiche pas « À la une » tant qu'aucune n'est montrée.",
+        "ENREGISTREE": "Bannière enregistrée.",
+        "SUPPRIMER_QUESTION": "Supprimer la bannière « {{title}} » ? Elle disparaît aussi de l'accueil."
+      }
+    },
+    "OFFRE": {
+      "ENREGISTRER": "Enregistrer l'offre",
+      "RETIRER": "Retirer des offres enregistrées"
     }
   }
 }

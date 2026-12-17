@@ -1,0 +1,108 @@
+<div class="kh-espace une-admin">
+  <header class="kh-tete-espace">
+    <div>
+      <h1>{{ 'KH.UNE.ADMIN.TITRE' | translate }}</h1>
+      <p class="sous-titre">{{ 'KH.UNE.ADMIN.INTRO' | translate: { max: max } }}</p>
+    </div>
+    @if (!brouillon()) {
+      <button type="button" class="kh-pilule nouvelle" (click)="nouvelle()">
+        <kh-icone nom="plus" [taille]="18" />{{ 'KH.UNE.ADMIN.NOUVELLE' | translate }}
+      </button>
+    }
+  </header>
+
+  @if (brouillon(); as d) {
+    <kh-bloc [titre]="d.id ? 'KH.UNE.ADMIN.MODIFIER' : 'KH.UNE.ADMIN.NOUVELLE'" icone="lighthouse">
+      <form class="formulaire" (ngSubmit)="enregistrer()">
+        <fieldset class="tons">
+          <legend>{{ 'KH.UNE.ADMIN.COULEUR' | translate }}</legend>
+          @for (t of tons; track t) {
+            <label class="ton" [attr.data-ton]="t">
+              <input type="radio" name="tone" [value]="t" [(ngModel)]="d.tone" />
+              <span class="pastille" aria-hidden="true"></span>{{ 'KH.UNE.TON.' + t | translate }}
+            </label>
+          }
+        </fieldset>
+
+        <div class="langues">
+          <div class="langue">
+            <h3>{{ 'KH.UNE.ADMIN.FRANCAIS' | translate }}</h3>
+            <label class="k-field"><span>{{ 'KH.UNE.ADMIN.KICKER' | translate }}</span>
+              <input name="kickerFr" required maxlength="60" [(ngModel)]="d.kickerFr" /></label>
+            <label class="k-field"><span>{{ 'KH.UNE.ADMIN.TITRE_BANNIERE' | translate }}</span>
+              <input name="titleFr" required maxlength="80" [(ngModel)]="d.titleFr" /></label>
+            <label class="k-field"><span>{{ 'KH.UNE.ADMIN.TEXTE' | translate }}</span>
+              <textarea name="textFr" required maxlength="240" rows="3" [(ngModel)]="d.textFr"></textarea></label>
+            <label class="k-field"><span>{{ 'KH.UNE.ADMIN.BOUTON' | translate }}</span>
+              <input name="ctaFr" required maxlength="30" [(ngModel)]="d.ctaFr" /></label>
+          </div>
+          <div class="langue arabe">
+            <h3>{{ 'KH.UNE.ADMIN.ARABE' | translate }}</h3>
+            <label class="k-field"><span>{{ 'KH.UNE.ADMIN.KICKER' | translate }}</span>
+              <input name="kickerAr" lang="ar" dir="rtl" maxlength="60" [(ngModel)]="d.kickerAr" /></label>
+            <label class="k-field"><span>{{ 'KH.UNE.ADMIN.TITRE_BANNIERE' | translate }}</span>
+              <input name="titleAr" lang="ar" dir="rtl" maxlength="80" [(ngModel)]="d.titleAr" /></label>
+            <label class="k-field"><span>{{ 'KH.UNE.ADMIN.TEXTE' | translate }}</span>
+              <textarea name="textAr" lang="ar" dir="rtl" maxlength="240" rows="3" [(ngModel)]="d.textAr"></textarea></label>
+            <label class="k-field"><span>{{ 'KH.UNE.ADMIN.BOUTON' | translate }}</span>
+              <input name="ctaAr" lang="ar" dir="rtl" maxlength="30" [(ngModel)]="d.ctaAr" /></label>
+            <p class="aide">{{ 'KH.UNE.ADMIN.ARABE_AIDE' | translate }}</p>
+          </div>
+        </div>
+
+        <div class="reglages">
+          <label class="k-field lien"><span>{{ 'KH.UNE.ADMIN.LIEN' | translate }}</span>
+            <input name="link" required maxlength="200" dir="ltr" [(ngModel)]="d.link"
+              [attr.aria-invalid]="!lienValide(d.link)" aria-describedby="aide-lien" />
+            <small id="aide-lien" [class.erreur]="!lienValide(d.link)">{{ 'KH.UNE.ADMIN.LIEN_AIDE' | translate }}</small>
+          </label>
+          <label class="k-field position"><span>{{ 'KH.UNE.ADMIN.POSITION' | translate }}</span>
+            <input name="position" type="number" min="0" max="99" [(ngModel)]="d.position" /></label>
+          <label class="montrer">
+            <input type="checkbox" name="active" [(ngModel)]="d.active" />{{ 'KH.UNE.ADMIN.MONTRER' | translate }}
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="kh-pilule" [disabled]="enCours() || !valide(d)">{{ 'COMMON.SAVE' | translate }}</button>
+          <button type="button" class="annuler" (click)="brouillon.set(null)">{{ 'COMMON.CANCEL' | translate }}</button>
+        </div>
+      </form>
+    </kh-bloc>
+  }
+
+  <kh-bloc titre="KH.UNE.ADMIN.LISTE" [titreParams]="{ actives: actives(), max: max }" icone="sail">
+    @if (complet()) {
+      <p class="complet">{{ 'KH.UNE.ADMIN.COMPLET' | translate: { max: max } }}</p>
+    }
+    <ul class="liste">
+      @for (b of bannieres(); track b.id) {
+        <li class="ligne" [class.cachee]="!b.active">
+          <div class="apercu" [attr.data-ton]="b.tone" aria-hidden="true">
+            <span class="apercu-kicker">{{ b.kickerFr }}</span>
+            <span class="apercu-titre">{{ b.titleFr }}</span>
+          </div>
+          <div class="infos">
+            <div class="titre-ligne" dir="auto">{{ b.titleFr }}</div>
+            @if (b.titleAr) { <div class="titre-ar" lang="ar" dir="rtl">{{ b.titleAr }}</div> }
+            <div class="meta">
+              <span class="etat" [class.on]="b.active">{{ (b.active ? 'KH.UNE.ADMIN.MONTREE' : 'KH.UNE.ADMIN.CACHEE') | translate }}</span>
+              <span>{{ 'KH.UNE.ADMIN.POSITION_N' | translate: { n: b.position } }}</span>
+              <span class="lien-ligne" dir="ltr">{{ b.link }}</span>
+            </div>
+          </div>
+          <div class="boutons">
+            <button type="button" class="basculer" [disabled]="enCours() || (!b.active && complet())" [attr.aria-pressed]="b.active"
+              (click)="basculer(b)">{{ (b.active ? 'KH.UNE.ADMIN.CACHER' : 'KH.UNE.ADMIN.MONTRER_COURT') | translate }}</button>
+            <button type="button" class="lien-bouton" (click)="modifier(b)">{{ 'COMMON.EDIT' | translate }}</button>
+            <button type="button" class="lien-bouton danger" (click)="supprimer(b)">{{ 'COMMON.DELETE' | translate }}</button>
+          </div>
+        </li>
+      } @empty {
+        @if (chargee()) {
+          <li class="vide">{{ 'KH.UNE.ADMIN.VIDE' | translate }}</li>
+        }
+      }
+    </ul>
+  </kh-bloc>
+</div>

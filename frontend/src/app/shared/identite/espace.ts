@@ -84,6 +84,35 @@ export function missionsAffichees(contracts: Contract[], max = 5): Contract[] {
     .slice(0, max);
 }
 
+/** The tag of a card of « Missions pour toi », the first that holds (docs/design/khademni-identite-freelance.html). */
+export type EtiquetteMission = 'PROCHE' | 'URGENT' | 'CLIENT_CONNU' | 'NOUVELLE';
+
+/** From this match score, a mission is « très proche de ton profil ». */
+export const SCORE_PROCHE = 80;
+
+/**
+ * Close to the profile (score of 80 or more), urgent (due within 7 days), a known client (one the
+ * freelancer already had a contract with) or new (published within 3 days); none otherwise.
+ */
+export function etiquetteMission(
+  mission: { matchScore: number; deadline: string | null },
+  projet: { clientId?: number; createdAt?: string } | undefined,
+  clientsConnus: ReadonlySet<number>,
+  now = new Date()
+): EtiquetteMission | null {
+  if (mission.matchScore >= SCORE_PROCHE) return 'PROCHE';
+  const echeance = jourLocal(mission.deadline);
+  if (echeance) {
+    const aujourdhui = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const jours = Math.round((echeance.getTime() - aujourdhui.getTime()) / JOUR);
+    if (jours >= 0 && jours <= 7) return 'URGENT';
+  }
+  if (projet?.clientId && clientsConnus.has(projet.clientId)) return 'CLIENT_CONNU';
+  const publie = projet?.createdAt ? new Date(projet.createdAt) : null;
+  if (publie && !isNaN(publie.getTime()) && now.getTime() - publie.getTime() <= 3 * JOUR) return 'NOUVELLE';
+  return null;
+}
+
 /**
  * A name or a title set inside a translated sentence, isolated (U+2068 … U+2069) so that a French
  * name does not scramble the order of an Arabic sentence, nor the reverse.

@@ -10,12 +10,13 @@ import { candidacyStep } from './candidacy';
 import { isToday, otherName } from './messages-dock';
 import { OfferCardComponent } from './offer-card';
 import { PostCardComponent } from './post-card';
-import { Author, FeedPost, Offer } from '../../core/models/social.model';
+import { Author, Banner, FeedPost, Offer, Story } from '../../core/models/social.model';
 import { Conversation } from '../../core/models/messaging.model';
 import { Dossier } from '../../core/models/selection.model';
 import { Membership } from '../../core/models/profile.model';
 import { Role } from '../../core/models/user.model';
 import { environment } from '../../../environments/environment';
+import { ThemeService } from '../../core/services/theme.service';
 
 const api = environment.apiUrl;
 
@@ -31,7 +32,8 @@ const post: FeedPost = {
 
 const offer: Offer = {
   id: 1, title: 'Je crée ton site vitrine bilingue', priceFrom: 4800, trade: null, freelancer: yasmine,
-  level: 'CONFIRMED', ratingAverage: 4.9, ratingCount: 23, imageUrl: null, createdAt: '2026-12-01T10:00:00', mine: false
+  level: 'CONFIRMED', ratingAverage: 4.9, ratingCount: 23, imageUrl: null, createdAt: '2026-12-01T10:00:00', mine: false,
+  saved: false
 };
 
 /** Name of the first engraved icon inside an element. */
@@ -92,8 +94,48 @@ describe('OfferCardComponent', () => {
     expect(el.textContent!.replace(/\s/g, ' ')).toContain('4 800 DT');
     let contacted: number | undefined;
     fixture.componentInstance.contact.subscribe(o => contacted = o);
-    (el.querySelector('button') as HTMLButtonElement).click();
+    (el.querySelector('button.contact') as HTMLButtonElement).click();
     expect(contacted).toBe(3);
+  });
+
+  it('cuts the thumbnail as a door and keeps the offer with the heart, telling the server', () => {
+    const { fixture, el } = render(true);
+    expect(el.querySelector('.porte .thumb')).not.toBeNull();
+    const coeur = el.querySelector<HTMLButtonElement>('.coeur')!;
+    expect(coeur.getAttribute('aria-pressed')).toBe('false');
+    expect(coeur.getAttribute('aria-label')).toBe('KH.OFFRE.ENREGISTRER');
+    expect(icon(el, '.coeur')).toBe('heart-line');
+    const changes: { id: number; saved: boolean }[] = [];
+    fixture.componentInstance.savedChange.subscribe(c => changes.push(c));
+    coeur.click();
+    expect(changes).toEqual([{ id: 1, saved: true }]);
+    TestBed.inject(HttpTestingController)
+      .expectOne(r => r.method === 'PUT' && r.url === `${api}/api/offers/1/save`).flush({ saved: true });
+
+    fixture.componentRef.setInput('offer', { ...offer, saved: true });
+    fixture.detectChanges();
+    expect(coeur.getAttribute('aria-pressed')).toBe('true');
+    expect(coeur.getAttribute('aria-label')).toBe('KH.OFFRE.RETIRER');
+    expect(icon(el, '.coeur')).toBe('heart');
+  });
+
+  it('gives the heart back when the server refuses', () => {
+    const { fixture, el } = render(true);
+    const changes: { id: number; saved: boolean }[] = [];
+    fixture.componentInstance.savedChange.subscribe(c => changes.push(c));
+    el.querySelector<HTMLButtonElement>('.coeur')!.click();
+    TestBed.inject(HttpTestingController)
+      .expectOne(`${api}/api/offers/1/save`).flush({}, { status: 500, statusText: 'Erreur' });
+    expect(changes).toEqual([{ id: 1, saved: true }, { id: 1, saved: false }]);
+  });
+
+  it('shows no heart on one\'s own offer', () => {
+    TestBed.configureTestingModule({ imports: [OfferCardComponent], providers: providers() });
+    const fixture = TestBed.createComponent(OfferCardComponent);
+    fixture.componentRef.setInput('offer', { ...offer, mine: true });
+    fixture.componentRef.setInput('signedIn', true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.coeur')).toBeNull();
   });
 
   it('draws the level with the engraved seal and « Contacter » with the engraved message', () => {
@@ -249,6 +291,93 @@ describe('AccueilComponent', () => {
     expect(tabs()[2].getAttribute('aria-selected')).toBe('true');
     expect(el.querySelectorAll('#panneau-accueil app-offer-card').length).toBe(1);
     expect(el.querySelector('.composer')).toBeNull();
+  });
+
+  describe('the top of the thread, signed in', () => {
+    const zitouna: Author = {
+      id: 9, name: 'Leila Ben Ali', role: Role.CLIENT, headline: 'Zitouna Oils', city: 'ZAGHOUAN',
+      photoUrl: null, memberSince: null, founder: false
+    };
+    const stories: Story[] = [
+      { author: zitouna, activeAt: '2026-12-17T14:00:00+01:00', following: true },
+      { author: yasmine, activeAt: '2026-12-17T13:00:00+01:00', following: false }
+    ];
+    const bannieres: Banner[] = [
+      { id: 1, tone: 'NUIT', kickerFr: 'Promotion Djerba', kickerAr: 'دفعة جربة', titleFr: 'Les candidatures sont ouvertes.',
+        titleAr: 'باب الترشّح مفتوح.', textFr: 'Dépose tes trois meilleurs projets.', textAr: null,
+        ctaFr: 'Candidater', ctaAr: 'ترشّح', link: '/freelancer/selection', position: 0, active: true },
+      { id: 2, tone: 'SABLE', kickerFr: 'Mission à la une', kickerAr: null, titleFr: 'Médina Bike cherche son appli.',
+        titleAr: null, textFr: 'Suivi des livraisons à Tunis.', textAr: null, ctaFr: 'Voir la mission', ctaAr: null,
+        link: '/freelancer/projects?id=3', position: 1, active: true }
+    ];
+
+    function remplir(el: HTMLElement, s: Story[] = stories, b: Banner[] = bannieres) {
+      const http = TestBed.inject(HttpTestingController);
+      http.expectOne(`${api}/api/feed/stories`).flush(s);
+      http.expectOne(`${api}/api/feed/une`).flush(b);
+      http.match(r => r.url.endsWith('/api/offers'))[0].flush([offer, { ...offer, id: 2, title: 'Je dessine ton logo' }]);
+      TestBed.tick();
+      return el;
+    }
+
+    it('shows who sailed today, after « Ton récit », a link to the profile of each freelancer', () => {
+      const el = remplir(asFreelancer(null));
+      const items = [...el.querySelectorAll('.stories li')];
+      expect(items.length).toBe(3);
+      expect(items[0].textContent!.trim()).toBe('Ton récit');
+      expect(items[1].querySelector('a')).toBeNull();
+      expect(items[1].querySelector('.story')!.getAttribute('aria-label')).toBe('Leila Ben Ali');
+      expect(items[1].querySelector('.prenom')!.textContent!.trim()).toBe('Leila');
+      expect(items[2].querySelector('a')!.getAttribute('href')).toBe('/freelancers/3');
+      expect(el.querySelector('.stories')!.getAttribute('aria-label')).toBe("Membres actifs aujourd'hui");
+      expect(el.querySelector('.note-stories')!.textContent).toContain('ils ont navigué aujourd’hui');
+    });
+
+    it('shows no stories nor « À la une » when nobody sailed and the admin chose nothing', () => {
+      const el = remplir(asFreelancer(null), [], []);
+      expect(el.querySelector('.stories')).toBeNull();
+      expect(el.querySelector('.note-stories')).toBeNull();
+      expect(el.querySelector('.une')).toBeNull();
+      expect(el.querySelector('.offres-rangee')).not.toBeNull();
+    });
+
+    it('puts the banners of the admin in « À la une », with their colour and their link', () => {
+      const el = remplir(asFreelancer(null));
+      const cartes = [...el.querySelectorAll('.une .banniere')];
+      expect(cartes.map(c => c.getAttribute('data-ton'))).toEqual(['NUIT', 'SABLE']);
+      expect(cartes[0].querySelector('h3')!.textContent).toBe('Les candidatures sont ouvertes.');
+      expect(cartes[1].querySelector('.banniere-cta')!.getAttribute('href')).toBe('/freelancer/projects?id=3');
+      expect(el.querySelectorAll('.une .point').length).toBe(2);
+      expect(el.querySelector('.une section')!.getAttribute('aria-roledescription')).toBe('carrousel');
+    });
+
+    it('writes the banners in Arabic, the French text when the admin wrote none', () => {
+      const el = asFreelancer(null);
+      TestBed.inject(ThemeService).lang.set('ar');
+      remplir(el);
+      const premiere = el.querySelector('.une .banniere')!;
+      expect(premiere.querySelector('.banniere-kicker')!.textContent).toBe('دفعة جربة');
+      expect(premiere.querySelector('h3')!.textContent).toBe('باب الترشّح مفتوح.');
+      expect(premiere.querySelector('p')!.textContent).toBe('Dépose tes trois meilleurs projets.');
+    });
+
+    it('lays the offers in a row of doors whose heart is the same in the « Offres » tab', () => {
+      const el = remplir(asFreelancer(null));
+      const rangee = () => [...el.querySelectorAll<HTMLElement>('.offres-rangee app-offer-card')];
+      expect(rangee().length).toBe(2);
+      rangee()[1].querySelector<HTMLButtonElement>('.coeur')!.click();
+      TestBed.inject(HttpTestingController).expectOne(`${api}/api/offers/2/save`).flush({ saved: true });
+      TestBed.tick();
+      expect(rangee()[1].querySelector('.coeur')!.getAttribute('aria-pressed')).toBe('true');
+
+      // « Tout voir » opens the « Offres des membres » tab, where the heart is given too
+      el.querySelector<HTMLButtonElement>('.voir-offres')!.click();
+      TestBed.tick();
+      const onglet = [...el.querySelectorAll<HTMLElement>('#panneau-accueil app-offer-card')];
+      expect(onglet.length).toBe(2);
+      expect(onglet[1].querySelector('.coeur')!.getAttribute('aria-pressed')).toBe('true');
+      expect(onglet[0].querySelector('.coeur')!.getAttribute('aria-pressed')).toBe('false');
+    });
   });
 
   it('greys the card of a candidate and shows the progress of the dossier', () => {

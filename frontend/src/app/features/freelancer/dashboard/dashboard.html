@@ -124,38 +124,44 @@
           </section>
         </div>
 
-        <!-- Projets recommandés -->
-        <kh-bloc titre="MATCH.RECOMMENDED_FOR_YOU" titreAr="KH.BLOC_AR.POUR_TOI" icone="lighthouse">
-          <p class="kh-vide recs-sous">{{ 'MATCH.RECOMMENDATIONS_DESC' | translate }}</p>
+        <!-- ═══════════ Missions pour toi : les recommandations, en carrousel ═══════════ -->
+        <kh-carrousel class="pour-toi" titre="KH.ESPACE.MISSIONS_POUR_TOI" titreAr="KH.BLOC_AR.POUR_TOI"
+          kicker="KH.ESPACE.VENT_BON" sousTitre="MATCH.RECOMMENDATIONS_DESC" icone="lighthouse">
+          <a khCarrouselAction routerLink="/freelancer/projects" class="kh-voir-tout">{{ 'PLATFORM.SEE_ALL' | translate }}</a>
           @if (loadingRecommendations()) {
             <div class="loading-small"><mat-spinner diameter="32"></mat-spinner></div>
-          } @else if (recommendations().length === 0) {
-            <p class="empty-recs">{{ 'MATCH.NO_RECOMMENDATIONS' | translate }}</p>
           } @else {
-            <div class="recommendations-grid">
-              @for (rec of recommendations(); track rec.projectId) {
-                <div class="rec-card">
-                  <div class="rec-header">
-                    <div dir="auto" class="rec-title">{{ rec.title }}</div>
-                    <app-match-score-badge [score]="rec.matchScore" />
-                  </div>
-                  <app-match-reasons class="rec-reasons" [reasons]="rec.reasons" />
-                  <div class="rec-budget">{{ rec.budget | amount }}</div>
-                  @if (rec.requiredSkills?.length) {
-                    <div class="rec-skills">
-                      @for (skill of rec.requiredSkills.slice(0, 3); track skill) {
-                        <span dir="auto" class="skill-chip">{{ skill }}</span>
-                      }
-                    </div>
+            @for (m of missionsPourToi(); track m.rec.projectId) {
+              <article class="mission-carte">
+                <div class="mc-tete">
+                  <span class="mc-initiales" aria-hidden="true">{{ initialesDe(m.entreprise) }}</span>
+                  <span class="mc-qui" dir="auto">{{ m.entreprise ?? ('PLATFORM.A_COMPANY' | translate) }}</span>
+                  @if (m.etiquette) {
+                    <span class="mc-etiquette" [attr.data-etiquette]="m.etiquette">{{ 'KH.ESPACE.ETIQUETTE.' + m.etiquette | translate }}</span>
                   }
-                  <a mat-stroked-button routerLink="/freelancer/projects" class="rec-link">
-                    {{ 'MATCH.VIEW_PROJECT' | translate }}
-                  </a>
                 </div>
-              }
-            </div>
+                <div class="mc-titre-ligne">
+                  <a dir="auto" class="mc-titre" routerLink="/freelancer/projects">{{ m.rec.title }}</a>
+                  <app-match-score-badge [score]="m.rec.matchScore" />
+                </div>
+                <app-match-reasons class="mc-raisons" [reasons]="m.rec.reasons" />
+                @if (m.rec.requiredSkills.length) {
+                  <div class="rec-skills">
+                    @for (skill of m.rec.requiredSkills.slice(0, 3); track skill) {
+                      <span dir="auto" class="skill-chip">{{ skill }}</span>
+                    }
+                  </div>
+                }
+                <div class="mc-pied">
+                  @if (m.metier) { <span class="mc-metier">{{ m.metier | localized:'name' }}</span> }
+                  <b class="mc-budget">{{ m.rec.budget | amount }}</b>
+                </div>
+              </article>
+            } @empty {
+              <p class="empty-recs">{{ 'MATCH.NO_RECOMMENDATIONS' | translate }}</p>
+            }
           }
-        </kh-bloc>
+        </kh-carrousel>
       </div>
 
       <div class="kh-colonne">

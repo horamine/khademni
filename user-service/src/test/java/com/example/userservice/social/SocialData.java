@@ -10,6 +10,8 @@ import com.example.userservice.social.repository.PostCommentRepository;
 import com.example.userservice.social.repository.PostLikeRepository;
 import com.example.userservice.social.repository.PostReportRepository;
 import com.example.userservice.social.repository.PostRepository;
+import com.example.userservice.social.repository.SavedOfferRepository;
+import com.example.userservice.social.une.BannerRepository;
 import com.example.userservice.support.TestUsers;
 import org.springframework.context.ApplicationContext;
 
@@ -31,6 +33,8 @@ final class SocialData {
         context.getBean(PostReportRepository.class).deleteAll();
         context.getBean(PostRepository.class).deleteAll();
         context.getBean(FollowRepository.class).deleteAll();
+        context.getBean(BannerRepository.class).deleteAll();
+        context.getBean(SavedOfferRepository.class).deleteAll();
         context.getBean(OfferRepository.class).deleteAll();
     }
 

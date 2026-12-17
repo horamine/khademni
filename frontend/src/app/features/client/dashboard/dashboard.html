@@ -122,6 +122,51 @@
           </kh-bloc>
         }
 
+        <!-- ═══════════ Talents recommandés : pour la dernière mission ouverte, sinon les mieux notés ═══════════ -->
+        @let tr = talentsRecommandes();
+        <kh-carrousel class="talents" titre="KH.ESPACE.TALENTS_RECOMMANDES" titreAr="KH.BLOC_AR.TALENTS_RECOMMANDES" icone="seal"
+          [kicker]="tr.mission ? 'KH.ESPACE.POUR_MISSION' : 'KH.ESPACE.MIEUX_NOTES'"
+          [kickerParams]="tr.mission ? { title: isole(tr.mission.title) } : undefined">
+          @if (tr.mission) {
+            <a khCarrouselAction [routerLink]="['/client/projects', tr.mission.id]" class="kh-voir-tout">{{ 'KH.ESPACE.COMPARER_COURT' | translate }}</a>
+          } @else {
+            <a khCarrouselAction routerLink="/client/freelancers" class="kh-voir-tout">{{ 'PLATFORM.SEE_ALL' | translate }}</a>
+          }
+          @for (t of tr.cartes; track t.id) {
+            <a class="talent-carte" [routerLink]="['/freelancers', t.id]">
+              <span class="tc-porte" [attr.data-ton]="t.id % 4" aria-hidden="true"></span>
+              <span class="tc-corps">
+                @if (t.photo) {
+                  <img class="tc-initiales" [src]="t.photo" alt="" />
+                } @else {
+                  <span class="tc-initiales" aria-hidden="true">{{ initiales(t.nom) }}</span>
+                }
+                <span class="tc-nom" dir="auto">{{ t.nom }}</span>
+                <span class="tc-sous">
+                  @if (t.metier) { <span dir="auto">{{ t.metier }}</span> }
+                  @if (t.metier && t.ville) { · }
+                  @if (t.ville) { {{ 'CITIES.' + t.ville | translate }} }
+                  @if (!t.metier && t.competences.length) { <span dir="auto">{{ t.competences.join(' · ') }}</span> }
+                </span>
+                <span class="tc-pied">
+                  @if (t.score != null) {
+                    <app-match-score-badge [score]="t.score" />
+                  } @else if (t.note != null) {
+                    <span><span class="tc-etoile" aria-hidden="true">★</span> <b>{{ note(t.note) }}</b></span>
+                  } @else {
+                    <span class="tc-nouveau">{{ 'PLATFORM.NO_REVIEW_YET' | translate }}</span>
+                  }
+                  @if (t.tarif) {
+                    <span class="tc-tarif">{{ 'PLATFORM.FROM' | translate }} <b>{{ t.tarif | amount }}</b></span>
+                  }
+                </span>
+              </span>
+            </a>
+          } @empty {
+            <p class="kh-vide tc-vide">{{ 'KH.ESPACE.AUCUN_TALENT' | translate }}</p>
+          }
+        </kh-carrousel>
+
         <!-- L'activité : les missions dans le temps et les pourcentages clés -->
         <div class="kh-activite">
           <app-activity-chart [items]="chartItems()" titleKey="DASHBOARD.CHART_PROJECTS_TIME"
@@ -152,27 +197,6 @@
             <a routerLink="/client/contracts" class="kh-voir-tout">{{ 'DASHBOARD.ACTIONS.CONTRACTS' | translate }}</a>
           } @else {
             <p class="kh-vide">{{ 'KH.ESPACE.PAIEMENT_VIDE' | translate }}</p>
-          }
-        </kh-bloc>
-
-        <!-- ═══════════ Talents à découvrir ═══════════ -->
-        <kh-bloc titre="KH.BLOC.TALENTS" titreAr="KH.BLOC_AR.TALENTS" icone="seal">
-          <a khBlocAction routerLink="/client/freelancers" class="kh-voir-tout">{{ 'DASHBOARD.VIEW_ALL' | translate }}</a>
-          @for (t of talents(); track t.id) {
-            <a class="kh-ligne talent" [routerLink]="['/freelancers', t.id]">
-              <span class="kh-initiales" aria-hidden="true">{{ initiales(t.name) }}</span>
-              <span class="kh-ligne-texte">
-                <span class="titre" dir="auto">{{ t.name }}</span>
-                <span class="sous">
-                  @if (t.jobTitle) { <span dir="auto">{{ t.jobTitle }}</span> }
-                  @if (t.jobTitle && t.city) { · }
-                  @if (t.city) { {{ 'CITIES.' + t.city | translate }} }
-                </span>
-              </span>
-              <span class="kh-etiquette neutre">{{ 'KH.ESPACE.PROFIL' | translate }}</span>
-            </a>
-          } @empty {
-            <p class="kh-vide">{{ 'KH.ESPACE.AUCUN_TALENT' | translate }}</p>
           }
         </kh-bloc>
       </div>

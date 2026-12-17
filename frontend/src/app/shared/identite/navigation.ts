@@ -108,6 +108,7 @@ export function navigationDuRole(role: Role | null | undefined, options: { exami
             },
             { cle: 'KH.NAV.SELECTION', icone: 'seal', route: '/admin/selection', enfants: [EXAMENS] },
             { cle: 'KH.NAV.USERS', icone: 'people', route: '/admin/users' },
+            { cle: 'KH.NAV.UNE', icone: 'sail', route: '/admin/une' },
             {
               cle: 'KH.NAV.MODERATION', icone: 'shield', route: '/admin/projects',
               enfants: [

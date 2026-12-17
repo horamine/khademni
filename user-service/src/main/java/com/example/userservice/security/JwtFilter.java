@@ -21,6 +21,7 @@ import java.util.List;
 public class JwtFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
+    private final ActivityTracker activity;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
@@ -50,6 +51,7 @@ public class JwtFilter extends OncePerRequestFilter {
                                 List.of(new SimpleGrantedAuthority("ROLE_" + role))
                         );
                 SecurityContextHolder.getContext().setAuthentication(authentication);
+                activity.seen(email);
             }
 
         } catch (Exception e) {

@@ -16,6 +16,16 @@ import { RatingService } from '../../../core/services/rating.service';
 import { SelectionService } from '../../../core/services/selection.service';
 import { Application, ApplicationStatus, Contract, ContractStatus } from '../../../core/models/application.model';
 import { Conversation } from '../../../core/models/messaging.model';
+import { RecommendedProject } from '../../../core/models/match.model';
+import { ProjectService } from '../../../core/services/project.service';
+import { UserService } from '../../../core/services/user.service';
+
+const recommandations: RecommendedProject[] = [
+  { projectId: 21, title: 'Appli de suivi des livraisons', budget: 3500, requiredSkills: ['Angular', 'Leaflet'],
+    tradeCode: 'FRONTEND_DEV', deadline: null, matchScore: 86, reasons: [] },
+  { projectId: 22, title: 'Page produit pour l’huile primée', budget: 700, requiredSkills: [],
+    tradeCode: null, deadline: '2027-02-01', matchScore: 55, reasons: [] }
+];
 
 function contrat(id: number, status: ContractStatus, startDate: string, endDate: string, payment: number,
   projectTitle: string, updatedAt?: string): Contract {
@@ -39,7 +49,7 @@ const conversation: Conversation = {
   lastMessageAt: '2026-12-16T09:00:00', lastMessagePreview: 'Les photos sont prêtes.', unreadCount: 1
 };
 
-async function setup() {
+async function setup(recs: RecommendedProject[] = []) {
   localStorage.setItem('auth', JSON.stringify({ token: 't', userId: 7, email: 'salma@example.test', role: 'FREELANCER', name: 'Salma Ben Ali' }));
   TestBed.configureTestingModule({
     imports: [FreelancerDashboardComponent],
@@ -47,10 +57,18 @@ async function setup() {
       provideHttpClient(), provideHttpClientTesting(), provideRouter([]), provideTranslateService(),
       { provide: ApplicationService, useValue: { getByFreelancer: () => of(candidatures) } },
       { provide: ContractService, useValue: { getByFreelancer: () => of(contrats) } },
-      { provide: MatchService, useValue: { getRecommendedProjects: () => of([]) } },
+      { provide: MatchService, useValue: { getRecommendedProjects: () => of(recs) } },
+      { provide: ProjectService, useValue: { getOpen: () => of([
+        { id: 21, title: 'Appli', description: '', requiredSkills: [], budget: 3500, clientId: 30, createdAt: '2026-11-01T10:00:00' },
+        { id: 22, title: 'Page', description: '', requiredSkills: [], budget: 700, clientId: 9, createdAt: '2026-11-01T10:00:00' }
+      ]) } },
+      { provide: UserService, useValue: { companies: () => of({ 30: 'Médina Bike', 9: 'Zitouna Oils' }) } },
       { provide: ProfileService, useValue: { completion: () => of({ percent: 80, missing: ['CV', 'LINKS'], threshold: 80, publicProfile: true }) } },
       { provide: RatingService, useValue: { getAverage: () => of({ freelancerId: 7, averageScore: 4.9, totalRatings: 12 }) } },
-      { provide: SelectionService, useValue: { myDossiers: () => of([]), loadMyMembership: () => of(null), myMembership: signal(null) } },
+      { provide: SelectionService, useValue: {
+        myDossiers: () => of([]), loadMyMembership: () => of(null), myMembership: signal(null),
+        trades: () => of([{ id: 1, code: 'FRONTEND_DEV', nameFr: 'Développement front-end', nameAr: 'تطوير الواجهات', active: true }])
+      } },
       { provide: MessagingService, useValue: { unreadTotal: signal(1), list: () => of([conversation]) } }
     ]
   });
@@ -110,6 +128,31 @@ describe('FreelancerDashboardComponent: « Ta route »', () => {
     expect(texte(message)).toContain('ZO');
     expect(texte(message)).toContain('Zitouna Oils');
     expect(texte(message)).toContain('Nouveau');
+  });
+
+  it('lays « Missions pour toi » in a carousel: company, tag, score, métier and budget', async () => {
+    const el = await setup(recommandations);
+    const carrousel = el.querySelector('kh-carrousel.pour-toi')!;
+    expect(texte(carrousel.querySelector('h2'))).toContain('Missions pour toi');
+    expect(texte(carrousel.querySelector('.kicker'))).toBe('Le vent est bon');
+    const cartes = [...carrousel.querySelectorAll('.mission-carte')];
+    expect(cartes.length).toBe(2);
+    expect(texte(cartes[0].querySelector('.mc-qui'))).toBe('Médina Bike');
+    expect(texte(cartes[0].querySelector('.mc-initiales'))).toBe('MB');
+    expect(texte(cartes[0].querySelector('.mc-etiquette'))).toBe('Très proche de ton profil');
+    expect(texte(cartes[0].querySelector('.mc-metier'))).toBe('Développement front-end');
+    expect(texte(cartes[0].querySelector('.mc-budget'))).toBe('3 500 DT');
+    expect(cartes[0].querySelector('app-match-score-badge')).not.toBeNull();
+    expect(cartes[0].querySelectorAll('.skill-chip').length).toBe(2);
+    // Zitouna Oils already worked with Salma: a known client
+    expect(texte(cartes[1].querySelector('.mc-etiquette'))).toBe('Client connu');
+    expect(cartes[1].querySelector('.mc-metier')).toBeNull();
+    expect(cartes[1].querySelector('a.mc-titre')!.getAttribute('href')).toBe('/freelancer/projects');
+  });
+
+  it('says so when there is no mission to recommend', async () => {
+    const el = await setup();
+    expect(texte(el.querySelector('kh-carrousel.pour-toi .empty-recs'))).toContain(fr.MATCH.NO_RECOMMENDATIONS.slice(0, 12));
   });
 
   it('keeps what the dashboard had: quick actions, the activity chart and the rings', async () => {
