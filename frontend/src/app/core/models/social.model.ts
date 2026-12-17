@@ -55,6 +55,8 @@ export interface Offer {
   imageUrl?: string | null;
   createdAt: string;
   mine: boolean;
+  /** Kept by the reader (the heart); never counted. */
+  saved: boolean;
 }
 
 export interface OfferRequest {
@@ -62,6 +64,39 @@ export interface OfferRequest {
   tradeId: number;
   priceFrom: number;
 }
+
+/** A round of the stories: someone who used Khademni in the last 24 hours. */
+export interface Story {
+  author: Author;
+  activeAt: string;
+  /** Followed by the reader (shown first). */
+  following: boolean;
+}
+
+/** Colour of a banner of « À la une »: night, cobalt or sand. */
+export type BannerTone = 'NUIT' | 'COBALT' | 'SABLE';
+
+/** A banner of « À la une », chosen by the admin; an Arabic text is null when left empty. */
+export interface Banner {
+  id: number;
+  tone: BannerTone;
+  kickerFr: string;
+  kickerAr: string | null;
+  titleFr: string;
+  titleAr: string | null;
+  textFr: string;
+  textAr: string | null;
+  ctaFr: string;
+  ctaAr: string | null;
+  /** A path of Khademni (« /missions/12 »). */
+  link: string;
+  position: number;
+  active: boolean;
+}
+
+export type BannerRequest = Omit<Banner, 'id'>;
+
+export const BANNERS_MAX_ACTIVE = 5;
 
 export const POST_MAX_LENGTH = 2000;
 export const COMMENT_MAX_LENGTH = 1000;

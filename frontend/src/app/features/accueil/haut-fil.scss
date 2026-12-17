@@ -1,0 +1,206 @@
+// ═══════════ Le haut du fil, connecté (docs/design/khademni-identite-accueil.html) ═══════════
+// Qui a navigué aujourd'hui, « À la une », puis les offres des membres en portes de Sidi Bou Saïd.
+
+.haut-fil {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  margin-bottom: 36px;
+}
+
+// ─── Stories : un rond par membre actif depuis 24 h ───
+.stories {
+  position: relative;
+  padding: 18px 22px;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+  li { flex: none; }
+}
+
+.story {
+  width: 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:focus-visible { outline: none; .rond { box-shadow: 0 0 0 3px var(--k-cobalt); } }
+}
+
+span.story { cursor: default; }
+
+// L'anneau safran et cobalt, puis un liseré blanc autour de la photo ou des initiales
+.rond {
+  width: 66px;
+  height: 66px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(from 210deg, #E8A320, #2340A8, #E8A320);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  app-freelancer-avatar {
+    border-radius: 50%;
+    border: 3px solid #FFFFFF;
+    display: block;
+    line-height: 0;
+  }
+  // Les initiales en Unbounded sur un fond pastel, comme la maquette
+  ::ng-deep .initials {
+    background: var(--story-fond, #C9D3EA) !important;
+    color: var(--k-encre) !important;
+    font-family: 'Unbounded', var(--font-display);
+    font-weight: 700;
+  }
+
+  &.vide {
+    background: none;
+    border: 1.5px dashed rgba(14, 21, 48, 0.35);
+    color: var(--k-encre);
+  }
+}
+
+.prenom {
+  max-width: 100%;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// La note manuscrite sous les stories
+.note-stories {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 4px;
+  margin: -26px 30px -30px 0;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--k-brun);
+  transform: rotate(-2deg);
+  pointer-events: none;
+
+  svg { transform: scaleY(-1); }
+}
+
+:host-context([dir='rtl']) .note-stories { margin: -26px 0 -30px 30px; font-weight: 500; font-size: 18px; }
+
+// ─── « À la une » : une grande carte par bannière ───
+.banniere {
+  width: calc(100% - 120px);
+  min-width: 620px;
+  height: 248px;
+  box-sizing: border-box;
+  border-radius: 28px;
+  padding-inline-start: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 2px 4px rgba(14, 21, 48, 0.06), 0 18px 36px -12px rgba(14, 21, 48, 0.28), 0 48px 90px -40px rgba(35, 64, 168, 0.45);
+
+  &[data-ton='NUIT'] { background: #0E1530; color: #FAF6EF; --cta-fond: #E8A320; --cta-texte: #0E1530; --kh-icone-papier: #1E2A55; }
+  &[data-ton='COBALT'] { background: #2340A8; color: #FFFFFF; --cta-fond: #FFFFFF; --cta-texte: #2340A8; --kh-icone-papier: #3554C4; }
+  &[data-ton='SABLE'] { background: #E9DFCB; color: #0E1530; --cta-fond: #0E1530; --cta-texte: #FFFFFF; --kh-icone-papier: #F6F1E7; }
+}
+
+.banniere-texte {
+  max-width: 360px;
+  position: relative;
+  z-index: 1;
+
+  h3 {
+    margin: 6px 0 0;
+    font-family: 'Unbounded', var(--font-display);
+    font-weight: 600;
+    font-size: 28px;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+    color: inherit;
+  }
+  p { margin: 10px 0 18px; font-size: 14px; line-height: 1.55; opacity: 0.85; }
+}
+
+.banniere-kicker { font-size: 13px; opacity: 0.75; }
+
+.banniere-cta {
+  display: inline-flex;
+  text-decoration: none;
+  background: var(--cta-fond);
+  color: var(--cta-texte);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+}
+
+.banniere-gravure {
+  flex: none;
+  margin-inline-end: 56px;
+  opacity: 0.95;
+  transform: rotate(-4deg);
+}
+
+// ─── Les offres des membres : des cartes blanches, en portes ───
+.offres-rangee {
+  app-offer-card { width: 268px; --surface: rgba(255, 255, 255, 0.94); }
+}
+
+:host-context([data-theme='dark']) .offres-rangee app-offer-card { --surface: rgba(22, 30, 62, 0.92); }
+:host-context([data-theme='dark']) .rond app-freelancer-avatar { border-color: #161E3E; }
+
+.voir-offres {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--k-cobalt);
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover { text-decoration: underline; }
+}
+
+// ─── Téléphone ───
+@media (max-width: 760px) {
+  .banniere {
+    width: min(78vw, 460px);
+    min-width: 0;
+    height: auto;
+    min-height: 228px;
+    padding: 24px 22px;
+  }
+  .banniere-texte h3 { font-size: 22px; }
+  .banniere-gravure { display: none; }
+  .note-stories { font-size: 18px; margin-inline-end: 8px; }
+}
+
+@media (max-width: 420px) {
+  .stories { padding: 14px 14px; }
+  .offres-rangee app-offer-card { width: 240px; }
+}

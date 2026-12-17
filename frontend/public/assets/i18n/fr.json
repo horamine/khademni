@@ -1701,7 +1701,8 @@
       "SELECTION": "الانتقاء",
       "PROJETS": "المشاريع",
       "A_TRAITER": "للمعالجة",
-      "ACTIVITE": "النشاط"
+      "ACTIVITE": "النشاط",
+      "OFFRES": "عروض الأعضاء"
     },
     "ESPACE": {
       "BONJOUR": "Bonjour {{name}}",
@@ -1760,6 +1761,20 @@
       "SUIVANT": "Suivant",
       "ALLER": "Carte {{n}} sur {{total}}",
       "TOUT_VOIR": "Tout voir"
+    },
+    "STORIES": {
+      "LABEL": "Membres actifs aujourd'hui",
+      "TON_RECIT": "Ton récit",
+      "NOTE": "ils ont navigué aujourd’hui"
+    },
+    "UNE": {
+      "KICKER": "À la une",
+      "TITRE": "Ce qui se passe sur Khademni",
+      "TITRE_AR": "الجديد في خدمني"
+    },
+    "OFFRE": {
+      "ENREGISTRER": "Enregistrer l'offre",
+      "RETIRER": "Retirer des offres enregistrées"
     }
   }
 }

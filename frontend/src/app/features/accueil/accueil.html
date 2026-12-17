@@ -98,6 +98,74 @@
     </section>
   </div>
 
+  @if (signedIn()) {
+  <!-- ═══════════ Le haut du fil : qui a navigué aujourd'hui, « À la une », les offres en portes ═══════════ -->
+  <div class="wrap haut-fil">
+    @if (stories().length > 0) {
+      <section class="stories kh-verre" [attr.aria-label]="'KH.STORIES.LABEL' | translate">
+        <ul>
+          <li>
+            <button type="button" class="story" (click)="ecrireRecit()">
+              <span class="rond vide" aria-hidden="true"><kh-icone nom="plus" [taille]="22" /></span>
+              <span class="prenom">{{ 'KH.STORIES.TON_RECIT' | translate }}</span>
+            </button>
+          </li>
+          @for (s of stories(); track s.author.id) {
+            <li>
+              <ng-template #rond>
+                <span class="rond" aria-hidden="true">
+                  <app-freelancer-avatar [name]="s.author.name" [photoUrl]="s.author.photoUrl ?? null" [size]="54"
+                    [style.--story-fond]="pastel(s.author.id)" style="--avatar-radius: 50%" />
+                </span>
+                <span class="prenom" dir="auto">{{ s.author.name.trim().split(' ')[0] }}</span>
+              </ng-template>
+              @if (s.author.role === Role.FREELANCER) {
+                <a class="story" [class.suivi]="s.following" [routerLink]="['/freelancers', s.author.id]"
+                  [attr.aria-label]="s.author.name">
+                  <ng-container [ngTemplateOutlet]="rond" />
+                </a>
+              } @else {
+                <span class="story" [class.suivi]="s.following" role="img" [attr.aria-label]="s.author.name">
+                  <ng-container [ngTemplateOutlet]="rond" />
+                </span>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+      <div class="note-stories" aria-hidden="true">
+        <span>{{ 'KH.STORIES.NOTE' | translate }}</span>
+        <svg width="42" height="38" viewBox="0 0 42 38" class="k-flip-rtl"><path d="M4 6 C18 4 30 12 34 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M27 25 L34 31 L38 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    }
+
+    @if (bannieres().length > 0) {
+      <kh-carrousel class="une" titre="KH.UNE.TITRE" titreAr="KH.UNE.TITRE_AR" kicker="KH.UNE.KICKER" icone="lighthouse" [points]="true">
+        @for (b of bannieres(); track b.id) {
+          <article class="banniere" [attr.data-ton]="b.tone">
+            <div class="banniere-texte">
+              <div class="banniere-kicker" dir="auto">{{ texte(b, 'kicker') }}</div>
+              <h3 dir="auto">{{ texte(b, 'title') }}</h3>
+              <p dir="auto">{{ texte(b, 'text') }}</p>
+              <a class="banniere-cta" [href]="b.link" (click)="ouvrir($event, b.link)">{{ texte(b, 'cta') }}</a>
+            </div>
+            <span class="banniere-gravure" aria-hidden="true"><kh-icone [nom]="gravureUne(b.tone)" [taille]="150" /></span>
+          </article>
+        }
+      </kh-carrousel>
+    }
+
+    @if (offers().length > 0) {
+      <kh-carrousel class="offres-rangee" titre="PLATFORM.OFFERS_TITLE" titreAr="KH.BLOC_AR.OFFRES" kicker="RECIT.OFFERS_KICKER" icone="lighthouse">
+        <button khCarrouselAction type="button" class="voir-offres" (click)="voirOffres()">{{ 'PLATFORM.SEE_ALL' | translate }}</button>
+        @for (o of offers(); track o.id) {
+          <app-offer-card [offer]="o" [signedIn]="true" (contact)="contact($event)" (savedChange)="onSaved($event)" />
+        }
+      </kh-carrousel>
+    }
+  </div>
+  }
+
   <!-- Les offres des membres : sur la mer pour un visiteur, dans l'onglet « Offres des membres » une fois connecté -->
   <ng-template #offresTpl>
     @if (query()) {
@@ -108,7 +176,7 @@
     }
     <div class="offers">
       @for (o of offers(); track o.id) {
-        <app-offer-card [offer]="o" [signedIn]="signedIn()" (contact)="contact($event)" />
+        <app-offer-card [offer]="o" [signedIn]="signedIn()" (contact)="contact($event)" (savedChange)="onSaved($event)" />
       } @empty {
         @if (offersLoaded()) {
           <p class="empty-card">{{ ((query() || activeTrade()) ? 'PLATFORM.NO_OFFER_FOUND' : 'PLATFORM.NO_OFFER') | translate }}</p>

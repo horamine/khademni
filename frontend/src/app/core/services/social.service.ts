@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { Author, FeedComment, FeedPage, FeedPost, Offer, OfferRequest } from '../models/social.model';
+import { Author, Banner, FeedComment, FeedPage, FeedPost, Offer, OfferRequest, Story } from '../models/social.model';
 
 /** Feed, follows and offers of the members (user-service). Reading needs no account. */
 @Injectable({ providedIn: 'root' })
@@ -75,5 +75,25 @@ export class SocialService {
 
   deleteOffer(id: number): Observable<void> {
     return this.http.delete<void>(`${this.api}/api/offers/${id}`);
+  }
+
+  /** The heart of an offer card: kept (true) or let go (false). */
+  saveOffer(id: number, saved: boolean): Observable<{ saved: boolean }> {
+    const url = `${this.api}/api/offers/${id}/save`;
+    return saved ? this.http.put<{ saved: boolean }>(url, {}) : this.http.delete<{ saved: boolean }>(url);
+  }
+
+  savedOffers(): Observable<Offer[]> {
+    return this.http.get<Offer[]>(`${this.api}/api/offers/saved`);
+  }
+
+  /** Who used Khademni in the last 24 hours, the people followed first. */
+  stories(): Observable<Story[]> {
+    return this.http.get<Story[]>(`${this.api}/api/feed/stories`);
+  }
+
+  /** The banners of « À la une », in the admin's order. */
+  une(): Observable<Banner[]> {
+    return this.http.get<Banner[]>(`${this.api}/api/feed/une`);
   }
 }

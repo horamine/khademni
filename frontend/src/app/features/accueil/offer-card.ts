@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { Offer } from '../../core/models/social.model';
 import { ProfileService } from '../../core/services/profile.service';
+import { SocialService } from '../../core/services/social.service';
 import { ThemeService } from '../../core/services/theme.service';
 import { FreelancerAvatarComponent } from '../../shared/components/freelancer-avatar/freelancer-avatar';
 import { AmountPipe } from '../../shared/pipes/amount.pipe';
@@ -13,8 +14,9 @@ import { IconeComponent } from '../../shared/gravure/icone';
 const TONES = ['#2340A8', '#8A4B2A', '#0E1530', '#4C6B3C', '#9A5B12', '#1E2A55'];
 
 /**
- * A card of « Offres des membres »: thumbnail, member and level, « Je … », rating with its
- * number of reviews, « À partir de X DT » and « Contacter » (« Rejoindre Khademni » for a visitor).
+ * A card of « Offres des membres »: the thumbnail cut as a door of Sidi Bou Saïd, the heart that keeps
+ * the offer (signed in, not one's own), member and level, « Je … », rating with its number of reviews,
+ * « À partir de X DT » and « Contacter » (« Rejoindre Khademni » for a visitor).
  */
 @Component({
   selector: 'app-offer-card',
@@ -24,6 +26,7 @@ const TONES = ['#2340A8', '#8A4B2A', '#0E1530', '#4C6B3C', '#9A5B12', '#1E2A55']
   template: `
     @let o = offer();
     <article class="offer">
+      <div class="porte">
       <a class="thumb" [routerLink]="['/freelancers', o.freelancer.id]" tabindex="-1" aria-hidden="true">
         @if (image() && !imageFailed()) {
           <img [src]="image()" alt="" loading="lazy" (error)="imageFailed.set(true)" />
@@ -37,6 +40,14 @@ const TONES = ['#2340A8', '#8A4B2A', '#0E1530', '#4C6B3C', '#9A5B12', '#1E2A55']
           </svg>
         }
       </a>
+      @if (signedIn() && !o.mine) {
+        <button type="button" class="coeur" [class.garde]="o.saved" [disabled]="enCours()"
+          [attr.aria-pressed]="o.saved" [attr.aria-label]="(o.saved ? 'KH.OFFRE.RETIRER' : 'KH.OFFRE.ENREGISTRER') | translate"
+          (click)="basculer()">
+          <kh-icone [nom]="o.saved ? 'heart' : 'heart-line'" [taille]="18" />
+        </button>
+      }
+      </div>
       <div class="body">
         <div class="who">
           <app-freelancer-avatar [name]="o.freelancer.name" [photoUrl]="o.freelancer.photoUrl ?? null" [size]="26"
@@ -74,10 +85,23 @@ const TONES = ['#2340A8', '#8A4B2A', '#0E1530', '#4C6B3C', '#9A5B12', '#1E2A55']
     :host { display: flex; min-width: 0; }
     .offer {
       flex: 1; min-width: 0; display: flex; flex-direction: column;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden;
+      box-shadow: 0 1px 1px rgba(14, 21, 48, 0.04), 0 4px 10px -4px rgba(14, 21, 48, 0.08), 0 28px 56px -28px rgba(14, 21, 48, 0.38);
     }
-    .thumb { display: block; aspect-ratio: 5 / 3; background: var(--surface-2); }
-    .thumb img, .thumb svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .porte { position: relative; }
+    /* The door of Sidi Bou Saïd: a round arch on top, the threshold square */
+    .thumb { display: block; aspect-ratio: 5 / 3; clip-path: inset(10px 10px 0 10px round 120px 120px 14px 14px); }
+    .thumb img, .thumb svg { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--surface-2); }
+    .coeur {
+      position: absolute; top: 12px; inset-inline-end: 12px; width: 34px; height: 34px; padding: 0;
+      border-radius: 50%; border: 0; cursor: pointer; color: var(--k-encre);
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 16px -8px rgba(14, 21, 48, 0.5);
+    }
+    .coeur.garde { color: #B3261E; }
+    .coeur:disabled { cursor: progress; }
+    .coeur:focus-visible { outline: 2px solid var(--k-cobalt); outline-offset: 2px; }
     .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .who { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .name { font-size: 13px; font-weight: 600; color: var(--text); text-decoration: none;
@@ -104,10 +128,15 @@ const TONES = ['#2340A8', '#8A4B2A', '#0E1530', '#4C6B3C', '#9A5B12', '#1E2A55']
 export class OfferCardComponent {
   private readonly profiles = inject(ProfileService);
   private readonly theme = inject(ThemeService);
+  private readonly social = inject(SocialService);
 
   readonly offer = input.required<Offer>();
   readonly signedIn = input(false);
   readonly contact = output<number>();
+  /** The heart was given or taken back: the page updates its offers (at once, and back on an error). */
+  readonly savedChange = output<{ id: number; saved: boolean }>();
+
+  readonly enCours = signal(false);
 
   readonly imageFailed = signal(false);
   readonly image = computed(() => this.profiles.fileUrl(this.offer().imageUrl));
@@ -116,4 +145,17 @@ export class OfferCardComponent {
   /** 4,9 in French, ٤٫٩ or 4.9 in Arabic: one decimal, in the interface language. */
   readonly rating = computed(() => new Intl.NumberFormat(this.theme.locale(),
     { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(this.offer().ratingAverage ?? 0));
+
+  basculer(): void {
+    const { id, saved } = this.offer();
+    this.enCours.set(true);
+    this.savedChange.emit({ id, saved: !saved });
+    this.social.saveOffer(id, !saved).subscribe({
+      next: () => this.enCours.set(false),
+      error: () => {
+        this.enCours.set(false);
+        this.savedChange.emit({ id, saved });
+      }
+    });
+  }
 }
