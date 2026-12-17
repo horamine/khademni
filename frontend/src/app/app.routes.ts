@@ -226,6 +226,11 @@ export const routes: Routes = [
               import('./features/admin/selection/admin-selection').then((m) => m.AdminSelectionComponent)
           },
           {
+            path: 'une',
+            loadComponent: () =>
+              import('./features/admin/une/admin-une').then((m) => m.AdminUneComponent)
+          },
+          {
             path: 'selection/dossiers/:id',
             loadComponent: () =>
               import('./features/admin/selection/admin-dossier').then((m) => m.AdminDossierComponent)

@@ -1645,7 +1645,8 @@
       "SELECTION": "Sélection",
       "USERS": "Utilisateurs",
       "MODERATION": "Modération",
-      "BOTTOM": "Navigation rapide"
+      "BOTTOM": "Navigation rapide",
+      "UNE": "À la une"
     },
     "GROUP": {
       "ACTIVITY": "Mon activité",
@@ -1770,7 +1771,40 @@
     "UNE": {
       "KICKER": "À la une",
       "TITRE": "Ce qui se passe sur Khademni",
-      "TITRE_AR": "الجديد في خدمني"
+      "TITRE_AR": "الجديد في خدمني",
+      "TON": {
+        "NUIT": "Nuit",
+        "COBALT": "Cobalt",
+        "SABLE": "Sable"
+      },
+      "ADMIN": {
+        "TITRE": "À la une",
+        "INTRO": "Les bannières en haut de l'accueil des membres. Choisis lesquelles se montrent ({{max}} au plus), dans quel ordre et dans quelle couleur.",
+        "NOUVELLE": "Nouvelle bannière",
+        "MODIFIER": "Modifier la bannière",
+        "COULEUR": "Couleur",
+        "FRANCAIS": "En français",
+        "ARABE": "En arabe",
+        "ARABE_AIDE": "Facultatif : un champ laissé vide montre le texte français.",
+        "KICKER": "Surtitre",
+        "TITRE_BANNIERE": "Titre",
+        "TEXTE": "Texte",
+        "BOUTON": "Bouton",
+        "LIEN": "Lien du bouton",
+        "LIEN_AIDE": "Une page de Khademni, qui commence par « / » (par exemple /freelancer/selection).",
+        "POSITION": "Ordre",
+        "POSITION_N": "Ordre {{n}}",
+        "MONTRER": "Montrer sur l'accueil",
+        "MONTRER_COURT": "Montrer",
+        "CACHER": "Cacher",
+        "MONTREE": "Sur l'accueil",
+        "CACHEE": "Cachée",
+        "LISTE": "Bannières · {{actives}} sur {{max}} à l'accueil",
+        "COMPLET": "{{max}} bannières sont déjà sur l'accueil : cache-en une pour en montrer une autre.",
+        "VIDE": "Aucune bannière pour l'instant. L'accueil n'affiche pas « À la une » tant qu'aucune n'est montrée.",
+        "ENREGISTREE": "Bannière enregistrée.",
+        "SUPPRIMER_QUESTION": "Supprimer la bannière « {{title}} » ? Elle disparaît aussi de l'accueil."
+      }
     },
     "OFFRE": {
       "ENREGISTRER": "Enregistrer l'offre",
