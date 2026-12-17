@@ -1,6 +1,6 @@
 import { Contract, ContractStatus } from '../../core/models/application.model';
 import {
-  avancement, echeances, initiales, livraisonsSemaine, missionsAffichees, montantProtege, prenom, revenusDuMois
+  avancement, echeances, initiales, isole, livraisonsSemaine, missionsAffichees, montantProtege, prenom, revenusDuMois
 } from './espace';
 
 const now = new Date(2026, 11, 16, 15, 30); // 16 décembre 2026, l'après-midi
@@ -51,5 +51,10 @@ describe('Les calculs des espaces', () => {
     expect(prenom('Salma Ben Ali')).toBe('Salma');
     expect(initiales('Zitouna Oils')).toBe('ZO');
     expect(initiales(null)).toBe('K');
+  });
+
+  it('isolates a name set inside a sentence of the other direction', () => {
+    expect(isole('Salma Ben Ali')).toBe('\u2068Salma Ben Ali\u2069');
+    expect(isole(null)).toBe('');
   });
 });

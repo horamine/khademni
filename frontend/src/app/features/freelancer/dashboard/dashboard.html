@@ -1,10 +1,10 @@
-<div class="dashboard-container espace">
-  <div class="page-header tete-espace">
+<div class="dashboard-container kh-espace">
+  <div class="kh-tete-espace">
     <div>
       <h1 class="page-title">{{ 'KH.ESPACE.BONJOUR' | translate: { name: prenom() } }}</h1>
-      <p class="sous-titre">{{ sousTitre() | translate: { count: enCours().length } }}</p>
+      <p>{{ sousTitre() | translate: { count: enCours().length } }}</p>
     </div>
-    <a class="bouton-pilule" routerLink="/freelancer/projects"><kh-icone nom="search" [taille]="18" />{{ 'KH.ESPACE.TROUVER_MISSION' | translate }}</a>
+    <a class="kh-pilule" routerLink="/freelancer/projects"><kh-icone nom="search" [taille]="18" />{{ 'KH.ESPACE.TROUVER_MISSION' | translate }}</a>
   </div>
 
   <app-quick-actions [actions]="actions()" />
@@ -50,7 +50,7 @@
       <div class="kh-principal">
         <!-- ═══════════ Mes missions : la route vers l'île ═══════════ -->
         <kh-bloc titre="KH.BLOC.MES_MISSIONS" titreAr="KH.BLOC_AR.MES_MISSIONS" icone="island">
-          <a khBlocAction routerLink="/freelancer/contracts" class="voir-tout">{{ 'DASHBOARD.VIEW_ALL' | translate }}</a>
+          <a khBlocAction routerLink="/freelancer/contracts" class="kh-voir-tout">{{ 'DASHBOARD.VIEW_ALL' | translate }}</a>
           @if (missions().length) {
             <div class="kh-defile">
               <table class="kh-tableau">
@@ -83,16 +83,16 @@
             </div>
           } @else {
             <p class="kh-vide">{{ 'KH.ESPACE.AUCUNE_MISSION' | translate }}</p>
-            <a routerLink="/freelancer/projects" class="voir-tout">{{ 'DASHBOARD.EMPTY_APPLICATIONS_CTA' | translate }}</a>
+            <a routerLink="/freelancer/projects" class="kh-voir-tout">{{ 'DASHBOARD.EMPTY_APPLICATIONS_CTA' | translate }}</a>
           }
         </kh-bloc>
 
         <!-- Candidatures récentes -->
         <kh-bloc titre="DASHBOARD.RECENT_APPLICATIONS" titreAr="KH.BLOC_AR.CANDIDATURES" icone="sail">
-          <a khBlocAction routerLink="/freelancer/applications" class="voir-tout">{{ 'DASHBOARD.VIEW_ALL' | translate }}</a>
+          <a khBlocAction routerLink="/freelancer/applications" class="kh-voir-tout">{{ 'DASHBOARD.VIEW_ALL' | translate }}</a>
           @if (applications().length === 0) {
             <p class="kh-vide">{{ 'DASHBOARD.EMPTY_APPLICATIONS' | translate }}</p>
-            <a routerLink="/freelancer/projects" class="voir-tout">{{ 'DASHBOARD.EMPTY_APPLICATIONS_CTA' | translate }}</a>
+            <a routerLink="/freelancer/projects" class="kh-voir-tout">{{ 'DASHBOARD.EMPTY_APPLICATIONS_CTA' | translate }}</a>
           } @else {
             @for (app of applications().slice(0, 5); track app.id) {
               <div class="kh-ligne">
@@ -109,11 +109,11 @@
         </kh-bloc>
 
         <!-- L'activité : les candidatures dans le temps et les pourcentages clés -->
-        <div class="stats-row">
+        <div class="kh-activite">
           <app-activity-chart [items]="chartItems()" titleKey="DASHBOARD.CHART_APPLICATIONS_TIME"
             totalKey="DASHBOARD.APPLICATIONS_IN_PERIOD" [statusFilters]="statusFilters" />
 
-          <section class="chart-card rings" [attr.aria-label]="'DASHBOARD.KEY_FIGURES' | translate">
+          <section class="chart-card kh-anneaux" [attr.aria-label]="'DASHBOARD.KEY_FIGURES' | translate">
             <h2 class="chart-title">{{ 'DASHBOARD.KEY_FIGURES' | translate }}</h2>
             <app-stat-ring [value]="acceptanceRate()" labelKey="DASHBOARD.RING.ACCEPTANCE"
               hintKey="DASHBOARD.RING.ACCEPTANCE_HINT" [hintParams]="{ count: applications().length }" />
@@ -181,14 +181,14 @@
         <kh-bloc titre="KH.BLOC.CARTE" titreAr="KH.BLOC_AR.CARTE" icone="card">
           <kh-carte-membre [etat]="carteEtat()" [membership]="membership()" [nom]="auth.currentUser()?.name ?? ''" />
           @if (!membership()) {
-            <a routerLink="/freelancer/selection" class="voir-tout">{{ 'PLATFORM.CANDIDACY.OPEN' | translate }}</a>
+            <a routerLink="/freelancer/selection" class="kh-voir-tout">{{ 'PLATFORM.CANDIDACY.OPEN' | translate }}</a>
           }
         </kh-bloc>
 
         <!-- ═══════════ Ton profil ═══════════ -->
         @if (completion(); as p) {
           <kh-bloc titre="KH.BLOC.PROFIL" titreAr="KH.BLOC_AR.PROFIL" icone="seal">
-            <a khBlocAction routerLink="/freelancer/portfolio" class="voir-tout">{{ 'KH.ESPACE.COMPLETER' | translate }}</a>
+            <a khBlocAction routerLink="/freelancer/portfolio" class="kh-voir-tout">{{ 'KH.ESPACE.COMPLETER' | translate }}</a>
             <kh-route [valeur]="p.percent" />
             @if (p.missing.length) {
               <ul class="manques">
@@ -204,7 +204,7 @@
 
         <!-- ═══════════ Messages ═══════════ -->
         <kh-bloc titre="KH.BLOC.MESSAGES" titreAr="KH.BLOC_AR.MESSAGES" icone="message">
-          <a khBlocAction routerLink="/messages" class="voir-tout">{{ 'KH.ESPACE.OUVRIR' | translate }}</a>
+          <a khBlocAction routerLink="/messages" class="kh-voir-tout">{{ 'KH.ESPACE.OUVRIR' | translate }}</a>
           @for (c of messagesRecents(); track c.id) {
             <a class="kh-ligne message" [routerLink]="['/messages', c.id]">
               <span class="kh-initiales" aria-hidden="true">{{ initiales(interlocuteur(c)) }}</span>

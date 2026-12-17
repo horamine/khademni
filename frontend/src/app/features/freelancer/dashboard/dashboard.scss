@@ -1,39 +1,12 @@
-// « Ta route » — docs/design/khademni-identite-freelance.html. Tiles, tables and lists: _identite.scss.
-.espace { display: flex; flex-direction: column; gap: 24px; }
-.espace > * { margin: 0; }
-
-.tete-espace {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  .page-title { margin: 0; }
-}
-.sous-titre { margin: 6px 0 0; font-size: 15px; color: var(--text-muted); }
-
-.bouton-pilule {
-  display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px;
-  background: var(--k-encre); color: var(--k-creme); font-weight: 600; font-size: 14px; text-decoration: none;
-  box-shadow: var(--kh-ombre-pilule);
-  &:hover { color: var(--k-creme); filter: brightness(1.15); }
-}
-
+// « Ta route » — docs/design/khademni-identite-freelance.html.
+// The page, its header, tiles, tables and lists: _identite.scss (.kh-espace, .kh-chiffres, .kh-tableau…).
 .escale { align-self: flex-end; margin-top: -12px; }
-
-.voir-tout { font-size: 13px; font-weight: 600; color: var(--k-cobalt); text-decoration: none; &:hover { text-decoration: underline; } }
-:host-context([data-theme='dark']) .voir-tout { color: #8FA6F0; }
 
 .message { color: inherit; text-decoration: none; .titre, .sous { display: block; } &:hover .titre { text-decoration: underline; } }
 
 .manques {
   list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px;
   li { display: flex; align-items: center; gap: 8px; }
-}
-
-/* The histogram, then the key percentages as rings, side by side */
-.stats-row { display: flex; flex-direction: column; gap: 16px; }
-.rings {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 16px;
-  h2 { margin: 0 0 4px; grid-column: 1 / -1; }
 }
 
 .recs-sous { margin-bottom: 12px; }

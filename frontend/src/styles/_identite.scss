@@ -129,8 +129,7 @@ $repere: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2
   td { padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
   tr:last-child td { border-bottom: 0; }
   th:first-child, td:first-child { padding-inline-start: 0; min-width: 150px; }
-  td { white-space: nowrap; }
-  td:first-child { white-space: normal; }
+  td:last-child { white-space: nowrap; }
   th:last-child, td:last-child { padding-inline-end: 0; text-align: end; }
   .sous { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
   a { color: inherit; font-weight: 600; text-decoration: none; &:hover { text-decoration: underline; } }
@@ -168,6 +167,31 @@ $repere: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2
   .kh-etiquette.neutre { background: rgba(255, 255, 255, 0.08); color: var(--text-muted); }
 }
 .kh-vide { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+// ─── L'en-tête et la page d'un espace (freelance, entreprise) ───
+.kh-espace { display: flex; flex-direction: column; gap: 24px; > * { margin: 0; } }
+.kh-tete-espace {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  h1 { margin: 0; }
+  p { margin: 6px 0 0; font-size: 15px; color: var(--text-muted); }
+}
+.kh-pilule {
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px;
+  background: var(--k-encre); color: var(--k-creme); font-weight: 600; font-size: 14px; text-decoration: none;
+  box-shadow: var(--kh-ombre-pilule);
+  &:hover { color: var(--k-creme); filter: brightness(1.15); }
+}
+.kh-voir-tout {
+  font-size: 13px; font-weight: 600; color: var(--k-cobalt); text-decoration: none; white-space: nowrap;
+  &:hover { text-decoration: underline; }
+}
+[data-theme='dark'] .kh-voir-tout { color: #8FA6F0; }
+// Le graphique d'activité, puis les anneaux côte à côte
+.kh-activite { display: flex; flex-direction: column; gap: 16px; }
+.kh-anneaux {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;
+  h2 { margin: 0 0 4px; grid-column: 1 / -1; }
+}
 
 // ═══════════ Dans le cadre : les pages existantes prennent la matière ═══════════
 kh-shell {

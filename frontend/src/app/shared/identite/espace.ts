@@ -84,6 +84,14 @@ export function missionsAffichees(contracts: Contract[], max = 5): Contract[] {
     .slice(0, max);
 }
 
+/**
+ * A name or a title set inside a translated sentence, isolated (U+2068 … U+2069) so that a French
+ * name does not scramble the order of an Arabic sentence, nor the reverse.
+ */
+export function isole(text: string | null | undefined): string {
+  return text ? `\u2068${text}\u2069` : '';
+}
+
 /** First name only (« Bonjour Salma »). */
 export function prenom(name: string | null | undefined): string {
   return (name ?? '').trim().split(/\s+/)[0] ?? '';
