@@ -1547,7 +1547,9 @@
     "KEEP_POST": "Garder",
     "CONFIRM_DELETE_POST": "Supprimer cette publication du fil ?",
     "POST_KEPT": "Publication gardée : les signalements sont levés.",
-    "POST_DELETED": "Publication supprimée."
+    "POST_DELETED": "Publication supprimée.",
+    "CONTRACTS_PROTECTED": "{{amount}} protégés",
+    "NOTE_DOSSIERS": "{{count}} dossier(s) attendent depuis 48 h"
   },
   "GRAVURE": {
     "RIVAGE": "Gravure : un bateau quitte le rivage, le phare de Khademni éclaire la route en pointillés vers une île où l'attend une maison à porte bleue",
@@ -1692,7 +1694,12 @@
       "POUR_TOI": "مهمات لك",
       "CANDIDATS": "المترشحون",
       "PAIEMENT": "دفع مضمون",
-      "TALENTS": "مواهب"
+      "TALENTS": "مواهب",
+      "INSCRIPTIONS": "التسجيلات",
+      "SELECTION": "الانتقاء",
+      "PROJETS": "المشاريع",
+      "A_TRAITER": "للمعالجة",
+      "ACTIVITE": "النشاط"
     },
     "ESPACE": {
       "BONJOUR": "Bonjour {{name}}",

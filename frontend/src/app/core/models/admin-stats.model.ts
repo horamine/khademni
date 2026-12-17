@@ -13,6 +13,8 @@ export interface StatsTiles {
   dossiersOver48h: number;
   openProjects: number | null;
   contractsInProgress: number | null;
+  /** Dinars set aside on the contracts in progress, paid at delivery; null when project-service did not answer. */
+  protectedAmount: number | null;
 }
 
 export interface SignupDay {

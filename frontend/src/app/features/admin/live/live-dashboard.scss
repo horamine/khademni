@@ -1,41 +1,24 @@
-// « Khademni en direct » — docs/design/khademni-dashboard-admin.html, with the theme variables for dark mode.
+// « Khademni en direct » — docs/design/khademni-dashboard-admin.html, dans le cadre.
+// Tiles, blocks and the 2/3 + 1/3 grid: _identite.scss (.kh-chiffres, .kh-tuile, <kh-bloc>, .kh-grille).
 :host { display: block; }
 
 .live { max-width: 1240px; margin: 0 auto; padding: 24px 24px 48px; color: var(--text); }
 
-.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-h1 {
-  margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 30px;
-  letter-spacing: calc(-0.045em * var(--k-track));
-}
-.sub { margin: 6px 0 0; font-size: 14px; color: var(--text-muted); min-height: 20px; }
+.sub { min-height: 20px; }
 
-.periods {
-  display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface);
-  button {
-    border: 0; padding: 8px 14px; font: inherit; font-size: 13px; background: transparent; color: var(--text); cursor: pointer;
-    &.on { background: var(--k-encre); color: var(--k-creme); }
-    &:not(.on):hover { background: var(--surface-2); }
-  }
-}
+// The period: pills, like the tabs of the spaces (role group, aria-pressed)
+.periods button { border: 0; font: inherit; cursor: pointer; }
 
 .notice {
-  margin: 18px 0 0; padding: 10px 14px; border-radius: 10px; font-size: 14px;
+  margin: 0; padding: 10px 14px; border-radius: 16px; font-size: 14px;
   background: #FBEFD6; color: #6B4600;
   &.error { background: #F7E1DC; color: #7A2318; }
   button { margin-inline-start: 10px; background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: inherit; text-decoration: underline; cursor: pointer; }
 }
 
-.tiles { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 22px; }
-.tile {
-  flex: 1 1 150px; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
-}
-.tile-label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
-.tile-value {
-  font-family: var(--font-display); font-weight: 800; font-size: 30px; letter-spacing: -0.04em; margin-top: 6px;
-  font-variant-numeric: tabular-nums;
-}
-.tile-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; &.warn { color: #9B2C1F; font-weight: 600; } }
+// Six tiles: three per row on a wide screen
+.tiles { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+kh-note.attente { align-self: flex-end; margin-top: -12px; }
 
 .live-dot {
   flex: none; width: 8px; height: 8px; border-radius: 50%; background: #2E9E5B;
@@ -46,26 +29,20 @@ h1 {
 @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(46, 158, 91, 0.05); } }
 @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
 
-.row { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; align-items: stretch; }
-.card {
-  flex: 1 1 340px; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
-  &.wide { flex: 2 1 640px; }
-  h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 17px; }
-}
-.card-sub { margin: 4px 0 12px; font-size: 13px; color: var(--text-muted); }
-.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.card-sub { margin: 0 0 12px; font-size: 13px; color: var(--text-muted); }
+.card-head { display: flex; justify-content: flex-end; margin-top: -4px; }
 .live-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
-.empty { margin: 14px 0 0; font-size: 14px; color: var(--text-muted); }
+.empty { margin: 0; font-size: 14px; color: var(--text-muted); }
 
 .events {
-  list-style: none; margin: 10px 0 0; padding: 0; max-height: 420px; overflow-y: auto;
+  list-style: none; margin: 4px 0 0; padding: 0; max-height: 420px; overflow-y: auto;
   li { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); }
   a { color: inherit; text-decoration: none; &:hover b { text-decoration: underline; } }
 }
 .event-text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
 .event-age { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
 
-.todo .alert { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); &:first-of-type { margin-top: 8px; } }
+.todo .alert { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); &:first-of-type { border-top: 0; padding-top: 0; } }
 .mark {
   flex: none; width: 26px; height: 26px; border-radius: 50%; background: #FBEFD6; color: #8A5A00;
   font-weight: 800; font-size: 12px; display: inline-flex; align-items: center; justify-content: center;
@@ -91,8 +68,7 @@ h1 {
 
 @media (max-width: 767.98px) {
   .live { padding: 16px 16px 40px; }
-  h1 { font-size: 24px; }
-  .tile { flex-basis: calc(50% - 7px); padding: 14px; }
-  .tile-value { font-size: 24px; }
-  .card, .card.wide { flex-basis: 100%; padding: 16px; }
+}
+@media (max-width: 600px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

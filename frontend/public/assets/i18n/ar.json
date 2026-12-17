@@ -1547,7 +1547,9 @@
     "KEEP_POST": "إبقاء",
     "CONFIRM_DELETE_POST": "حذف هذا المنشور من آخر الأخبار؟",
     "POST_KEPT": "تمّ إبقاء المنشور ورفع البلاغات.",
-    "POST_DELETED": "تمّ حذف المنشور."
+    "POST_DELETED": "تمّ حذف المنشور.",
+    "CONTRACTS_PROTECTED": "{{amount}} مضمونة",
+    "NOTE_DOSSIERS": "{{count}} ملف تنتظر منذ 48 ساعة"
   },
   "GRAVURE": {
     "RIVAGE": "نقش: مركب يغادر الشاطئ، ومنارة خدمني تضيء الطريق المنقّط نحو جزيرة ينتظره فيها بيت ببابٍ أزرق",
@@ -1692,7 +1694,12 @@
       "POUR_TOI": "مهمات لك",
       "CANDIDATS": "المترشحون",
       "PAIEMENT": "دفع مضمون",
-      "TALENTS": "مواهب"
+      "TALENTS": "مواهب",
+      "INSCRIPTIONS": "التسجيلات",
+      "SELECTION": "الانتقاء",
+      "PROJETS": "المشاريع",
+      "A_TRAITER": "للمعالجة",
+      "ACTIVITE": "النشاط"
     },
     "ESPACE": {
       "BONJOUR": "مرحبًا {{name}}",
