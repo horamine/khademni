@@ -26,7 +26,7 @@ let suivant = 0;
       <div class="tete">
         <div class="titres">
           @if (kicker()) {
-            <div class="kicker">{{ kicker()! | translate }}</div>
+            <div class="kicker">{{ kicker()! | translate: kickerParams() }}</div>
           }
           <h2 class="titre" [id]="idTitre">
             {{ titre() | translate }}
@@ -79,6 +79,7 @@ export class CarrouselComponent implements AfterViewInit {
   readonly titre = input.required<string>();
   readonly titreAr = input<string | null>(null);
   readonly kicker = input<string | null>(null);
+  readonly kickerParams = input<Record<string, unknown> | undefined>(undefined);
   /** A sentence under the title. */
   readonly sousTitre = input<string | null>(null);
   readonly icone = input<IconeNom>('sail');

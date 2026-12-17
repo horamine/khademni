@@ -25,6 +25,11 @@ import { LocalDatePipe } from '../../../shared/pipes/local-date.pipe';
 import { statusTone } from '../../../shared/utils/brand-colors';
 import { ApplicationService } from '../../../core/services/application.service';
 import { ProfileService } from '../../../core/services/profile.service';
+import { MatchService } from '../../../core/services/match.service';
+import { RecommendedFreelancer } from '../../../core/models/match.model';
+import { Governorate } from '../../../core/models/profile.model';
+import { CarrouselComponent } from '../../../shared/identite/carrousel';
+import { MatchScoreBadgeComponent } from '../../../shared/components/match-score-badge/match-score-badge';
 import { SelectionService } from '../../../core/services/selection.service';
 import { ThemeService } from '../../../core/services/theme.service';
 import { Application, ApplicationStatus } from '../../../core/models/application.model';
@@ -48,13 +53,28 @@ const OPEN_READ = 5;
  * payment and talents to discover. Everything comes from the API. It keeps what the dashboard had:
  * quick actions, start checklist, projects over time and the rings.
  */
+/** A card of « Talents recommandés ». */
+export interface TalentCarte {
+  id: number;
+  nom: string;
+  metier: string | null;
+  ville: Governorate | null;
+  competences: string[];
+  /** Average rating, when the member has reviews. */
+  note: number | null;
+  tarif: number | null;
+  photo: string | null;
+  /** Match score with the mission, when proposed for one. */
+  score: number | null;
+}
+
 @Component({
   selector: 'app-client-dashboard',
   standalone: true,
   imports: [
     AmountPipe, LocalDatePipe, LocalizedPipe, RouterLink, MatButtonModule, MatProgressSpinnerModule,
     TranslateModule, StartChecklistComponent, QuickActionsComponent, ActivityChartComponent, StatRingComponent,
-    BlocComponent, RouteComponent, IconeComponent
+    BlocComponent, RouteComponent, IconeComponent, CarrouselComponent, MatchScoreBadgeComponent
   ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
@@ -70,6 +90,7 @@ export class ClientDashboardComponent implements OnInit {
   private readonly profiles = inject(ProfileService);
   private readonly selection = inject(SelectionService);
   private readonly theme = inject(ThemeService);
+  private readonly match = inject(MatchService);
   protected readonly user = this.auth.currentUser;
   readonly Statut = ProjectStatus;
 
@@ -82,6 +103,32 @@ export class ClientDashboardComponent implements OnInit {
   readonly candidatures = signal<Record<number, Application[]>>({});
   readonly trades = signal<Trade[]>([]);
   readonly talents = signal<FreelancerCard[]>([]);
+  /** Freelancers the matching proposes for the latest open mission (null while unknown). */
+  readonly recommandes = signal<RecommendedFreelancer[] | null>(null);
+  /**
+   * « Talents recommandés »: for the latest open mission when the matching proposes someone,
+   * the best rated members otherwise.
+   */
+  readonly talentsRecommandes = computed<{ mission: Project | null; cartes: TalentCarte[] }>(() => {
+    const mission = this.ouvertes()[0] ?? null;
+    const recs = this.recommandes();
+    if (mission && recs && recs.length > 0) {
+      return {
+        mission,
+        cartes: recs.map(r => ({
+          id: r.freelancerId, nom: r.name, metier: null, ville: null, competences: r.skills.slice(0, 2),
+          note: null, tarif: r.dailyRate, photo: null, score: r.matchScore
+        }))
+      };
+    }
+    return {
+      mission: null,
+      cartes: this.talents().map(t => ({
+        id: t.id, nom: t.name, metier: t.jobTitle, ville: t.city, competences: t.jobTitle ? [] : t.skills.slice(0, 2),
+        note: t.ratingCount > 0 ? t.ratingAverage : null, tarif: t.dailyRate, photo: t.photoUrl, score: null
+      }))
+    };
+  });
   /** « now » of the page: the tests set it. */
   readonly now = signal(new Date());
 
@@ -157,9 +204,24 @@ export class ClientDashboardComponent implements OnInit {
       this.checklist.set(steps.every(s => s.state === 'done') ? null : steps);
       this.loading.set(false);
       this.loadCandidatures(projects);
+      this.loadRecommandes();
     });
     this.selection.trades().subscribe({ next: t => this.trades.set(t), error: () => undefined });
-    this.profiles.search({ sort: 'rating', size: 3 }).subscribe({ next: p => this.talents.set(p.content), error: () => undefined });
+    this.profiles.search({ sort: 'rating', size: 6 }).subscribe({ next: p => this.talents.set(p.content), error: () => undefined });
+  }
+
+  private loadRecommandes(): void {
+    const mission = this.ouvertes()[0];
+    if (!mission?.id) return;
+    this.match.getRecommendedFreelancers(mission.id, 6).subscribe({
+      next: r => this.recommandes.set(r),
+      error: () => this.recommandes.set([])
+    });
+  }
+
+  /** 4,9 in French, in the interface language. */
+  note(n: number): string {
+    return new Intl.NumberFormat(this.theme.locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
   }
 
   private loadCandidatures(projects: Project[]): void {

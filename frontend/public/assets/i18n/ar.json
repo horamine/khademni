@@ -1703,7 +1703,8 @@
       "PROJETS": "المشاريع",
       "A_TRAITER": "للمعالجة",
       "ACTIVITE": "النشاط",
-      "OFFRES": "عروض الأعضاء"
+      "OFFRES": "عروض الأعضاء",
+      "TALENTS_RECOMMANDES": "مواهب مقترحة"
     },
     "ESPACE": {
       "BONJOUR": "مرحبًا {{name}}",
@@ -1762,7 +1763,11 @@
         "CLIENT_CONNU": "عميل تعرفه",
         "NOUVELLE": "جديدة"
       },
-      "MISSIONS_POUR_TOI": "مهمات لك"
+      "MISSIONS_POUR_TOI": "مهمات لك",
+      "TALENTS_RECOMMANDES": "مواهب مقترحة",
+      "POUR_MISSION": "لـ« {{title}} »",
+      "MIEUX_NOTES": "الأعلى تقييمًا",
+      "COMPARER_COURT": "قارن"
     },
     "CARROUSEL": {
       "ROLE": "شريط متحرّك",
