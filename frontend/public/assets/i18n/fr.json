@@ -1662,6 +1662,21 @@
     },
     "LOGO": {
       "ALT": "Khademni"
+    },
+    "ACCUEIL": {
+      "ONGLETS": "Que veux-tu voir ?",
+      "POUR_TOI": "Pour toi",
+      "ABONNEMENTS": "Abonnements",
+      "OFFRES": "Offres des membres",
+      "ABONNEMENTS_VIDE": "Tu ne suis encore personne. Suis des membres et des entreprises : leurs nouvelles arriveront ici."
+    },
+    "BLOC": {
+      "CARTE": "Ta carte"
+    },
+    "BLOC_AR": {
+      "CARTE": "بطاقتك",
+      "MISSIONS_OUVERTES": "مهمات مفتوحة",
+      "A_SUIVRE": "تابِع"
     }
   }
 }

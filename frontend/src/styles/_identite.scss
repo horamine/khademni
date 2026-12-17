@@ -98,6 +98,75 @@ $repere: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2
   line-height: 1.1;
 }
 
+// ─── Les espaces : onglets, chiffres clés, tableaux et listes ───
+.kh-onglets {
+  display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 999px;
+  background: var(--kh-verre-pilule); border: 1px solid var(--kh-verre-bord); box-shadow: var(--kh-ombre-verre);
+  [role='tab'] {
+    display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 0; border-radius: 999px;
+    background: transparent; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    &[aria-selected='true'] { background: var(--k-encre); color: var(--k-creme); }
+    &:not([aria-selected='true']):hover { background: rgba(14, 21, 48, 0.06); }
+    &:focus-visible { outline: 3px solid var(--k-safran); outline-offset: 2px; }
+  }
+}
+[data-theme='dark'] .kh-onglets [role='tab'][aria-selected='true'] { background: var(--k-creme); color: var(--k-encre); }
+
+.kh-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.kh-tuile {
+  @include verre;
+  padding: 16px 18px; min-width: 0; display: flex; flex-direction: column; gap: 4px;
+}
+.kh-tuile-tete { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
+.kh-tuile-sous { font-size: 12px; color: var(--text-muted); &.alerte { color: #9B2C1F; font-weight: 600; } }
+
+.kh-tableau {
+  width: 100%; border-collapse: collapse; font-size: 14px;
+  th {
+    text-align: start; font-size: 12px; font-weight: 600; color: var(--text-muted);
+    padding: 0 10px 8px; border-bottom: 1px solid var(--border);
+  }
+  td { padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  th:first-child, td:first-child { padding-inline-start: 0; }
+  th:last-child, td:last-child { padding-inline-end: 0; text-align: end; }
+  .sous { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  a { color: inherit; font-weight: 600; text-decoration: none; &:hover { text-decoration: underline; } }
+}
+.kh-defile { overflow-x: auto; }
+
+.kh-ligne {
+  display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border);
+  &:first-of-type { border-top: 0; padding-top: 0; }
+  > .kh-ligne-texte { flex: 1; min-width: 0; }
+  .titre { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
+  .sous { font-size: 12px; color: var(--text-muted); }
+}
+.kh-date {
+  flex: none; width: 46px; padding: 6px 0; border-radius: 12px; text-align: center;
+  background: rgba(35, 64, 168, 0.08); color: var(--k-cobalt);
+  .jour { font-family: 'Unbounded', var(--font-display); font-weight: 500; font-size: 18px; line-height: 1.1; }
+  .mois { font-size: 11px; }
+}
+.kh-initiales {
+  flex: none; width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--k-cobalt); color: var(--k-creme); font-size: 12px; font-weight: 700;
+}
+.kh-etiquette {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  font-size: 12px; font-weight: 600; background: rgba(35, 64, 168, 0.1); color: var(--k-cobalt);
+  &.ok { background: rgba(46, 125, 79, 0.12); color: #2E7D4F; }
+  &.attente { background: rgba(232, 163, 32, 0.16); color: #8A5A00; }
+  &.neutre { background: rgba(14, 21, 48, 0.07); color: var(--text-muted); }
+}
+[data-theme='dark'] {
+  .kh-date, .kh-etiquette { background: rgba(143, 166, 240, 0.14); color: #B3C3F6; }
+  .kh-etiquette.ok { background: rgba(110, 200, 140, 0.14); color: #8FD6A6; }
+  .kh-etiquette.attente { background: rgba(232, 163, 32, 0.18); color: #F2C14E; }
+  .kh-etiquette.neutre { background: rgba(255, 255, 255, 0.08); color: var(--text-muted); }
+}
+.kh-vide { margin: 0; font-size: 14px; color: var(--text-muted); }
+
 // ═══════════ Dans le cadre : les pages existantes prennent la matière ═══════════
 kh-shell {
   // Les surfaces des pages deviennent du verre ; les bords blancs remplacent les bords sable

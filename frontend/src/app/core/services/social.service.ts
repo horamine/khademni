@@ -10,9 +10,11 @@ export class SocialService {
   private readonly http = inject(HttpClient);
   private readonly api = environment.apiUrl;
 
-  feed(before?: number | null, size = 10): Observable<FeedPage> {
+  /** following: only the people the reader follows (the « Abonnements » tab). */
+  feed(before?: number | null, size = 10, following = false): Observable<FeedPage> {
     let params = new HttpParams().set('size', size);
     if (before) params = params.set('before', before);
+    if (following) params = params.set('following', true);
     return this.http.get<FeedPage>(`${this.api}/api/feed`, { params });
   }
 

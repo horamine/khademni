@@ -7,7 +7,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
 import { TranslateModule } from '@ngx-translate/core';
-import { map } from 'rxjs';
+import { Subscription, map } from 'rxjs';
+import { NgTemplateOutlet } from '@angular/common';
 import { Dossier, Trade } from '../../core/models/selection.model';
 import { Project } from '../../core/models/project.model';
 import { Author, FeedPost, Offer, POST_MAX_LENGTH } from '../../core/models/social.model';
@@ -28,6 +29,7 @@ import { OfferCardComponent } from './offer-card';
 import { PostCardComponent } from './post-card';
 import { candidacyStep } from './candidacy';
 import { LogoComponent } from '../../shared/identite/logo';
+import { BlocComponent } from '../../shared/identite/bloc';
 import {
   CarteEtat, CarteMembreComponent, IconeComponent, IconeNom, MotifComponent, SceneIleComponent, SceneRivageComponent,
   LisiereComponent
@@ -35,6 +37,9 @@ import {
 
 /** Open missions shown in the right column. */
 export const MISSIONS_SHOWN = 3;
+
+/** The tabs of the home page once signed in. */
+export type Onglet = 'pour-toi' | 'abonnements' | 'offres';
 
 /**
  * Platform home, told as a voyage (docs/design/khademni-plateforme-recit.html): the shore (header
@@ -49,7 +54,8 @@ export const MISSIONS_SHOWN = 3;
     FormsModule, RouterLink, MatIconModule, MatMenuModule, MatDividerModule, TranslateModule,
     FreelancerAvatarComponent, NotificationBellComponent, AmountPipe, LocalizedPipe,
     OfferCardComponent, PostCardComponent, MessagesDockComponent,
-    SceneRivageComponent, SceneIleComponent, LisiereComponent, MotifComponent, IconeComponent, CarteMembreComponent, LogoComponent
+    SceneRivageComponent, SceneIleComponent, LisiereComponent, MotifComponent, IconeComponent, CarteMembreComponent, LogoComponent,
+    BlocComponent, NgTemplateOutlet
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './accueil.html',
@@ -84,6 +90,15 @@ export class AccueilComponent implements OnInit {
 
   readonly offers = signal<Offer[]>([]);
   readonly offersLoaded = signal(false);
+
+  /** « Pour toi » (everybody), « Abonnements » (people followed), « Offres des membres ». */
+  readonly onglet = signal<Onglet>('pour-toi');
+  readonly onglets: { id: Onglet; cle: string; icone: IconeNom }[] = [
+    { id: 'pour-toi', cle: 'KH.ACCUEIL.POUR_TOI', icone: 'sail' },
+    { id: 'abonnements', cle: 'KH.ACCUEIL.ABONNEMENTS', icone: 'people' },
+    { id: 'offres', cle: 'KH.ACCUEIL.OFFRES', icone: 'lighthouse' }
+  ];
+  private feedRequest?: Subscription;
 
   readonly posts = signal<FeedPost[]>([]);
   readonly hasMore = signal(false);
@@ -151,12 +166,15 @@ export class AccueilComponent implements OnInit {
     this.activeTrade.set(params.get('metier'));
     this.query.set(params.get('q') ?? '');
     this.searchText = this.query();
+    // A search shows the offers: in their tab once signed in
+    if (this.query() && this.signedIn()) this.onglet.set('offres');
     // The search of the frame's top bar lands here with a new « q », without reloading the page
     this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(p => {
       const q = p.get('q') ?? '';
       if (q === this.query()) return;
       this.query.set(q);
       this.searchText = q;
+      if (q && this.signedIn()) this.choisirOnglet('offres');
       this.loadOffers();
     });
 
@@ -201,7 +219,7 @@ export class AccueilComponent implements OnInit {
     if (this.feedLoading()) return;
     this.feedLoading.set(true);
     const before = more ? this.posts().at(-1)?.id : null;
-    this.social.feed(before).subscribe({
+    this.feedRequest = this.social.feed(before, 10, this.onglet() === 'abonnements').subscribe({
       next: page => {
         this.posts.update(list => (more ? [...list, ...page.items] : page.items));
         this.hasMore.set(page.hasMore);
@@ -209,6 +227,33 @@ export class AccueilComponent implements OnInit {
       },
       error: () => this.feedLoading.set(false)
     });
+  }
+
+  /** Changing tab drops the page being loaded: the answer of the other tab must not land here. */
+  choisirOnglet(onglet: Onglet): void {
+    if (onglet === this.onglet()) return;
+    this.onglet.set(onglet);
+    if (onglet === 'offres') return;
+    this.feedRequest?.unsubscribe();
+    this.feedLoading.set(false);
+    this.posts.set([]);
+    this.hasMore.set(false);
+    this.loadFeed();
+  }
+
+  /** Arrows, Home and End move between the tabs (WAI-ARIA tabs pattern), in the reading direction. */
+  ongletClavier(event: KeyboardEvent): void {
+    const ids = this.onglets.map(o => o.id);
+    const i = ids.indexOf(this.onglet());
+    const rtl = this.theme.dir() === 'rtl';
+    const next: Record<string, number> = {
+      ArrowRight: rtl ? i - 1 : i + 1, ArrowLeft: rtl ? i + 1 : i - 1, Home: 0, End: ids.length - 1
+    };
+    if (!(event.key in next)) return;
+    event.preventDefault();
+    const target = ids[(next[event.key] + ids.length) % ids.length];
+    this.choisirOnglet(target);
+    document.getElementById('onglet-' + target)?.focus();
   }
 
   selectTrade(code: string | null): void {
@@ -221,7 +266,8 @@ export class AccueilComponent implements OnInit {
     this.query.set(this.searchText.trim());
     this.syncUrl();
     this.loadOffers();
-    document.getElementById('offres')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (this.signedIn()) this.choisirOnglet('offres');
+    document.getElementById(this.signedIn() ? 'panneau-accueil' : 'offres')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   private syncUrl(): void {

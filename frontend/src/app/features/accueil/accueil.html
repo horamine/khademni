@@ -98,6 +98,26 @@
     </section>
   </div>
 
+  <!-- Les offres des membres : sur la mer pour un visiteur, dans l'onglet « Offres des membres » une fois connecté -->
+  <ng-template #offresTpl>
+    @if (query()) {
+      <p class="filter-note">
+        {{ 'PLATFORM.RESULTS_FOR' | translate: { q: query() } }}
+        <button type="button" (click)="searchText = ''; search()">{{ 'PLATFORM.CLEAR_SEARCH' | translate }}</button>
+      </p>
+    }
+    <div class="offers">
+      @for (o of offers(); track o.id) {
+        <app-offer-card [offer]="o" [signedIn]="signedIn()" (contact)="contact($event)" />
+      } @empty {
+        @if (offersLoaded()) {
+          <p class="empty-card">{{ ((query() || activeTrade()) ? 'PLATFORM.NO_OFFER_FOUND' : 'PLATFORM.NO_OFFER') | translate }}</p>
+        }
+      }
+    </div>
+  </ng-template>
+
+  @if (!signedIn()) {
   <!-- ═══════════ Les offres posées sur la mer ═══════════ -->
   <section class="mer" id="offres" aria-labelledby="offers-title">
     <div class="wrap">
@@ -113,25 +133,12 @@
           <a [routerLink]="offersRoute()" class="see-all">{{ 'PLATFORM.SEE_ALL' | translate }}</a>
         }
       </div>
-      @if (query()) {
-        <p class="filter-note">
-          {{ 'PLATFORM.RESULTS_FOR' | translate: { q: query() } }}
-          <button type="button" (click)="searchText = ''; search()">{{ 'PLATFORM.CLEAR_SEARCH' | translate }}</button>
-        </p>
-      }
-      <div class="offers">
-        @for (o of offers(); track o.id) {
-          <app-offer-card [offer]="o" [signedIn]="signedIn()" (contact)="contact($event)" />
-        } @empty {
-          @if (offersLoaded()) {
-            <p class="empty-card">{{ ((query() || activeTrade()) ? 'PLATFORM.NO_OFFER_FOUND' : 'PLATFORM.NO_OFFER') | translate }}</p>
-          }
-        }
-      </div>
+      <ng-container [ngTemplateOutlet]="offresTpl" />
     </div>
   </section>
 
   <kh-lisiere />
+  }
 
   <!-- ═══════════ La traversée ═══════════ -->
   <div class="wrap columns">
@@ -145,6 +152,24 @@
         </div>
       </div>
 
+      @if (signedIn()) {
+        <div class="kh-onglets" role="tablist" [attr.aria-label]="'KH.ACCUEIL.ONGLETS' | translate" (keydown)="ongletClavier($event)">
+          @for (o of onglets; track o.id) {
+            <button type="button" role="tab" [id]="'onglet-' + o.id" [attr.aria-selected]="onglet() === o.id"
+              [attr.tabindex]="onglet() === o.id ? 0 : -1" aria-controls="panneau-accueil" (click)="choisirOnglet(o.id)">
+              <kh-icone [nom]="o.icone" [taille]="16" />{{ o.cle | translate }}
+            </button>
+          }
+        </div>
+      }
+      <div id="panneau-accueil" [attr.role]="signedIn() ? 'tabpanel' : null"
+        [attr.aria-labelledby]="signedIn() ? 'onglet-' + onglet() : null">
+      @if (onglet() === 'offres') {
+        <ng-container [ngTemplateOutlet]="offresTpl" />
+        @if (offersRoute()) {
+          <a [routerLink]="offersRoute()" class="see-all block">{{ 'PLATFORM.SEE_ALL' | translate }}</a>
+        }
+      } @else {
       @if (signedIn()) {
         <form class="composer" id="publier" (ngSubmit)="publish()">
           <span class="avatar small" aria-hidden="true">{{ initials() }}</span>
@@ -171,7 +196,7 @@
           (followChange)="onFollowChange($event)" (message)="contact($event)" />
       } @empty {
         @if (!feedLoading()) {
-          <p class="empty-card">{{ 'PLATFORM.FEED.EMPTY' | translate }}</p>
+          <p class="empty-card">{{ (onglet() === 'abonnements' ? 'KH.ACCUEIL.ABONNEMENTS_VIDE' : 'PLATFORM.FEED.EMPTY') | translate }}</p>
         }
       }
       @if (hasMore()) {
@@ -179,14 +204,26 @@
           {{ 'PLATFORM.FEED.MORE_POSTS' | translate }}
         </button>
       }
+      }
+      </div>
     </section>
 
     <!-- ═══════════ Colonne droite : la carte d'abord ═══════════ -->
     <aside class="side">
       @if (carte(); as etat) {
-        <section class="carte-section" id="carte" tabindex="-1" aria-labelledby="carte-title">
-          <div class="kicker">{{ 'RECIT.CARD_KICKER' | translate }}</div>
-          <h2 id="carte-title">{{ 'RECIT.CARD_TITLE' | translate }}</h2>
+        @if (signedIn()) {
+          <kh-bloc class="carte-section" id="carte" tabindex="-1" titre="KH.BLOC.CARTE" titreAr="KH.BLOC_AR.CARTE" icone="card">
+            <ng-container [ngTemplateOutlet]="carteTpl" [ngTemplateOutletContext]="{ $implicit: etat }" />
+          </kh-bloc>
+        } @else {
+          <section class="carte-section" id="carte" tabindex="-1" aria-labelledby="carte-title">
+            <div class="kicker">{{ 'RECIT.CARD_KICKER' | translate }}</div>
+            <h2 id="carte-title">{{ 'RECIT.CARD_TITLE' | translate }}</h2>
+            <ng-container [ngTemplateOutlet]="carteTpl" [ngTemplateOutletContext]="{ $implicit: etat }" />
+          </section>
+        }
+      }
+      <ng-template #carteTpl let-etat>
           <kh-carte-membre [etat]="etat" [membership]="membership() ?? null" [nom]="auth.currentUser()?.name ?? ''" />
 
           @switch (etat) {
@@ -234,14 +271,10 @@
               <a routerLink="/register" class="btn btn-ink"><kh-icone nom="card" [taille]="18" />{{ 'RECIT.OPEN_MY_CARD' | translate }}</a>
             }
           }
-        </section>
-      }
+      </ng-template>
 
-      <section class="card" aria-labelledby="missions-title">
-        <div class="card-head">
-          <h2 id="missions-title">{{ 'PLATFORM.OPEN_MISSIONS' | translate }}</h2>
-          <a [routerLink]="missionsRoute()" class="see-all">{{ 'PLATFORM.SEE_ALL' | translate }}</a>
-        </div>
+      <kh-bloc class="card" titre="PLATFORM.OPEN_MISSIONS" titreAr="KH.BLOC_AR.MISSIONS_OUVERTES" icone="island">
+        <a khBlocAction [routerLink]="missionsRoute()" class="see-all">{{ 'PLATFORM.SEE_ALL' | translate }}</a>
         @for (m of visibleMissions(); track m.id) {
           <div class="mission">
             <div class="mission-who">
@@ -257,11 +290,10 @@
         } @empty {
           <p class="muted">{{ 'PLATFORM.NO_MISSION' | translate }}</p>
         }
-      </section>
+      </kh-bloc>
 
       @if (suggestions().length > 0) {
-        <section class="card" id="a-suivre" aria-labelledby="follow-title">
-          <h2 id="follow-title">{{ 'PLATFORM.TO_FOLLOW' | translate }}</h2>
+        <kh-bloc class="card" id="a-suivre" titre="PLATFORM.TO_FOLLOW" titreAr="KH.BLOC_AR.A_SUIVRE" icone="people">
           @for (a of suggestions(); track a.id) {
             <div class="person">
               <app-freelancer-avatar [name]="a.name" [photoUrl]="a.photoUrl ?? null" [size]="38" style="--avatar-radius: 50%" />
@@ -287,11 +319,12 @@
               </button>
             </div>
           }
-        </section>
+        </kh-bloc>
       }
     </aside>
   </div>
 
+  @if (!signedIn()) {
   <!-- ═══════════ L'île ═══════════ -->
   <section class="ile" aria-labelledby="ile-title">
     <kh-scene-ile />
@@ -311,6 +344,7 @@
       </ol>
     </div>
   </section>
+  }
 
   @if (signedIn()) {
     <app-messages-dock [startOpen]="wide()" />
