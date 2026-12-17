@@ -40,6 +40,8 @@ section { position: relative; }
   color: var(--text);
 }
 
+.sous-titre { margin: 4px 0 0; font-size: 14px; color: var(--text-muted); }
+
 .ar {
   font-family: var(--font-arabic);
   font-weight: 500;

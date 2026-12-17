@@ -1754,7 +1754,15 @@
       "PAIEMENT_TEXTE": "{{amount}} sont mis de côté pour « {{title}} ». Ils seront versés à {{name}} quand tu valideras la livraison.",
       "PAIEMENT_VIDE": "Quand une mission commence, son montant est mis de côté ici et versé à la livraison.",
       "PROFIL": "Profil",
-      "AUCUN_TALENT": "Les talents de Khademni apparaîtront ici."
+      "AUCUN_TALENT": "Les talents de Khademni apparaîtront ici.",
+      "VENT_BON": "Le vent est bon",
+      "ETIQUETTE": {
+        "PROCHE": "Très proche de ton profil",
+        "URGENT": "Urgent",
+        "CLIENT_CONNU": "Client connu",
+        "NOUVELLE": "Nouvelle"
+      },
+      "MISSIONS_POUR_TOI": "Missions pour toi"
     },
     "CARROUSEL": {
       "ROLE": "carrousel",

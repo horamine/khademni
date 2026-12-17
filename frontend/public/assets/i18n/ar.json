@@ -1754,7 +1754,15 @@
       "PAIEMENT_TEXTE": "{{amount}} محجوزة لـ« {{title}} ». تُدفع لـ{{name}} حين تصادق على التسليم.",
       "PAIEMENT_VIDE": "حين تبدأ مهمة، يُحجز مبلغها هنا ويُدفع عند التسليم.",
       "PROFIL": "الملف",
-      "AUCUN_TALENT": "ستظهر مواهب خدمني هنا."
+      "AUCUN_TALENT": "ستظهر مواهب خدمني هنا.",
+      "VENT_BON": "الريح مواتية",
+      "ETIQUETTE": {
+        "PROCHE": "قريبة جدًا من ملفك",
+        "URGENT": "عاجلة",
+        "CLIENT_CONNU": "عميل تعرفه",
+        "NOUVELLE": "جديدة"
+      },
+      "MISSIONS_POUR_TOI": "مهمات لك"
     },
     "CARROUSEL": {
       "ROLE": "شريط متحرّك",

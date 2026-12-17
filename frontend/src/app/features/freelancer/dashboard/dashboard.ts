@@ -12,6 +12,12 @@ import { ProfileService } from '../../../core/services/profile.service';
 import { SelectionService } from '../../../core/services/selection.service';
 import { ContractService } from '../../../core/services/contract.service';
 import { MessagingService } from '../../../core/services/messaging.service';
+import { ProjectService } from '../../../core/services/project.service';
+import { UserService } from '../../../core/services/user.service';
+import { Project } from '../../../core/models/project.model';
+import { Trade } from '../../../core/models/selection.model';
+import { LocalizedPipe } from '../../../shared/pipes/localized.pipe';
+import { CarrouselComponent } from '../../../shared/identite/carrousel';
 import { Application, ApplicationStatus, Contract, ContractStatus } from '../../../core/models/application.model';
 import { RecommendedProject } from '../../../core/models/match.model';
 import { ChecklistStep, freelancerChecklist } from '../../../core/onboarding/start-checklist';
@@ -36,8 +42,17 @@ import { NoteComponent } from '../../../shared/identite/note';
 import { CarteEtat, CarteMembreComponent, IconeComponent } from '../../../shared/gravure';
 import { otherName } from '../../accueil/messages-dock';
 import {
-  avancement, echeances, initiales, livraisonsSemaine, missionsAffichees, montantProtege, prenom, revenusDuMois
+  EtiquetteMission, avancement, echeances, etiquetteMission, initiales, livraisonsSemaine, missionsAffichees, montantProtege,
+  prenom, revenusDuMois
 } from '../../../shared/identite/espace';
+
+/** A card of « Missions pour toi »: the recommendation, its company, its tag and its métier. */
+export interface MissionPourToi {
+  rec: RecommendedProject;
+  entreprise: string | null;
+  etiquette: EtiquetteMission | null;
+  metier: Trade | null;
+}
 
 /** Contracts that really started: the others (refused, cancelled) do not count as missions. */
 const STARTED: (ContractStatus | undefined)[] = [ContractStatus.ACTIVE, ContractStatus.COMPLETED];
@@ -55,7 +70,7 @@ const STARTED: (ContractStatus | undefined)[] = [ContractStatus.ACTIVE, Contract
     AmountPipe, LocalDatePipe, RouterLink, MatButtonModule, MatProgressSpinnerModule,
     TranslateModule, MatchScoreBadgeComponent, MatchReasonsComponent, StartChecklistComponent, QuickActionsComponent,
     ActivityChartComponent, StatRingComponent, BlocComponent, RouteComponent, NoteComponent, CarteMembreComponent,
-    IconeComponent
+    IconeComponent, CarrouselComponent, LocalizedPipe
   ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
@@ -66,6 +81,8 @@ export class FreelancerDashboardComponent implements OnInit {
   private readonly matchService = inject(MatchService);
   private readonly profiles = inject(ProfileService);
   private readonly selection = inject(SelectionService);
+  private readonly projects = inject(ProjectService);
+  private readonly users = inject(UserService);
   private readonly contractService = inject(ContractService);
   private readonly messaging = inject(MessagingService);
   private readonly ratings = inject(RatingService);
@@ -107,6 +124,23 @@ export class FreelancerDashboardComponent implements OnInit {
     return n === 0 ? 'KH.ESPACE.FREELANCE_SOUS_0' : n === 1 ? 'KH.ESPACE.FREELANCE_SOUS_1' : 'KH.ESPACE.FREELANCE_SOUS_N';
   });
   readonly recommendations = signal<RecommendedProject[]>([]);
+  /** The open missions, for the company and the date of each recommendation. */
+  readonly projetsOuverts = signal<Project[]>([]);
+  readonly entreprises = signal<Record<number, string>>({});
+  readonly metiers = signal<Trade[]>([]);
+  readonly missionsPourToi = computed<MissionPourToi[]>(() => {
+    const projets = new Map(this.projetsOuverts().map(p => [p.id, p]));
+    const connus = new Set(this.contracts().filter(c => STARTED.includes(c.status)).map(c => c.clientId));
+    return this.recommendations().map(rec => {
+      const projet = projets.get(rec.projectId);
+      return {
+        rec,
+        entreprise: projet?.clientId ? this.entreprises()[projet.clientId] ?? null : null,
+        etiquette: etiquetteMission(rec, projet, connus, this.now()),
+        metier: rec.tradeCode ? this.metiers().find(t => t.code === rec.tradeCode) ?? null : null
+      };
+    });
+  });
   readonly loadingRecommendations = signal(false);
   /** null until the facts are loaded; hidden once every step is done. */
   readonly checklist = signal<ChecklistStep[] | null>(null);
@@ -210,9 +244,30 @@ export class FreelancerDashboardComponent implements OnInit {
       next: (recs) => {
         this.recommendations.set(recs);
         this.loadingRecommendations.set(false);
+        if (recs.length > 0) this.loadMissionDetails();
       },
       error: () => this.loadingRecommendations.set(false)
     });
+  }
+
+  /** Company and publication date of the recommended missions, and the names of the métiers. */
+  private loadMissionDetails(): void {
+    this.selection.trades().subscribe({ next: t => this.metiers.set(t), error: () => undefined });
+    this.projects.getOpen().subscribe({
+      next: list => {
+        this.projetsOuverts.set(list);
+        const wanted = new Set(this.recommendations().map(r => r.projectId));
+        const ids = [...new Set(list.filter(p => p.id && wanted.has(p.id)).map(p => p.clientId)
+          .filter((id): id is number => !!id))];
+        if (ids.length === 0) return;
+        this.users.companies(ids).subscribe({ next: c => this.entreprises.set(c), error: () => undefined });
+      },
+      error: () => undefined
+    });
+  }
+
+  initialesDe(name: string | null): string {
+    return initiales(name ?? 'Khademni');
   }
 
   readonly getStatusTone = statusTone;

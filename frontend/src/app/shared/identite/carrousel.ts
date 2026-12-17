@@ -34,6 +34,9 @@ let suivant = 0;
               &ngsp;<span class="ar" lang="ar" dir="rtl">{{ titreAr()! | translate }}</span>
             }
           </h2>
+          @if (sousTitre()) {
+            <p class="sous-titre">{{ sousTitre()! | translate }}</p>
+          }
         </div>
         <div class="actions">
           <ng-content select="[khCarrouselAction]" />
@@ -76,6 +79,8 @@ export class CarrouselComponent implements AfterViewInit {
   readonly titre = input.required<string>();
   readonly titreAr = input<string | null>(null);
   readonly kicker = input<string | null>(null);
+  /** A sentence under the title. */
+  readonly sousTitre = input<string | null>(null);
   readonly icone = input<IconeNom>('sail');
   /** One dot per card under the row (for a few wide cards, like « À la une »). */
   readonly points = input(false);
