@@ -9,7 +9,7 @@ import { LisiereComponent } from './lisiere';
 import { VagueComponent } from './vague';
 
 const ALL: IconeNom[] = ['search', 'message', 'bell', 'sail', 'island', 'heart', 'comment',
-  'lighthouse', 'card', 'shield', 'seal', 'plus', 'people', 'gear'];
+  'lighthouse', 'card', 'shield', 'seal', 'plus', 'people', 'gear', 'arrow', 'heart-line'];
 
 @Component({
   standalone: true,

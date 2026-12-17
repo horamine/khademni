@@ -1,0 +1,140 @@
+// Room the row takes beyond the content on each side, so the shadows of the cards are not cut
+:host {
+  --kh-carrousel-marge: 40px;
+  display: block;
+  min-width: 0;
+}
+
+@media (max-width: 899.98px) {
+  :host { --kh-carrousel-marge: 16px; }
+}
+
+section { position: relative; }
+
+.kh-repere { top: 2px; }
+
+.tete {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.titres { min-width: 0; }
+
+.kicker {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--k-brun, #9A5B12);
+}
+
+.titre {
+  margin: 2px 0 0;
+  font-family: 'Unbounded', var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+
+.ar {
+  font-family: var(--font-arabic);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0;
+  color: var(--k-cobalt);
+  opacity: 0.7;
+}
+
+.actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fleches { display: flex; gap: 8px; }
+
+.fleche {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(14, 21, 48, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 1px rgba(14, 21, 48, 0.04), 0 4px 10px -4px rgba(14, 21, 48, 0.08), 0 28px 56px -28px rgba(14, 21, 48, 0.38);
+  color: var(--k-encre);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: opacity 0.15s ease;
+
+  &:disabled { opacity: 0.4; cursor: default; }
+  &:focus-visible { outline: 2px solid var(--k-cobalt); outline-offset: 2px; }
+}
+
+// The arrow points forward: « Précédent » turns it round
+.precedent kh-icone { transform: scaleX(-1); }
+:host-context([dir='rtl']) .precedent kh-icone { transform: none; }
+
+.piste {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 6px var(--kh-carrousel-marge) 44px;
+  margin: 0 calc(-1 * var(--kh-carrousel-marge)) -26px;
+  scroll-padding: 0 var(--kh-carrousel-marge);
+
+  &::-webkit-scrollbar { display: none; }
+
+  > ::ng-deep * {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}
+
+.points {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 0;
+}
+
+.point {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(14, 21, 48, 0.18);
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+
+  &.actif { width: 22px; background: var(--k-encre); }
+  &:focus-visible { outline: 2px solid var(--k-cobalt); outline-offset: 2px; }
+}
+
+:host-context([data-theme='dark']) {
+  .fleche { background: rgba(22, 30, 62, 0.9); border-color: rgba(255, 255, 255, 0.08); color: var(--k-creme); }
+  .point { background: rgba(250, 246, 239, 0.2); }
+  .point.actif { background: var(--k-creme); }
+  .ar { color: #8FA6F0; }
+  .kicker { color: var(--k-safran-clair); }
+}
+
+@media (max-width: 600px) {
+  .titre { font-size: 18px; }
+  .actions { gap: 10px; }
+  .fleche { width: 34px; height: 34px; }
+}
+
+// On a narrow phone the Arabic name crowds the title and its buttons
+@media (max-width: 420px) {
+  .ar { display: none; }
+}

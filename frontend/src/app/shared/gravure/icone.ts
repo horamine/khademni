@@ -2,10 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 
 export type IconeNom =
   | 'search' | 'message' | 'bell' | 'sail' | 'island' | 'heart' | 'comment'
-  | 'lighthouse' | 'card' | 'shield' | 'seal' | 'plus' | 'people' | 'gear';
+  | 'lighthouse' | 'card' | 'shield' | 'seal' | 'plus' | 'people' | 'gear' | 'arrow' | 'heart-line';
 
 /** Icons that point somewhere (a speech bubble's tail): mirrored in Arabic. */
-const MIRRORED: ReadonlySet<IconeNom> = new Set(['message', 'comment']);
+const MIRRORED: ReadonlySet<IconeNom> = new Set(['message', 'comment', 'arrow']);
 
 /**
  * Engraved icons, with the same line as the gravures (docs/design/khademni-plateforme-recit.html):
@@ -100,6 +100,17 @@ const MIRRORED: ReadonlySet<IconeNom> = new Set(['message', 'comment']);
         @case ('plus') {
           <path d="M20.8 12.0 L20.0 15.9 L17.7 18.7 L13.9 21.1 L10.0 20.5 L6.1 19.0 L3.6 15.9 L2.9 12.0 L3.8 8.0 L6.4 4.8 L10.0 3.6 L14.1 3.1 L17.5 5.3 L20.4 8.1 Z" fill="none" class="trait" stroke-width="2"/>
           <path d="M12 7.6 L12 16.4 M7.6 12 L16.4 12" class="trait" stroke-width="2.4" stroke-linecap="round"/>
+        }
+        @case ('arrow') {
+          <!-- Points forward (right; left in Arabic, mirrored like the speech bubbles) -->
+          <path d="M3.6 12.2 L18.4 11.8" class="trait" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M12.8 5.6 L19.6 11.9 L12.6 18.4" fill="none" class="trait" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5.4 15.6 L9 15.5" class="trait-accent" stroke-width="1.8" stroke-linecap="round"/>
+        }
+        @case ('heart-line') {
+          <!-- The heart not yet given: the same outline, empty -->
+          <path d="M12 20.4 L4.2 12.6 C1.8 10 3.2 5 7.4 5 C9.6 5 11 6.6 12 8 C13 6.6 14.4 5 16.6 5 C20.8 5 22.2 10 19.8 12.6 Z" fill="none" class="trait" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M6.4 8.6 L8 7.6" class="trait-accent" stroke-width="1.7" stroke-linecap="round"/>
         }
       }
     </svg>

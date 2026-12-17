@@ -1753,6 +1753,13 @@
       "PAIEMENT_VIDE": "Quand une mission commence, son montant est mis de côté ici et versé à la livraison.",
       "PROFIL": "Profil",
       "AUCUN_TALENT": "Les talents de Khademni apparaîtront ici."
+    },
+    "CARROUSEL": {
+      "ROLE": "carrousel",
+      "PRECEDENT": "Précédent",
+      "SUIVANT": "Suivant",
+      "ALLER": "Carte {{n}} sur {{total}}",
+      "TOUT_VOIR": "Tout voir"
     }
   }
 }
