@@ -145,7 +145,7 @@
                   <app-match-score-badge [score]="m.rec.matchScore" />
                 </div>
                 <app-match-reasons class="mc-raisons" [reasons]="m.rec.reasons" />
-                @if (m.rec.requiredSkills?.length) {
+                @if (m.rec.requiredSkills.length) {
                   <div class="rec-skills">
                     @for (skill of m.rec.requiredSkills.slice(0, 3); track skill) {
                       <span dir="auto" class="skill-chip">{{ skill }}</span>
