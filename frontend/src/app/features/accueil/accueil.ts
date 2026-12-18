@@ -1,13 +1,12 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { BreakpointObserver } from '@angular/cdk/layout';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
 import { TranslateModule } from '@ngx-translate/core';
-import { Subscription, map } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { NgTemplateOutlet } from '@angular/common';
 import { Dossier, Trade } from '../../core/models/selection.model';
 import { Project } from '../../core/models/project.model';
@@ -86,8 +85,6 @@ export class AccueilComponent implements OnInit {
   readonly isClient = computed(() => this.auth.role() === Role.CLIENT);
   readonly isFreelancer = computed(() => this.auth.role() === Role.FREELANCER);
   readonly isAdmin = computed(() => this.auth.role() === Role.ADMIN);
-  readonly wide = toSignal(inject(BreakpointObserver).observe('(min-width: 1100px)').pipe(map(s => s.matches)),
-    { initialValue: true });
 
   readonly trades = signal<Trade[]>([]);
   /** Code of the métier chosen in the bar (null: all). */

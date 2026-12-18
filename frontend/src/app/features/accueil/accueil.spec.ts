@@ -260,7 +260,51 @@ describe('AccueilComponent', () => {
     expect(el.querySelector('#carte .carte.membre')).not.toBeNull();
     expect(el.querySelector('#carte')!.textContent).toContain('KH 2026 · 0058');
     expect(el.querySelectorAll('.perks li').length).toBe(4);
-    expect(el.querySelector('.salut')!.textContent!.trim()).toBe('Bon retour à bord, Salma.');
+  });
+
+  describe('signed in, under the scene of the frame (docs/design/khademni-identite-accueil.html)', () => {
+    it('shows no old hero: no big logo, no sentence of the récit, no « Voir ma carte »', () => {
+      const el = asFreelancer(null);
+      expect(el.querySelector('.hero')).toBeNull();
+      expect(el.querySelector('#hero-title')).toBeNull();
+      expect(el.querySelector('h1')).toBeNull();
+      expect(el.textContent).not.toContain(fr.RECIT.HERO_TEXT);
+      expect(el.textContent).not.toContain('Bon retour à bord');
+      expect(el.textContent).not.toContain(fr.RECIT.SEE_CARD);
+    });
+
+    it('writes « La traversée » nowhere in the page: the scene of the frame writes it once', () => {
+      const el = asFreelancer(null);
+      expect(el.textContent).not.toContain(fr.KH.SCENE.FIL);
+      expect(el.textContent).not.toContain(fr.RECIT.FEED_KICKER);
+      // The feed is a plain <kh-bloc>: no kicker, no big boat
+      const fil = el.querySelector('kh-bloc.fil-bloc')!;
+      expect(fil).not.toBeNull();
+      expect(fil.querySelector('h2')!.textContent).toContain(fr.PLATFORM.FEED.TITLE);
+      expect(fil.querySelector('.kicker')).toBeNull();
+      expect(el.querySelector('kh-motif')).toBeNull();
+    });
+
+    it('puts the tabs of the trades in the card of the feed, never on the sea', () => {
+      const el = asFreelancer(null);
+      const carte = el.querySelector('kh-bloc.fil-bloc .fil-carte')!;
+      expect(carte.querySelector('[role="tablist"]')).not.toBeNull();
+      expect(carte.querySelector('nav.trades')).not.toBeNull();
+      expect(el.querySelectorAll('nav.trades').length).toBe(1);
+      expect(el.querySelector('.rivage nav.trades')).toBeNull();
+    });
+
+    it('folds the Messages panel at first: only its bar', () => {
+      const el = asFreelancer(null);
+      const tete = el.querySelector('app-messages-dock .dock-head')!;
+      expect(tete.getAttribute('aria-expanded')).toBe('false');
+      expect(el.querySelector('app-messages-dock #dock-list')).toBeNull();
+    });
+
+    it('keeps the markers in the start margin: the right column is a .kh-colonne', () => {
+      const el = asFreelancer(null);
+      expect(el.querySelector('aside.side')!.classList).toContain('kh-colonne');
+    });
   });
 
   it('gives a member three tabs: everybody, the people followed, the offers of the members', () => {

@@ -18,6 +18,7 @@ import { ThemeService } from '../../core/services/theme.service';
 import { NotificationBellComponent } from '../components/notification-bell/notification-bell';
 import { IconeComponent, IconeNom } from '../gravure/icone';
 import { SceneComponent } from './scene';
+import { prenom } from './espace';
 import { LogoComponent } from './logo';
 import {
   LienNav, actionDuRole, estActif, liensPrincipaux, navigationDuRole, sceneDeLaPage
@@ -78,6 +79,12 @@ export class ShellComponent {
     ]);
   });
   readonly scene = computed(() => sceneDeLaPage(this.auth.role(), this.path()));
+  /**
+   * The home page writes its title on the sky of the scene, as the reference (khademni-identite-accueil.html):
+   * « La traversée », « Accueil », a short sentence; the cards only overlap the bottom of the sea.
+   */
+  readonly accueil = computed(() => this.path() === '/accueil');
+  readonly prenom = computed(() => prenom(this.auth.currentUser()?.name));
   readonly action = computed(() => actionDuRole(this.auth.role()));
   readonly nonLus = this.messaging.unreadTotal;
   readonly aUnGuide = computed(() => this.guide.hasTour(this.path()));

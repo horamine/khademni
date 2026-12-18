@@ -123,7 +123,14 @@
       }
     </header>
 
-    <kh-scene class="scene" [type]="scene()" />
+    <kh-scene class="scene" [class.scene-accueil]="accueil()" [type]="scene()">
+      @if (accueil()) {
+        <h1 class="scene-titre">{{ 'KH.NAV.HOME' | translate }}</h1>
+        <p class="scene-phrase" dir="auto">
+          {{ prenom() ? ('RECIT.WELCOME_BACK' | translate: { name: prenom() }) : ('RECIT.FEED_SUBTITLE' | translate) }}
+        </p>
+      }
+    </kh-scene>
 
     <main id="kh-contenu" class="contenu" tabindex="-1">
       <div class="kh-grille">

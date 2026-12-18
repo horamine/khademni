@@ -12,7 +12,7 @@ import { PortfolioStatusService } from '../../../core/services/portfolio-status.
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (status.belowThreshold() && status.completion(); as c) {
-      <aside class="banner" role="status" data-portfolio-banner>
+      <aside class="banner kh-verre" role="status" data-portfolio-banner>
         <div class="text">
           <strong>{{ 'PORTFOLIO.BANNER_TITLE' | translate: { percent: c.percent, threshold: c.threshold } }}</strong>
           <span class="missing">
@@ -32,8 +32,9 @@ import { PortfolioStatusService } from '../../../core/services/portfolio-status.
   styles: [`
     .banner {
       display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap;
-      margin: 0 0 16px; padding: 12px 16px; border-radius: var(--radius-md);
-      background: var(--surface); border: 1px solid var(--k-safran); border-inline-start-width: 5px;
+      /* Une carte de verre, en tête du contenu, sous la scène : jamais posée sur la mer */
+      margin: 0 0 24px; padding: 14px 20px; border-radius: 24px;
+      border-inline-start: 4px solid var(--k-safran);
     }
     .text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     strong { color: var(--text); }
