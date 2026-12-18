@@ -1704,7 +1704,8 @@
       "A_TRAITER": "للمعالجة",
       "ACTIVITE": "النشاط",
       "OFFRES": "عروض الأعضاء",
-      "TALENTS_RECOMMANDES": "مواهب مقترحة"
+      "TALENTS_RECOMMANDES": "مواهب مقترحة",
+      "FIL": "آخر الأخبار"
     },
     "ESPACE": {
       "BONJOUR": "مرحبًا {{name}}",

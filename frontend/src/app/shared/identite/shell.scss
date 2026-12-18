@@ -336,6 +336,29 @@
   background-repeat: repeat-y;
 }
 
+// L'accueil : la scène garde toute sa hauteur (le phare, le bateau et l'île restent entiers) ;
+// seul le bas de la mer est chevauché par les cartes, comme la maquette (−78 px).
+.scene.scene-accueil {
+  --kh-scene-h: 380px;
+  margin-bottom: -78px;
+}
+.scene-titre {
+  margin: 6px 0 0;
+  font-family: 'Unbounded', var(--font-display);
+  font-weight: 600;
+  font-size: 38px;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  color: var(--text);
+}
+.scene-phrase {
+  margin: 8px 0 0;
+  max-width: 46ch;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+:host-context([dir='rtl']) .scene-titre { font-family: var(--font-arabic); letter-spacing: 0; }
+
 :host-context([dir='rtl']) .scene { --kh-scene-pad: 30px 64px 0 40px; }
 :host-context([dir='rtl']) .contenu {
   padding: 0 64px 64px 40px;
@@ -352,6 +375,9 @@
   .recherche { order: 10; flex: 1 1 100%; margin-inline-end: 0; padding: 9px 14px; }
   .scene { --kh-scene-pad: 18px 16px 0 34px; margin-bottom: calc(-1 * (var(--kh-scene-h) - 56px)); }
   .contenu { padding: 0 16px 32px 34px; background-position: 12px 0; }
+  .scene.scene-accueil { --kh-scene-h: 240px; margin-bottom: -40px; }
+  .scene-titre { font-size: 28px; }
+  .scene-phrase { font-size: 14px; }
 }
 
 :host-context([dir='rtl']) .shell.mobile {

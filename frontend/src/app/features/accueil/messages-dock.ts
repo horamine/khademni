@@ -78,7 +78,7 @@ export function isToday(value: string | null | undefined, now = new Date()): boo
   styles: [`
     :host { position: fixed; inset-inline-end: 32px; bottom: 0; z-index: 20; width: 340px; max-width: calc(100vw - 24px); }
     .dock {
-      background: var(--surface); border: 1px solid var(--border); border-bottom: 0;
+      background: #FFFFFF; border: 1px solid var(--border); border-bottom: 0;
       border-radius: 14px 14px 0 0; box-shadow: 0 -8px 30px -18px rgba(14, 21, 48, 0.45); overflow: hidden;
     }
     .dock-head {
@@ -115,8 +115,14 @@ export function isToday(value: string | null | undefined, now = new Date()): boo
       display: block; padding: 10px 16px; border-top: 1px solid var(--border);
       color: var(--primary); font-weight: 600; font-size: 13px; text-decoration: none;
     }
+    :host-context([data-theme='dark']) .dock { background: #121A3A; }
     @media (max-width: 767.98px) {
       :host { inset-inline-end: 12px; width: 300px; }
+    }
+    /* Téléphone : au-dessus de la barre du bas du cadre, jamais caché derrière */
+    @media (max-width: 899.98px) {
+      :host { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+      .dock { border-bottom: 1px solid var(--border); border-radius: 14px; }
     }
   `]
 })

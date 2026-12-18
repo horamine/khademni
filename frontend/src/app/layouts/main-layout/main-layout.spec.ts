@@ -10,14 +10,17 @@ import { MainLayout } from './main-layout';
 import { RealtimeService } from '../../core/services/realtime.service';
 import { NotificationsService } from '../../core/services/notifications.service';
 import { MessagingService } from '../../core/services/messaging.service';
+import { PortfolioStatusService } from '../../core/services/portfolio-status.service';
 
 @Component({ template: '<p class="page">page</p>' })
 class EmptyPage {}
 
 type Who = 'FREELANCER' | 'CLIENT' | 'ADMIN' | null;
 
-async function setup(options: { mobile?: boolean; who?: Who; url?: string; unread?: number } = {}) {
-  const { mobile = false, who = 'FREELANCER', url = '/freelancer/dashboard', unread = 0 } = options;
+async function setup(options: { mobile?: boolean; who?: Who; url?: string; unread?: number; portfolio?: number } = {}) {
+  const { mobile = false, who = 'FREELANCER', url = '/freelancer/dashboard', unread = 0, portfolio } = options;
+  const completion = portfolio == null ? null
+    : { percent: portfolio, missing: ['CV'], threshold: 90, publicProfile: portfolio >= 90 };
   if (who) {
     localStorage.setItem('auth', JSON.stringify({ token: 't', userId: 6, email: 'x@x.tn', role: who, name: 'Salma Ben Ali' }));
   }
@@ -30,7 +33,11 @@ async function setup(options: { mobile?: boolean; who?: Who; url?: string; unrea
       { provide: BreakpointObserver, useValue: { observe: () => breakpoint } },
       { provide: RealtimeService, useValue: { connected: signal(false), events$: new Subject(), connected$: new Subject(), start: async () => undefined, stop: () => undefined } },
       { provide: NotificationsService, useValue: { items: signal([]), unreadCount: signal(0), hasMore: signal(false), start: () => undefined, stop: () => undefined } },
-      { provide: MessagingService, useValue: { unreadTotal: signal(unread), list: () => of([]) } }
+      { provide: MessagingService, useValue: { unreadTotal: signal(unread), list: () => of([]) } },
+      { provide: PortfolioStatusService, useValue: {
+        completion: signal(completion), belowThreshold: signal(completion != null && completion.percent < 90),
+        load: () => of(completion), refresh: () => undefined, set: () => undefined, clear: () => undefined
+      } }
     ]
   });
   const router = TestBed.inject(Router);
@@ -134,6 +141,37 @@ describe('MainLayout: the frame of the connected pages', () => {
     expect(bottom.querySelector('a.actif')!.getAttribute('href')).toBe('/freelancer/dashboard');
     // The rest of the pages are in the menu of the avatar
     expect(el.querySelector('header.haut button.avatar')).not.toBeNull();
+  });
+
+  describe('the home page: its header on the sky of the scene, the cards under it', () => {
+    it('writes « La traversée » once, then « Accueil » and a short sentence, inside the scene', async () => {
+      const { el } = await setup({ url: '/accueil' });
+      const scene = el.querySelector('kh-scene')!;
+      expect(scene.classList).toContain('scene-accueil');
+      expect(el.querySelectorAll('.surtitre').length).toBe(1);
+      expect(scene.querySelector('.surtitre')!.textContent!.trim()).toBe('KH.SCENE.FIL');
+      expect(scene.querySelector('h1.scene-titre')!.textContent!.trim()).toBe('KH.NAV.HOME');
+      expect(scene.querySelector('.scene-phrase')!.textContent!.trim()).toBe('RECIT.WELCOME_BACK');
+      expect(el.querySelectorAll('h1').length).toBe(1);
+    });
+
+    it('keeps the other spaces as they were: no title of the home page in their scene', async () => {
+      const { el } = await setup();
+      expect(el.querySelector('kh-scene')!.classList).not.toContain('scene-accueil');
+      expect(el.querySelector('kh-scene h1')).toBeNull();
+    });
+
+    it('lays the portfolio banner first in the content, out of the scene', async () => {
+      const { el } = await setup({ url: '/accueil', portfolio: 80 });
+      const bandeau = el.querySelector('[data-portfolio-banner]')!;
+      expect(bandeau).not.toBeNull();
+      expect(bandeau.closest('kh-scene')).toBeNull();
+      expect(el.querySelector('kh-scene app-portfolio-banner')).toBeNull();
+      const plein = el.querySelector('main#kh-contenu .kh-plein')!;
+      expect(plein.firstElementChild!.tagName.toLowerCase()).toBe('app-portfolio-banner');
+      // A glass card, full width of the grid
+      expect(bandeau.classList).toContain('kh-verre');
+    });
   });
 
   it('keeps the bare page for a visitor on the home page, and the frame once signed in', async () => {

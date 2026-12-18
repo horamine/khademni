@@ -88,6 +88,12 @@ $repere: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2
   .kh-repere { inset-inline-start: -33px; width: 24px; height: 24px; }
 }
 
+// Les repères ne vivent que dans la marge de début : la colonne de droite n'en a pas
+// (ils flotteraient entre les deux colonnes). Sur une seule colonne, elle les retrouve.
+@media (min-width: 1100px) {
+  .kh-colonne .kh-repere { display: none; }
+}
+
 // ─── Chiffres clés : Unbounded 500, grands et légers ───
 .kh-chiffre {
   font-family: 'Unbounded', var(--font-display);

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { TranslateModule } from '@ngx-translate/core';
-import { map } from 'rxjs';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { map, switchMap } from 'rxjs';
 import { gravureId } from '../gravure/gravure-id';
 
 export type SceneType = 'fil' | 'freelance' | 'entreprise' | 'admin';
@@ -200,7 +200,7 @@ export function traitsDeMer(type: SceneType): TraitMer[] {
       </g>
     </svg>
     <div class="texte">
-      <div class="surtitre" dir="auto">{{ 'KH.SCENE.' + type().toUpperCase() | translate }}</div>
+      <div class="surtitre" dir="auto">{{ surtitre() }}</div>
       <ng-content />
     </div>
   `,
@@ -208,6 +208,11 @@ export function traitsDeMer(type: SceneType): TraitMer[] {
 })
 export class SceneComponent {
   readonly type = input<SceneType>('fil');
+
+  /** The kicker follows the language even when switched on the page (the scene is OnPush). */
+  private readonly translate = inject(TranslateService);
+  readonly surtitre = toSignal(toObservable(this.type).pipe(
+    switchMap(t => this.translate.stream('KH.SCENE.' + t.toUpperCase()))), { initialValue: '' });
 
   readonly horizon = HORIZON;
   readonly ids = {

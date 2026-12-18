@@ -58,7 +58,11 @@
       </div>
       }
 
-      <!-- Barre des métiers : soulignement safran sous le métier actif -->
+      <!-- Barre des métiers : sur le ciel pour un visiteur ; connecté, dans la carte du fil (jamais sur la mer) -->
+      @if (!signedIn()) { <ng-container [ngTemplateOutlet]="metiersTpl" /> }
+    </header>
+
+    <ng-template #metiersTpl>
       <nav class="trades" [attr.aria-label]="'PLATFORM.TRADES' | translate">
         <button type="button" [class.active]="!activeTrade()" [attr.aria-current]="!activeTrade() ? 'true' : null"
           (click)="selectTrade(null)">{{ 'PLATFORM.ALL' | translate }}</button>
@@ -68,9 +72,11 @@
             (click)="selectTrade(t.code)">{{ t | localized:'name' }}</button>
         }
       </nav>
-    </header>
+    </ng-template>
 
-    <section class="wrap hero" [class.kh-verre]="signedIn()" aria-labelledby="hero-title">
+    <!-- Le hero du récit, pour un visiteur seulement : connecté, l'en-tête est celui de la scène du cadre -->
+    @if (!signedIn()) {
+    <section class="wrap hero" aria-labelledby="hero-title">
       <div class="hero-title">
         <h1 id="hero-title"><kh-logo [lien]="null" [hauteur]="54" /></h1>
         <span class="arabic" lang="ar" aria-hidden="true">خدمني</span>
@@ -96,6 +102,7 @@
         }
       </div>
     </section>
+    }
   </div>
 
   @if (signedIn()) {
@@ -210,6 +217,12 @@
 
   <!-- ═══════════ La traversée ═══════════ -->
   <div class="wrap columns">
+    @if (signedIn()) {
+      <!-- Connecté : un <kh-bloc> comme les autres, sans surtitre ni grand bateau (« La traversée » est déjà sur la scène) -->
+      <kh-bloc class="feed fil-bloc" [verre]="false" titre="PLATFORM.FEED.TITLE" titreAr="KH.BLOC_AR.FIL" icone="sail">
+        <ng-container [ngTemplateOutlet]="filTpl" />
+      </kh-bloc>
+    } @else {
     <section class="feed" aria-labelledby="feed-title">
       <div class="chapter">
         <kh-motif nom="bateau" />
@@ -219,8 +232,14 @@
           <p class="subtitle">{{ 'RECIT.FEED_SUBTITLE' | translate }}</p>
         </div>
       </div>
+      <ng-container [ngTemplateOutlet]="filTpl" />
+    </section>
+    }
 
+    <ng-template #filTpl>
       @if (signedIn()) {
+      <!-- La carte du fil : les onglets, les métiers, puis la publication -->
+      <div class="fil-carte kh-verre">
         <div class="kh-onglets" role="tablist" [attr.aria-label]="'KH.ACCUEIL.ONGLETS' | translate" (keydown)="ongletClavier($event)">
           @for (o of onglets; track o.id) {
             <button type="button" role="tab" [id]="'onglet-' + o.id" [attr.aria-selected]="onglet() === o.id"
@@ -229,6 +248,20 @@
             </button>
           }
         </div>
+        <!-- Les métiers, dans la carte du fil, sous « Pour toi / Abonnements / Offres des membres » -->
+        <ng-container [ngTemplateOutlet]="metiersTpl" />
+        @if (onglet() !== 'offres') {
+          <form class="composer" id="publier" (ngSubmit)="publish()">
+            <span class="avatar small" aria-hidden="true">{{ initials() }}</span>
+            <label class="sr-only" for="composer-text">{{ 'PLATFORM.FEED.PLACEHOLDER' | translate }}</label>
+            <textarea id="composer-text" name="draft" dir="auto" rows="1" [(ngModel)]="draft" [maxlength]="maxPost"
+              [placeholder]="'PLATFORM.FEED.PLACEHOLDER' | translate"></textarea>
+            <button type="submit" [disabled]="!draft.trim() || publishing()">
+              <kh-icone nom="sail" [taille]="16" />{{ 'PLATFORM.FEED.PUBLISH' | translate }}
+            </button>
+          </form>
+        }
+      </div>
       }
       <div id="panneau-accueil" [attr.role]="signedIn() ? 'tabpanel' : null"
         [attr.aria-labelledby]="signedIn() ? 'onglet-' + onglet() : null">
@@ -238,17 +271,7 @@
           <a [routerLink]="offersRoute()" class="see-all block">{{ 'PLATFORM.SEE_ALL' | translate }}</a>
         }
       } @else {
-      @if (signedIn()) {
-        <form class="composer" id="publier" (ngSubmit)="publish()">
-          <span class="avatar small" aria-hidden="true">{{ initials() }}</span>
-          <label class="sr-only" for="composer-text">{{ 'PLATFORM.FEED.PLACEHOLDER' | translate }}</label>
-          <textarea id="composer-text" name="draft" dir="auto" rows="1" [(ngModel)]="draft" [maxlength]="maxPost"
-            [placeholder]="'PLATFORM.FEED.PLACEHOLDER' | translate"></textarea>
-          <button type="submit" [disabled]="!draft.trim() || publishing()">
-            <kh-icone nom="sail" [taille]="16" />{{ 'PLATFORM.FEED.PUBLISH' | translate }}
-          </button>
-        </form>
-      } @else {
+      @if (!signedIn()) {
         <div class="join-card">
           <p>{{ 'PLATFORM.VISITOR_TEXT' | translate }}</p>
           <div class="join-actions">
@@ -274,10 +297,11 @@
       }
       }
       </div>
-    </section>
+    </ng-template>
 
     <!-- ═══════════ Colonne droite : la carte d'abord ═══════════ -->
-    <aside class="side">
+    <!-- Connecté, la colonne de droite est une .kh-colonne : ses blocs n'ont pas de repère (seulement dans la marge de début) -->
+    <aside class="side" [class.kh-colonne]="signedIn()">
       @if (carte(); as etat) {
         @if (signedIn()) {
           <kh-bloc class="carte-section" id="carte" tabindex="-1" titre="KH.BLOC.CARTE" titreAr="KH.BLOC_AR.CARTE" icone="card">
@@ -415,6 +439,7 @@
   }
 
   @if (signedIn()) {
-    <app-messages-dock [startOpen]="wide()" />
+    <!-- Replié par défaut : juste la barre « Messages », qui ne cache aucun bloc -->
+    <app-messages-dock [startOpen]="false" />
   }
 </div>
